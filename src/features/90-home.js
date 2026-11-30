@@ -282,7 +282,7 @@ function paintYou() {
   var sw = $('.hm-sw', c);
   if (!me) { if (sw) sw.parentNode.removeChild(sw); return }
   setVars(c, me);
-  if (!sw) { sw = document.createElement('span'); sw.className = 'hm-sw'; c.insertBefore(sw, c.firstChild) }
+  if (!sw) { sw = document.createElement('span'); sw.className = 'hm-sw'; var row = $('.row', c); c.insertBefore(sw, row ? row.nextSibling : c.firstChild) } /* under "Hey X 👋", never beside it */
   sw.innerHTML = '<i></i>Your color: <b>' + esc(cname(me)) + '</b>';
 }
 paintYou();

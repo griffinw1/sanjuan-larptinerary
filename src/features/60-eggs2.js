@@ -320,11 +320,12 @@ function paint() {
   rows += '<li class="' + (cq === 5 ? 'got' : '') + '"><span class="sje-i" aria-hidden="true">🐸</span><span><b>Coquís · ' + cq + ' of 5</b><small>The five frogs. See above.</small></span>' + (cq === 5 ? '<span class="sje-tick">✓</span>' : '') + '</li>';
   var gold = n >= TOTAL;
   var who = SJ.who() ? SJ.PBY[SJ.who()] : null;
-  card.innerHTML = '<div class="sje-head"><div><div class="eyebrow">Secrets</div><h3>' + n + ' / ' + TOTAL + ' found</h3></div><div class="sje-meter" aria-hidden="true"><i style="width:' + (n / TOTAL * 100) + '%"></i></div></div>' +
-    '<p class="soft sje-lead">' + (who ? 'Tracked per person. These are ' + esc(who.name) + '\'s.' : 'Pick who you are to keep your own tally.') + ' No codes to type. Everything is a tap, a hold, a shake or a drawing.</p>' +
+  var openList = card.querySelector('details') ? card.querySelector('details').open : false;
+  card.innerHTML = '<div class="sje-head"><div><div class="eyebrow">Everything hidden · the 5 coquís + ' + EGGS.length + ' secrets</div><h3>' + n + ' / ' + TOTAL + ' found</h3></div><div class="sje-meter" aria-hidden="true"><i style="width:' + (n / TOTAL * 100) + '%"></i></div></div>' +
+    '<p class="soft sje-lead">' + (who ? 'Tracked per person. These are ' + esc(who.name) + '\'s.' : 'Pick who you are to keep your own tally.') + ' No codes to type. Everything is a tap, a hold, a shake or a drawing. All ' + TOTAL + ' gets you the Golden Ticket.</p>' +
     (needPerm && !motionOn ? '<button class="btn ghost sm tap sje-perm" type="button">📳 Allow shake (for one secret)</button>' : '') +
     (gold ? ticketHTML(who) : '') +
-    '<details class="sje-list"' + (n ? ' open' : '') + '><summary>The list</summary><ul>' + rows + '</ul></details>';
+    '<details class="sje-list"' + (openList ? ' open' : '') + '><summary><span class="sje-chev" aria-hidden="true">▸</span><span class="sje-show">Show clues</span><span class="sje-hide">Hide clues</span></summary><ul>' + rows + '</ul></details>';
   var pb = $('.sje-perm', card);
   if (pb) pb.addEventListener('click', function () { DeviceMotionEvent.requestPermission().then(function (s) { if (s === 'granted') { armMotion(); SJ.toast('Shake permission on. Now shake.'); paint() } else SJ.toast('No shaking, then.') }).catch(function () { SJ.toast('Your phone said no.') }) });
   var gb = $('.sje-goldbtn', card);

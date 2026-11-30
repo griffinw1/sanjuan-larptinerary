@@ -21,25 +21,52 @@ chip.type = 'button'; chip.className = 'sc-chip tap'; chip.setAttribute('aria-ha
 chip.innerHTML = '<span class="sc-f" aria-hidden="true">🐸</span><b class="sc-n">0/14</b>';
 var nc = $('#navCount'), tr = $('.top-right');
 var wide = matchMedia('(min-width:1100px)');
-/* in the top bar only when it fits without squeezing the section tabs; otherwise float bottom-left */
-function toBody() { if (chip.parentNode !== document.body) document.body.appendChild(chip); chip.classList.add('float') }
-function place() {
-  var dt = document.getElementById('dtabs');
-  if (!wide.matches || !tr) return toBody();
-  if (chip.parentNode !== tr) tr.insertBefore(chip, nc && nc.parentNode === tr ? nc : tr.firstChild);
-  chip.classList.remove('float');
-  if (dt && dt.scrollWidth > dt.clientWidth + 1) toBody();
+/* Never floating over content. Three homes, best first:
+   'bar'  : its own chip in the top bar (wide screens where the section tabs still fit)
+   'pill' : a segment inside the countdown pill ("95d · 🐸4"), when the pill is showing (≥380px)
+   'home' : an in-flow row above the Secrets card on Home (tiny phones, where the core hides the pill) */
+var days = document.createElement('span'); days.className = 'sc-days';
+var homeSlot = document.createElement('div'); homeSlot.className = 'sc-home';
+var mode = '';
+function compactDays() {
+  var now = Date.now(), s = Date.parse(SJ.T.countdown.start), e = Date.parse(SJ.T.countdown.end);
+  if (now < s) return Math.ceil((s - now) / 864e5) + 'd';
+  if (now < e) return 'Day ' + Math.floor((now - s) / 864e5);
+  return '👋';
 }
-place();
+function setMode(m) {
+  mode = m;
+  chip.classList.toggle('in-pill', m === 'pill'); chip.classList.toggle('in-home', m === 'home');
+  if (nc) nc.classList.toggle('sc-has', m === 'pill');
+  if (m === 'bar') tr.insertBefore(chip, nc && nc.parentNode === tr ? nc : tr.firstChild);
+  else if (m === 'pill') { if (days.parentNode !== nc) nc.appendChild(days); nc.appendChild(chip); days.textContent = compactDays() }
+  else {
+    var sc = document.getElementById('secretsCard'), anchor = sc || $('.eggs-card');
+    if (anchor && homeSlot.parentNode !== anchor.parentNode) anchor.parentNode.insertBefore(homeSlot, sc || anchor.nextSibling);
+    homeSlot.appendChild(chip);
+  }
+  paintChip();
+}
+function place() {
+  if (!tr) return setMode('home');
+  if (wide.matches) {
+    setMode('bar');
+    var dt = document.getElementById('dtabs');
+    if (!dt || dt.scrollWidth <= dt.clientWidth + 1) return;
+  }
+  if (nc && getComputedStyle(nc).display !== 'none') return setMode('pill');
+  setMode('home');
+}
 var rt = 0; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(place, 150) });
-document.fonts && document.fonts.ready && document.fonts.ready.then(place);
+setInterval(function () { if (mode === 'pill') days.textContent = compactDays() }, 60000);
 function paintChip() {
   var s = state();
-  $('.sc-n', chip).textContent = s.n + '/' + s.total;
+  $('.sc-n', chip).textContent = mode === 'pill' ? String(s.n) : s.n + '/' + s.total;
   chip.setAttribute('aria-label', 'Secrets: ' + s.n + ' of ' + s.total + ' found');
   chip.classList.toggle('gold', s.n >= s.total);
 }
-paintChip();
+place();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
 
 /* ---------- the dropdown ---------- */
 var drop = document.createElement('div'); drop.className = 'sc-drop'; drop.setAttribute('role', 'dialog'); drop.setAttribute('aria-label', 'Secrets'); drop.hidden = true;
@@ -72,7 +99,7 @@ function position() {
   drop.classList.remove('sheet');
   var r = chip.getBoundingClientRect(), w = drop.offsetWidth || 320;
   var left = Math.min(Math.max(12, r.left + r.width / 2 - w / 2), innerWidth - w - 12);
-  if (chip.classList.contains('float')) { drop.style.left = left + 'px'; drop.style.top = Math.max(12, r.top - drop.offsetHeight - 10) + 'px' }
+  if (r.bottom + drop.offsetHeight + 20 > innerHeight) { drop.style.left = left + 'px'; drop.style.top = Math.max(12, r.top - drop.offsetHeight - 10) + 'px' }
   else { drop.style.left = left + 'px'; drop.style.top = (r.bottom + 10) + 'px' }
 }
 function open() {

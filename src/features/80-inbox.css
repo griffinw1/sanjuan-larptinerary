@@ -118,6 +118,8 @@ html.tg-lock,html.tg-lock body{overflow:hidden}
 .tg-fab[hidden]{display:none}
 .tg-fab:active{transform:translateY(3px) scale(.97);box-shadow:0 1px 0 rgba(0,0,0,.25)}
 @media(min-width:1000px){.tg-fab{bottom:24px;right:24px}}
+.tg-fab.icon{min-width:52px;padding:0 12px;font-size:18px;letter-spacing:-2px}
+#lodgingWrap{padding-bottom:84px}
 
 /* House: requested pill on room tiles */
 .hroom .tg-rq{margin:6px 10px 0;font-size:11px;font-weight:700;line-height:1.3;color:var(--sea);background:color-mix(in srgb,var(--sea) 12%,transparent);border-radius:8px;padding:4px 6px;text-align:center}

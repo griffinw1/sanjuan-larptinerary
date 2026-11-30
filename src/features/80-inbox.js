@@ -404,9 +404,18 @@ function paintHome() {
 function paintFab() {
   var t = SJ.cur(), f = $('#tgFab');
   if (!f) { f = document.createElement('button'); f.id = 'tgFab'; f.className = 'tg-fab tap'; document.body.appendChild(f) }
-  var show = t === 'lodging' ? ['room', '🛏️ Request a room'] : (t === 'travel' && FLIGHTS_ON) ? ['flight', '✈️ Add my flight'] : null;
-  f.hidden = !show; if (show) { f.dataset.tgOpen = show[0]; f.textContent = show[1] }
+  var show = t === 'lodging' ? ['room', '💬🛏️', 'Request a room'] : (t === 'travel' && FLIGHTS_ON) ? ['flight', '✈️ Add my flight', 'Add my flight'] : null;
+  /* House: a small icon pill, shown only once you've scrolled past "Who sleeps where" (it used to cover the facts + rules) */
+  if (show && t === 'lodging' && !pastRooms()) show = null;
+  f.hidden = !show; f.classList.toggle('icon', !!show && t === 'lodging');
+  if (show) { f.dataset.tgOpen = show[0]; f.textContent = show[1]; f.setAttribute('aria-label', show[2]); f.title = show[2] }
 }
+function pastRooms() {
+  var hs = Array.prototype.slice.call(document.querySelectorAll('#lodging h2')).filter(function (x) { return /who sleeps where/i.test(x.textContent) });
+  return !!hs[0] && hs[0].getBoundingClientRect().top < 80;
+}
+var fabT = 0;
+addEventListener('scroll', function () { if (SJ.cur() !== 'lodging' || fabT) return; fabT = setTimeout(function () { fabT = 0; paintFab() }, 80) }, { passive: true });
 function paintMore() {
   var g = $('#sheetGrid'); if (!g || g.dataset.mode || $('[data-tg-open]', g)) return;
   var b = document.createElement('button'); b.className = 'sheet-b tap'; b.dataset.tgOpen = ''; b.innerHTML = '<span>💬</span>Tell Griffin';

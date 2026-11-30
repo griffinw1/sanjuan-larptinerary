@@ -468,6 +468,17 @@ body.gated #prog{display:none}
 [data-theme="light"] .pill.soon{color:#8A5200}
 [data-theme="light"] .pill.now{color:#A3352B}
 
+/* ================= VISUAL PASS FIXES ================= */
+.talkbtn{white-space:nowrap}
+#map:has(.leaflet-popup) + .layerswitch{opacity:0;pointer-events:none;transition:opacity .2s}
+@media(min-width:760px){.sheet{max-width:600px;margin:0 auto}}
+@media(min-width:900px){.house-hero{max-height:440px}.plate{max-width:640px}.plate .frame{max-height:440px}}
+#packingWrap .grid.g3{grid-template-columns:repeat(3,1fr);gap:8px}
+#packingWrap .grid.g3 .card{padding:10px 6px}
+#packingWrap .grid.g3 .card b{font-size:22px!important}
+#packingWrap .grid.g3 .card .soft{font-size:12px!important}
+.gate-sub,.hero p,.gate-title,.sec-head h2{text-wrap:balance}
+
 /* ================= DRAFT NOTE ================= */
 .draftnote{margin:14px 0 10px;padding:12px 14px;border-radius:14px;font-size:15px;line-height:1.45;color:var(--soft);
   background:color-mix(in srgb,var(--mango) 13%,var(--card));border:1.5px dashed color-mix(in srgb,var(--mango) 65%,transparent)}
@@ -999,7 +1010,7 @@ function renderLodging(){var h=T.house;
    '<div class="sec-head"><div class="eyebrow">Money</div><h2>The split</h2></div><div class="card"><dl class="kv">'+h.money.map(function(f){return '<dt>'+esc(f[0])+'</dt><dd>'+esc(f[1])+'</dd>'}).join('')+'</dl>'+(h.splitwise?'<div style="margin-top:12px">'+ext(h.splitwise,'Splitwise: Spring Break 2027','💸')+'</div>':'')+'</div>'+
    plate('oceanpark',null,true);}
 
-function photoStrip(list,name){return '<div class="ostrip">'+list.map(function(ph){return '<figure class="oph tap" data-lb="'+esc(ph.file)+'" data-cap="'+esc(name+' · '+(ph.credit||''))+'"><img loading="lazy" src="'+esc(ph.file)+'" alt="'+esc(ph.alt||name)+'"></figure>'}).join('')+'</div><div class="ocred">Photos: '+list.map(function(ph){return ph.source_url?'<a href="'+esc(ph.source_url)+'" target="_blank" rel="noopener">'+esc(ph.credit||'source')+'</a>':esc(ph.credit||'')}).filter(function(v,i,a){return a.indexOf(v)===i}).join(' · ')+'</div>'}
+function photoStrip(list,name){var seen={};list=list||[];var uniq=list.filter(function(ph){var k=ph.credit||'source';if(seen[k])return false;seen[k]=1;return true});return '<div class="ostrip">'+list.map(function(ph){return '<figure class="oph tap" data-lb="'+esc(ph.file)+'" data-cap="'+esc(name+' · '+(ph.credit||''))+'"><img loading="lazy" src="'+esc(ph.file)+'" alt="'+esc(ph.alt||name)+'"></figure>'}).join('')+'</div><div class="ocred">Photos: '+uniq.map(function(ph){return ph.source_url?'<a href="'+esc(ph.source_url)+'" target="_blank" rel="noopener">'+esc(ph.credit||'source')+'</a>':esc(ph.credit||'')}).filter(function(v,i,a){return a.indexOf(v)===i}).join(' · ')+'</div>'}
 /* ---------- HOUSE LAYOUT (Aspen-style: walk through the house + stacked floors) ---------- */
 function houseLayoutHTML(h){var L=T.house_layout;
   if(!L||!L.floors||!L.floors.length){return '<div class="sec-head"><div class="eyebrow">7 bedrooms · 11 beds</div><h2>Who sleeps where</h2><p>Rooms aren\'t assigned yet. Sort it out in the chat, then this fills in.</p></div><div class="rooms">'+h.rooms.map(function(r){return '<div class="room tap"><b>'+esc(r.room)+'</b><span class="beds">🛏️ '+esc(r.beds)+'</span><span class="who">'+(r.who?esc(r.who):'Unassigned')+'</span></div>'}).join('')+'</div>'}
@@ -1007,7 +1018,7 @@ function houseLayoutHTML(h){var L=T.house_layout;
   L.floors.forEach(function(f){f.rooms.forEach(function(r){if(r.photos&&r.photos[0])slides.push({src:r.photos[0],t:f.name+' · '+r.name,sub:r.beds+(r.notes?' · '+r.notes:''),tag:f.name})})});
   var walk=slides.length?'<div class="sec-head"><div class="eyebrow">'+slides.length+' photos · swipe</div><h2>Walk through the house</h2></div><div class="hwalk" id="hwalk">'+slides.map(function(s,i){return '<figure class="hslide tap" data-lb="'+esc(s.src)+'" data-cap="'+esc(s.t)+'"><img loading="lazy" src="'+esc(s.src)+'" alt="'+esc(s.t)+'"><figcaption>'+(s.tag?'<span class="pill later">'+esc(s.tag)+'</span>':'')+'<b>'+esc(s.t)+'</b>'+(s.sub?'<span>'+esc(s.sub)+'</span>':'')+'</figcaption></figure>'}).join('')+'</div><div class="hdots" id="hdots">'+slides.map(function(s,i){return '<i'+(i?'':' class="on"')+'></i>'}).join('')+'</div><p class="muted" style="font-size:12px">Photos: the Airbnb listing.</p>':'';
   var floors=L.floors.slice().reverse();/* top floor drawn on top */
-  var plan='<div class="sec-head"><div class="eyebrow">'+esc(L.summary||'Two floors · 7 bedrooms · 2 baths')+'</div><h2>Who sleeps where</h2><p>Nothing\'s assigned yet. Tap a room to see it. Sort it out in the chat and this fills in.</p></div><div class="hplan">'+
+  var plan='<div class="sec-head"><div class="eyebrow">Two floors · 7 bedrooms · 2 baths</div><h2>Who sleeps where</h2><p>Nothing\'s assigned yet. Tap a room to see it. Sort it out in the chat and this fills in.</p></div><div class="hplan">'+
     floors.map(function(f){return '<div class="hfloor"><div class="hflabel"><b>'+esc(f.name)+'</b><span>'+f.rooms.length+' rooms</span></div><div class="hrooms">'+f.rooms.map(function(r){return '<button class="hroom tap" data-room="'+esc(r.id)+'">'+(r.photos&&r.photos[0]?'<img loading="lazy" src="'+esc(r.photos[0])+'" alt="">':'<span class="noimg">🛏️</span>')+'<span class="rn">'+esc(r.name)+'</span><span class="rb">'+esc(r.beds||'')+(r.sleeps?' · sleeps '+r.sleeps:'')+'</span><span class="rw">'+(r.who?esc(r.who):'Unassigned')+'</span></button>'}).join('')+'</div></div>'}).join('')+
     '<div class="hfloor outside"><div class="hflabel"><b>Outside</b><span>pool + yard</span></div><div class="hout">'+(L.spaces||[]).filter(function(s){return s.floor==='outside'}).map(function(s){return '<button class="hroom tap wide" data-space="'+esc(s.id)+'">'+(s.photos&&s.photos[0]?'<img loading="lazy" src="'+esc(s.photos[0])+'" alt="">':'')+'<span class="rn">'+esc(s.name)+'</span></button>'}).join('')+'</div></div></div>';
   var rules=(L.rules&&L.rules.length)?'<div class="card" style="margin-top:14px"><h3>House rules (the ones that matter)</h3><ul class="hrules">'+L.rules.map(function(r){return '<li>'+esc(r.replace(/^🚨\s*/,''))+'</li>'}).join('')+'</ul></div>':'';

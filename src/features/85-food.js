@@ -32,7 +32,7 @@ function block(d, compact) {
   if (d.hours) rows.push(['🕒', d.hours]);
   if (d.groups) rows.push(['👥', d.groups]);
   if (d.dress) rows.push(['👔', d.dress]);
-  if (d.order && d.order.length) rows.push(['🍽️', 'Order: ' + d.order.join(' · ')]);
+  if (d.order && d.order.length && compact) rows.push(['🍽️', 'Order: ' + d.order.join(' · ')]); /* food cards already show an Order line */
   if (d.good_to_know) rows.push(['💡', d.good_to_know]);
   var links = '';
   if (d.menu_url) links += '<a class="lk tap" href="' + esc(d.menu_url) + '" target="_blank" rel="noopener">📜 Menu</a>';
@@ -41,13 +41,13 @@ function block(d, compact) {
   if (!d.menu_url && !mi.length && d.menu_note) rows.unshift(['📜', d.menu_note]);
   if (mi.length > 1) rows.unshift(['📜', '<menu>' + mi.map(function (m, i) { return '<button class="rd-mi tap" data-lb="' + esc(m.file) + '" data-cap="' + esc('Menu ' + (i + 1) + ' · ' + (m.credit || '')) + '"><img loading="lazy" src="' + esc(m.file) + '" alt="Menu page ' + (i + 1) + '"></button>' }).join('') + '</menu>']);
   if (bk.url) links += '<a class="lk tap" href="' + esc(bk.url) + '" target="_blank" rel="noopener">📅 ' + esc(bk.method && !/phone/i.test(bk.method) ? 'Book on ' + bk.method : 'Book') + '</a>';
-  else if (bk.method) links += '<span class="chip">' + esc(/walk/i.test(bk.method) ? 'Walk-in' : 'Book by ' + bk.method) + '</span>';
+  else if (bk.method && !/walk/i.test(bk.method)) links += '<span class="chip">' + esc(/walk/i.test(bk.method) ? 'Walk-in' : 'Book by ' + bk.method) + '</span>';
   if (d.address) links += '<a class="lk tap" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(d.address) + '" target="_blank" rel="noopener">📍 Map</a>';
   return '<div class="rd' + (compact ? ' rd-c' : '') + '">' +
     (t.length ? '<div class="rd-tags">' + t.map(function (x) { return '<span class="rd-tag rd-' + x[0] + '">' + x[1] + '</span>' }).join('') + '</div>' : '') +
     (d.price ? '<div class="rd-price">' + esc(d.price) + (d.verified === false ? ' <span class="rd-unv">unconfirmed</span>' : '') + '</div>' : '') +
     (links ? '<div class="rd-links">' + links + '</div>' : '') +
-    (rows.length ? '<details class="rd-more"' + (compact ? '' : ' open') + '><summary>Hours, groups, what to order</summary>' + rows.map(function (r) { var v = String(r[1]), raw = v.indexOf('<menu>') === 0; return '<div class="rd-row"><span>' + r[0] + '</span><span' + (raw ? ' class="rd-mis"' : '') + '>' + (raw ? v.replace(/^<menu>|<\/menu>$/g, '') : esc(v)) + '</span></div>' }).join('') + '</details>' : '') +
+    (rows.length ? '<details class="rd-more"><summary>Hours, groups, what to order</summary>' + rows.map(function (r) { var v = String(r[1]), raw = v.indexOf('<menu>') === 0; return '<div class="rd-row"><span>' + r[0] + '</span><span' + (raw ? ' class="rd-mis"' : '') + '>' + (raw ? v.replace(/^<menu>|<\/menu>$/g, '') : esc(v)) + '</span></div>' }).join('') + '</details>' : '') +
     '</div>';
 }
 function decorate() {

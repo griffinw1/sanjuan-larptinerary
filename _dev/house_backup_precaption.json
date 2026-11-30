@@ -1,0 +1,85 @@
+{
+  "seen": "2026-11-30",
+  "source": "https://www.airbnb.com/rooms/802338516522279234",
+  "title": "Ocean Pacific beach Residence",
+  "summary": "Entire two-level home in Ocean Park, San Juan: 7 bedrooms, 11 beds, 2 full bathrooms, up to 15 guests. Each floor has its own living room, and the levels have 2 completely separate entrances. Private pool with a peacock mural, a backyard 'activity area' with a gazebo, a garage, plus a generator and water tanks. About 2 minutes to the beach (Último Trolley) and a 5-minute walk to Calle Loíza's bars and restaurants. Listing rated 4.77 from 87 reviews.",
+  "floors": [
+    {
+      "id": "f1",
+      "name": "First floor",
+      "rooms": [
+        {"id": "f1r1", "name": "Room 1", "airbnbBedroom": 7, "beds": "1 king + 1 futon (sofa bed)", "sleeps": 3, "bath": "No en suite shown; uses the first-floor full bathroom", "notes": "Captions: 'first floor. Room #1 King size bed' and 'First floor Room #1 Futon'. Biggest room: king bed plus a grey futon sofa and two black nightstands.", "photos": ["media/house/f1_room1_1.webp", "media/house/f1_room1_2.webp"]},
+        {"id": "f1r2", "name": "Room 2", "airbnbBedroom": 4, "beds": "1 queen", "sleeps": 2, "bath": "No en suite shown; uses the first-floor full bathroom", "notes": "Caption: 'First floor Room #2'. Navy curtains, white headboard.", "photos": ["media/house/f1_room2_1.webp"]},
+        {"id": "f1r3", "name": "Room 3", "airbnbBedroom": 1, "beds": "1 queen", "sleeps": 2, "bath": "No en suite shown; uses the first-floor full bathroom", "notes": "Caption: 'First floor Room #3'. Wall AC unit.", "photos": ["media/house/f1_room3_1.webp"]},
+        {"id": "f1r4", "name": "Room 4", "airbnbBedroom": 2, "beds": "1 queen", "sleeps": 2, "bath": "No en suite shown; uses the first-floor full bathroom", "notes": "Caption: 'First floor Room #4'. Wood-plank headboard with bedside lamp.", "photos": ["media/house/f1_room4_1.webp"]}
+      ]
+    },
+    {
+      "id": "f2",
+      "name": "Second floor",
+      "rooms": [
+        {"id": "f2r1", "name": "Room 1", "airbnbBedroom": 6, "beds": "1 king", "sleeps": 2, "bath": "No en suite shown; uses the second-floor full bathroom", "notes": "Caption: 'Second Floor: Room#1 King size bed.'", "photos": ["media/house/f2_room1_1.webp"]},
+        {"id": "f2r2", "name": "Room 2", "airbnbBedroom": 5, "beds": "1 queen", "sleeps": 2, "bath": "No en suite shown; uses the second-floor full bathroom", "notes": "Caption: 'Second Floor: Room #2 Queen bed.' Wall AC unit.", "photos": ["media/house/f2_room2_1.webp"]},
+        {"id": "f2r3", "name": "Room 3", "airbnbBedroom": 3, "beds": "2 twin bunk beds (4 twin bunks)", "sleeps": 4, "bath": "No en suite shown; uses the second-floor full bathroom", "notes": "Caption: 'Second Floor: Room #3 Twin size bunk beds.' Two metal bunk beds, ceiling fan.", "photos": ["media/house/f2_room3_1.webp"]}
+      ]
+    }
+  ],
+  "spaces": [
+    {"id": "f1living", "name": "Living room + kitchen", "floor": "f1", "photos": ["media/house/f1_living_1.webp", "media/house/f1_living_2.webp"], "notes": "Captions: 'first floor. Living room. kitchen.' and 'first floor living room'. Open plan: wall TV, sofa, round dining table, a breakfast bar with 3 stools into the kitchen, split AC."},
+    {"id": "f2living", "name": "Living room", "floor": "f2", "photos": ["media/house/f2_living_1.webp", "media/house/f2_living_2.webp"], "notes": "Caption: 'Second Floor Living Room'. Sectional seating, ottoman, TV, ceiling fan, sliding glass doors."},
+    {"id": "f2kitchen", "name": "Kitchen", "floor": "f2", "photos": ["media/house/f2_kitchen_1.webp", "media/house/f2_kitchen_2.webp"], "notes": "Caption: 'Second Floor: Kitchen'. Galley kitchen with wood cabinets, fridge, electric range, microwave, coffee maker. So there are two kitchens, one per floor."},
+    {"id": "stairs", "name": "Stairs", "floor": "f2", "photos": ["media/house/stairs_1.webp"], "notes": "Caption: 'Stairs to the second level. It has 2 completely separate entrances.' Tiled stairs with a handrail; the listing flags 'must climb stairs'."},
+    {"id": "pool", "name": "Private pool", "floor": "outside", "photos": ["media/house/pool_1.webp", "media/house/pool_2.webp", "media/house/pool_3.webp", "media/house/pool_4.webp"], "notes": "Caption: 'Pool area'. Fully private pool with a large peacock mural wall, sun loungers, an umbrella, string lights and a fence/gate around the pool. No diving; kids supervised."},
+    {"id": "backyard", "name": "Backyard / activity area", "floor": "outside", "photos": ["media/house/backyard_1.webp", "media/house/backyard_2.webp"], "notes": "Caption: 'Gazebo'. Gazebo with seating over artificial turf, a hedged patio and string lights; this is likely the 'activity area' in the description (not labelled as such). BBQ grill, outdoor dining and sun loungers are listed amenities."},
+    {"id": "exterior", "name": "Exterior", "floor": "outside", "photos": ["media/house/exterior_1.webp"], "notes": "Caption: 'Ocean Pacific Guest House'. Two-storey ochre and stone front. A garage with 6 spaces is listed but not photographed."},
+    {"id": "nearby", "name": "Nearby", "floor": "outside", "photos": ["media/house/nearby_1.webp", "media/house/nearby_2.webp", "media/house/nearby_3.webp", "media/house/nearby_4.webp"], "notes": "Host photos of the neighbourhood, not the house: Ocean Park beach at Último Trolley, the beachfront walk, Parque Barbosa, and Calle Loíza. The host's other photos show Calle Loíza bars (Piso Viejo, El Garden, Barrio, Mangiare, Tabú); those were skipped."}
+  ],
+  "bathrooms": [
+    {"id": "f1bath", "name": "Full bathroom", "floor": "f1", "photos": ["media/house/f1_bath_1.webp"], "notes": "Caption: 'first floor. Bathroom'. Vessel sink, walk-in shower with curtain."},
+    {"id": "f2bath", "name": "Full bathroom", "floor": "f2", "photos": ["media/house/f2_bath_1.webp"], "notes": "Caption: 'Second Floor: Bathroom.' Caution: the tiles, vanity and window match the first-floor photo exactly, so this looks like the same bathroom from another angle. The second-floor bathroom may simply have identical finishes, or it isn't really photographed."}
+  ],
+  "sleeping": {
+    "airbnbList": ["Bedroom 1: 1 queen", "Bedroom 2: 1 queen", "Bedroom 3: 2 bunk beds", "Bedroom 4: 1 queen", "Bedroom 5: 1 queen", "Bedroom 6: 1 king", "Bedroom 7: 1 king, 1 sofa bed"],
+    "mapping": "Airbnb's 'Where you'll sleep' cards each carry a captioned photo, which maps its numbering to the host's: Bedroom 1 = F1 Room 3, Bedroom 2 = F1 Room 4, Bedroom 3 = F2 Room 3, Bedroom 4 = F1 Room 2, Bedroom 5 = F2 Room 2, Bedroom 6 = F2 Room 1, Bedroom 7 = F1 Room 1.",
+    "totals": "2 king, 4 queen, 2 bunk beds (4 twin bunks), 1 futon. 11 beds; 17 sleeping spots counting every bunk and the futon, but the listing caps it at 15 guests."
+  },
+  "amenities": [
+    "Private pool", "Backyard", "Private patio or balcony", "Outdoor furniture", "Outdoor dining area", "BBQ grill + barbecue utensils", "Sun loungers",
+    "Free residential garage on premises (6 spaces)", "Free street parking", "Shared beach access (nearby beach)", "Private entrance", "Laundromat nearby",
+    "Kitchen", "Refrigerator", "Freezer", "Microwave", "Electric stove", "Oven", "Coffee maker", "Coffee", "Toaster", "Trash compactor", "Cooking basics (pots and pans, oil, salt and pepper)", "Dishes and silverware", "Wine glasses", "Dining table",
+    "Wifi", "Dedicated workspace (in a common space)", "TV with Roku, Netflix", "Books and reading material",
+    "Air conditioning", "Ceiling fans", "Portable fans",
+    "Free washer (in unit)", "Free dryer (in unit)", "Iron", "Drying rack for clothing", "Hangers", "Clothing storage: closet and wardrobe",
+    "Essentials (towels, bed sheets, soap, toilet paper)", "Bed linens", "Extra pillows and blankets", "Room-darkening shades",
+    "Hair dryer", "Shampoo", "Conditioner", "Body soap", "Shower gel", "Hot water", "Cleaning products",
+    "Pack 'n play / travel crib (on request)",
+    "Smoke alarm", "Carbon monoxide alarm", "Fire extinguisher", "First aid kit",
+    "Luggage drop-off allowed", "Long-term stays allowed (28+ days)", "Self check-in with smart lock", "Cleaning available during stay",
+    "Generator and water tanks (from the description)",
+    "Not included: exterior security cameras, heating"
+  ],
+  "rules": [
+    "Up to 15 overnight guests; extra guests must be declared and cost extra",
+    "No pets",
+    "No smoking or vaping anywhere inside, including the garage",
+    "Quiet hours 9:00 PM - 8:00 AM",
+    "No excessive noise outside 8:30 PM - 9:00 AM",
+    "Pool: no loud music 6:30 PM - 9:00 AM on weekdays, 9:30 PM - 9:00 AM on weekends",
+    "Pool: no diving; minors supervised at all times",
+    "No parties or events",
+    "Treat electronics with care",
+    "Don't park in front of neighbouring properties",
+    "Lock up at checkout",
+    "Checkout is strictly 11:00 AM; the host charges $100 for late checkout",
+    "Must climb stairs"
+  ],
+  "checkin": "After 4:00 PM, self check-in with a smart lock",
+  "checkout": "Before 11:00 AM (strict; $100 late fee)",
+  "about": "Ocean Pacific Residence is a beautiful and super spacious two-level property with 7 rooms. Just minutes from the airport, all the tourist areas, and nightlife. It has a large pool, GENERATOR AND WATER TANKS, and an activity area to enjoy unforgettable moments. Ocean Pacific has 7 bedrooms and 2 full bathrooms. Our completely private pool is an oasis of freshness and fun... Just 2 minutes from the beach the Last Trolley... A 5 minute walk from our property we have La Calle Loíza in San Juan, Puerto Rico, it is known for its lively nightlife.",
+  "gaps": [
+    "The listing has no room-by-room photo tour: 'Show all photos' is a flat 33-photo grid with host captions, so floors come from the captions.",
+    "No photos of the garage, the generator/water tanks or the second-floor bathroom (see the f2bath note).",
+    "Which bedrooms share which bathroom isn't stated; it's assumed to be one per floor.",
+    "Photos are 1200px (largest served without sign-in)."
+  ]
+}

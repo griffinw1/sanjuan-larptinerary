@@ -74,7 +74,7 @@ function build() {
       jump('d' + i, function () { return $('#day' + i + ' .daybanner') });
     });
     d.stops.forEach(function (s) {
-      add(L, 'Stops', s.star ? '⭐' : '•', s.title, d.dow + ' ' + (s.time || '') + ' · ' + strip(s.text).slice(0, 90), [s.text, (s.chips || []).join(' '), d.title, d.date_short, (s.links || []).map(function (l) { return l.label }).join(' ')].join(' '), function () {
+      add(L, 'Stops', s.star ? '⭐' : '📍', s.title, d.dow + ' ' + (s.time || '') + ' · ' + strip(s.text).slice(0, 90), [s.text, (s.chips || []).join(' '), d.title, d.date_short, (s.links || []).map(function (l) { return l.label }).join(' ')].join(' '), function () {
         jump('d' + i, function () { return document.getElementById(s.id) });
       });
     });

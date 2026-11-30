@@ -340,66 +340,29 @@
   {
    "dow": "Mon",
    "dnum": "8",
-   "chip": "El Yunque",
+   "chip": "Rainforest",
    "date_short": "Mon Mar 8",
    "date_long": "Monday, March 8",
-   "title": "El Yunque + Luquillo",
-   "glance": "Rental cars. Rainforest by 9 AM. Beach kiosks. ATV or horses.",
-   "intro": "Rainforest in the morning, beach kiosks for lunch, ATV or horses after. <b>Uber can't pick up inside El Yunque</b>, so we drive rental cars. No reservation, free, first-come: be at the gate before 9. La Mina Falls is closed. El Yunque is <b>definite</b>; the afternoon is a vote. New moon tonight.",
+   "title": "Rainforest day: ATV or hike",
+   "glance": "Tour van from the house. ATV through the rainforest OR a guided El Yunque hike. Not both.",
+   "intro": "One rainforest day, pick one: <b>ATV through it</b> or <b>hike it with a guide</b>. Doing both is the same trees twice. Either way a tour van picks us up at the house, so nobody drives. It's a vote. New moon tonight.",
    "banner": "luquillo",
    "stops": [
     {
      "id": "s2-leave",
      "time": "7:30",
-     "title": "Leave Ocean Park in the rental cars",
-     "text": "2 minivans or 3 cars. ~50 min via PR-3 and PR-66. Grab Kasalta to go.",
+     "title": "Tour van picks us up at the house",
+     "text": "Book whichever tour wins <b>with San Juan pickup</b> (most offer it; a private van for 12 is simplest). Uber can't pick up inside El Yunque, so don't plan on it out there. Grab Kasalta to go.",
      "chips": [
-      "Need cars",
-      "~50 min drive"
-     ]
-    },
-    {
-     "id": "s2-yunque",
-     "time": "8:30",
-     "title": "El Yunque National Forest (PR-191)",
-     "text": "In order: La Coca Falls (roadside), Yokahú Tower, lower Juan Diego Falls, Mt. Britton lower trail. <b>Closed:</b> La Mina Falls, the Mt. Britton Spur and the Upper El Yunque trail (till ~April 2027). If the gate's full: Angelito Trail swimming hole on PR-988. Gates close 5 PM.",
-     "chips": [
-      "Free, no reservation",
-      "Before 9 AM",
-      "Water shoes"
-     ],
-     "definite": true,
-     "star": true,
-     "photo": "yunque",
-     "photo_caption": "El Yunque",
-     "links": [
-      {
-       "url": "https://www.fs.usda.gov/r08/elyunque/alerts",
-       "label": "Forest alerts",
-       "icon": "🌿"
-      },
-      {
-       "url": "https://www.fs.usda.gov/r08/elyunque/about-area/faqs",
-       "label": "FAQ",
-       "icon": "↗"
-      }
-     ]
-    },
-    {
-     "id": "s2-kiosks",
-     "time": "12:30",
-     "title": "Lunch at the Luquillo kiosks",
-     "text": "~60 food stalls on the beach, 15 min from the forest. Alcapurrias, bacalaítos, mofongo, piña coladas. Swim at Balneario La Monserrate after.",
-     "chips": [
-      "~$12–25 pp",
-      "Beach"
+      "No driving",
+      "Book pickup"
      ]
     },
     {
      "id": "s2-atv",
-     "time": "1:45",
-     "title": "ATV at Carabalí",
-     "text": "Guided 1–2 hr ride in the foothills with a river swim stop. You will get muddy. Drivers need a <b>physical license</b>. Whoever paid brings the <b>physical card + ID</b>. Check in 45 min early.",
+     "time": "8:30",
+     "title": "Option A: ATV through the rainforest",
+     "text": "Mud, river crossings and views, with the rainforest included, so no hike after. See the ATV options on the Vote tab; most include pickup. Drivers need a <b>physical license</b>.",
      "chips": [
       "From $80 (1 hr)",
       "16+ to drive"
@@ -414,10 +377,38 @@
      ]
     },
     {
+     "id": "s2-yunque",
+     "time": "8:30",
+     "title": "Option B: guided El Yunque hike",
+     "text": "A guide, a van and the open trails: La Coca Falls, Yokahú Tower, lower Juan Diego Falls, the Angelito swimming hole. La Mina Falls is closed. Skip this if ATV wins.",
+     "chips": [
+      "If the hike wins",
+      "Guide + transport",
+      "Water shoes"
+     ],
+     "definite": false,
+     "star": true,
+     "photo": "yunque",
+     "photo_caption": "El Yunque",
+     "links": [
+      {
+       "url": "https://www.fs.usda.gov/r08/elyunque/alerts",
+       "label": "Forest alerts",
+       "icon": "🌿"
+      },
+      {
+       "url": "https://www.fs.usda.gov/r08/elyunque/about-area/faqs",
+       "label": "FAQ",
+       "icon": "↗"
+      }
+     ],
+     "vote": "yunque"
+    },
+    {
      "id": "s2-horses",
      "time": "1:45",
      "title": "…or horses on Luquillo Beach",
-     "text": "Same park. 2.5 hr Paso Fino ride on the beach. People can split between ATV and horses. Closed-toe shoes required.",
+     "text": "Same park as some ATV tours. 2.5 hr Paso Fino ride on the beach; people can split between ATV and horses. Closed-toe shoes.",
      "chips": [
       "From $140",
       "2.5 hrs",
@@ -433,10 +424,20 @@
      ]
     },
     {
+     "id": "s2-kiosks",
+     "time": "12:30",
+     "title": "Lunch on the way back (Luquillo)",
+     "text": "Beach kiosks in Luquillo if the tour stops there. Some stalls close Mon–Tue, so it's whichever ones are open. Alcapurrias, bacalaítos, piña coladas.",
+     "chips": [
+      "~$12–25 pp",
+      "Beach"
+     ]
+    },
+    {
      "id": "s2-home",
-     "time": "5:00",
-     "title": "Drive home, shower",
-     "text": "~50 min back. Fill the tanks.",
+     "time": "3:30",
+     "title": "Van back to the house, shower",
+     "text": "Pool, nap, rinse off the mud.",
      "chips": [
       "Downtime"
      ]
@@ -469,16 +470,17 @@
    "date_long": "Tuesday, March 9",
    "title": "Fajardo: boat + bio bay",
    "glance": "Catamaran to Icacos, early dinner, glowing water at 8:30 PM.",
-   "intro": "One long day on the east end. The marina and the bio bay are 15 min apart, so it's one drive. Day after the new moon, so it's as dark as it gets. <b>Both are a vote.</b> Boats cancel about one winter day in several; Thursday is the rain date.",
+   "intro": "One long day on the east end, no driving: boat in the morning, bio bay at night, tour transport both ways. Day after the new moon, so it's as dark as it gets. <b>Both are a vote.</b> Boats cancel about one winter day in several; Thursday is the rain date.",
    "banner": "boat",
    "stops": [
     {
      "id": "s3-leave",
      "time": "7:45",
-     "title": "Drive to Fajardo",
-     "text": "~60–70 min in the rental cars. Pick a driver per car who stays sober tonight.",
+     "title": "Catamaran pickup at the house",
+     "text": "Book the catamaran <b>with San Juan pickup</b> (East Island and others offer it), or 2 Uber XLs to the marina (~1 hr).",
      "chips": [
-      "Need cars"
+      "No driving",
+      "Book pickup"
      ]
     },
     {
@@ -528,7 +530,7 @@
      "id": "s3-biobay",
      "time": "8:30",
      "title": "Bio bay night kayak, Laguna Grande",
-     "text": "Mangrove channel, water sparkles blue-green when you move it. Book the <b>8:30 PM</b> slot, arrive 20 min early. It's sparkles, not a glowing lake. No swimming, no valuables, bring dry clothes. Home ~11:30 PM.",
+     "text": "Mangrove channel, water sparkles blue-green when you move it. Book the <b>8:30 PM</b> slot, arrive 20 min early. It's sparkles, not a glowing lake. No swimming, no valuables, bring dry clothes. Home ~11:30 PM. <b>Getting home:</b> book a bio bay tour with round-trip transport from San Juan, or pre-book a van for 12. Uber at 10:30 PM in Fajardo is a gamble.",
      "chips": [
       "$70 pp",
       "2 hrs",
@@ -554,16 +556,16 @@
    "chip": "Beach day",
    "date_short": "Wed Mar 10",
    "date_long": "Wednesday, March 10",
-   "title": "Beach day + Santaella",
-   "glance": "Sleep in. Beach, pool, maybe jet skis. Santaella, then La Placita.",
-   "intro": "Beach day. Return the cars, sleep in, beach and pool. Dinner is the one nice group meal: Santaella, then the bars outside its door.",
+   "title": "Beach day + Vianda",
+   "glance": "Sleep in. Beach, pool, maybe jet skis. Private room at Vianda, then La Placita.",
+   "intro": "Beach day. Sleep in, beach and pool. Dinner is nice night #1: our own private room at Vianda, then La Placita, ten minutes away.",
    "banner": "oceanpark",
    "stops": [
     {
      "id": "s4-cars",
      "time": "9:30",
-     "title": "Return the rental cars, coffee",
-     "text": "Pinky's on Calle Loíza for wraps and batidos, or Café con Cé for coffee (hours unverified).",
+     "title": "Slow morning, coffee",
+     "text": "Pinky's on Calle Loíza for wraps and batidos, or Café con Cé for coffee.",
      "chips": [
       "Slow morning"
      ]
@@ -599,26 +601,26 @@
     {
      "id": "s4-dinner",
      "time": "7:30",
-     "title": "Big dinner: Santaella",
-     "text": "Modern Puerto Rican at La Placita. For 11+ they <b>require</b> the group prix fixe: ~$125 pp, prepaid, non-refundable. ~$160–190 all-in. Wear real shoes.",
+     "title": "Nice dinner #1: Vianda (private room)",
+     "text": "Our own room for 12 (it seats up to 14) with a set menu from the chef. Puerto Rican produce, European cooking. ~$90–110 pp with a drink. The room is booked through their private-events form, not Resy.",
      "chips": [
-      "~$125 pp prix fixe",
-      "Prepaid",
-      "Dress up"
+      "Private room",
+      "~$90–110 pp",
+      "Santurce"
      ],
      "star": true,
      "photo": "food",
      "photo_caption": "Santaella",
      "links": [
       {
-       "url": "https://www.opentable.com/r/santaella-san-juan",
-       "label": "OpenTable",
-       "icon": "📅"
+       "url": "https://viandapr.com/private-events",
+       "label": "Private room",
+       "icon": "🚪"
       },
       {
-       "url": "tel:+17877227600",
-       "label": "Call",
-       "icon": "📞"
+       "url": "https://resy.com/cities/san-juan-puerto-rico/venues/vianda",
+       "label": "Resy",
+       "icon": "📅"
       }
      ]
     },
@@ -626,7 +628,7 @@
      "id": "s4-bars",
      "time": "10:00",
      "title": "JungleBird + La Placita",
-     "text": "Tiki bar across the street, then the plaza. Wednesday is quieter than the weekend.",
+     "text": "JungleBird (tiki) and the plaza, ten minutes from Vianda. Wednesday is quieter than the weekend.",
      "chips": [
       "Walk out the door"
      ]
@@ -640,7 +642,7 @@
    "date_short": "Thu Mar 11",
    "date_long": "Thursday, March 11",
    "title": "Condado + early night",
-   "glance": "Beach. Pack. Drinks in Condado. Dinner at 5:30. Bed.",
+   "glance": "Beach. Pack. Drinks in Condado. Private room at Mario Pagán at 5:30. Bed.",
    "intro": "Last full day. The cars come at 4:30 AM, so dinner is early and so is bed. If Tuesday's boat got cancelled, this morning is the backup.",
    "banner": "condado",
    "stops": [
@@ -677,16 +679,21 @@
     {
      "id": "s5-dinner",
      "time": "5:30",
-     "title": "Farewell dinner: Cocina al Fondo",
-     "text": "James Beard-winning Puerto Rican cooking. Corn arepas, eggplant with lamb and dates. Dinner Thu–Sat only. Book an early table, call about 12. Backup: El Jibarito.",
+     "title": "Nice dinner #2: Mario Pagán (private room)",
+     "text": "Farewell dinner. Puerto Rican chef Mario Pagán, private dining room in Condado. ~$80–110 pp with drinks. Book the room by phone, not online. Early, because the cars come at 4:30 AM.",
      "chips": [
-      "~$55–80 pp",
-      "Book early table",
-      "Suggestion"
+      "Private room",
+      "~$80–110 pp",
+      "Condado"
      ],
      "links": [
       {
-       "url": "https://www.opentable.com/r/cocina-al-fondo-san-juan",
+       "url": "tel:+17875226444",
+       "label": "(787) 522-6444",
+       "icon": "📞"
+      },
+      {
+       "url": "https://www.opentable.com/r/mario-pagan-restaurant-reservations-san-juan",
        "label": "OpenTable",
        "icon": "📅"
       }
@@ -760,8 +767,8 @@
    "id": "yunque",
    "title": "El Yunque rainforest",
    "emoji": "🌿",
-   "status": "definite",
-   "summary": "Rainforest, ~50 min east. Free, no reservation, first-come. We drive because Uber can't pick up inside. Pairs with the Luquillo kiosks.",
+   "status": "vote",
+   "summary": "Guided hike with transport: waterfalls, Yokahú Tower, a swimming hole. Pick this OR the ATV, not both.",
    "facts": [
     "Free",
     "3–5 hrs",
@@ -1558,8 +1565,8 @@
    "text": "Uber works across San Juan, including SJU pickups. An <b>UberXL seats 6</b>, so 12 of us is 2 XLs (or 3 UberX). Request both at once, since XLs are thinner late at night. Rough fares per car: Old San Juan $20–32, Condado $11–18, La Placita $10–15, Isla Verde $14–22. These are estimates; surge on Fri/Sat and cruise days."
   },
   {
-   "title": "Rental cars for Mon + Tue",
-   "text": "<b>Uber can't pick up inside El Yunque</b>, and the Fajardo bio bay ends ~10:30 PM an hour from home. So rent 2 minivans (or 3 cars) from Mon morning to Wed morning. Drivers need to be 21+ (under-25 fees are common). Tolls are on the AutoExpreso tag."
+   "title": "No rental cars",
+   "text": "Nobody wants to drive, so the rainforest and Fajardo days use <b>tours with San Juan pickup</b>. Uber can't pick up inside El Yunque, and late-night Uber from Fajardo is unreliable, so book transport with the tours or a van for 12."
   },
   {
    "title": "Airport, both ways",
@@ -1575,7 +1582,7 @@
   }
  ],
  "food": {
-  "lead": "One sit-down dinner a night, picked to fit the day. For 12, call even if they're on OpenTable or Resy. Big-group bills often include a service charge, so check before you tip. Nothing booked yet.",
+  "lead": "Two nice dinners, both in a private room: Vianda (Wed) and Mario Pagán (Thu). Every other night is cheap, local, or walk-in.",
   "nights": [
    {
     "dow": "Sat",
@@ -1636,30 +1643,30 @@
    {
     "dow": "Wed",
     "dnum": "10",
-    "name": "Santaella",
-    "area": "La Placita / Santurce",
-    "cuisine": "Modern Puerto Rican",
-    "price": "~$125 pp prix fixe (~$160–190 all-in)",
-    "text": "The big night. Groups of 11+ must take the custom 3-course prix fixe, prepaid and non-refundable. Book the OpenTable large-group experience or email reservations@santaellapr.com. Then La Placita is right outside.",
-    "order": "Tuna tacos; pastelón; guava and cream cheese budín",
-    "url": "",
-    "book_url": "https://www.opentable.com/r/santaella-san-juan",
-    "book_label": "OpenTable group",
-    "phone": "(787) 722-7600"
+    "name": "Vianda",
+    "area": "Santurce",
+    "cuisine": "Puerto Rican produce, European cooking",
+    "price": "~$90–110 pp",
+    "text": "Nice night #1. Private dining room for up to 14 with a chef-designed menu. Book the room through their private-events form. Backups: Santaella (group prix fixe ~$125 pp, prepaid) or MĀRO (sushi, private room for up to 40; closed Sunday).",
+    "order": "Whatever the chef puts on the set menu.",
+    "url": "https://viandapr.com",
+    "book_url": "https://viandapr.com/private-events",
+    "book_label": "Private room",
+    "phone": ""
    },
    {
     "dow": "Thu",
     "dnum": "11",
-    "name": "Cocina al Fondo",
+    "name": "Mario Pagán",
     "area": "Condado",
-    "cuisine": "Contemporary Puerto Rican",
-    "price": "~$55–80 pp",
-    "text": "Early farewell dinner (book ~5:30 PM) before the 4:30 AM pickup. Dinner is Thu–Sat only. Call or email about a table for 12. Backup: El Jibarito, cheap and early.",
-    "order": "Corn arepas; roasted eggplant with minced lamb and dates",
+    "cuisine": "Puerto Rican chef, modern",
+    "price": "~$80–110 pp",
+    "text": "Nice night #2, the farewell. Private dining room; call to book it. 5:30 so everyone sleeps before the 4:30 AM cars. Backup: Cocina al Fondo (Thu–Sun, call for 12).",
+    "order": "Ask what the kitchen is proud of that week.",
     "url": "",
-    "book_url": "https://www.opentable.com/r/cocina-al-fondo-san-juan",
+    "book_url": "https://www.opentable.com/r/mario-pagan-restaurant-reservations-san-juan",
     "book_label": "OpenTable",
-    "phone": ""
+    "phone": "(787) 522-6444"
    }
   ],
   "casual": [
@@ -1934,8 +1941,8 @@
   },
   {
    "id": "cars",
-   "title": "Rent 2 minivans (or 3 cars) for Mon–Tue",
-   "text": "<b>Uber can't pick up inside El Yunque</b>, and the Fajardo bio bay ends ~10:30 PM an hour from home. Pick up Mon morning, return Wed morning. Drivers 21+ (under-25 fees are common).",
+   "title": "Book tour transport for Mon + Tue",
+   "text": "No rental cars. Book the winning rainforest tour (ATV or hike) and the catamaran <b>with San Juan pickup</b>, plus a ride home from the Fajardo bio bay (~10:30 PM): a tour with transport or a pre-booked van for 12.",
    "urgency": "soon",
    "when": "By mid-January",
    "done": false,
@@ -1981,21 +1988,21 @@
    "url_label": "Ocean Pro"
   },
   {
-   "id": "santaella",
-   "title": "Santaella group dinner for 12 (Wed Mar 10)",
-   "text": "Required group prix fixe for 11+: ~$125 pp, prepaid and non-refundable. They follow up to pick dishes.",
+   "id": "nicedinners",
+   "title": "Book the 2 private-room dinners",
+   "text": "Vianda, Wed Mar 10 (private-events form, room for up to 14) and Mario Pagán, Thu Mar 11 at 5:30 (call (787) 522-6444). Ask both about a set menu and the deposit.",
    "urgency": "soon",
    "when": "4–6 weeks ahead",
    "done": false,
    "who": "all",
    "owner": "",
-   "url": "https://www.opentable.com/r/santaella-san-juan",
-   "url_label": "OpenTable"
+   "url": "https://viandapr.com/private-events",
+   "url_label": "Vianda private room"
   },
   {
    "id": "dinners",
    "title": "Call ahead for the other dinners",
-   "text": "La Cueva del Mar (Sat), Raíces (Sun), Casita Miramar (Mon, Resy), Cocina al Fondo (Thu, ~5:30 PM). Online booking usually caps at 6–10, so call for 12.",
+   "text": "La Cueva del Mar (Sat, walk-in), El Asador (Sun, email for 12), Casita Miramar (Mon, call for 12). Online booking usually caps at 6–10, so call.",
    "urgency": "later",
    "when": "1–2 weeks ahead",
    "done": false,
@@ -2364,14 +2371,14 @@
    "zoom": 15
   },
   {
-   "id": "santaella",
-   "name": "Santaella",
-   "short": "Santaella",
-   "lat": 18.45007,
-   "lng": -66.06989,
+   "id": "vianda",
+   "name": "Vianda",
+   "short": "Vianda",
+   "lat": 18.4481651,
+   "lng": -66.070368,
    "cat": "food",
    "letter": "4",
-   "note": "Wed big dinner, group prix fixe.",
+   "note": "Wed nice dinner #1, private room.",
    "day": "d4",
    "zoom": 17
   },
@@ -2388,14 +2395,14 @@
    "zoom": 16
   },
   {
-   "id": "cocina",
-   "name": "Cocina al Fondo",
-   "short": "Cocina al Fondo",
-   "lat": 18.45114,
-   "lng": -66.07735,
+   "id": "mariopagan",
+   "name": "Mario Pagán",
+   "short": "Mario Pagán",
+   "lat": 18.4544936,
+   "lng": -66.0696204,
    "cat": "food",
    "letter": "5",
-   "note": "Thu early farewell dinner.",
+   "note": "Thu farewell dinner, private room.",
    "day": "d5",
    "zoom": 17
   }

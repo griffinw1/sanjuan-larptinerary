@@ -28,20 +28,25 @@ function paint(i, anim) {
 }
 function paintAll() { Object.keys(stamps).forEach(function (k) { paint(+k, false) }) }
 
-var timer = null;
+var timer = null, lastInput = 0;
+/* only real visits count: a trusted tap / swipe / key within 1.5 s before landing on the day, then 2 s on it.
+   Programmatic showDay (the tour, a #d3 link on load) earns nothing. */
+['pointerdown', 'touchstart', 'keydown'].forEach(function (ev) { document.addEventListener(ev, function (e) { if (e.isTrusted) lastInput = Date.now() }, { capture: true, passive: true }) });
+function touring() { return !!document.querySelector('#sjTour.on') }
 function check() {
   clearTimeout(timer);
-  if (SJ.cur() !== 'days' || document.body.classList.contains('gated')) return; /* the gate still covers the page */
+  if (SJ.cur() !== 'days' || document.body.classList.contains('gated') || touring()) return; /* the gate still covers the page */
+  if (Date.now() - lastInput > 1500) return;
   var i = SJ.curDay();
   if (stamps[i]) return;
   timer = setTimeout(function () {
-    if (SJ.cur() !== 'days' || SJ.curDay() !== i || stamps[i] || document.body.classList.contains('gated')) return;
+    if (SJ.cur() !== 'days' || SJ.curDay() !== i || stamps[i] || document.body.classList.contains('gated') || touring()) return;
     stamps[i] = Date.now(); SJ.LS.set('sjStamps', stamps);
     paint(i, true);
     SJ.buzz([14, 40, 22]); /* the thunk */
     var n = Object.keys(stamps).length;
     if (n === T.days.length) setTimeout(function () { SJ.toast('Passport full. You\'ve read every day. That\'s more than most of the group.', 3600); SJ.confetti(24) }, 700);
-  }, 1000);
+  }, 2000);
 }
 paintAll();
 document.addEventListener('sj:tab', function () { setTimeout(check, 30) });
