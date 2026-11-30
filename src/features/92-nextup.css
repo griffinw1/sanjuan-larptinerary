@@ -1,0 +1,43 @@
+/* 92-nextup: Next up / live "now" card (Home) */
+.nu-card{padding:16px;margin-top:14px;overflow:hidden}
+.nu-card[hidden]{display:none}
+.nu-h,.nu-sh{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.nu-live-b{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--good)}
+.nu-live-b i,.nu-dot{width:8px;height:8px;border-radius:50%;background:var(--good);display:inline-block;animation:nupulse 1.6s ease-in-out infinite}
+.nu-dot{margin-right:6px;vertical-align:1px}
+@keyframes nupulse{50%{opacity:.35;transform:scale(.8)}}
+.nu-first{display:flex;flex-direction:column;gap:2px;margin:6px 0 14px}
+.nu-first b{font-family:var(--serif);font-size:21px;line-height:1.2}
+.nu-first span{font-size:14px;color:var(--soft)}
+.nu-scrub{border-top:1px dashed var(--line);padding-top:12px}
+.nu-hint{font-size:12px;color:var(--muted)}
+.nu-body{display:flex;flex-direction:column;gap:8px;margin-top:10px;min-height:150px}
+.nu-stop{border-radius:14px;padding:12px 14px;background:var(--card2);border:1px solid var(--line)}
+.nu-stop.nu-now{background:color-mix(in srgb,var(--good) 10%,var(--card2));border-color:color-mix(in srgb,var(--good) 35%,transparent)}
+.nu-stop.nu-free{background:color-mix(in srgb,var(--turq) 8%,var(--card2))}
+.nu-k{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.nu-now .nu-k{color:color-mix(in srgb,var(--good) 75%,var(--ink))}
+.nu-t{margin:3px 0 0;font-size:17px;line-height:1.3}
+.nu-next .nu-t{font-size:15px}
+.nu-own{display:inline-block;margin-right:6px;padding:1px 8px;border-radius:999px;font-family:var(--sans);font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;vertical-align:2px;background:color-mix(in srgb,var(--lilac) 22%,var(--card));color:color-mix(in srgb,var(--lilac) 60%,var(--ink))}
+.nu-x{margin:4px 0 0;font-size:14px;color:var(--soft);line-height:1.4}
+.nu-when{margin-top:4px;font-size:13px;font-weight:700;color:var(--soft)}
+.nu-prog{height:6px;border-radius:999px;background:color-mix(in srgb,var(--good) 15%,transparent);margin-top:8px;overflow:hidden}
+.nu-prog i{display:block;height:100%;background:var(--good);border-radius:inherit}
+.nu-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+.nu-acts .btn.sm{min-height:44px;padding:0 16px;font-size:15px}
+.nu-ctl{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;gap:8px;margin-top:12px}
+.nu-step{width:48px;height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--card2);color:var(--ink);font-size:26px;line-height:1;box-shadow:0 3px 0 var(--line)}
+.nu-step:active{transform:translateY(2px) scale(.95);box-shadow:0 1px 0 var(--line)}
+.nu-range{position:relative;padding-bottom:20px;min-width:0}
+.nu-range input{width:100%;height:44px;margin:0;background:transparent;-webkit-appearance:none;appearance:none;touch-action:pan-y}
+.nu-range input::-webkit-slider-runnable-track{height:10px;border-radius:999px;background:linear-gradient(90deg,var(--coral),var(--mango),var(--turq),var(--sea),var(--lilac),var(--pink),var(--coral))}
+.nu-range input::-moz-range-track{height:10px;border-radius:999px;background:linear-gradient(90deg,var(--coral),var(--mango),var(--turq),var(--sea),var(--lilac),var(--pink),var(--coral))}
+.nu-range input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-10px;border-radius:50%;background:var(--card);border:3px solid var(--ink);box-shadow:0 3px 8px rgba(0,0,0,.25);transition:transform .12s var(--spring)}
+.nu-range input::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--card);border:3px solid var(--ink);box-shadow:0 3px 8px rgba(0,0,0,.25)}
+.nu-range input:active::-webkit-slider-thumb{transform:scale(1.18)}
+.nu-range input:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:999px}
+.nu-ticks{position:absolute;left:15px;right:15px;bottom:0;height:16px;pointer-events:none}
+.nu-ticks span{position:absolute;transform:translateX(-50%);font-size:11px;font-weight:700;color:var(--muted)}
+.nu-live .nu-body{min-height:0}
+@media(prefers-reduced-motion:reduce){.nu-live-b i,.nu-dot{animation:none}.nu-range input::-webkit-slider-thumb{transition:none}}
