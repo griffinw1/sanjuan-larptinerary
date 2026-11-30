@@ -764,64 +764,188 @@
  "plans_lead": "Tap In, Maybe or Pass on each one. Votes are live for everyone, no login, just pick your name. El Yunque and Old San Juan happen regardless. This is a democracy, unlike the house vote.",
  "activities": [
   {
-   "id": "yunque",
-   "title": "El Yunque rainforest",
-   "emoji": "🌿",
+   "id": "atv",
+   "title": "ATV in the rainforest foothills",
+   "emoji": "🏍️",
    "status": "vote",
-   "summary": "Guided hike with transport: waterfalls, Yokahú Tower, a swimming hole. Pick this OR the ATV, not both.",
+   "summary": "ATV is the rainforest for that day, so no El Yunque hike too. Top pick: a pickup-included day with ATV in the El Yunque foothills, a swimming hole and Luquillo Beach. Beach-only UTVs leave from Ocean Park; Isabela has the best coast but no ride there.",
    "facts": [
-    "Free",
-    "3–5 hrs",
-    "~50 min drive",
-    "No Uber pickup",
-    "Before 9 AM"
+    "Rainforest, river, beach",
+    "Half or full day",
+    "From ~$90 pp",
+    "Pickup options",
+    "Physical license"
    ],
-   "caveat": "La Mina Falls is closed with no reopening date, and the Mt. Britton Spur / Upper El Yunque trail is closed to ~April 2027. Open: Yokahú Tower, lower Juan Diego Falls, La Coca Falls, the Mt. Britton lower trail, and Angelito (outside the gate).",
-   "photo": "yunque",
+   "caveat": "Drivers need a physical driver's license (16+, 18+ at Toro Verde and Aventoura) and usually a card for a damage hold. Uber can drop at Carabalí or Campo Rico, but rides back from rural ranches are unreliable, so prefer the pickup options. Same-day cancellations are non-refundable almost everywhere.",
+   "photo": "atv_2",
    "options": [
     {
-     "name": "Self-drive the PR-191 corridor",
-     "price": "Free (El Portal center $8, 16+)",
-     "duration": "3–5 hrs",
-     "note": "La Coca Falls → Yokahú Tower → lower Juan Diego → Mt. Britton lower trail. Lots fill by mid-morning and police hold the gate. Gates close at 5 PM.",
-     "url": "https://www.fs.usda.gov/r08/elyunque",
-     "url_label": "USDA Forest Service",
+     "name": "Rainforest ATV + swim + Luquillo Beach (Puerto Rico As A Local)",
+     "price": "$135 passenger / $160 driver (1-hr ATV); $160 / $210 (2-hr) + 11.5% tax. ~$165 pp for 6 doubles",
+     "duration": "7–8 hrs, door to door",
+     "note": "Hotel pickup (Old San Juan, Condado, Isla Verde; ask about Ocean Park), ATV at the 600-acre ranch under El Yunque, a rope-swing swimming hole, then an hour at Luquillo Beach. Group cap is 13, so 12 fits; lunch isn't included and it eats the whole day.",
+     "url": "https://puertoricoasalocal.com/packages/rainforest-atv-swimming-and-beach-adventure-in-puerto-rico/",
+     "url_label": "Puerto Rico As A Local",
      "photos": [
       {
-       "file": "media/opt/yunque_pr191_1.webp",
-       "credit": "Gordon Tarpley · CC BY 2.0",
-       "source_url": "https://commons.wikimedia.org/wiki/File:Yokah%C3%BA_Tower_in_the_El_Yunque_Rainforest,_Puerto_Rico.jpg",
-       "alt": "Yokahú Tower rising above the rainforest canopy"
+       "file": "media/opt/atv_pral_1.webp",
+       "credit": "Puerto Rico As A Local (official site)",
+       "source_url": "https://puertoricoasalocal.com/packages/rainforest-atv-swimming-and-beach-adventure-in-puerto-rico/",
+       "alt": "ATV splashing through a shallow rainforest river"
       },
       {
-       "file": "media/opt/yunque_pr191_2.webp",
-       "credit": "Jami430 · CC BY-SA 4.0",
-       "source_url": "https://commons.wikimedia.org/wiki/File:La_Coca_Falls,_El_Yunque_National_Forest.jpg",
-       "alt": "La Coca Falls sliding down a rock face beside PR-191"
+       "file": "media/opt/atv_pral_2.webp",
+       "credit": "Puerto Rico As A Local (official site)",
+       "source_url": "https://puertoricoasalocal.com/packages/rainforest-atv-swimming-and-beach-adventure-in-puerto-rico/",
+       "alt": "Aerial view of the river swimming hole in the forest"
       },
       {
-       "file": "media/opt/yunque_pr191_3.webp",
-       "credit": "Clembore Memotech · CC BY-SA 2.0",
-       "source_url": "https://commons.wikimedia.org/wiki/File:Juan_Diego_Falls_at_El_Yunque,_Puerto_Rico.jpg",
-       "alt": "Visitors on the boulders below Juan Diego Falls"
+       "file": "media/opt/atv_pral_3.webp",
+       "credit": "Puerto Rico As A Local (official site)",
+       "source_url": "https://puertoricoasalocal.com/packages/rainforest-atv-swimming-and-beach-adventure-in-puerto-rico/",
+       "alt": "Riders parked at a mountain overlook above the valley"
       }
      ]
     },
     {
-     "name": "Angelito Trail swimming hole (PR-988)",
-     "price": "Free",
-     "duration": "~1 hr",
-     "note": "An easy ~0.5 mi walk to a river pool, outside the gated corridor. It's the fallback if the gate is full.",
-     "url": "https://www.fs.usda.gov/r08/elyunque/about-area/faqs",
-     "url_label": "El Yunque FAQ"
+     "name": "Carabalí 2-hr ATV or UTV + park van",
+     "price": "ATV from $80 (1 hr); UTV from $145. Van $105 for 1–3 + $35 each extra (~$420 for 12)",
+     "duration": "2 hrs + 45 min check-in + ~45 min each way",
+     "note": "El Yunque foothills, creek splashes, east-coast views and a 30-min Mameyes River swim. The park's own van does Metro-area pickup; UTVs seat up to 6, so two of them carry all 12. Same ranch as the package above, minus the beach.",
+     "url": "https://carabalirainforestpark.com/adventures/fourtrack/",
+     "url_label": "Carabalí",
+     "photos": [
+      {
+       "file": "media/opt/atv_carabali_1.webp",
+       "credit": "Carabalí Rainforest Park (official site)",
+       "source_url": "https://carabalirainforestpark.com/adventures/fourtrack/",
+       "alt": "ATV splashing through a rainforest river crossing"
+      },
+      {
+       "file": "media/opt/atv_carabali_2.webp",
+       "credit": "Carabalí Rainforest Park (official site)",
+       "source_url": "https://carabalirainforestpark.com/adventures/fourtrack/",
+       "alt": "ATVs on a muddy trail through a bamboo tunnel"
+      },
+      {
+       "file": "media/opt/atv_carabali_3.webp",
+       "credit": "Carabalí Rainforest Park (official site)",
+       "source_url": "https://carabalirainforestpark.com/adventures/fourtrack/",
+       "alt": "Riders swimming in the river at the ATV stop"
+      }
+     ]
     },
     {
-     "name": "Guided river hike + natural waterslide (east side)",
-     "price": "~$55–95 with San Juan pickup (unverified)",
-     "duration": "4–7 hrs",
-     "note": "Small local outfits sold on Viator/Expedia, with no strong official site. Read recent reviews. Rivers close after heavy rain.",
-     "url": "",
-     "url_label": ""
+     "name": "Royal Adventures beach UTV (from Ocean Park)",
+     "price": "$350 per UTV (1–3 riders) + $111.50 insurance/tax. ~$155 pp for 4 UTVs",
+     "duration": "2 hrs",
+     "note": "Leaves from Ocean Park itself, then Isla Verde, Vacía Talega and Piñones: palm-lined sand tracks, ocean lookouts, a food stop. No rainforest, and 12 people means four Can-Ams at once; confirm they have four.",
+     "url": "https://www.royaladventurespr.com/beach.html",
+     "url_label": "Royal Adventures",
+     "photos": [
+      {
+       "file": "media/opt/atv_royal_1.webp",
+       "credit": "Royal Adventures PR (official site)",
+       "source_url": "https://www.royaladventurespr.com/beach.html",
+       "alt": "Black Can-Am UTV parked on a sandy beach track"
+      },
+      {
+       "file": "media/opt/atv_royal_2.webp",
+       "credit": "Royal Adventures PR (official site)",
+       "source_url": "https://www.royaladventurespr.com/beach.html",
+       "alt": "Two UTVs on a palm-shaded sand trail"
+      },
+      {
+       "file": "media/opt/atv_royal_3.webp",
+       "credit": "Royal Adventures PR (official site)",
+       "source_url": "https://www.royaladventurespr.com/beach.html",
+       "alt": "Can-Am UTV on the sand under coconut palms"
+      }
+     ]
+    },
+    {
+     "name": "Campo Rico ATV (Carolina)",
+     "price": "2 hrs: $120 single / $175 double; private $175 / $230",
+     "duration": "2 hrs",
+     "note": "Ranch trails past a lake, limestone hills and bat caves with Taíno petroglyphs, plus a hilltop mojito bar. No pickup on the official site; it's ~20 min, so two UberXLs each way (est. $30–45 each), but book the ride back ahead since it's a rural ranch.",
+     "url": "https://camporicotrailrides.com/trail-rides/atv-tours/",
+     "url_label": "Campo Rico",
+     "photos": [
+      {
+       "file": "media/opt/atv_camporico_1.webp",
+       "credit": "Hacienda Campo Rico (official site)",
+       "source_url": "https://camporicotrailrides.com/",
+       "alt": "UTV ploughing through a mud puddle on the ranch trails"
+      },
+      {
+       "file": "media/opt/atv_camporico_2.webp",
+       "credit": "Hacienda Campo Rico (official site)",
+       "source_url": "https://camporicotrailrides.com/trail-rides/atv-tours/",
+       "alt": "A line of ATVs kicking up dust on a ranch trail"
+      },
+      {
+       "file": "media/opt/atv_camporico_3.webp",
+       "credit": "Hacienda Campo Rico (official site)",
+       "source_url": "https://camporicotrailrides.com/",
+       "alt": "A group in UTVs lined up in front of the hacienda"
+      }
+     ]
+    },
+    {
+     "name": "Aventoura Isabela coastal UTV",
+     "price": "$425 per UTV (up to 3) or $525 per 4-seat UTV. ~$130 pp for 3 UTVs",
+     "duration": "2.5 hrs + ~2 hrs drive each way",
+     "note": "The best coastline on this list: off-road to Punta Aguacate beach, the Pozo de Jacinto blowhole, Jobos, and the El Redondel overlook. Meets in Aguadilla with no transport, so it needs a hired van for 12; the FAQ says guides drive even though one price tier says self-drive.",
+     "url": "https://aventourapr.com/our-tours/",
+     "url_label": "Aventoura",
+     "photos": [
+      {
+       "file": "media/opt/atv_aventoura_1.webp",
+       "credit": "Aventoura Puerto Rico (official site)",
+       "source_url": "https://aventourapr.com/our-tours/",
+       "alt": "Pozo de Jacinto blowhole in the coastal rock, Isabela"
+      },
+      {
+       "file": "media/opt/atv_aventoura_2.webp",
+       "credit": "Aventoura Puerto Rico (official site)",
+       "source_url": "https://aventourapr.com/our-tours/",
+       "alt": "Aventoura UTVs at the Faro ruins at sunset (sister tour)"
+      },
+      {
+       "file": "media/opt/atv_aventoura_3.webp",
+       "credit": "Aventoura Puerto Rico (official site)",
+       "source_url": "https://aventourapr.com/our-tours/",
+       "alt": "Aventoura UTV at the Crash Boat sign in Aguadilla (sister tour)"
+      }
+     ]
+    },
+    {
+     "name": "Toro Verde ATV + The Monster zipline",
+     "price": "ATV $99.99 per ATV (1–2 riders) + tax; Monster $114.99",
+     "duration": "Full day with ~1.5 hrs each way",
+     "note": "Central mountains: an hour-long 14-mph caravan to an observation peak. The 2.5 km zipline is the real reason to go. No park transport; a third-party shuttle (787-245-9002) is the only no-car option.",
+     "url": "https://toroverdepr.com/tour/toro-atv/reserve",
+     "url_label": "Toro Verde",
+     "photos": [
+      {
+       "file": "media/opt/atv_toroverde_1.webp",
+       "credit": "Toro Verde Adventure Park (official site)",
+       "source_url": "https://toroverdepr.com/",
+       "alt": "ATVs climbing a dirt trail in the central mountains"
+      },
+      {
+       "file": "media/opt/atv_toroverde_2.webp",
+       "credit": "Toro Verde Adventure Park (official site)",
+       "source_url": "https://toroverdepr.com/",
+       "alt": "A rider flying Superman-style on The Monster zipline"
+      },
+      {
+       "file": "media/opt/atv_toroverde_3.webp",
+       "credit": "Toro Verde Adventure Park (official site)",
+       "source_url": "https://toroverdepr.com/tour/toro-atv/reserve",
+       "alt": "A caravan of ATVs on a mountain track"
+      }
+     ]
     }
    ]
   },
@@ -1265,188 +1389,64 @@
    ]
   },
   {
-   "id": "atv",
-   "title": "ATV in the rainforest foothills",
-   "emoji": "🏍️",
+   "id": "yunque",
+   "title": "El Yunque rainforest",
+   "emoji": "🌿",
    "status": "vote",
-   "summary": "ATV is the rainforest for that day, so no El Yunque hike too. Top pick: a pickup-included day with ATV in the El Yunque foothills, a swimming hole and Luquillo Beach. Beach-only UTVs leave from Ocean Park; Isabela has the best coast but no ride there.",
+   "summary": "Guided hike with transport: waterfalls, Yokahú Tower, a swimming hole. Pick this OR the ATV, not both.",
    "facts": [
-    "Rainforest, river, beach",
-    "Half or full day",
-    "From ~$90 pp",
-    "Pickup options",
-    "Physical license"
+    "Free",
+    "3–5 hrs",
+    "~50 min drive",
+    "No Uber pickup",
+    "Before 9 AM"
    ],
-   "caveat": "Drivers need a physical driver's license (16+, 18+ at Toro Verde and Aventoura) and usually a card for a damage hold. Uber can drop at Carabalí or Campo Rico, but rides back from rural ranches are unreliable, so prefer the pickup options. Same-day cancellations are non-refundable almost everywhere.",
-   "photo": "atv_2",
+   "caveat": "La Mina Falls is closed with no reopening date, and the Mt. Britton Spur / Upper El Yunque trail is closed to ~April 2027. Open: Yokahú Tower, lower Juan Diego Falls, La Coca Falls, the Mt. Britton lower trail, and Angelito (outside the gate).",
+   "photo": "yunque",
    "options": [
     {
-     "name": "Rainforest ATV + swim + Luquillo Beach (Puerto Rico As A Local)",
-     "price": "$135 passenger / $160 driver (1-hr ATV); $160 / $210 (2-hr) + 11.5% tax. ~$165 pp for 6 doubles",
-     "duration": "7–8 hrs, door to door",
-     "note": "Hotel pickup (Old San Juan, Condado, Isla Verde; ask about Ocean Park), ATV at the 600-acre ranch under El Yunque, a rope-swing swimming hole, then an hour at Luquillo Beach. Group cap is 13, so 12 fits; lunch isn't included and it eats the whole day.",
-     "url": "https://puertoricoasalocal.com/packages/rainforest-atv-swimming-and-beach-adventure-in-puerto-rico/",
-     "url_label": "Puerto Rico As A Local",
+     "name": "Self-drive the PR-191 corridor",
+     "price": "Free (El Portal center $8, 16+)",
+     "duration": "3–5 hrs",
+     "note": "La Coca Falls → Yokahú Tower → lower Juan Diego → Mt. Britton lower trail. Lots fill by mid-morning and police hold the gate. Gates close at 5 PM.",
+     "url": "https://www.fs.usda.gov/r08/elyunque",
+     "url_label": "USDA Forest Service",
      "photos": [
       {
-       "file": "media/opt/atv_pral_1.webp",
-       "credit": "Puerto Rico As A Local (official site)",
-       "source_url": "https://puertoricoasalocal.com/packages/rainforest-atv-swimming-and-beach-adventure-in-puerto-rico/",
-       "alt": "ATV splashing through a shallow rainforest river"
+       "file": "media/opt/yunque_pr191_1.webp",
+       "credit": "Gordon Tarpley · CC BY 2.0",
+       "source_url": "https://commons.wikimedia.org/wiki/File:Yokah%C3%BA_Tower_in_the_El_Yunque_Rainforest,_Puerto_Rico.jpg",
+       "alt": "Yokahú Tower rising above the rainforest canopy"
       },
       {
-       "file": "media/opt/atv_pral_2.webp",
-       "credit": "Puerto Rico As A Local (official site)",
-       "source_url": "https://puertoricoasalocal.com/packages/rainforest-atv-swimming-and-beach-adventure-in-puerto-rico/",
-       "alt": "Aerial view of the river swimming hole in the forest"
+       "file": "media/opt/yunque_pr191_2.webp",
+       "credit": "Jami430 · CC BY-SA 4.0",
+       "source_url": "https://commons.wikimedia.org/wiki/File:La_Coca_Falls,_El_Yunque_National_Forest.jpg",
+       "alt": "La Coca Falls sliding down a rock face beside PR-191"
       },
       {
-       "file": "media/opt/atv_pral_3.webp",
-       "credit": "Puerto Rico As A Local (official site)",
-       "source_url": "https://puertoricoasalocal.com/packages/rainforest-atv-swimming-and-beach-adventure-in-puerto-rico/",
-       "alt": "Riders parked at a mountain overlook above the valley"
+       "file": "media/opt/yunque_pr191_3.webp",
+       "credit": "Clembore Memotech · CC BY-SA 2.0",
+       "source_url": "https://commons.wikimedia.org/wiki/File:Juan_Diego_Falls_at_El_Yunque,_Puerto_Rico.jpg",
+       "alt": "Visitors on the boulders below Juan Diego Falls"
       }
      ]
     },
     {
-     "name": "Carabalí 2-hr ATV or UTV + park van",
-     "price": "ATV from $80 (1 hr); UTV from $145. Van $105 for 1–3 + $35 each extra (~$420 for 12)",
-     "duration": "2 hrs + 45 min check-in + ~45 min each way",
-     "note": "El Yunque foothills, creek splashes, east-coast views and a 30-min Mameyes River swim. The park's own van does Metro-area pickup; UTVs seat up to 6, so two of them carry all 12. Same ranch as the package above, minus the beach.",
-     "url": "https://carabalirainforestpark.com/adventures/fourtrack/",
-     "url_label": "Carabalí",
-     "photos": [
-      {
-       "file": "media/opt/atv_carabali_1.webp",
-       "credit": "Carabalí Rainforest Park (official site)",
-       "source_url": "https://carabalirainforestpark.com/adventures/fourtrack/",
-       "alt": "ATV splashing through a rainforest river crossing"
-      },
-      {
-       "file": "media/opt/atv_carabali_2.webp",
-       "credit": "Carabalí Rainforest Park (official site)",
-       "source_url": "https://carabalirainforestpark.com/adventures/fourtrack/",
-       "alt": "ATVs on a muddy trail through a bamboo tunnel"
-      },
-      {
-       "file": "media/opt/atv_carabali_3.webp",
-       "credit": "Carabalí Rainforest Park (official site)",
-       "source_url": "https://carabalirainforestpark.com/adventures/fourtrack/",
-       "alt": "Riders swimming in the river at the ATV stop"
-      }
-     ]
+     "name": "Angelito Trail swimming hole (PR-988)",
+     "price": "Free",
+     "duration": "~1 hr",
+     "note": "An easy ~0.5 mi walk to a river pool, outside the gated corridor. It's the fallback if the gate is full.",
+     "url": "https://www.fs.usda.gov/r08/elyunque/about-area/faqs",
+     "url_label": "El Yunque FAQ"
     },
     {
-     "name": "Royal Adventures beach UTV (from Ocean Park)",
-     "price": "$350 per UTV (1–3 riders) + $111.50 insurance/tax. ~$155 pp for 4 UTVs",
-     "duration": "2 hrs",
-     "note": "Leaves from Ocean Park itself, then Isla Verde, Vacía Talega and Piñones: palm-lined sand tracks, ocean lookouts, a food stop. No rainforest, and 12 people means four Can-Ams at once; confirm they have four.",
-     "url": "https://www.royaladventurespr.com/beach.html",
-     "url_label": "Royal Adventures",
-     "photos": [
-      {
-       "file": "media/opt/atv_royal_1.webp",
-       "credit": "Royal Adventures PR (official site)",
-       "source_url": "https://www.royaladventurespr.com/beach.html",
-       "alt": "Black Can-Am UTV parked on a sandy beach track"
-      },
-      {
-       "file": "media/opt/atv_royal_2.webp",
-       "credit": "Royal Adventures PR (official site)",
-       "source_url": "https://www.royaladventurespr.com/beach.html",
-       "alt": "Two UTVs on a palm-shaded sand trail"
-      },
-      {
-       "file": "media/opt/atv_royal_3.webp",
-       "credit": "Royal Adventures PR (official site)",
-       "source_url": "https://www.royaladventurespr.com/beach.html",
-       "alt": "Can-Am UTV on the sand under coconut palms"
-      }
-     ]
-    },
-    {
-     "name": "Campo Rico ATV (Carolina)",
-     "price": "2 hrs: $120 single / $175 double; private $175 / $230",
-     "duration": "2 hrs",
-     "note": "Ranch trails past a lake, limestone hills and bat caves with Taíno petroglyphs, plus a hilltop mojito bar. No pickup on the official site; it's ~20 min, so two UberXLs each way (est. $30–45 each), but book the ride back ahead since it's a rural ranch.",
-     "url": "https://camporicotrailrides.com/trail-rides/atv-tours/",
-     "url_label": "Campo Rico",
-     "photos": [
-      {
-       "file": "media/opt/atv_camporico_1.webp",
-       "credit": "Hacienda Campo Rico (official site)",
-       "source_url": "https://camporicotrailrides.com/",
-       "alt": "UTV ploughing through a mud puddle on the ranch trails"
-      },
-      {
-       "file": "media/opt/atv_camporico_2.webp",
-       "credit": "Hacienda Campo Rico (official site)",
-       "source_url": "https://camporicotrailrides.com/trail-rides/atv-tours/",
-       "alt": "A line of ATVs kicking up dust on a ranch trail"
-      },
-      {
-       "file": "media/opt/atv_camporico_3.webp",
-       "credit": "Hacienda Campo Rico (official site)",
-       "source_url": "https://camporicotrailrides.com/",
-       "alt": "A group in UTVs lined up in front of the hacienda"
-      }
-     ]
-    },
-    {
-     "name": "Aventoura Isabela coastal UTV",
-     "price": "$425 per UTV (up to 3) or $525 per 4-seat UTV. ~$130 pp for 3 UTVs",
-     "duration": "2.5 hrs + ~2 hrs drive each way",
-     "note": "The best coastline on this list: off-road to Punta Aguacate beach, the Pozo de Jacinto blowhole, Jobos, and the El Redondel overlook. Meets in Aguadilla with no transport, so it needs a hired van for 12; the FAQ says guides drive even though one price tier says self-drive.",
-     "url": "https://aventourapr.com/our-tours/",
-     "url_label": "Aventoura",
-     "photos": [
-      {
-       "file": "media/opt/atv_aventoura_1.webp",
-       "credit": "Aventoura Puerto Rico (official site)",
-       "source_url": "https://aventourapr.com/our-tours/",
-       "alt": "Pozo de Jacinto blowhole in the coastal rock, Isabela"
-      },
-      {
-       "file": "media/opt/atv_aventoura_2.webp",
-       "credit": "Aventoura Puerto Rico (official site)",
-       "source_url": "https://aventourapr.com/our-tours/",
-       "alt": "Aventoura UTVs at the Faro ruins at sunset (sister tour)"
-      },
-      {
-       "file": "media/opt/atv_aventoura_3.webp",
-       "credit": "Aventoura Puerto Rico (official site)",
-       "source_url": "https://aventourapr.com/our-tours/",
-       "alt": "Aventoura UTV at the Crash Boat sign in Aguadilla (sister tour)"
-      }
-     ]
-    },
-    {
-     "name": "Toro Verde ATV + The Monster zipline",
-     "price": "ATV $99.99 per ATV (1–2 riders) + tax; Monster $114.99",
-     "duration": "Full day with ~1.5 hrs each way",
-     "note": "Central mountains: an hour-long 14-mph caravan to an observation peak. The 2.5 km zipline is the real reason to go. No park transport; a third-party shuttle (787-245-9002) is the only no-car option.",
-     "url": "https://toroverdepr.com/tour/toro-atv/reserve",
-     "url_label": "Toro Verde",
-     "photos": [
-      {
-       "file": "media/opt/atv_toroverde_1.webp",
-       "credit": "Toro Verde Adventure Park (official site)",
-       "source_url": "https://toroverdepr.com/",
-       "alt": "ATVs climbing a dirt trail in the central mountains"
-      },
-      {
-       "file": "media/opt/atv_toroverde_2.webp",
-       "credit": "Toro Verde Adventure Park (official site)",
-       "source_url": "https://toroverdepr.com/",
-       "alt": "A rider flying Superman-style on The Monster zipline"
-      },
-      {
-       "file": "media/opt/atv_toroverde_3.webp",
-       "credit": "Toro Verde Adventure Park (official site)",
-       "source_url": "https://toroverdepr.com/tour/toro-atv/reserve",
-       "alt": "A caravan of ATVs on a mountain track"
-      }
-     ]
+     "name": "Guided river hike + natural waterslide (east side)",
+     "price": "~$55–95 with San Juan pickup (unverified)",
+     "duration": "4–7 hrs",
+     "note": "Small local outfits sold on Viator/Expedia, with no strong official site. Read recent reviews. Rivers close after heavy rain.",
+     "url": "",
+     "url_label": ""
     }
    ]
   }
