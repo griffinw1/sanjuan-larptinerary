@@ -174,7 +174,7 @@
   .wg-seg button{padding:0 12px;font-size:13.5px}
   .wg-as select{max-width:150px;font-size:13.5px}
   .wg.flip .wg-scroll{overflow:auto;max-height:min(70vh,560px);overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;border-radius:10px}
-  .wg.flip .wg-grid{min-width:780px}
+  .wg.flip .wg-grid{min-width:calc(19 * 60px + 96px)} /* 60px per hour (7a → 2a) + day label + Free column */
   .wg.flip .wg-axis,.wg.flip .wg-row{grid-template-columns:44px minmax(0,1fr) 40px;gap:6px}
   .wg.flip .wg-axis{position:sticky;top:0;z-index:8;background:var(--card);height:22px;box-shadow:0 4px 6px -4px color-mix(in srgb,var(--ink) 25%,transparent)}
   .wg.flip .wg-tk em{line-height:22px}

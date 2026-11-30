@@ -209,13 +209,20 @@ function render() {
     '<span class="wg-hint-f">Hover a block for details, click to jump to it.</span><span class="wg-hint-c">Tap a block for details, tap again to jump to it.</span></p></div>';
   det.innerHTML = h;
   mark(); nowLine(); requestAnimationFrame(fit);
+  if (gridRO) { gridRO.disconnect(); var gg = $('.wg-grid', det); if (gg) gridRO.observe(gg) }
 }
+/* refit whenever the grid's own size changes: Days tab shown, Timeline flip, rotation */
+/* (called directly: RO callbacks run after layout, and rAF is throttled in background/hidden frames) */
+var gridRO = window.ResizeObserver ? new ResizeObserver(function () { fit() }) : null;
 
 /* labels: icon + label → label → icon → nothing, whichever fits without clipping */
 function fit() {
   if (!det.open) return;
+  /* not laid out (Days tab hidden, chart closed): every width reads 0 and every label would "fit". Wait; the grid observer refits. */
+  var g = $('.wg-grid', det); if (!g || !g.offsetWidth) return;
   $$('.wg-b', det).forEach(function (el) {
     var lab = el.firstChild, txt = lab.querySelector('b'), b = BY[el.dataset.wid]; if (!b) return;
+    if (!el.offsetWidth) return;
     var tries = [];
     b.labs.forEach(function (v) { tries.push(['full', v], ['lab', v]) });
     tries.push(['ico', b.labs[0]], ['none', b.labs[0]]);
@@ -223,7 +230,7 @@ function fit() {
       el.setAttribute('data-fit', tries[i][0]);
       if (txt.textContent !== tries[i][1]) txt.textContent = tries[i][1];
       if (tries[i][0] === 'none') break;
-      if (lab.scrollWidth <= lab.clientWidth + 1 && lab.scrollHeight <= lab.clientHeight + 1) break;
+      if (lab.clientWidth > 0 && lab.scrollWidth <= lab.clientWidth + 1 && lab.scrollHeight <= lab.clientHeight + 1) break;
     }
   });
 }
