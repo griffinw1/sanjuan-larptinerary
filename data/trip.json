@@ -423,25 +423,6 @@
      ]
     },
     {
-     "id": "s2-horses",
-     "time": "1:45",
-     "title": "…or horses on Luquillo Beach",
-     "text": "Same park as some ATV tours. 2.5 hr Paso Fino ride on the beach; people can split between ATV and horses. Closed-toe shoes.<br><b>Skipping horses?</b> Luquillo Beach is free and right there. Swim and eat at the kiosks while the riders ride.",
-     "chips": [
-      "From $140",
-      "2.5 hrs",
-      "235 lb max"
-     ],
-     "vote": "horses",
-     "links": [
-      {
-       "url": "https://carabalirainforestpark.com/adventures/horseback-beach/",
-       "label": "Carabalí horses",
-       "icon": "🐎"
-      }
-     ]
-    },
-    {
      "id": "s2-home",
      "time": "3:30",
      "title": "Van back to the house, shower",
@@ -1134,107 +1115,6 @@
    ]
   },
   {
-   "id": "horses",
-   "title": "Horseback riding",
-   "emoji": "🐎",
-   "status": "vote",
-   "summary": "Paso Fino horses on Luquillo Beach at Carabalí, 15 min from El Yunque. Campo Rico is the cheaper ride 20 min from the house.",
-   "facts": [
-    "$70–140 pp",
-    "1–2.5 hrs",
-    "Closed-toe shoes",
-    "235 lb max"
-   ],
-   "caveat": "At Carabalí the person who booked must be there with the physical card and matching ID (no phone wallets). Same-day bookings and no-shows are non-refundable. Their van holds 11, so 12 of us would need 2 vans (~$420); we're driving anyway.",
-   "photo": "horses_2",
-   "options": [
-    {
-     "name": "Luquillo Beach ride (Carabalí)",
-     "price": "From $140 pp",
-     "duration": "2.5 hrs",
-     "note": "8+. Call 787-889-4954 for a group slot. Rain or shine.",
-     "url": "https://carabalirainforestpark.com/adventures/horseback-beach/",
-     "url_label": "Carabalí",
-     "photos": [
-      {
-       "file": "media/opt/horses_carabalibeach_1.webp",
-       "credit": "Carabalí Rainforest Park (official site)",
-       "source_url": "https://carabalirainforestpark.com/adventures/horseback-beach/",
-       "alt": "Riders on horseback along the sand at Luquillo"
-      },
-      {
-       "file": "media/opt/horses_carabalibeach_2.webp",
-       "credit": "Carabalí Rainforest Park (official site)",
-       "source_url": "https://carabalirainforestpark.com/adventures/horseback-beach/",
-       "alt": "A line of horses wading through the surf under palm trees"
-      },
-      {
-       "file": "media/opt/horses_carabalibeach_3.webp",
-       "credit": "Carabalí Rainforest Park (official site)",
-       "source_url": "https://carabalirainforestpark.com/adventures/horseback-beach/",
-       "alt": "A riding group waving from horseback on the beach"
-      }
-     ]
-    },
-    {
-     "name": "Rainforest foothills ride (Carabalí)",
-     "price": "~$80–120 (unverified)",
-     "duration": "1–2 hrs",
-     "note": "Trail riding on park land with views.",
-     "url": "https://carabalirainforestpark.com/adventures/horseback-yunque/",
-     "url_label": "Carabalí",
-     "photos": [
-      {
-       "file": "media/opt/horses_carabaliyunque_1.webp",
-       "credit": "Carabalí Rainforest Park (official site)",
-       "source_url": "https://carabalirainforestpark.com/adventures/horseback-yunque/",
-       "alt": "Horseback riders on a shaded rainforest trail"
-      },
-      {
-       "file": "media/opt/horses_carabaliyunque_2.webp",
-       "credit": "Carabalí Rainforest Park (official site)",
-       "source_url": "https://carabalirainforestpark.com/adventures/horseback-yunque/",
-       "alt": "El Yunque peaks above the pastures of the park"
-      },
-      {
-       "file": "media/opt/horses_carabaliyunque_3.webp",
-       "credit": "Carabalí Rainforest Park (official site)",
-       "source_url": "https://carabalirainforestpark.com/adventures/horseback-yunque/",
-       "alt": "Riders cheering on horseback in a bamboo grove"
-      }
-     ]
-    },
-    {
-     "name": "Paso Fino trail ride, Hacienda Campo Rico",
-     "price": "$70 (1 hr) / $90 (2 hrs)",
-     "duration": "1–2 hrs",
-     "note": "In Carolina, ~20 min away. Mangroves and palms, no beach, and a mojito bar.",
-     "url": "https://camporicotrailrides.com/",
-     "url_label": "Campo Rico",
-     "photos": [
-      {
-       "file": "media/opt/horses_camporico_1.webp",
-       "credit": "Hacienda Campo Rico (official site)",
-       "source_url": "https://camporicotrailrides.com/",
-       "alt": "Two riders on Paso Fino horses at Hacienda Campo Rico"
-      },
-      {
-       "file": "media/opt/horses_camporico_2.webp",
-       "credit": "Hacienda Campo Rico (official site)",
-       "source_url": "https://camporicotrailrides.com/trail-rides/horseback-riding/",
-       "alt": "A rider on a grey horse in front of the hacienda"
-      },
-      {
-       "file": "media/opt/horses_camporico_3.webp",
-       "credit": "Hacienda Campo Rico (official site)",
-       "source_url": "https://camporicotrailrides.com/",
-       "alt": "Aerial of the ranch paddocks and horses at sunset"
-      }
-     ]
-    }
-   ]
-  },
-  {
    "id": "jetski",
    "title": "Jet skis at Isla Verde",
    "emoji": "🌊",
@@ -1910,7 +1790,7 @@
   {
    "id": "vote",
    "title": "Vote on the plans",
-   "text": "In / Maybe / Pass on the boat, horses, jet skis and ATV, so we know what to book.",
+   "text": "In / Maybe / Pass on the boat, jet skis and ATV, so we know what to book.",
    "urgency": "now",
    "when": "This week",
    "done": false,
@@ -1945,8 +1825,8 @@
   },
   {
    "id": "carabali",
-   "title": "Book Carabalí ATV / horses (Mon Mar 8)",
-   "text": "If they win: ~2 PM check-in. The person who pays must show up with the <b>physical card + ID</b>, and drivers need a physical license. Same-day bookings are non-refundable. Their van holds 11, so 12 would need 2 vans (~$420); we're driving instead.",
+   "title": "Book Carabalí ATV (Mon Mar 8)",
+   "text": "If they win: ~2 PM check-in. The person who pays must show up with the <b>physical card + ID</b>, and drivers need a physical license. Same-day bookings are non-refundable. Their van holds 11, so 12 needs 2 vans (~$420) or a private van.",
    "urgency": "soon",
    "when": "1–3 weeks ahead",
    "done": false,
@@ -2035,7 +1915,7 @@
     "sunrise ~6:40 AM"
    ]
   ],
-  "alert": "Bring <b>reef-safe sunscreen</b> (mineral, no oxybenzone), which boat and snorkel tours expect. <b>Closed-toe shoes</b> are required for ATVs and horses. <b>Water shoes</b> help in El Yunque's rivers and falls. Bring a <b>physical driver's license</b> (and the physical card you booked with) for Carabalí, rental cars and jet skis. If you react to poison ivy or oak, wear long pants on the ATV or hike.",
+  "alert": "Bring <b>reef-safe sunscreen</b> (mineral, no oxybenzone), which boat and snorkel tours expect. <b>Closed-toe shoes</b> are required for ATVs. <b>Water shoes</b> help in El Yunque's rivers and falls. Bring a <b>physical driver's license</b> (and the physical card you booked with) for Carabalí and jet skis. If you react to poison ivy or oak, wear long pants on the ATV or hike.",
   "lists": [
    {
     "id": "beach",
@@ -2065,7 +1945,7 @@
     "id": "adv",
     "title": "Adventure days",
     "items": [
-     "Closed-toe sneakers you can ruin (ATV/horses)",
+     "Closed-toe sneakers you can ruin (ATV)",
      "Water shoes (El Yunque)",
      "Quick-dry shorts / leggings",
      "Light rain jacket",
@@ -2286,7 +2166,7 @@
    "lng": -65.76356,
    "cat": "activity",
    "letter": "A",
-   "note": "ATV and horseback (up for a vote). Bring a physical license + card.",
+   "note": "ATV (up for a vote). Bring a physical license + card.",
    "day": "d2",
    "zoom": 14
   },
