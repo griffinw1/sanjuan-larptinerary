@@ -180,6 +180,10 @@ def main():
     if os.path.exists(xp):
         trip["distances"] = json.load(open(xp, encoding="utf-8"))
         print("  distances: %d places" % len(trip["distances"]))
+    cp = os.path.join(ROOT, "data", "compare.json")
+    if os.path.exists(cp):
+        trip["compare"] = json.load(open(cp, encoding="utf-8"))
+        print("  compare: %d activities" % len(trip["compare"].get("activities", {})))
     dp = os.path.join(ROOT, "data", "restaurant_details.json")
     if os.path.exists(dp):
         trip["restaurant_details"] = json.load(open(dp, encoding="utf-8"))

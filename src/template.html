@@ -1024,8 +1024,7 @@ function renderLodging(){var h=T.house;
    '<div class="grid g2" style="margin-top:14px"><div class="card"><h3>The place</h3><dl class="kv">'+h.facts.map(function(f){return '<dt>'+esc(f[0])+'</dt><dd>'+f[1]+'</dd>'}).join('')+'</dl><div class="links" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:12px">'+ext(h.url,'Airbnb listing','🏠')+ext(h.maps_url,'Area in Google Maps','📍')+'</div></div>'+
    '<div class="card"><h3>House notes</h3><dl class="kv">'+h.notes.filter(function(f){return f[1]}).map(function(f){return '<dt>'+esc(f[0])+'</dt><dd>'+esc(f[1])+'</dd>'}).join('')+'</dl><p class="muted" style="font-size:13px;margin-bottom:0">Door codes and Wi-Fi stay off this public page. Noah has them in the Airbnb app.</p></div></div>'+
    houseLayoutHTML(h)+
-   '<div class="sec-head"><div class="eyebrow">Money</div><h2>The split</h2></div><div class="card"><dl class="kv">'+h.money.map(function(f){return '<dt>'+esc(f[0])+'</dt><dd>'+esc(f[1])+'</dd>'}).join('')+'</dl>'+(h.splitwise?'<div style="margin-top:12px">'+ext(h.splitwise,'Splitwise: Spring Break 2027','💸')+'</div>':'')+'</div>'+
-   plate('oceanpark',null,true);}
+   '<div class="sec-head"><div class="eyebrow">Money</div><h2>The split</h2></div><div class="card"><dl class="kv">'+h.money.map(function(f){return '<dt>'+esc(f[0])+'</dt><dd>'+esc(f[1])+'</dd>'}).join('')+'</dl>'+(h.splitwise?'<div style="margin-top:12px">'+ext(h.splitwise,'Splitwise: Spring Break 2027','💸')+'</div>':'')+'</div>';}
 
 function photoStrip(list,name){var seen={};list=list||[];var uniq=list.filter(function(ph){var k=ph.credit||'source';if(seen[k])return false;seen[k]=1;return true});return '<div class="ostrip">'+list.map(function(ph){return '<figure class="oph tap" data-lb="'+esc(ph.file)+'" data-cap="'+esc(name+' · '+(ph.credit||''))+'"><img loading="lazy" src="'+esc(ph.file)+'" alt="'+esc(ph.alt||name)+'"></figure>'}).join('')+'</div><div class="ocred">Photos: '+uniq.map(function(ph){return ph.source_url?'<a href="'+esc(ph.source_url)+'" target="_blank" rel="noopener">'+esc(ph.credit||'source')+'</a>':esc(ph.credit||'')}).filter(function(v,i,a){return a.indexOf(v)===i}).join(' · ')+'</div>'}
 /* ---------- HOUSE LAYOUT (Aspen-style: walk through the house + stacked floors) ---------- */
@@ -1063,8 +1062,7 @@ function renderTravel(){var f=T.flights;
    '<div class="stub">'+x.chips.map(function(c){return '<span class="chip">'+esc(c)+'</span>'}).join('')+'</div></div>'}
   $('#travelWrap').innerHTML='<div class="sec-head"><div class="eyebrow">Flights</div><h2>Boston ⇄ San Juan</h2><p>'+esc(f.lead)+'</p></div><div class="grid g2">'+f.legs.map(fl).join('')+'</div>'+
    '<div class="card alert" style="margin-top:14px"><h3>Before you buy</h3><ul style="margin:0;padding-left:20px">'+f.tips.map(function(t){return '<li style="margin:4px 0">'+t+'</li>'}).join('')+'</ul></div>'+
-   '<div class="sec-head"><div class="eyebrow">On the ground</div><h2>Getting around</h2></div><div class="grid g2">'+T.getting_around.map(function(g){return '<div class="card"><h3>'+esc(g.title)+'</h3><p class="soft" style="margin:0">'+g.text+'</p></div>'}).join('')+'</div>'+
-   plate('arrival',null,false);}
+   '<div class="sec-head"><div class="eyebrow">On the ground</div><h2>Getting around</h2></div><div class="grid g2">'+T.getting_around.map(function(g){return '<div class="card"><h3>'+esc(g.title)+'</h3><p class="soft" style="margin:0">'+g.text+'</p></div>'}).join('')+'</div>';}
 
 /* ---------- FOOD ---------- */
 function renderFood(){var F=T.food;
@@ -1072,7 +1070,7 @@ function renderFood(){var F=T.food;
   function item(x){return '<div class="card fitem"><h4>'+esc(x.name)+'</h4><div class="sub">'+esc([x.area,x.cuisine,x.price].filter(Boolean).join(' · '))+'</div>'+(x.text?'<p>'+esc(x.text)+'</p>':'')+(x.photos&&x.photos.length?photoStrip(x.photos,x.name):'')+(x.order?'<p><b>Order:</b> '+esc(x.order)+'</p>':'')+'<div class="links" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">'+ext(x.url,'Website','↗')+ext(x.book_url,x.book_label||'Reserve','📅')+(x.phone?'<a class="lk tap" href="tel:'+esc(x.phone.replace(/[^+\d]/g,''))+'">📞 '+esc(x.phone)+'</a>':'')+'</div></div>'}
   $('#foodWrap').innerHTML='<div class="sec-head"><div class="eyebrow">Dinners for 12</div><h2>Reserved spots</h2><p>'+esc(F.lead)+'</p></div><div class="nights">'+F.nights.filter(function(n){return n.kind==='reserved'}).map(nightHTML).join('')+'</div><div class="sec-head"><div class="eyebrow">No reservation needed</div><h2>Easy meals</h2><p>Every other night. Walk in, call ahead the same day for 12, or eat at the house.</p></div><div class="nights">'+F.nights.filter(function(n){return n.kind!=='reserved'}).map(nightHTML).join('')+'</div>'+
    '<div class="sec-head"><div class="eyebrow">Near the house</div><h2>Casual, coffee & lunch</h2></div><div class="food-list">'+F.casual.map(item).join('')+'</div>'+
-   '<div class="sec-head"><div class="eyebrow">After dark</div><h2>Nightlife</h2></div><div class="food-list">'+F.nightlife.map(item).join('')+'</div>'+plate('food',null,true)+plate('placita',null,false);}
+   '<div class="sec-head"><div class="eyebrow">After dark</div><h2>Nightlife</h2></div><div class="food-list">'+F.nightlife.map(item).join('')+'</div>';}
 
 /* ---------- BOOKING ---------- */
 var ticks=LS.get('sjTicks',{});

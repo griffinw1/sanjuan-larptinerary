@@ -129,36 +129,39 @@
     {
      "id": "s0-house",
      "time": "5:15",
-     "end": "19:00",
+     "end": "20:00",
      "cat": "loose",
-     "title": "Check in, pool",
-     "text": "Check-in after 4:00 PM. Noah has the address and door code in the Airbnb app. Pick beds, then pool. Sunset ~6:35 PM. Someone does the grocery + drinks run (Uber to the supermarket or delivery): breakfast stuff, Mon–Tue dinners, beer pong cups.",
+     "title": "Check in, pool, food at the house",
+     "text": "Check-in after 4:00 PM. Noah has the address and door code in the Airbnb app. Pick beds, pool, sunset ~6:35. Someone does the grocery + drinks run (breakfast stuff, Mon–Tue dinners, beer pong cups).<br><b>Dinner, pick up or deliver:</b> Kasalta (5-min walk, sandwiches and pastries, open till ~9), La Cueva del Mar takeout (mofongo to go, Calle Loíza, call (787) 726-8700), Si No Corro pizza (Calle Loíza 1917, check hours), Acapulco Taquería (Calle Loíza, to-go), or Uber Eats to the house.",
      "chips": [
       "Pool",
-      "Sunset ~6:35"
+      "~$10–20 pp",
+      "At the house"
      ],
      "booked": true,
+     "kind": "easy",
      "links": [
       {
        "url": "https://www.airbnb.com/rooms/802338516522279234",
        "label": "The listing",
        "icon": "🏠"
+      },
+      {
+       "url": "https://kasalta.com",
+       "label": "Kasalta",
+       "icon": "🥪"
+      },
+      {
+       "url": "tel:+17877268700",
+       "label": "La Cueva (takeout)",
+       "icon": "📞"
+      },
+      {
+       "url": "https://www.ubereats.com/city/san-juan-san-juan",
+       "label": "Uber Eats",
+       "icon": "🛵"
       }
      ]
-    },
-    {
-     "id": "s0-dinner",
-     "time": "7:00",
-     "end": "20:00",
-     "cat": "loose",
-     "title": "Dinner at the house",
-     "text": "Order in or cook something easy. If people would rather sit down, La Cueva del Mar is a 12-min walk on Calle Loíza (walk-in).",
-     "chips": [
-      "~$10–20 pp",
-      "At the house"
-     ],
-     "links": [],
-     "kind": "easy"
     },
     {
      "id": "s0-pregame",
@@ -298,12 +301,24 @@
     {
      "id": "s1-pool",
      "time": "4:00",
-     "end": "19:00",
+     "end": "18:30",
      "cat": "loose",
      "title": "Back to the house: pool + nap",
      "text": "Uber home, nap, pool. Sunset ~6:35 PM.",
      "chips": [
       "Downtime"
+     ]
+    },
+    {
+     "id": "s1-pre",
+     "time": "6:30",
+     "start": "18:30",
+     "end": "19:10",
+     "cat": "loose",
+     "title": "Drinks at the house",
+     "text": "Pre before dinner. Ubers to Vianda at ~7:10 (10 min).",
+     "chips": [
+      "At the house"
      ]
     },
     {
@@ -341,7 +356,7 @@
      "end": "01:30",
      "cat": "out",
      "title": "Going out",
-     "text": "<b>Sunday: La Factoría</b> in Old San Juan, live salsa in the back room, no cover. Go early: spring-break lines get long. La Placita is dead on Sundays. El Batey (dive bar) is a few blocks over if it's open.",
+     "text": "<b>Sunday: La Factoría</b> in Old San Juan, live salsa in the back room, no cover. Uber straight from Vianda (~10 min) so we beat the line, which gets long later. La Placita is dead on Sundays. El Batey (dive bar) is a few blocks over if it's open.",
      "chips": [
       "No cover",
       "Dancing"
@@ -585,12 +600,12 @@
      "time": "10:00",
      "end": "11:30",
      "cat": "activity",
-     "title": "Jet skis first (Ocean Pro, Piñones)",
-     "text": "First thing, while the water is calm; the wind picks up in the afternoon. Ocean Pro's guided 90-min ride leaves from Boca de Cangrejos in Piñones, ~10 min by Uber. Two per ski. Driver 18+ with a physical ID. Then straight to the beach.<br><b>Skipping jet skis?</b> Sleep in and meet everyone at the beach.",
+     "title": "Jet skis first (Ocean Pro freestyle, Piñones)",
+     "text": "First thing, while the water is calm; the wind picks up in the afternoon. Ocean Pro freestyle at 10 AM from Boca de Cangrejos in Piñones, ~10 min by Uber. No guide, we already have one on ATV day. 30 min, two per ski, or ride solo and pay double. 60 min is ~$132 each with 2 per ski. Driver 18+ with a physical ID. Then straight to the beach.<br><b>Skipping jet skis?</b> Sleep in and meet everyone at the beach.",
      "chips": [
-      "~$132 pp (2 per ski)",
-      "90 min",
-      "10 AM slot"
+      "~$71 each (30 min, 2 per ski)",
+      "Solo: double",
+      "10 AM"
      ],
      "vote": "jetski",
      "links": [
@@ -1524,7 +1539,7 @@
     "area": "Ocean Park",
     "cuisine": "Order in or cook",
     "price": "~$10–20 pp",
-    "text": "Arrival night. Order in or cook something easy, then pool, drinks and out. Fallback: La Cueva del Mar, a 12-min walk (walk-in).",
+    "text": "Arrival night. Pick up or deliver, eat at the house, then pool, drinks and out. Nearby: Kasalta (sandwiches, 5-min walk, till ~9), La Cueva del Mar takeout, Si No Corro pizza and Acapulco Taquería on Calle Loíza, or Uber Eats.",
     "order": "",
     "url": "",
     "book_url": "",

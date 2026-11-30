@@ -1,0 +1,313 @@
+{
+  "_about": "Compare-the-options popout (src/features/96-compare.*). Prices checked Nov 30 2026 on each company's booking page (research/activity_pricing.md). pp = per person including getting there; cmp = per-person figure used for the '+$X vs' line (same transport basis on both sides). picks = the 3 cards shown up front; more = 'See everything I looked at'. vote_picks = which .opt indexes stay visible on the Vote tab card (the rest go under 'More options').",
+  "intro": "I went through all of it. These are the best options.",
+  "activities": {
+    "boat": {
+      "title": "Catamaran",
+      "emoji": "⛵",
+      "when": "Tue Mar 9",
+      "stop": "s3-boat",
+      "vote_picks": [
+        2,
+        0
+      ],
+      "note": "Uber estimate: Fajardo is ~1 hr away, ~$70–90 per XL each way (6 per car).",
+      "picks": [
+        {
+          "name": "Private catamaran: Eco Isleño",
+          "tag": "Griffin's pick",
+          "pp": 262,
+          "pp_note": "with pickup from the house",
+          "cmp": 228,
+          "cmp_note": "if we both Uber",
+          "total": 3140,
+          "total_note": "boat $2,583 + pickup $525. 10% tip, tax and fees included",
+          "time": "9:30 AM–3:30 PM (pickup ~7:45)",
+          "transport": "Pickup from the house, $525 for the group (~$44 each). Or 2 Uber XLs each way, ~$140–180 total (~$13 each)",
+          "line": "Our own boat. Probably one of the best days of the trip.",
+          "pros": [
+            "No strangers, our music",
+            "Open bar + deli buffet, snorkel gear",
+            "Thursday is open as a rain date"
+          ],
+          "cons": [
+            "Fixed price: fewer people, more each"
+          ],
+          "flex": false,
+          "fixed": {
+            "n": 10,
+            "pp": 314,
+            "note": "with pickup"
+          },
+          "details": [
+            "A private boat day like this would cost way, way more in the States.",
+            "Up to 15 people. Open bar is Don Q rum, Medalla and piña coladas.",
+            "Without pickup: $2,583 for the boat (~$215 each) + Ubers (~$13 each) = ~$228 each.",
+            "Deposit $1,652. Full refund 14+ days out, and if the sea or the boat cancels."
+          ],
+          "url": "https://eastislandpr.com/charters/eco-isleno-power-catamaran/",
+          "url_label": "Book Eco Isleño",
+          "verified": true
+        },
+        {
+          "name": "Shared catamaran: East Island Icacos",
+          "tag": "Pay for yourself",
+          "pp": 186,
+          "pp_note": "$173 boat + ~$13 Uber",
+          "cmp": 186,
+          "total": 2075,
+          "total_note": "for 12, boat only",
+          "time": "8:30 AM–2:30 PM",
+          "transport": "Their pickup fee isn't priced (a house counts as \"Other\"). 2 Uber XLs each way, ~$13 each",
+          "line": "Same island, same company, plus strangers.",
+          "pros": [
+            "Join or skip one by one",
+            "Cheaper if only some of us go"
+          ],
+          "cons": [
+            "Shared with strangers",
+            "Mon–Wed only, no Thursday rain date"
+          ],
+          "flex": true,
+          "fixed": null,
+          "details": [
+            "Cancel 48 hrs out; +15% trip protection lets you cancel up to 1 hr out.",
+            "Pickup exists, but the fee only shows after you pick a hotel, so it's unpriced."
+          ],
+          "url": "https://eastislandpr.com/tours/icacos-island/",
+          "url_label": "Book the shared sail",
+          "verified": true
+        },
+        {
+          "name": "Skip it: Ocean Park beach",
+          "tag": "Skip it",
+          "skip": true,
+          "pp": 0,
+          "time": "Whenever you wake up",
+          "line": "Beach out front, pool at the house. Rejoin for dinner.",
+          "pros": [
+            "Free",
+            "No 7:45 AM pickup"
+          ],
+          "cons": [],
+          "flex": true,
+          "details": [
+            "Condado Lagoon paddleboard is ~$30 if you want to do something. Piñones by Uber for the boardwalk and kiosks."
+          ],
+          "url": "",
+          "verified": true
+        }
+      ],
+      "more": [
+        {
+          "name": "Shared catamaran: Spread Eagle II",
+          "tag": "Cheapest boat",
+          "pp": 150,
+          "summary": "$1,645 for 12 (~$137 each) + Ubers to Villa Marina, Fajardo (~$13 each). 9:00 AM–2:30 PM, sandwich buffet. Big shared boat (49 people). Join or skip one by one.",
+          "url": "https://www.snorkelpr.com/",
+          "verified": true
+        },
+        {
+          "name": "Gap, private vs shared",
+          "summary": "Private Eco Isleño vs shared East Island: about +$42 each if both go by Uber. The $525 pickup adds ~$34 more each."
+        }
+      ]
+    },
+    "atv": {
+      "title": "ATV",
+      "emoji": "🏍️",
+      "when": "Mon Mar 8",
+      "stop": "s2-atv",
+      "vote_picks": [
+        0,
+        3
+      ],
+      "note": "Uber estimate: XL ~$15–30 per car in town, 6 per car.",
+      "picks": [
+        {
+          "name": "PR As A Local: rainforest ATV + river swim + Luquillo",
+          "tag": "Griffin's pick",
+          "pp": 173,
+          "pp_note": "pickup included",
+          "cmp": 173,
+          "total": 2080,
+          "total_note": "for 12, 1-hr ATV, 2 per ATV",
+          "time": "7:30 AM–2:30 PM",
+          "transport": "Van pickup included (Old San Juan, Condado, Isla Verde). Ocean Park isn't listed, so confirm",
+          "line": "The whole day handled: ATV, swimming hole, beach. Nobody drives.",
+          "pros": [
+            "Door to door, no Ubers",
+            "River swim + Luquillo beach included"
+          ],
+          "cons": [
+            "Ocean Park pickup not confirmed yet"
+          ],
+          "flex": true,
+          "fixed": null,
+          "details": [
+            "Priced per seat (driver or passenger), so it's per person.",
+            "Pay in full up front; full refund 48+ hrs out. Lunch and tip are extra.",
+            "Group cap is 13, so any other booking that day locks us out."
+          ],
+          "url": "https://puertoricoasalocal.com/packages/rainforest-atv-swimming-and-beach-adventure-in-puerto-rico/",
+          "url_label": "Book PR As A Local",
+          "verified": true
+        },
+        {
+          "name": "Campo Rico 2-hr ATV (Carolina)",
+          "tag": "Cheapest",
+          "pp": 111,
+          "pp_note": "~$103 ride + ~$8 Uber",
+          "cmp": 111,
+          "total": 1330,
+          "total_note": "$1,234 for 12 + ~$96 in Ubers",
+          "time": "2 hrs. Slots at 9, 12 or 3",
+          "transport": "2 Uber XLs each way, ~20 min (~$8 each)",
+          "line": "Just the ATV, 20 minutes away. Back by lunch.",
+          "pros": [
+            "Cheapest by a mile",
+            "Close, so the rest of the day is free"
+          ],
+          "cons": [
+            "No refund if anyone's caught drinking on site",
+            "No swim or beach"
+          ],
+          "flex": true,
+          "fixed": null,
+          "details": [
+            "Online booking only takes 4 people. For 12, call (787) 629-0222.",
+            "Lake, limestone hills and bat caves on the ranch trails. Cancel 48 hrs out."
+          ],
+          "url": "https://camporicotrailrides.com/trail-rides/atv-tours/",
+          "url_label": "Campo Rico (call to book 12)",
+          "verified": true
+        },
+        {
+          "name": "Skip it: hike or beach",
+          "tag": "Skip it",
+          "skip": true,
+          "pp": 0,
+          "time": "Your call",
+          "line": "Do a guided El Yunque hike instead, or the beach.",
+          "pros": [
+            "The beach is free",
+            "Clean clothes"
+          ],
+          "cons": [],
+          "flex": true,
+          "details": [
+            "A guided El Yunque river hike with pickup runs ~$55–95 (unverified). Ocean Park beach and the pool cost nothing."
+          ],
+          "url": "",
+          "verified": true
+        }
+      ],
+      "more": [
+        {
+          "name": "Carabalí 2-hr ATV",
+          "tag": "Middle",
+          "pp": 156,
+          "summary": "$1,458 (~$121 each) + park van ~$420 = ~$1,878 (~$156 each). Slots at 9:30, 12:30 or 2:30. The payer must show the physical card + matching ID (no Apple Pay). With 10 people, the flat van makes it ~$164 each.",
+          "url": "https://carabalirainforestpark.com/adventures/fourtrack/",
+          "verified": true
+        }
+      ]
+    },
+    "jetski": {
+      "title": "Jet skis",
+      "emoji": "🌊",
+      "when": "Wed Mar 10",
+      "stop": "s4-jetski",
+      "vote_picks": [
+        1,
+        0
+      ],
+      "note": "About half the group voted in, so expect ~3 skis. Each person only pays for themselves.",
+      "picks": [
+        {
+          "name": "Ocean Pro freestyle, 30 min",
+          "tag": "Griffin's pick",
+          "pp": 74,
+          "pp_note": "~$71 ride + ~$3 Uber",
+          "cmp": 74,
+          "total": 423,
+          "total_note": "~3 skis at ~$141 each with tax",
+          "time": "30 min. Hourly, 9–5",
+          "transport": "Same spot in Piñones, ~$3 each by Uber",
+          "line": "Go fast, go where you want. We already have a guide on ATV day.",
+          "pros": [
+            "More fun than following a guide",
+            "Half the price",
+            "Any hour, 9–5"
+          ],
+          "cons": [
+            "30 min goes fast (60 min is an option)"
+          ],
+          "flex": true,
+          "fixed": {
+            "solo": 141,
+            "note": "Riding solo (more fun): double it, ~$141 for 30 min."
+          },
+          "details": [
+            "60 min is $225 + tax per ski, about $132 each with 2 per ski. 45 min is $170 + tax.",
+            "Driver 18+ with a physical ID. The payer's card + matching ID at check-in.",
+            "March opens online ~Feb 8. Call +1 787 399 1446 to hold."
+          ],
+          "url": "https://oceanproadventure.com/",
+          "url_label": "Book at Ocean Pro",
+          "verified": true
+        },
+        {
+          "name": "Ocean Pro guided tour, 90 min",
+          "tag": "Guided",
+          "pp": 135,
+          "pp_note": "$132 ride + ~$3 Uber",
+          "cmp": 135,
+          "total": 793,
+          "total_note": "~3 skis at ~$264 each with tax",
+          "time": "90 min. Slots 10 AM, 12, 2, 4",
+          "transport": "Leaves from Piñones (Boca de Cangrejos), ~10 min by Uber (~$3 each)",
+          "line": "A guided 90-min ride along the coast. We already have a guide on ATV day.",
+          "pros": [
+            "90 min, longer ride",
+            "A swim stop"
+          ],
+          "cons": [
+            "Following a guide, again"
+          ],
+          "flex": true,
+          "fixed": {
+            "solo": 264,
+            "note": "Riding solo: double it, ~$264."
+          },
+          "details": [
+            "Driver 18+ with a physical ID. The payer's card + matching ID at check-in.",
+            "Call +1 787 399 1446 to hold a slot before March goes online.",
+            "No refunds within 24 hrs. Weather cancel = not charged."
+          ],
+          "url": "https://oceanproadventure.com/",
+          "url_label": "Book at Ocean Pro",
+          "verified": true
+        },
+        {
+          "name": "Skip it: sleep in",
+          "tag": "Skip it",
+          "skip": true,
+          "pp": 0,
+          "time": "Until whenever",
+          "line": "Sleep in, meet everyone at the beach.",
+          "pros": [
+            "Free",
+            "Sleep"
+          ],
+          "cons": [],
+          "flex": true,
+          "details": [],
+          "url": "",
+          "verified": true
+        }
+      ],
+      "more": []
+    }
+  }
+}
