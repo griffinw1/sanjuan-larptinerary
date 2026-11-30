@@ -405,6 +405,16 @@
      "vote": "yunque"
     },
     {
+     "id": "s2-kiosks",
+     "time": "12:30",
+     "title": "Lunch on the way back (Luquillo)",
+     "text": "Beach kiosks in Luquillo if the tour stops there. Some stalls close Mon–Tue, so it's whichever ones are open. Alcapurrias, bacalaítos, piña coladas.",
+     "chips": [
+      "~$12–25 pp",
+      "Beach"
+     ]
+    },
+    {
      "id": "s2-horses",
      "time": "1:45",
      "title": "…or horses on Luquillo Beach",
@@ -421,16 +431,6 @@
        "label": "Carabalí horses",
        "icon": "🐎"
       }
-     ]
-    },
-    {
-     "id": "s2-kiosks",
-     "time": "12:30",
-     "title": "Lunch on the way back (Luquillo)",
-     "text": "Beach kiosks in Luquillo if the tour stops there. Some stalls close Mon–Tue, so it's whichever ones are open. Alcapurrias, bacalaítos, piña coladas.",
-     "chips": [
-      "~$12–25 pp",
-      "Beach"
      ]
     },
     {

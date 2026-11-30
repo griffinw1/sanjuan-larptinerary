@@ -990,6 +990,8 @@ function renderActs(){
   $('#refreshVotes').addEventListener('click',function(){buzz(8);loadVotes()});
 }
 function renderVotes(){
+  /* tell feature modules (decided board, swipe deck…) that votes changed or loaded; async so listeners never re-enter */
+  clearTimeout(renderVotes._e);renderVotes._e=setTimeout(function(){document.dispatchEvent(new Event('sj:votes'))},0);
   if(!$('#acts'))return;var p=me();$('#voteAs').textContent=p?'Voting as '+p.name:'Pick who you are to vote';
   var myv=p?(votes[p.slug]||{}):{};
   $$('.vbtns').forEach(function(g){var aid=g.dataset.act;$$('.vb',g).forEach(function(b){b.classList.toggle('on',myv[aid]===+b.dataset.v)})});

@@ -56,7 +56,7 @@ function timeline() {
   }
   out.sort(function (a, b) { return a.at - b.at });
   out.forEach(function (e, i) {
-    var nx = out[i + 1], cap = e.at + 3 * 3600000;
+    var nx = out[i + 1], cap = e.at + 5 * 3600000;
     e.end = nx && nx.day === e.day ? Math.min(nx.at, cap) : Math.min(cap, DAY0 + (e.day + 1) * 86400000 + 2 * 3600000);
   });
   return out;
@@ -112,15 +112,16 @@ function render() {
   }
   card.classList.add('nu-pre'); card.classList.remove('nu-live');
   var first = LIST[0], lo = DAY0 + 6 * 3600000, hi = DAY0 + 6 * 86400000 + 9 * 3600000;
-  if (scrub == null) scrub = first ? first.at : lo;
+  if (scrub == null) scrub = LIST[1] ? LIST[1].at : first ? first.at : lo; /* the flight is already in the header */
   var ticks = T.days.map(function (d, i) { return '<span style="left:' + ((DAY0 + i * 86400000 + 12 * 3600000 - lo) / (hi - lo) * 100).toFixed(2) + '%">' + esc(d.dow) + '</span>' }).join('');
   card.innerHTML = '<div class="nu-h"><span class="eyebrow">Next up</span></div>' +
     (first ? '<div class="nu-first"><b>' + esc(first.title) + '</b><span>' + esc(T.days[first.day].date_short) + ', ' + esc(fmt(first.at)) + ' San Juan time · ' + esc(rel(first.at - t)) + '</span></div>' : '') +
     '<div class="nu-scrub"><div class="nu-sh"><span class="eyebrow">Scrub the week</span><span class="nu-hint">' + (SJ.who() ? 'Your version' : 'The group plan') + '</span></div>' +
-    '<div class="nu-body" aria-live="polite">' + body(scrub, true) + '</div>' +
     '<div class="nu-ctl"><button class="nu-step tap" data-nustep="-1" aria-label="Previous stop">‹</button>' +
     '<div class="nu-range"><input type="range" min="' + lo + '" max="' + hi + '" step="900000" value="' + scrub + '" aria-label="Pick a moment in the trip"><div class="nu-ticks">' + ticks + '</div></div>' +
-    '<button class="nu-step tap" data-nustep="1" aria-label="Next stop">›</button></div></div>';
+    '<button class="nu-step tap" data-nustep="1" aria-label="Next stop">›</button></div>' +
+    /* the controls sit above the result so they don't move under your thumb as the text changes */
+    '<div class="nu-body" aria-live="polite">' + body(scrub, true) + '</div></div>';
   lastKey = keyAt(scrub);
 }
 function keyAt(t) { var r = at(LIST, t); return r.now ? 'n' + r.i : 'g' + (r.next ? LIST.indexOf(r.next) : 'x') }

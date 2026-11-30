@@ -154,6 +154,31 @@ main script, in filename order, each JS file wrapped in its own IIFE.
   - **API:** `window.SJLang.{state, lang, setLang, refresh, translate, hint, resetKeys}`.
   - **Screenshots:** `_dev/shots/lang/`.
 
+- **Rethink pass (Nov 30)**: 4 modules, read-only except via existing core controls. Write-up: `RETHINK.md`. Screenshots:
+  `_dev/shots/rethink/`.
+  - **Decided vs open** (`src/features/91-decided.*`): a board on Home, above Trip readiness.
+    - It shows Locked / Leaning (7 of 12 voted the same way) / Open for the house, flights, rooms, each activity, the
+      nights poll, the private-room dinners and the checklist.
+    - Each row has a filter chip, "Waiting on …" names and "You haven't voted", and a tap jumps to where you fix it.
+    - When something newly locks or hits a majority, you get confetti + buzz + a toast (per device in `sjDecSeen`; the
+      filter is saved in `sjDecFilter`).
+    - API: `window.SJDecided.{render,items}`.
+  - **Next up** (`src/features/92-nextup.*`): a card under Your trip.
+    - During Mar 6–12 it moves to the top of Home and shows live Now + Next with a progress bar.
+    - Before the trip it shows the first stop plus a "Scrub the week" slider with ‹ › stop buttons and haptic ticks.
+    - It's personal: your skips are removed, and your own and joined plans come in from `sjPersonal`.
+    - Test live mode with `?now=2027-03-08T13:00` (San Juan time).
+    - API: `window.SJNextUp`.
+  - **Swipe to vote** (`src/features/93-swipevote.*`): a gradient button at the top of the Vote tab opens a card deck.
+    - Right = I'm in, left = Pass, up = Maybe. There are also buttons, ← ↑ → keys, Undo and an end card.
+    - It has no storage of its own: it clicks the core `.vb` buttons, so `castVote()` saves.
+    - API: `window.SJSwipe.{open,close}`.
+  - **Compact days** (`src/features/94-compactdays.*`): a Full / Compact switch in each day's swipe-hint row
+    (`sjDaysCompact`, off by default).
+    - Compact shows the time, title, pills, price, "N in" and I'm in/Skip; tap a stop or ⌄ to open it.
+    - Search jumps open folded stops.
+    - API: `window.SJCompact.{set,on}`.
+
 ## Eggs (spoilers)
 
 There are 14 for the Golden Ticket: the 5 coquís plus 9 secrets from `src/features/60-eggs2.*`, all picked by Griffin.

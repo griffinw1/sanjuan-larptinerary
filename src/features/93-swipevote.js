@@ -32,9 +32,9 @@ function paintLaunch() {
 }
 function placeLaunch() {
   if (document.getElementById('svLaunch')) return;
-  var wrap = $('#plans .wrap'), rank = $('#rank'); if (!wrap) return;
-  var anchor = rank ? rank.closest('.card') : null;
-  if (anchor && anchor.parentNode === wrap) wrap.insertBefore(launch, anchor); else wrap.insertBefore(launch, $('#acts'));
+  var wrap = $('#plans .wrap'); if (!wrap) return;
+  var head = $('.sec-head', wrap); /* first thing under the heading, above the draft note and the polls */
+  if (head && head.parentNode === wrap) wrap.insertBefore(launch, head.nextSibling); else wrap.insertBefore(launch, wrap.firstChild);
 }
 launch.addEventListener('click', function () { SJ.buzz(10); open() });
 

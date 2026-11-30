@@ -50,7 +50,7 @@ function items() {
       it.st = 'open'; it.tag = t.y.length + ' in';
       it.d = t.y.length + ' in · ' + t.m.length + ' maybe · ' + t.n.length + ' pass' + (t.none.length ? '. Waiting on ' + names(t.none) + '.' : '.');
     }
-    it.wait = t.none;
+    it.wait = it.st === 'locked' ? null : t.none; /* nobody owes a vote on something already locked */
     out.push(it);
   });
   /* restaurant nights poll (86-nightspoll keeps everyone's answers in localStorage) */
@@ -123,7 +123,7 @@ function celebrate(list) {
   LS.set('sjDecSeen', seen);
   if (!wins.length) return;
   var w = wins[0], row = card.querySelector('[data-dcid="' + w.id + '"]');
-  SJ.buzz([12, 40, 12, 40, 24]);
+  var ua = navigator.userActivation; if (!ua || ua.hasBeenActive) SJ.buzz([12, 40, 12, 40, 24]); /* vibrate needs a prior tap */
   if (row) {
     row.classList.add('dc-win'); setTimeout(function () { row.classList.remove('dc-win') }, 1600);
     var r = row.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) SJ.confetti(26, r.left + r.width / 2, r.top + r.height / 2); else SJ.confetti(26);
