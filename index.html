@@ -484,6 +484,7 @@ body.gated #prog{display:none}
 .rlay button{border:0;background:none;min-height:44px;padding:0 16px;border-radius:10px;font-weight:700;font-size:15px;color:var(--soft)}
 .rlay button.on{background:var(--ink);color:var(--bg)}
 .rlay-note{font-size:14px;color:var(--soft);margin:8px 0 0;max-width:62ch}
+.rlay-tent{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;font-weight:600;color:var(--ink);margin:6px 0 2px}
 
 /* ================= DRAFT NOTE ================= */
 .draftnote{margin:14px 0 10px;padding:12px 14px;border-radius:14px;font-size:15px;line-height:1.45;color:var(--soft);
@@ -1021,7 +1022,7 @@ function photoStrip(list,name){var seen={};list=list||[];var uniq=list.filter(fu
 /* room layouts: a switch between alternatives (e.g. couples together / apart). The chosen one fills each room's `who`. */
 function applyRoomLayout(L){if(!L||!L.layouts||!L.layouts.length)return null;var id=LS.get('sjRoomLayout',L.layout_default||L.layouts[0].id),lay=L.layouts.filter(function(x){return x.id===id})[0]||L.layouts[0];
   L.floors.forEach(function(f){f.rooms.forEach(function(r){r.who=lay.who[r.id]||''})});return lay}
-function roomLayoutSwitch(L,lay){if(!lay)return'';return '<div class="rlay" role="group" aria-label="Room layout">'+L.layouts.map(function(x){return '<button class="tap'+(x.id===lay.id?' on':'')+'" data-rlay="'+esc(x.id)+'">'+esc(x.name)+'</button>'}).join('')+'</div><p class="rlay-note">'+esc(lay.note||'')+' <b>Tentative.</b> Want a swap? Tell Griffin.</p>'}
+function roomLayoutSwitch(L,lay){if(!lay)return'';return '<p class="rlay-tent"><span class="pill soon">Tentative</span> Two options, nothing decided. Both are drafts.</p><div class="rlay" role="group" aria-label="Room layout">'+L.layouts.map(function(x){return '<button class="tap'+(x.id===lay.id?' on':'')+'" data-rlay="'+esc(x.id)+'">'+esc(x.name)+'</button>'}).join('')+'</div><p class="rlay-note">'+esc(lay.note||'')+' <b>Tentative.</b> Want a swap? Tell Griffin.</p>'}
 document.addEventListener('click',function(e){var b=e.target.closest('[data-rlay]');if(!b)return;buzz(8);LS.set('sjRoomLayout',b.dataset.rlay);var y=window.scrollY;renderLodging();window.scrollTo(0,y);document.dispatchEvent(new Event('sj:rooms'))});
 function houseLayoutHTML(h){var L=T.house_layout;var lay=applyRoomLayout(L);
   if(!L||!L.floors||!L.floors.length){return '<div class="sec-head"><div class="eyebrow">7 bedrooms · 11 beds</div><h2>Who sleeps where</h2><p>Rooms aren\'t assigned yet. Sort it out in the chat, then this fills in.</p></div><div class="rooms">'+h.rooms.map(function(r){return '<div class="room tap"><b>'+esc(r.room)+'</b><span class="beds">🛏️ '+esc(r.beds)+'</span><span class="who">'+(r.who?esc(r.who):'Unassigned')+'</span></div>'}).join('')+'</div>'}
