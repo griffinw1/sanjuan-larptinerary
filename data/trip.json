@@ -143,7 +143,7 @@
      "id": "s0-dinner",
      "time": "7:30",
      "title": "Dinner: La Cueva del Mar",
-     "text": "Criollo seafood on Calle Loíza, ~12 min walk. Shrimp mofongo, or pick a whole fried snapper from the case. Call ahead for 12.",
+     "text": "Criollo seafood on Calle Loíza, ~12 min walk. Shrimp mofongo, or pick a whole fried snapper from the case. Call ahead for 12. Not a fish person? Chicken or churrasco mofongo.",
      "chips": [
       "Walkable",
       "~$30–45 pp",
@@ -520,7 +520,7 @@
      "id": "s3-dinner",
      "time": "5:15",
      "title": "Early dinner: Las Croabas seafood",
-     "text": "Small seafood spots right by the bio bay launch. Eat at 5:15, paddle at 8:30. Skip the Luquillo kiosks today: most of them close Mon–Tue. Walk-in; call ahead if it is a big table.",
+     "text": "Small seafood spots right by the bio bay launch. Eat at 5:15, paddle at 8:30. Skip the Luquillo kiosks today: most of them close Mon–Tue. Walk-in; call ahead if it is a big table. Non-fish options too: chicken, pinchos.",
      "chips": [
       "~$12–25 pp",
       "Casual"
@@ -1667,7 +1667,7 @@
   }
  ],
  "food": {
-  "lead": "Two nice dinners, both in a private room: Vianda (Wed) and Mario Pagán (Thu). Every other night is cheap, local, or walk-in.",
+  "lead": "Two nice dinners, both in a private room: Vianda (Wed) and Mario Pagán (Thu). Every other night is cheap, local, or walk-in. One of us doesn't eat fish or shellfish, so every pick below has a non-seafood option.",
   "nights": [
    {
     "dow": "Sat",
@@ -1676,7 +1676,7 @@
     "area": "Calle Loíza",
     "cuisine": "Puerto Rican criollo seafood",
     "price": "~$30–45 pp",
-    "text": "Arrival night, a ~12-minute walk from the house. Open till 11 PM Saturdays. Don't mix it up with the closed Old San Juan branch.",
+    "text": "Arrival night, a ~12-minute walk from the house. Open till 11 PM Saturdays. Don't mix it up with the closed Old San Juan branch. Not a fish person? Chicken or churrasco mofongo.",
     "order": "Shrimp mofongo; whole fried snapper picked from the display",
     "url": "https://www.discoverpuertorico.com/profile/la-cueva-del-mar-calle-loiza",
     "book_url": "",
@@ -1718,7 +1718,7 @@
     "area": "Fajardo",
     "cuisine": "Seafood, walk-in",
     "price": "~$20–35 pp",
-    "text": "An early dinner where the kayaks launch. The Luquillo kiosks are mostly closed Mon–Tue, so eat here instead. Unverified which spots are open that night; check Google Maps the day before.",
+    "text": "An early dinner where the kayaks launch. The Luquillo kiosks are mostly closed Mon–Tue, so eat here instead. Unverified which spots are open that night; check Google Maps the day before. Non-fish: chicken, pinchos, tostones.",
     "order": "Whatever fish is fresh, fried. Mofongo on the side.",
     "url": "",
     "book_url": "",
@@ -1732,7 +1732,7 @@
     "area": "Santurce",
     "cuisine": "Puerto Rican produce, European cooking",
     "price": "~$90–110 pp",
-    "text": "Nice night #1. Private dining room for up to 14 with a chef-designed menu. Book the room through their private-events form. Backups: Santaella (group prix fixe ~$125 pp, prepaid) or MĀRO (sushi, private room for up to 40; closed Sunday).",
+    "text": "Nice night #1. Private dining room for up to 14 with a chef-designed menu. Book the room through their private-events form. Backups: Santaella (group prix fixe ~$125 pp, prepaid) or MĀRO (sushi, private room for up to 40; closed Sunday; not ideal since one of us doesn't eat fish).",
     "order": "Whatever the chef puts on the set menu.",
     "url": "https://viandapr.com",
     "book_url": "https://viandapr.com/private-events",
@@ -2128,7 +2128,7 @@
     "sunrise ~6:40 AM"
    ]
   ],
-  "alert": "Bring <b>reef-safe sunscreen</b> (mineral, no oxybenzone), which boat and snorkel tours expect. <b>Closed-toe shoes</b> are required for ATVs and horses. <b>Water shoes</b> help in El Yunque's rivers and falls. Bring a <b>physical driver's license</b> (and the physical card you booked with) for Carabalí, rental cars and jet skis.",
+  "alert": "Bring <b>reef-safe sunscreen</b> (mineral, no oxybenzone), which boat and snorkel tours expect. <b>Closed-toe shoes</b> are required for ATVs and horses. <b>Water shoes</b> help in El Yunque's rivers and falls. Bring a <b>physical driver's license</b> (and the physical card you booked with) for Carabalí, rental cars and jet skis. If you react to poison ivy or oak, wear long pants on the ATV or hike.",
   "lists": [
    {
     "id": "beach",
