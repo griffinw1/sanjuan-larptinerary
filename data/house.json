@@ -312,5 +312,36 @@
   "No photos of the garage, the generator/water tanks or the second-floor bathroom (see the f2bath note).",
   "Which bedrooms share which bathroom isn't stated; it's assumed to be one per floor.",
   "Photos are 1200px (largest served without sign-in)."
- ]
+ ],
+ "layouts": [
+  {
+   "id": "together",
+   "name": "Couples together",
+   "note": "Couples get the two kings. Reyna + Anna B. share a queen. Every other guy gets his own bed; one bunk spare.",
+   "who": {
+    "f1r1": "Anna N. + Pablo",
+    "f1r2": "Andrew",
+    "f1r3": "Noah",
+    "f1r4": "Reyna + Anna B.",
+    "f2r1": "Marco + Maddie",
+    "f2r2": "Griffin",
+    "f2r3": "Patty, Tony, Ben (1 bunk spare)"
+   }
+  },
+  {
+   "id": "apart",
+   "name": "Couples apart",
+   "note": "Girls share: Maddie + Anna N. in the king, Reyna + Anna B. in a queen. All 8 guys get their own bed, which uses every bed exactly.",
+   "who": {
+    "f1r1": "Maddie + Anna N.",
+    "f1r2": "Marco",
+    "f1r3": "Pablo",
+    "f1r4": "Reyna + Anna B.",
+    "f2r1": "Andrew",
+    "f2r2": "Noah",
+    "f2r3": "Griffin, Patty, Tony, Ben"
+   }
+  }
+ ],
+ "layout_default": "together"
 }

@@ -479,6 +479,12 @@ body.gated #prog{display:none}
 #packingWrap .grid.g3 .card .soft{font-size:12px!important}
 .gate-sub,.hero p,.gate-title,.sec-head h2{text-wrap:balance}
 
+/* room layout switch */
+.rlay{display:inline-flex;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:4px;margin-top:6px;flex-wrap:wrap}
+.rlay button{border:0;background:none;min-height:44px;padding:0 16px;border-radius:10px;font-weight:700;font-size:15px;color:var(--soft)}
+.rlay button.on{background:var(--ink);color:var(--bg)}
+.rlay-note{font-size:14px;color:var(--soft);margin:8px 0 0;max-width:62ch}
+
 /* ================= DRAFT NOTE ================= */
 .draftnote{margin:14px 0 10px;padding:12px 14px;border-radius:14px;font-size:15px;line-height:1.45;color:var(--soft);
   background:color-mix(in srgb,var(--mango) 13%,var(--card));border:1.5px dashed color-mix(in srgb,var(--mango) 65%,transparent)}
@@ -1012,13 +1018,18 @@ function renderLodging(){var h=T.house;
 
 function photoStrip(list,name){var seen={};list=list||[];var uniq=list.filter(function(ph){var k=ph.credit||'source';if(seen[k])return false;seen[k]=1;return true});return '<div class="ostrip">'+list.map(function(ph){return '<figure class="oph tap" data-lb="'+esc(ph.file)+'" data-cap="'+esc(name+' · '+(ph.credit||''))+'"><img loading="lazy" src="'+esc(ph.file)+'" alt="'+esc(ph.alt||name)+'"></figure>'}).join('')+'</div><div class="ocred">Photos: '+uniq.map(function(ph){return ph.source_url?'<a href="'+esc(ph.source_url)+'" target="_blank" rel="noopener">'+esc(ph.credit||'source')+'</a>':esc(ph.credit||'')}).filter(function(v,i,a){return a.indexOf(v)===i}).join(' · ')+'</div>'}
 /* ---------- HOUSE LAYOUT (Aspen-style: walk through the house + stacked floors) ---------- */
-function houseLayoutHTML(h){var L=T.house_layout;
+/* room layouts: a switch between alternatives (e.g. couples together / apart). The chosen one fills each room's `who`. */
+function applyRoomLayout(L){if(!L||!L.layouts||!L.layouts.length)return null;var id=LS.get('sjRoomLayout',L.layout_default||L.layouts[0].id),lay=L.layouts.filter(function(x){return x.id===id})[0]||L.layouts[0];
+  L.floors.forEach(function(f){f.rooms.forEach(function(r){r.who=lay.who[r.id]||''})});return lay}
+function roomLayoutSwitch(L,lay){if(!lay)return'';return '<div class="rlay" role="group" aria-label="Room layout">'+L.layouts.map(function(x){return '<button class="tap'+(x.id===lay.id?' on':'')+'" data-rlay="'+esc(x.id)+'">'+esc(x.name)+'</button>'}).join('')+'</div><p class="rlay-note">'+esc(lay.note||'')+' <b>Tentative.</b> Want a swap? Tell Griffin.</p>'}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-rlay]');if(!b)return;buzz(8);LS.set('sjRoomLayout',b.dataset.rlay);var y=window.scrollY;renderLodging();window.scrollTo(0,y);document.dispatchEvent(new Event('sj:rooms'))});
+function houseLayoutHTML(h){var L=T.house_layout;var lay=applyRoomLayout(L);
   if(!L||!L.floors||!L.floors.length){return '<div class="sec-head"><div class="eyebrow">7 bedrooms · 11 beds</div><h2>Who sleeps where</h2><p>Rooms aren\'t assigned yet. Sort it out in the chat, then this fills in.</p></div><div class="rooms">'+h.rooms.map(function(r){return '<div class="room tap"><b>'+esc(r.room)+'</b><span class="beds">🛏️ '+esc(r.beds)+'</span><span class="who">'+(r.who?esc(r.who):'Unassigned')+'</span></div>'}).join('')+'</div>'}
   var slides=[];(L.spaces||[]).forEach(function(s){(s.photos||[]).slice(0,2).forEach(function(p,i){slides.push({src:p,t:s.name,sub:s.notes||'',tag:s.floor==='f2'?'Upstairs':s.floor==='f1'?'Downstairs':s.floor==='outside'?'Outside':''})})});
   L.floors.forEach(function(f){f.rooms.forEach(function(r){if(r.photos&&r.photos[0])slides.push({src:r.photos[0],t:f.name+' · '+r.name,sub:r.beds+(r.notes?' · '+r.notes:''),tag:f.name})})});
   var walk=slides.length?'<div class="sec-head"><div class="eyebrow">'+slides.length+' photos · swipe</div><h2>Walk through the house</h2></div><div class="hwalk" id="hwalk">'+slides.map(function(s,i){return '<figure class="hslide tap" data-lb="'+esc(s.src)+'" data-cap="'+esc(s.t)+'"><img loading="lazy" src="'+esc(s.src)+'" alt="'+esc(s.t)+'"><figcaption>'+(s.tag?'<span class="pill later">'+esc(s.tag)+'</span>':'')+'<b>'+esc(s.t)+'</b>'+(s.sub?'<span>'+esc(s.sub)+'</span>':'')+'</figcaption></figure>'}).join('')+'</div><div class="hdots" id="hdots">'+slides.map(function(s,i){return '<i'+(i?'':' class="on"')+'></i>'}).join('')+'</div><p class="muted" style="font-size:12px">Photos: the Airbnb listing.</p>':'';
   var floors=L.floors.slice().reverse();/* top floor drawn on top */
-  var plan='<div class="sec-head"><div class="eyebrow">Two floors · 7 bedrooms · 2 baths</div><h2>Who sleeps where</h2><p>Nothing\'s assigned yet. Tap a room to see it. Sort it out in the chat and this fills in.</p></div><div class="hplan">'+
+  var plan='<div class="sec-head"><div class="eyebrow">Two floors · 7 bedrooms · 2 baths</div><h2>Who sleeps where</h2><p>Tap a room to see it.</p>'+roomLayoutSwitch(L,lay)+'</div><div class="hplan">'+
     floors.map(function(f){return '<div class="hfloor"><div class="hflabel"><b>'+esc(f.name)+'</b><span>'+f.rooms.length+' rooms</span></div><div class="hrooms">'+f.rooms.map(function(r){return '<button class="hroom tap" data-room="'+esc(r.id)+'">'+(r.photos&&r.photos[0]?'<img loading="lazy" src="'+esc(r.photos[0])+'" alt="">':'<span class="noimg">🛏️</span>')+'<span class="rn">'+esc(r.name)+'</span><span class="rb">'+esc(r.beds||'')+(r.sleeps?' · sleeps '+r.sleeps:'')+'</span><span class="rw">'+(r.who?esc(r.who):'Unassigned')+'</span></button>'}).join('')+'</div></div>'}).join('')+
     '<div class="hfloor outside"><div class="hflabel"><b>Outside</b><span>pool + yard</span></div><div class="hout">'+(L.spaces||[]).filter(function(s){return s.floor==='outside'}).map(function(s){return '<button class="hroom tap wide" data-space="'+esc(s.id)+'">'+(s.photos&&s.photos[0]?'<img loading="lazy" src="'+esc(s.photos[0])+'" alt="">':'')+'<span class="rn">'+esc(s.name)+'</span></button>'}).join('')+'</div></div></div>';
   var rules=(L.rules&&L.rules.length)?'<div class="card" style="margin-top:14px"><h3>House rules (the ones that matter)</h3><ul class="hrules">'+L.rules.map(function(r){return '<li>'+esc(r.replace(/^🚨\s*/,''))+'</li>'}).join('')+'</ul></div>':'';
