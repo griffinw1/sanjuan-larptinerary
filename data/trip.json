@@ -209,8 +209,8 @@
    "date_short": "Sun Mar 7",
    "date_long": "Sunday, March 7",
    "title": "Old San Juan",
-   "glance": "Forts in the morning, lunch, pool, Raíces, salsa at La Factoría.",
-   "intro": "15 min away. Forts before it gets hot, walk downhill through town, pool break, back for dinner and Sunday salsa. <b>Definite.</b>",
+   "glance": "Forts in the morning, lunch, pool, private room at Vianda, salsa at La Factoría.",
+   "intro": "15 min away. Forts before it gets hot, walk downhill through town, pool break, then nice dinner #1 at Vianda and Sunday salsa. <b>Definite.</b>",
    "banner": "elmorro",
    "stops": [
     {
@@ -303,18 +303,26 @@
     {
      "id": "s1-dinner",
      "time": "7:30",
-     "title": "Dinner: El Asador",
-     "text": "Old San Juan grill that actually wants big groups. Email info@elasadorpr.com a few weeks out for a table of 12. Backup: Raíces down the street, but it takes no reservations, so expect a wait.",
+     "title": "Nice dinner #1: Vianda (private room)",
+     "text": "Our own room for 12 (it seats up to 14) with a set menu from the chef. Puerto Rican produce, European cooking. Sunday dinner after the forts; Uber to La Factoría after (~10 min). ~$90–110 pp with a drink. The room is booked through their private-events form, not Resy.",
      "chips": [
-      "~$30–45 pp",
-      "Call ahead",
-      "Suggestion"
+      "Private room",
+      "~$90–110 pp",
+      "Santurce"
      ],
+     "star": true,
+     "photo": "food",
+     "photo_caption": "Santaella",
      "links": [
       {
-       "url": "tel:+17872892121",
-       "label": "Call",
-       "icon": "📞"
+       "url": "https://viandapr.com/private-events",
+       "label": "Private room",
+       "icon": "🚪"
+      },
+      {
+       "url": "https://resy.com/cities/san-juan-puerto-rico/venues/vianda",
+       "label": "Resy",
+       "icon": "📅"
       }
      ]
     },
@@ -556,9 +564,9 @@
    "chip": "Beach day",
    "date_short": "Wed Mar 10",
    "date_long": "Wednesday, March 10",
-   "title": "Beach day + Vianda",
-   "glance": "Sleep in. Beach, pool, maybe jet skis. Private room at Vianda, then La Placita.",
-   "intro": "Beach day. Sleep in, beach and pool. Dinner is nice night #1: our own private room at Vianda, then La Placita, ten minutes away.",
+   "title": "Beach day",
+   "glance": "Sleep in. Beach, pool, maybe jet skis. Cheap dinner, then La Placita.",
+   "intro": "Beach day. Sleep in, beach and pool. No big dinner tonight: eat cheap near the house, then La Placita.",
    "banner": "oceanpark",
    "stops": [
     {
@@ -596,39 +604,24 @@
      "chips": [
       "Free",
       "Reef-safe SPF"
-     ]
+     ],
+     "star": true
     },
     {
      "id": "s4-dinner",
      "time": "7:30",
-     "title": "Nice dinner #1: Vianda (private room)",
-     "text": "Our own room for 12 (it seats up to 14) with a set menu from the chef. Puerto Rican produce, European cooking. ~$90–110 pp with a drink. The room is booked through their private-events form, not Resy.",
+     "title": "Dinner: cheap, near the house",
+     "text": "Free night. Walk Calle Loíza and split up, or eat at La Placita before the bars get going. La Cueva del Mar is 12 minutes on foot if people want mofongo again.",
      "chips": [
-      "Private room",
-      "~$90–110 pp",
-      "Santurce"
-     ],
-     "star": true,
-     "photo": "food",
-     "photo_caption": "Santaella",
-     "links": [
-      {
-       "url": "https://viandapr.com/private-events",
-       "label": "Private room",
-       "icon": "🚪"
-      },
-      {
-       "url": "https://resy.com/cities/san-juan-puerto-rico/venues/vianda",
-       "label": "Resy",
-       "icon": "📅"
-      }
+      "~$15–30 pp",
+      "Walk-in"
      ]
     },
     {
      "id": "s4-bars",
      "time": "10:00",
      "title": "JungleBird + La Placita",
-     "text": "JungleBird (tiki) and the plaza, ten minutes from Vianda. Wednesday is quieter than the weekend.",
+     "text": "JungleBird (tiki) and the plaza, ten minutes from the house. Wednesday is quieter than the weekend.",
      "chips": [
       "Walk out the door"
      ]
@@ -1667,7 +1660,7 @@
   }
  ],
  "food": {
-  "lead": "Two nice dinners, both in a private room: Vianda (Wed) and Mario Pagán (Thu). Every other night is cheap, local, or walk-in. One of us doesn't eat fish or shellfish, so every pick below has a non-seafood option. Expect an automatic service charge on every 12-person bill; check before tipping.",
+  "lead": "Two nice dinners, both in a private room: Vianda (Sun) and Mario Pagán (Thu). Every other night is cheap, local, or walk-in. One of us doesn't eat fish or shellfish, so every pick below has a non-seafood option. Expect an automatic service charge on every 12-person bill; check before tipping.",
   "nights": [
    {
     "dow": "Sat",
@@ -1686,15 +1679,15 @@
    {
     "dow": "Sun",
     "dnum": "7",
-    "name": "El Asador",
-    "area": "Old San Juan",
-    "cuisine": "Puerto Rican grill",
-    "price": "~$40–60 pp",
-    "text": "Handles big groups, which is the whole point on a Sunday in Old San Juan. Email first for 12. Backup: Raíces (no reservations, so expect a wait).",
-    "order": "Churrasco, mofongo, tostones.",
-    "url": "",
-    "book_url": "",
-    "book_label": "Email for 12",
+    "name": "Vianda",
+    "area": "Santurce",
+    "cuisine": "Puerto Rican produce, European cooking",
+    "price": "~$90–110 pp",
+    "text": "Nice night #1, Sunday after Old San Juan. Private dining room for up to 14 with a chef-designed menu. Book the room through their private-events form. Backups: Santaella (group prix fixe ~$125 pp, prepaid) or MĀRO (sushi, private room for up to 40; closed Sunday; not ideal since one of us doesn't eat fish).",
+    "order": "Whatever the chef puts on the set menu.",
+    "url": "https://viandapr.com",
+    "book_url": "https://viandapr.com/private-events",
+    "book_label": "Private room",
     "phone": ""
    },
    {
@@ -1728,15 +1721,15 @@
    {
     "dow": "Wed",
     "dnum": "10",
-    "name": "Vianda",
-    "area": "Santurce",
-    "cuisine": "Puerto Rican produce, European cooking",
-    "price": "~$90–110 pp",
-    "text": "Nice night #1. Private dining room for up to 14 with a chef-designed menu. Book the room through their private-events form. Backups: Santaella (group prix fixe ~$125 pp, prepaid) or MĀRO (sushi, private room for up to 40; closed Sunday; not ideal since one of us doesn't eat fish).",
-    "order": "Whatever the chef puts on the set menu.",
-    "url": "https://viandapr.com",
-    "book_url": "https://viandapr.com/private-events",
-    "book_label": "Private room",
+    "name": "Free night: Calle Loíza / La Placita",
+    "area": "Ocean Park / Santurce",
+    "cuisine": "Cheap, walk-in",
+    "price": "~$15–30 pp",
+    "text": "No big dinner. Split up on Calle Loíza or eat around La Placita before the bars. Keeps money for Vianda and Mario Pagán.",
+    "order": "Whatever's open; La Cueva del Mar if people want mofongo again.",
+    "url": "",
+    "book_url": "",
+    "book_label": "",
     "phone": ""
    },
    {
@@ -2063,7 +2056,7 @@
   {
    "id": "nicedinners",
    "title": "Book the 2 private-room dinners",
-   "text": "Vianda, Wed Mar 10 (private-events form, room for up to 14) and Mario Pagán, Thu Mar 11 at 5:30 (call (787) 522-6444). Ask both about a set menu and the deposit.",
+   "text": "Vianda, Sun Mar 7 (private-events form, room for up to 14) and Mario Pagán, Thu Mar 11 at 5:30 (call (787) 522-6444). Ask both about a set menu and the deposit.",
    "urgency": "soon",
    "when": "4–6 weeks ahead",
    "done": false,
@@ -2075,7 +2068,7 @@
   {
    "id": "dinners",
    "title": "Call ahead for the other dinners",
-   "text": "La Cueva del Mar (Sat, walk-in), El Asador (Sun, email for 12), Casita Miramar (Mon, call for 12). Online booking usually caps at 6–10, so call.",
+   "text": "La Cueva del Mar (Sat, walk-in), Casita Miramar (Mon, call for 12). Online booking usually caps at 6–10, so call.",
    "urgency": "later",
    "when": "1–2 weeks ahead",
    "done": false,
