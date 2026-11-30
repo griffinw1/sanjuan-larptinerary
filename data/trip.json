@@ -663,7 +663,7 @@
    "date_short": "Thu Mar 11",
    "date_long": "Thursday, March 11",
    "title": "Condado + early night",
-   "glance": "Beach. Pack. Drinks in Condado. Private room at Mario Pagán at 5:30. Bed.",
+   "glance": "Beach. Pack. Sunset drinks, Mario Pagán at 8, last night out.",
    "intro": "Last full day. The cars come at 4:30 AM, so dinner is early and so is bed. If Tuesday's boat got cancelled, this morning is the backup.",
    "banner": "condado",
    "stops": [
@@ -691,11 +691,11 @@
     },
     {
      "id": "s5-sunset",
-     "time": "4:30",
-     "end": "17:30",
+     "time": "6:15",
+     "end": "19:45",
      "cat": "out",
-     "title": "Going out: drinks before dinner (optional)",
-     "text": "La Concha's lobby bar or a rooftop. No beachwear.",
+     "title": "Sunset drinks in Condado (optional)",
+     "text": "La Concha's lobby bar or a rooftop, sunset ~6:40. No beachwear. Mario Pagán is a short walk.",
      "chips": [
       "Uber ~8 min"
      ],
@@ -706,11 +706,11 @@
     },
     {
      "id": "s5-dinner",
-     "time": "5:30",
-     "end": "19:30",
+     "time": "8:00",
+     "end": "22:00",
      "cat": "meal",
      "title": "Nice dinner #2: Mario Pagán (private room)",
-     "text": "Farewell dinner. Puerto Rican chef Mario Pagán, private dining room in Condado. ~$80–110 pp with drinks. Book the room by phone, not online. Early, because the cars come at 4:30 AM.",
+     "text": "Farewell dinner. Puerto Rican chef Mario Pagán, private dining room in Condado. ~$80–110 pp with drinks. Book the room by phone, not online. 8 PM, then the last night out.",
      "chips": [
       "Private room",
       "~$80–110 pp",
@@ -732,13 +732,13 @@
     },
     {
      "id": "s5-bed",
-     "time": "8:00",
-     "end": "22:30",
-     "cat": "loose",
-     "title": "Home, last swim, lights out by 10:30",
-     "text": "Confirm the two scheduled Uber XLs for 4:30 AM. Set two alarms.",
+     "time": "10:15",
+     "end": "04:00",
+     "cat": "out",
+     "title": "Going out: last night",
+     "text": "Uber from Mario Pagán to La Placita (~10 min, Thursday is salsa night). <b>Bars stop serving at 1 AM on weeknights</b> (San Juan law), so after that it's a Condado casino (Stellaris at the Marriott or Condado Plaza, open all night, smart casual, bring ID) or back to the house. Buy house drinks earlier; stores stop at 1 too. Back by 4 AM with bags packed; Uber XLs leave at 4:30. Or just sleep.",
      "chips": [
-      "Early night"
+      "Back by 4 AM"
      ]
     }
    ]
@@ -1614,7 +1614,7 @@
     "area": "Condado",
     "cuisine": "Puerto Rican chef, modern",
     "price": "~$80–110 pp",
-    "text": "Nice night #2, the farewell. Private dining room; call to book it. 5:30 so everyone sleeps before the 4:30 AM cars. Backup: Cocina al Fondo (Thu–Sun, call for 12).",
+    "text": "Nice night #2, the farewell. Private dining room; call to book it. 8 PM, then the last night out. Backup: Cocina al Fondo (Thu–Sun, call for 12).",
     "order": "Ask what the kitchen is proud of that week.",
     "url": "",
     "book_url": "https://www.opentable.com/r/mario-pagan-restaurant-reservations-san-juan",
@@ -1932,7 +1932,7 @@
   {
    "id": "nicedinners",
    "title": "Book the 2 private-room dinners",
-   "text": "Vianda, Sun Mar 7 (private-events form, room for up to 14) and Mario Pagán, Thu Mar 11 at 5:30 (call (787) 522-6444). Ask both about a set menu and the deposit.",
+   "text": "Vianda, Sun Mar 7 (private-events form, room for up to 14) and Mario Pagán, Thu Mar 11 at 8 PM (call (787) 522-6444). Ask both about a set menu and the deposit.",
    "urgency": "soon",
    "when": "4–6 weeks ahead",
    "done": false,

@@ -36,7 +36,7 @@ var LAB = {
   's4-cars': ['Coffee', '☕'], 's4-jetski': ['Jet skis', '🌊'], 's4-beach': [['Beach + pool', 'Beach'], '🏖️'], 's4-dinner': ['Dinner', '🌮'],
   's4-bars': [['Going out', 'Out'], '🍹'],
   's5-beach': ['Beach', '🏖️'], 's5-pack': ['Pack', '🧳'], 's5-sunset': ['Drinks', '🍸'], 's5-dinner': [['Mario Pagán', 'Pagán'], '🍽️'],
-  's5-bed': [['Last swim', 'Swim'], '🛏️'],
+  's5-bed': [['Last night out', 'Out'], '🪩'],
   's6-alarm': ['Alarm', '⏰'], 's6-cars': ['Ubers', '🚕'], 's6-fly': [['Flight home', 'Flight'], '✈️']
 };
 var ICON = { activity: '📍', meal: '🍽️', out: '🪩', loose: '🌴', travel: '🚐' };
