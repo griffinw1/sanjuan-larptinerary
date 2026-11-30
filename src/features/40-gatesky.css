@@ -1,0 +1,40 @@
+/* gate sky that follows real San Juan time. The time-of-day gradient sits behind the sun/moon and facades and fades
+   into the gate's own background (cream in light, navy in dark). */
+.sjsky{position:absolute;inset:0;pointer-events:none;transition:background 1.2s var(--ease)}
+.gate-sun{transition:left 1.2s var(--ease),top 1.2s var(--ease),opacity .6s}
+#gate.sky-dawn .sjsky{background:linear-gradient(180deg,#7C8CC8 0%,#E9A3B8 38%,#FFC79A 72%,transparent 100%)}
+#gate.sky-day .sjsky{background:linear-gradient(180deg,#5BB8E6 0%,#9FD8EE 45%,#FFE3C4 85%,transparent 100%)}
+#gate.sky-dusk .sjsky{background:linear-gradient(180deg,#3E3F7C 0%,#B4587E 40%,#F28B5B 72%,transparent 100%)}
+#gate.sky-night .sjsky{background:linear-gradient(180deg,#081528 0%,#14284A 55%,#1F3A5A 85%,transparent 100%)}
+[data-theme="dark"] #gate.sky-day .sjsky{background:linear-gradient(180deg,#1F5F80 0%,#2E6E88 50%,transparent 100%)}
+[data-theme="dark"] #gate.sky-dawn .sjsky{background:linear-gradient(180deg,#2F3C6E 0%,#7B4D6E 50%,transparent 100%)}
+[data-theme="dark"] #gate.sky-dusk .sjsky{background:linear-gradient(180deg,#241F4E 0%,#6E3456 50%,transparent 100%)}
+/* the sun warms up near the horizon; at night it's gone */
+#gate.sky-dawn .gate-sun,#gate.sky-dusk .gate-sun{background:radial-gradient(circle,#FFE2A6 0%,#FF8E5A 52%,rgba(255,120,80,0) 72%)}
+#gate.sky-night .gate-sun{opacity:0}
+/* facades dim a little after dark (light theme only; dark theme already dims them) */
+#gate.sky-night .facades{filter:brightness(.72) saturate(.85)}
+#gate.sky-dusk .facades{filter:brightness(.9) saturate(1.05)}
+[data-theme="dark"] #gate .facades{filter:none}
+/* stars + moon */
+.sjsky-stars{position:absolute;inset:0;opacity:0;transition:opacity 1s;background:
+  radial-gradient(1.4px 1.4px at 8% 14%,#fff 98%,transparent),radial-gradient(1px 1px at 19% 32%,#fff 98%,transparent),
+  radial-gradient(1.6px 1.6px at 31% 9%,#fff 98%,transparent),radial-gradient(1px 1px at 44% 26%,#fff 98%,transparent),
+  radial-gradient(1.2px 1.2px at 57% 12%,#fff 98%,transparent),radial-gradient(1px 1px at 66% 36%,#fff 98%,transparent),
+  radial-gradient(1.5px 1.5px at 78% 18%,#fff 98%,transparent),radial-gradient(1px 1px at 88% 8%,#fff 98%,transparent),
+  radial-gradient(1.2px 1.2px at 93% 30%,#fff 98%,transparent),radial-gradient(1px 1px at 4% 40%,#fff 98%,transparent),
+  radial-gradient(1px 1px at 37% 44%,#fff 98%,transparent),radial-gradient(1.3px 1.3px at 72% 6%,#fff 98%,transparent)}
+#gate.sky-night .sjsky-stars{opacity:.85;animation:sjTwinkle 5s ease-in-out infinite alternate}
+#gate.sky-dusk .sjsky-stars{opacity:.25}
+@keyframes sjTwinkle{to{opacity:.55}}
+.sjsky-moon{position:absolute;width:54px;height:54px;border-radius:50%;overflow:hidden;opacity:0;transition:opacity .8s,left 1.2s var(--ease),top 1.2s var(--ease);
+  background:radial-gradient(circle at 38% 36%,#FFFBEA 0%,#ECE6C8 60%,#D6CFAE 100%);box-shadow:0 0 30px 8px rgba(255,248,220,.28)}
+.sjsky-moon i{position:absolute;inset:-1px;border-radius:50%;background:#12253F;box-shadow:0 0 6px 4px #12253F}
+#gate.sky-night .sjsky-moon{opacity:1}
+/* the night sky replaces the core's dark-mode moon blob */
+[data-theme="dark"] #gate.sky-night .gate-sun{opacity:0}
+.sjsky-cap{margin:8px auto 2px;max-width:420px;font-size:14px;color:var(--soft);font-style:italic}
+@media(prefers-reduced-motion:reduce){.sjsky,.gate-sun,.sjsky-moon,.sjsky-stars{transition:none;animation:none}}
+/* dark theme by day: a real (dimmer) sun instead of the core's night moon */
+[data-theme="dark"] #gate.sky-day .gate-sun{width:110px;height:110px;background:radial-gradient(circle,#FFE6A8 0%,#F7B45E 50%,rgba(247,180,94,0) 72%)}
+[data-theme="dark"] #gate.sky-dawn .gate-sun,[data-theme="dark"] #gate.sky-dusk .gate-sun{width:110px;height:110px}

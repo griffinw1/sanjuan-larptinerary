@@ -1,0 +1,73 @@
+/* ---------- Secrets card (Overview, under the coquí card) ---------- */
+.sje-card{margin-top:12px}
+.sje-head{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.sje-head h3{margin:0}
+.sje-meter{flex:1;max-width:220px;height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.sje-meter i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--coral),var(--mango),var(--turq));transition:width .6s var(--ease)}
+.sje-lead{font-size:14px;margin:8px 0 10px}
+.sje-perm{margin:0 0 10px;min-height:44px}
+.sje-list summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.sje-list ul{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:6px}
+@media(min-width:720px){.sje-list ul{grid-template-columns:1fr 1fr}}
+.sje-list li{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;border:1px dashed var(--line);background:var(--card2);min-height:52px}
+.sje-list li.got{border-style:solid;border-color:color-mix(in srgb,var(--turq) 45%,transparent);background:color-mix(in srgb,var(--turq) 8%,var(--card))}
+.sje-list li>span:nth-child(2){flex:1;min-width:0;display:flex;flex-direction:column}
+.sje-list b{font-size:15px}
+.sje-list small{font-size:13px;color:var(--soft)}
+.sje-i{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);font-size:16px;font-weight:800;color:var(--muted)}
+.sje-tick{color:var(--good);font-weight:800}
+[data-theme="dark"] .sje-tick{color:var(--turq)}
+
+/* found-it badge */
+.sje-badge{position:fixed;right:12px;top:calc(var(--toph) + 12px);z-index:131;padding:10px 14px;border-radius:14px;background:var(--ink);color:var(--bg);font:700 14px var(--sans);box-shadow:var(--shadow);opacity:0;transform:translateY(-10px);pointer-events:none;transition:opacity .25s,transform .3s var(--spring)}
+.sje-badge.on{opacity:1;transform:none}
+
+/* ---------- Golden Ticket ---------- */
+.sje-ticket{margin:6px 0 12px;border-radius:18px;padding:3px;background:linear-gradient(120deg,#B8860B,#F6E27A 30%,#C9A227 50%,#FFF3B0 70%,#A67C00);box-shadow:0 14px 34px -14px rgba(160,120,0,.7)}
+.sje-tk-in{position:relative;border-radius:15px;padding:16px 18px;background:repeating-linear-gradient(135deg,rgba(255,255,255,.08) 0 8px,transparent 8px 16px),linear-gradient(160deg,#F9E79A,#E2B93B 55%,#C99A1E);color:#4A3300;overflow:hidden}
+.sje-tk-in::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 45%,transparent 60%);transform:translateX(-100%);animation:sjeShine 3.2s ease-in-out infinite}
+@keyframes sjeShine{60%,100%{transform:translateX(100%)}}
+.sje-tk-top{display:flex;justify-content:space-between;font:700 11px var(--sans);letter-spacing:.18em}
+.sje-tk-title{font:800 32px/1.05 var(--serif);margin:8px 0 4px}
+.sje-tk-name{font-weight:700}
+.sje-tk-fine{font-size:12px;opacity:.8;margin-top:6px}
+.sje-goldbtn{margin-bottom:12px;min-height:44px}
+/* gold mode: the accent goes gold */
+html.sj-gold{--accent:#C9A227;--coral:#D4A017}
+html.sj-gold[data-theme="dark"]{--accent:#F2CD5C;--turq:#F2CD5C}
+html.sj-gold .brand .dot{background:conic-gradient(from 210deg,#B8860B,#F6E27A,#C9A227,#FFF3B0,#B8860B)}
+
+/* ---------- effects ---------- */
+.sje-plane{position:absolute;left:0;top:24%;width:150px;color:#2B3A44;z-index:1;pointer-events:none;filter:drop-shadow(0 6px 4px rgba(0,0,0,.18))}
+[data-theme="dark"] .sje-plane,#gate.sky-night .sje-plane{color:#0B1620}
+.sje-plane svg{width:100%;display:block}
+.sje-flicker{position:fixed;inset:0;z-index:135;background:#000;pointer-events:none;opacity:0}
+.house-hero{position:relative;overflow:hidden}
+.sje-ripple{position:absolute;width:260px;height:260px;border-radius:50%;border:3px solid rgba(255,255,255,.9);box-shadow:0 0 0 2px rgba(27,154,160,.5),inset 0 0 20px rgba(255,255,255,.4);pointer-events:none;transform:translate(-50%,-50%)}
+.sje-wepa{position:fixed;left:50%;top:42%;z-index:133;font:800 clamp(64px,18vw,150px)/1 var(--serif);color:var(--coral);-webkit-text-stroke:3px #fff;paint-order:stroke;text-shadow:0 10px 30px rgba(0,0,0,.25);pointer-events:none;transform:translate(-50%,-50%);white-space:nowrap}
+.sje-ring{position:fixed;z-index:111;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);border:3px solid #3EE6CF;box-shadow:0 0 18px 4px rgba(62,230,207,.65),inset 0 0 18px 4px rgba(62,230,207,.45)}
+.daybanner img,.plate img{-webkit-touch-callout:none}
+.sje-gooners{cursor:pointer;-webkit-user-select:none;user-select:none}
+.sje-island{width:200px;max-width:60vw;margin:4px 0 6px;transition:opacity .4s}
+.sje-island.out{opacity:0}
+.sje-island svg{width:100%;display:block}
+.sje-island .land{fill:rgba(255,255,255,.22);stroke:rgba(255,255,255,.7);stroke-width:1.5}
+.sje-island circle{fill:#FFD27A;stroke:#fff;stroke-width:1;animation:sjeDot .35s var(--spring)}
+@keyframes sjeDot{from{r:0}}
+.sje-balloon{position:fixed;z-index:112;width:26px;height:26px;border-radius:50% 50% 48% 52%/55% 55% 45% 45%;pointer-events:none;
+  background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.95) 0 9%,rgba(255,255,255,.35) 18%,transparent 34%),radial-gradient(circle at 50% 55%,var(--c) 55%,color-mix(in srgb,var(--c) 70%,#000) 100%);
+  box-shadow:inset -3px -4px 6px rgba(0,0,0,.18)}
+.sje-balloon.big{width:88px;height:88px}
+.sje-splash{position:fixed;z-index:112;pointer-events:none;transform:translate(-50%,-50%)}
+.sje-splash svg{display:block;overflow:visible}
+.sje-splash .blob{fill:var(--c);fill-opacity:.62}
+.sje-splash .drops{fill:var(--c);fill-opacity:.8}
+.sje-splash .shine{fill:#fff;opacity:.55}
+.sje-splash .rip{fill:none;stroke:var(--c);stroke-width:2.5;transform-origin:50px 50px;opacity:0}
+.sje-drop{position:fixed;z-index:112;width:6px;height:9px;margin-left:-3px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:var(--c);opacity:.9;pointer-events:none}
+/* bio bay night: splashes glow teal */
+[data-theme="dark"] .sje-splash .blob,[data-theme="dark"] .sje-splash .drops{fill:#3EE6CF;fill-opacity:.45}
+[data-theme="dark"] .sje-splash .rip{stroke:#3EE6CF}
+[data-theme="dark"] .sje-splash svg{filter:drop-shadow(0 0 8px rgba(62,230,207,.75)) drop-shadow(0 0 2px rgba(62,230,207,.9))}
+[data-theme="dark"] .sje-drop{background:#3EE6CF;box-shadow:0 0 8px 2px rgba(62,230,207,.6)}
+@media(prefers-reduced-motion:reduce){.sje-tk-in::after,.sje-island circle{animation:none}.sje-badge{transition:none}}

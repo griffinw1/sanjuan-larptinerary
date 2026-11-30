@@ -1,0 +1,630 @@
+{
+  "seen": "2026-11-30",
+  "trip": {
+    "group": "12 college seniors",
+    "base": "Ocean Park, San Juan (near Parque Barbosa / Calle Loiza), 18.44986,-66.04771",
+    "arrive": "Sat 2027-03-06 ~4:15 PM",
+    "depart": "Fri 2027-03-12 6:54 AM",
+    "free_days": ["2027-03-07", "2027-03-08", "2027-03-09", "2027-03-10", "2027-03-11"]
+  },
+  "notes": [
+    "Drive times from Ocean Park are estimates for normal daytime traffic (not measured live); add 15-30 min at rush hour on PR-3 / PR-26.",
+    "'verified' = read on the operator's or agency's own site on 2026-11-30. 'unverified' = from an aggregator (Expedia/Travelocity/AAA/Viator/Booking), a travel blog, or memory; confirm before booking.",
+    "Puerto Rico sales tax (IVU) is 11.5%; many tour prices exclude it and some boat/biobay trips add a ~$3 DNER fee.",
+    "With 12 people: UberX holds 4 (3 cars), UberXL holds 6 (2 cars). Rideshare cannot pick up inside El Yunque's recreation corridor or at El Portal (official USFS alert)."
+  ],
+  "activities": [
+    {
+      "id": "yunque",
+      "title": "El Yunque National Forest",
+      "status": "definite",
+      "category": "nature",
+      "summary": "The only tropical rainforest in the US National Forest system. As of Nov 2026 there's no entry reservation and the PR-191 corridor is free, but La Mina Falls is still closed and Uber can't pick you up inside.",
+      "entry_rules": {
+        "reservation": "NOT required. The recreation.gov timed-entry system for PR-191 is suspended; the USFS FAQ says 'you don't need a reservation to enter the PR-191 recreational corridor'. Entry is first-come, first-served, and police hold cars at the gate when the lots fill (~200-car capacity per travel guides). There's no booking window and no reservation fee.",
+        "cost": "PR-191 corridor: free. El Portal Rainforest Center: $8/pp age 16+ (verified, USFS FAQ). Proposed new day-use fees (e.g. ~$4/pp at some sites) were reported by Primera Hora but are unconfirmed.",
+        "hours": "Corridor gates close 5:00 PM (start leaving by 4:45). El Portal 8 AM-4 PM, closed Thanksgiving/Christmas/New Year's/Three Kings.",
+        "arrive": "Before 9 AM, or after 2 PM, to avoid waiting at the gate (puertoricodaytrips, updated 2026-11-25). Weekdays are much easier than Sunday.",
+        "rideshare": "Official USFS alert 'Risks of Using Unauthorized Transport': rideshare apps can't pick up in the recreation corridor or at El Portal. Drive your own car or take a tour with transport.",
+        "sources": [
+          "https://www.fs.usda.gov/r08/elyunque/about-area/faqs",
+          "https://www.fs.usda.gov/r08/elyunque/alerts",
+          "https://puertoricodaytrips.com/el-yunque-post-maria"
+        ]
+      },
+      "hikes": [
+        {
+          "name": "La Mina Trail / La Mina Falls",
+          "status": "CLOSED, no reopening date (USFS FAQ + puertoricodaytrips 2026-11-25). Some blogs claim a 2026 reopening; don't plan on it."
+        },
+        {
+          "name": "Juan Diego Falls",
+          "status": "Open, lower falls only (upper section restricted). A short walk from a roadside pull-off on PR-191; small pull-off, so arrive early."
+        },
+        {
+          "name": "Yokahu Tower",
+          "status": "Open. It closed for annual maintenance Nov 6-17, 2026, so it should be open in March; re-check alerts. It's a roadside lookout tower (minutes from the car) with views to Luquillo and the coast."
+        },
+        {
+          "name": "Mt. Britton Trail",
+          "status": "The trailhead and lower trail are open. The top section to the Mt. Britton tower is closed Nov 9, 2026 to Jan 8, 2027 (USFS), so it should reopen before March. Separately, the Mt. Britton Spur and the Upper El Yunque Trail to Los Picachos are closed through ~April 2027 for trail work, so the summit loop is out. Mt. Britton is about 0.8 mi each way, steep and paved/stone, ~1 hr round trip."
+        },
+        {
+          "name": "La Coca Falls",
+          "status": "A roadside waterfall at the corridor entrance; a photo stop."
+        },
+        {
+          "name": "Angelito Trail (PR-988, outside the gated corridor)",
+          "status": "Open. An easy ~0.5 mi walk to a river swimming hole (Las Damas). It's outside the PR-191 gate, so it's a good fallback when the corridor is full."
+        },
+        {
+          "name": "Tour-only river hikes (Las Tinajas / natural waterslide on the east side, Fajardo/Ceiba)",
+          "status": "On private or unofficial land, reached with local guide companies. This is where most of the 'waterfall + waterslide + rope swing' tours actually go now that La Mina is closed."
+        }
+      ],
+      "options": [
+        {
+          "name": "Self-drive El Yunque (PR-191 corridor + Angelito)",
+          "operator": "USDA Forest Service (El Yunque NF)",
+          "url": "https://www.fs.usda.gov/r08/elyunque",
+          "price_pp": "Free corridor; El Portal $8 (16+). Seen 2026-11-30, verified.",
+          "duration": "3-5 hrs",
+          "location": "PR-191, Rio Grande; ~45-55 min from Ocean Park via PR-3 / PR-66",
+          "pickup_included": false,
+          "group_of_12": "3 cars ideal (parking pull-offs are small). Groups of 75+ need a permit, so 12 is fine.",
+          "book_ahead": "No booking. Just arrive before 9 AM on a weekday.",
+          "age_license": "None",
+          "bring": "Water shoes or trail shoes with grip, swimsuit, rain jacket (it rains most afternoons), bug spray, cash/card for kiosks, dry bag for phones",
+          "caveat": "The headline waterfall (La Mina) is closed. What's left is Juan Diego (lower), Yokahu tower, Mt. Britton lower trail, and roadside falls, which is nice but less of a wow. Lots fill by mid-morning and police hold the gate.",
+          "verified": true
+        },
+        {
+          "name": "Guided rainforest hike + natural waterslide / rope swing (east-side rivers), with San Juan transport",
+          "operator": "Several small local outfits sold via Viator/Expedia (e.g. Spotin Tours, Share Puerto Rico, Global Experience, Bespoke). None has a strong official site.",
+          "url": "https://www.expedia.com/things-to-do/el-yunque-rainforest-hike-and-waterslide-adventure.a4552488.activity-details",
+          "price_pp": "~$36-60 without transport; ~$55-95 with San Juan pickup (aggregator listings, seen 2026-11-30, unverified; taxes may be extra).",
+          "duration": "4-7 hrs incl. transport",
+          "location": "Fajardo/Ceiba side of the El Yunque massif; ~55-65 min from Ocean Park",
+          "pickup_included": "Usually optional, from a San Juan meeting point (e.g. Plaza Las Americas or Old San Juan), often not door-to-door",
+          "group_of_12": "Most cap small groups around 12-15. Ask for a private departure for 12; private all-day options listed at ~$800 for the group (Bestours via Expedia, unverified).",
+          "book_ahead": "2-4 weeks; private dates 4-6 weeks",
+          "age_license": "Generally 6+; must swim",
+          "bring": "Water shoes (essential), swimsuit, quick-dry clothes, towel, change of clothes, waterproof phone pouch",
+          "caveat": "These go to river spots near (not inside) the national-forest corridor. Quality varies by guide, so read recent reviews. Rivers close after heavy rain.",
+          "verified": false
+        },
+        {
+          "name": "Carabali Rainforest Park (El Yunque foothills) as the 'rainforest + adventure' substitute",
+          "operator": "Carabali Rainforest Adventure Park",
+          "url": "https://carabalirainforestpark.com/",
+          "price_pp": "See horses/atv entries. Transport from San Juan is $105 for 1-3 people + $35 per extra person, vans up to 11 (verified 2026-11-30).",
+          "duration": "Half day",
+          "location": "Luquillo (PR-992), ~45-50 min from Ocean Park",
+          "pickup_included": "Optional, paid",
+          "group_of_12": "12 needs 2 vans (max 11 per vehicle): roughly $420+ total for transport.",
+          "book_ahead": "1-2 weeks",
+          "age_license": "See ATV/horse entries",
+          "bring": "Closed-toe shoes, swimsuit underneath, original card used to book + matching ID",
+          "caveat": "It's private land in the foothills, not the national forest itself, so treat it as an add-on rather than a replacement.",
+          "verified": true
+        }
+      ],
+      "luquillo_kiosks": {
+        "name": "Kioskos de Luquillo",
+        "where": "PR-3 next to Balneario de Luquillo; ~40 min from Ocean Park; 10 min from the El Yunque turnoff",
+        "what": "~60 numbered food/bar stalls: alcapurrias, bacalaitos, mofongo, pinchos, fresh seafood, cheap drinks",
+        "hours": "Varies by kiosk. Many open late morning to evening; liveliest late afternoon/evening and weekends. Some are closed Mon/Tue.",
+        "group_tip": "12 people fit easily. Graze across 3-4 kiosks (frequently recommended: #2 La Parrilla, #8 Sylvia's, #9 Nativa, #20).",
+        "parking": "Lot by the beach/kiosks, ~$2-4, card often required (unverified)",
+        "verified": false,
+        "url": "https://puertoricodaytrips.com/luquillo-kiosks"
+      },
+      "best_day_notes": "Go on a weekday (Mon Mar 8-Thu Mar 11), not Sun Mar 7. Leave Ocean Park by 7:30 AM to clear the gate before 9 AM. Order: La Coca Falls, Yokahu Tower, Juan Diego (lower), Mt. Britton lower trail. Out by ~12:30, then lunch at the Luquillo kiosks and a Luquillo beach swim (or Carabali ATV/horses in the afternoon). If the corridor is full, use the Angelito Trail swimming hole on PR-988. You need your own cars or a tour, because Uber can't pick up inside.",
+      "photo_query": "El Yunque National Forest Yokahu Tower rainforest Puerto Rico"
+    },
+    {
+      "id": "oldsj",
+      "title": "Old San Juan",
+      "status": "definite",
+      "category": "culture",
+      "summary": "Two 16th-18th century Spanish forts (one $10 ticket covers both), blue cobblestone streets, the Paseo de la Princesa, and the best bar street on the island, 15 minutes from the house.",
+      "options": [
+        {
+          "name": "Castillo San Felipe del Morro + Castillo San Cristobal",
+          "operator": "National Park Service, San Juan National Historic Site",
+          "url": "https://www.nps.gov/saju/planyourvisit/fees.htm",
+          "price_pp": "$10 per adult (16+), good 24 hrs at BOTH forts; 15 and under free. CARD/CONTACTLESS ONLY, no cash. The $35 SAJU annual pass covers 4 adults (cheaper for groups of 4: $8.75 each). Seen 2026-11-30, verified.",
+          "duration": "1.5-2 hrs El Morro, 1-1.5 hrs San Cristobal",
+          "location": "Old San Juan (Calle Norzagaray); ~15-20 min from Ocean Park",
+          "pickup_included": false,
+          "group_of_12": "No reservation needed for 12 (pay at the gate). Free ranger talks are scheduled daily. Organized groups can request a ranger-guided visit ahead of time.",
+          "book_ahead": "None",
+          "age_license": "None",
+          "hours": "Daily ~9 AM-6 PM per the NPS Spanish page (closed Thanksgiving/Christmas/New Year's). The NPS English hours page is blank; confirm before going (787-729-6777).",
+          "bring": "Sun hat, water, walking shoes; card for entry",
+          "caveat": "Hours on NPS pages are inconsistent (some sources say 9:30-4:30). The lawn at El Morro has had partial closures for turf replacement.",
+          "verified": true
+        },
+        {
+          "name": "Self-guided walk: blue cobblestones, Paseo de la Princesa, Calle Fortaleza, La Perla overlook, Cementerio overlook, Capilla del Cristo, Calle San Sebastian",
+          "operator": "DIY (Discover Puerto Rico guide)",
+          "url": "https://www.discoverpuertorico.com/",
+          "price_pp": "Free",
+          "duration": "3-4 hrs with stops",
+          "location": "Old San Juan",
+          "pickup_included": false,
+          "group_of_12": "Easy. Split into 2-3 pods for bars and restaurants, which rarely seat 12 without a reservation.",
+          "book_ahead": "Reserve dinner for 12 1-2 weeks ahead",
+          "age_license": "21+ in practice for most cocktail bars at night (PR drinking age is 18, but door policies vary)",
+          "bring": "Comfortable shoes (cobblestones are slick when wet), water",
+          "caveat": "Calle Fortaleza is the 'umbrella street'; the overhead installation changes seasonally, so it may or may not be up in March.",
+          "verified": false
+        },
+        {
+          "name": "Food and bar stops",
+          "operator": "Various",
+          "url": "https://en.wikipedia.org/wiki/La_Factor%C3%ADa_(bar)",
+          "price_pp": "Cocktails ~$12-16; casual lunch ~$15-25 (unverified, typical)",
+          "duration": "Evening",
+          "location": "Old San Juan",
+          "pickup_included": false,
+          "group_of_12": "La Factoria (Calle San Sebastian & San Jose) is a World's-50-Best-listed speakeasy with several back rooms (Vino, Shing-a-Ling salsa room, Tabernacle). It's evenings only, standing room, and goes in fine in pods of 4-6. Also: El Batey (dive bar), Taberna Lupulo, Cafe Manolin / El Jibarito (cheap criollo lunch), Pirilo Pizza, Princesa Paseo kiosks. See food_nightlife.json for detail.",
+          "book_ahead": "None for bars",
+          "age_license": "ID required",
+          "bring": "ID",
+          "caveat": "La Factoria hours conflict online (some list daytime hours that are clearly wrong); it's an evening bar, busiest Thu-Sat after 10 PM.",
+          "verified": false
+        }
+      ],
+      "getting_there": {
+        "uber": "~15 min from Ocean Park. UberX ~$9-14 per car one way (travel-site estimate, undated, unverified). 12 people = 3 UberX or 2 UberXL, so roughly $30-50 total each way. Later at night, expect surge.",
+        "parking": "Driving is doable but the streets are tight. Use a garage: Estacionamiento Dona Fela (by the cruise piers / Plaza de Armas side), La Puntilla, or the Ballaja/El Morro lot. Rates not verified online, roughly a few dollars per hour.",
+        "tip": "Take Uber, not cars, if you're doing the bars. One-way flow: Uber to El Morro, walk downhill through town, end on Calle San Sebastian."
+      },
+      "best_day_notes": "Any day works and it's close, so it's a good 'recovery' day after a long El Yunque or Fajardo day, or the Sat Mar 6 arrival evening (a dinner + La Factoria night). Forts in the morning (El Morro by 9 AM before heat and cruise crowds), lunch, a nap/beach in Ocean Park, back for dinner and bars. Check the cruise-ship calendar: big-ship days make El Morro busier.",
+      "photo_query": "Old San Juan blue cobblestone street colorful buildings Castillo San Felipe del Morro"
+    },
+    {
+      "id": "biobay",
+      "title": "Bioluminescent bay night kayak",
+      "status": "vote",
+      "category": "night",
+      "summary": "Paddle through a mangrove channel into water that glows blue-green when you move it. The trip lands on a new moon (Mar 8), which is ideal timing.",
+      "options": [
+        {
+          "name": "Laguna Grande (Fajardo) night kayak",
+          "operator": "Kayaking Puerto Rico",
+          "url": "https://www.kayakingpuertorico.com/home/tours/bio-bay-kayak-tour/",
+          "price_pp": "$70/pp (seen 2026-11-30, verified; taxes/fees not stated, assume +IVU/fees)",
+          "duration": "2 hrs incl. 15-min briefing",
+          "location": "Las Croabas, Fajardo; ~60-70 min from Ocean Park",
+          "pickup_included": false,
+          "schedule": "Mon-Sat only (NO Sundays). Spring (Feb-Apr) check-in 6:15 PM and 8:30 PM; arrive 20 min early.",
+          "group_of_12": "Tours have a 6-person minimum, and 12 fills most of a departure. Paddling is in tandem kayaks (6 boats). Ask about a private departure if you want only your group.",
+          "book_ahead": "2-4 weeks; dark-moon dates sell out first",
+          "age_license": "6+ (6-13 share a kayak with an adult); 240 lb per person, 425 lb per kayak",
+          "bring": "Quick-dry clothes/swimsuit, water shoes, towel + change of clothes, phone in a waterproof pouch, NO valuables",
+          "caveat": "Laguna Grande is the dimmest of the three bays and the channel is a busy kayak traffic jam with multiple companies. Expect 'cool sparkles in the water,' not a glowing lake. Swimming is not allowed. It's about 1 hr back to Ocean Park in the dark.",
+          "verified": true
+        },
+        {
+          "name": "Laguna Grande night kayak with San Juan transport",
+          "operator": "Puerto Rico Access Eco Tours / Pure Adventure / Yokahu Kayak Trips (aggregator listings)",
+          "url": "https://www.travelocity.com/things-to-do/bioluminescent-bay-night-kayaking-experience-fajardo.a519814.activity-details",
+          "price_pp": "~$65-70 kayak only; ~$65-125 with San Juan pickup (aggregators, seen 2026-11-30, unverified)",
+          "duration": "~4-5 hrs incl. transport",
+          "location": "Fajardo",
+          "pickup_included": "Yes on the transport versions (hotel areas, Old San Juan meeting points)",
+          "group_of_12": "Ask for one van for all 12",
+          "book_ahead": "2-4 weeks",
+          "age_license": "Usually 6+, ~220-250 lb weight limit",
+          "bring": "Same as above",
+          "caveat": "Same bay and same crowding, so you're paying for not having to drive home at 10 PM. Worth it if people will drink at dinner.",
+          "verified": false
+        },
+        {
+          "name": "Mosquito Bay, Vieques (brightest bay in the world)",
+          "operator": "JAK Water Sports (clear-bottom kayaks)",
+          "url": "https://jakwatersports.com/biobay-tour/",
+          "price_pp": "Not listed on the official site; Mosquito Bay kayak tours run ~$60-95/pp on aggregators (seen 2026-11-30, unverified), plus a ~$3 DNER fee",
+          "duration": "~2 hrs 15 min",
+          "location": "Esperanza, Vieques. You must take the ferry from Ceiba (~60-70 min drive from Ocean Park, then a ~30-60 min crossing) or fly.",
+          "pickup_included": false,
+          "group_of_12": "JAK's group policy for 5+: changes or cancellation must be made 48 hrs out or you're charged. Book the 12 as one group.",
+          "book_ahead": "3-6 weeks, plus ferry tickets and Vieques lodging",
+          "age_license": "4+; 280 lb max per person, 385 lb per kayak",
+          "bring": "Long-sleeve shirt (cool at night), flip-flops, DEET-free repellent only",
+          "caveat": "Effectively requires an OVERNIGHT on Vieques. JAK says only the earliest tour might allow a same-day ferry back. Rental cars can't go on the ferry. Spectacular, but it eats ~1.5 days.",
+          "verified": true
+        },
+        {
+          "name": "La Parguera (Lajas), the only bay where you can SWIM",
+          "operator": "Various boat operators from La Parguera pier (e.g. Mareaito Charters, Caribbean Breeze, Aventuras Tropicales; aggregator listings)",
+          "url": "https://www.expedia.com/Bioluminescent-Bay-Lajas.d6081847.Vacation-Attraction",
+          "price_pp": "~$55-80/pp boat tour (aggregators, seen 2026-11-30, unverified)",
+          "duration": "~1-1.5 hrs on the water",
+          "location": "Southwest coast; ~2.5 hrs each way from Ocean Park",
+          "pickup_included": false,
+          "group_of_12": "Small private boats are available for 12",
+          "book_ahead": "1-2 weeks",
+          "age_license": "None notable",
+          "bring": "Swimsuit, towel",
+          "caveat": "The glow is weaker than Vieques and it's a 5-hour round-trip drive. Only makes sense combined with a west/south-coast overnight.",
+          "verified": false
+        }
+      ],
+      "best_day_notes": "Recommendation: Fajardo Laguna Grande, Mon Mar 8, Tue Mar 9 or Wed Mar 10, on the 8:30 PM slot (darkest sky). Pair it with the Fajardo catamaran day. Kayaking Puerto Rico doesn't run on Sunday Mar 7. Only pick Vieques if the group wants to give up a night and a half-day for the brightest glow.",
+      "photo_query": "bioluminescent bay Puerto Rico kayak glowing water night"
+    },
+    {
+      "id": "boat",
+      "title": "Boat day: Icacos catamaran, Culebra, or private charter",
+      "status": "vote",
+      "category": "water",
+      "summary": "A day sail from Fajardo to the uninhabited Cordillera cays (Icacos) with snorkeling, lunch and open-bar pina coladas. Or the big trip to Flamenco Beach on Culebra.",
+      "options": [
+        {
+          "name": "Icacos snorkel + beach catamaran",
+          "operator": "East Island Excursions",
+          "url": "https://www.eastislandpr.com/",
+          "price_pp": "Not readable on the site (timed out). Shared Icacos trips run ~$80-140/pp (puertoricodaytrips Apr 2025 + aggregators, unverified); 11.5% tax and a $3 DNER fee may be extra.",
+          "duration": "~6 hrs (incl. ~1 hr each way on the water per their table)",
+          "location": "Puerto del Rey Marina, Fajardo; ~60-70 min from Ocean Park",
+          "pickup_included": "Not listed; operators in general offer San Juan hotel transport for ~$20-30/pp extra. Contact WhatsApp +1 787-409-2485.",
+          "group_of_12": "Big power catamarans (up to ~78 pax), so 12 fit easily on a shared boat. Private charters are offered too (Eco Isleno, Ocean Ray, Zatara, Bellaventuras).",
+          "book_ahead": "2-4 weeks; March is high season",
+          "age_license": "Varies by boat (All / 4+ / 6+)",
+          "bring": "Reef-safe sunscreen, towel, swimsuit, cash tip for crew (~15-20%), waterproof phone pouch",
+          "caveat": "Shared boats feel like a party cruise with 40-70 strangers. Weather/swell cancels or reroutes about one day in several in winter.",
+          "verified": false
+        },
+        {
+          "name": "Spread Eagle II sail + snorkel",
+          "operator": "Spread Eagle II Catamaran",
+          "url": "https://www.snorkelpr.com/",
+          "price_pp": "Not on the homepage (FareHarbor). Historically among the cheaper sails, ~$90-130 (unverified).",
+          "duration": "~5-6 hrs",
+          "location": "Villa Marina Yacht Harbour, Dock J, Fajardo; ~60 min",
+          "pickup_included": false,
+          "group_of_12": "Max ~49 passengers; 12 is a quarter of the boat. Corporate/group arrangements by phone (787-887-8821).",
+          "book_ahead": "2-3 weeks",
+          "age_license": "None",
+          "bring": "They give each guest a snorkel to keep; bring towel and sunscreen",
+          "caveat": "Lunch is a sandwich buffet, not a feast.",
+          "verified": true
+        },
+        {
+          "name": "Salty Dog sailing catamaran",
+          "operator": "Salty Dog Catamaran",
+          "url": "https://www.saltydogcatamaranpr.com/",
+          "price_pp": "Not listed. The site currently leads with a 'Sal y Perreo' boat party; book via FareHarbor (unverified).",
+          "duration": "~5 hrs",
+          "location": "Villa Marina, Fajardo",
+          "pickup_included": false,
+          "group_of_12": "46-ft sailing cat to Icacos/Lobos/Palominos. A private charter for 12 is plausible; ask.",
+          "book_ahead": "2-3 weeks",
+          "age_license": "Party trips likely 18+/21+",
+          "bring": "Same",
+          "caveat": "Thin official info online.",
+          "verified": false
+        },
+        {
+          "name": "Erin Go Bragh",
+          "operator": "Erin Go Bragh Charters",
+          "url": null,
+          "price_pp": "n/a",
+          "duration": "n/a",
+          "location": "Fajardo",
+          "pickup_included": false,
+          "group_of_12": "n/a",
+          "book_ahead": "n/a",
+          "age_license": "n/a",
+          "bring": "n/a",
+          "caveat": "Its old site (egbc.net) is now a parked GoDaddy for-sale domain. Treat it as possibly out of business; don't rely on it.",
+          "verified": false
+        },
+        {
+          "name": "Private catamaran / power-boat charter for 12",
+          "operator": "East Island (private fleet), Bellaventura, Island Time Charters, Neptune's (aggregators)",
+          "url": "https://www.eastislandpr.com/",
+          "price_pp": "~$875 (4-hr power cat) to ~$2,000-2,250 (6-hr sail) for the whole boat, i.e. ~$75-190/pp for 12 (aggregators, unverified; captain tip extra)",
+          "duration": "4-6 hrs",
+          "location": "Fajardo marinas",
+          "pickup_included": "Sometimes, as an add-on",
+          "group_of_12": "The best fit. Your own playlist, bar and stops. Check each boat's legal pax cap (some 6-pax boats are cheaper but too small).",
+          "book_ahead": "4-6 weeks for March weekends",
+          "age_license": "Captained, no license needed",
+          "bring": "Your own drinks if BYOB is allowed",
+          "caveat": "Get the price in writing with tax, fuel and gratuity spelled out.",
+          "verified": false
+        },
+        {
+          "name": "Culebra / Flamenco Beach day trip by public ferry",
+          "operator": "Puerto Rico Ferry (Ceiba to Culebra)",
+          "url": "https://puertoricoferry.com/en/buy-tickets/ceiba-culebra/",
+          "price_pp": "~$2.25 one-way + $2 non-resident environmental fee (~$8.50 round trip). Flamenco Beach parking/entry and a publico/taxi to the beach are extra. Seen 2026-11-30 (fare from travel guides, unverified).",
+          "duration": "Full day: ~1 hr drive + ~45-60 min ferry each way",
+          "location": "Ceiba ferry terminal (NOT Fajardo); ~60-70 min from Ocean Park",
+          "pickup_included": false,
+          "group_of_12": "Buy all 12 tickets online the moment the March schedule posts. Arrive 1 hr early; check-in closes 10 min before sailing.",
+          "book_ahead": "As soon as tickets open; tourist ferries sell out",
+          "age_license": "None",
+          "bring": "Cash for publicos, food/water, beach shade",
+          "caveat": "Cheapest but least reliable: sellouts, delays and cancellations are common, and rental cars can't go on. Flamenco is one of the world's top beaches, though.",
+          "verified": false
+        },
+        {
+          "name": "Culebra by catamaran (Culebrita / Flamenco snorkel trips)",
+          "operator": "East Island Excursions 'Culebra Snorkeling and Beach Tour' / 'Blue Paradise Experience'",
+          "url": "https://www.eastislandpr.com/",
+          "price_pp": "~$150-200/pp (unverified, aggregator range)",
+          "duration": "~6 hrs",
+          "location": "Puerto del Rey, Fajardo",
+          "pickup_included": "Optional add-on",
+          "group_of_12": "Fine shared, or private",
+          "book_ahead": "2-4 weeks",
+          "age_license": "6+ on some boats",
+          "bring": "Same as Icacos",
+          "caveat": "A longer, rougher open-water crossing; seasick-prone people should take meds. Weather cancels more often than Icacos.",
+          "verified": false
+        }
+      ],
+      "best_day_notes": "Icacos is the easy win: a shared catamaran for the budget, or a private charter for the full group for ~$100-190/pp. Pair it with the Fajardo bio bay the same night (same town, ~10-20 min apart): boat 9 AM-3 PM, early dinner in Fajardo/Las Croabas, kayak 8:30 PM check-in. Mon Mar 8-Wed Mar 10 are best. Avoid Sunday for crowds, and leave a weather buffer day.",
+      "photo_query": "Icacos island Puerto Rico catamaran turquoise water Flamenco Beach Culebra"
+    },
+    {
+      "id": "horses",
+      "title": "Horseback riding",
+      "status": "vote",
+      "category": "adventure",
+      "summary": "Beach and rainforest rides on Paso Fino horses: Carabali in Luquillo (beach ride next to El Yunque) or Campo Rico in Carolina (20 min from the house).",
+      "options": [
+        {
+          "name": "Luquillo Beach horseback ride",
+          "operator": "Carabali Rainforest Adventure Park",
+          "url": "https://carabalirainforestpark.com/adventures/horseback-beach/",
+          "price_pp": "From $140/pp (seen 2026-11-30, verified; taxes not stated). Aggregators show $156-164.",
+          "duration": "2.5 hrs",
+          "location": "Luquillo; ~45-50 min from Ocean Park, 15 min from the El Yunque gate",
+          "pickup_included": "Optional: $105 for 1-3 + $35 each extra; max 11 per van",
+          "group_of_12": "Book all 12 together; one person per horse. Call 787-889-4954 for a group slot.",
+          "book_ahead": "1-3 weeks",
+          "age_license": "8+; riders weighed on arrival, 235 lb max (incl. up to 8 lb carried items); under 18 with an adult",
+          "bring": "Closed-toe shoes (required), swimsuit under clothes, sunglasses, the ORIGINAL card used to book + matching ID (no phone wallets)",
+          "caveat": "Strict paperwork: the payer must be present with the physical card. Same-day bookings and no-shows are non-refundable; cancel 24 hrs out. Runs rain or shine.",
+          "verified": true
+        },
+        {
+          "name": "Rainforest (El Yunque foothills) horseback ride",
+          "operator": "Carabali Rainforest Adventure Park",
+          "url": "https://carabalirainforestpark.com/adventures/horseback-yunque/",
+          "price_pp": "Not listed on the official page; likely ~$80-120 (unverified)",
+          "duration": "1-2 hrs",
+          "location": "Luquillo",
+          "pickup_included": "Optional (same transport pricing)",
+          "group_of_12": "Same as above",
+          "book_ahead": "1-3 weeks",
+          "age_license": "3+",
+          "bring": "Same as above",
+          "caveat": "Mostly trail-riding on park land with views, not deep jungle.",
+          "verified": true
+        },
+        {
+          "name": "Paso Fino trail ride at Hacienda Campo Rico",
+          "operator": "Campo Rico Trail Rides",
+          "url": "https://camporicotrailrides.com/",
+          "price_pp": "$70 (1 hr) / $90 (2 hrs) (seen 2026-11-30, verified; tax not stated). Aggregators list ~$113 for 2 hrs.",
+          "duration": "1-2 hrs",
+          "location": "535 Av. Roberto Sanchez Vilella, Carolina (check in at the Mojito Bar; GPS 'Hacienda Campo Rico - Mi Casa'); ~20-25 min from Ocean Park",
+          "pickup_included": false,
+          "group_of_12": "Private tours available; book online (FareHarbor) or call 787-629-0222",
+          "book_ahead": "1-2 weeks",
+          "age_license": "Not stated online; ask",
+          "bring": "Long pants, closed-toe shoes, bug spray",
+          "caveat": "A 2,200-acre ranch (mangroves, palms, a bit of jungle). No beach, but by far the cheapest and closest.",
+          "verified": true
+        },
+        {
+          "name": "Beach + cliff-cave ride, Isabela",
+          "operator": "Tropical Trail Rides",
+          "url": "https://tropicaltrailrides.com/",
+          "price_pp": "Not listed on the official homepage (unverified ~$90-110)",
+          "duration": "~2 hrs (9 AM or 3:30 PM sunset ride)",
+          "location": "Playa Shacks area, Isabela, NW coast; ~1 hr 45 min-2 hrs from Ocean Park",
+          "pickup_included": false,
+          "group_of_12": "30 horses, caters to groups",
+          "book_ahead": "1-2 weeks",
+          "age_license": "6+",
+          "bring": "Swimsuit (there's a swim/cave stop)",
+          "caveat": "The best-looking ride (beach, cliffs, caves), but a ~4-hr round-trip drive. Only worth it with a west-coast day.",
+          "verified": true
+        }
+      ],
+      "best_day_notes": "For a beach ride, do Carabali's 2.5-hr beach ride on the Luquillo/El Yunque day (afternoon slot). If people just want to ride, do Campo Rico any afternoon: 20 min from the house, cheapest, with ATVs on the same ranch.",
+      "photo_query": "horseback riding beach Luquillo Puerto Rico Paso Fino"
+    },
+    {
+      "id": "jetski",
+      "title": "Jet skiing",
+      "status": "vote",
+      "category": "water",
+      "summary": "Yes, it's available ~10 minutes away at Isla Verde beach, as guided tours to Pinones or freestyle rentals.",
+      "options": [
+        {
+          "name": "Guided jet ski tour, Isla Verde to Pinones (+ San Jose lagoon mangroves)",
+          "operator": "Ocean Pro Adventure (listed on the official Discover Puerto Rico tourism site)",
+          "url": "https://www.discoverpuertorico.com/profile/ocean-pro-adventure-jet-ski-tour-boat-rental/9639",
+          "price_pp": "~$150-215 per jet ski (2 riders can share) for 45-90 min (aggregators, seen 2026-11-30, unverified; some listings include taxes)",
+          "duration": "~90 min tour incl. a swim stop at Pinones",
+          "location": "Isla Verde beach, Carolina; ~10-15 min from Ocean Park",
+          "pickup_included": false,
+          "group_of_12": "6 doubled-up skis is ~$75-110/pp. Call ahead; they may need to split into 2 waves.",
+          "book_ahead": "3-7 days",
+          "age_license": "Driver 18+ with a valid driver's license (operator policy). Some San Juan operators require 21+; passengers 12+.",
+          "bring": "Driver's license, swimsuit, sunscreen; leave phones on shore",
+          "caveat": "Open-ocean chop on the north coast can be rough in March swells. Check that the company is on PRTC's nautical-tourism certified list, since DNER has been fining unlicensed operators.",
+          "verified": false
+        },
+        {
+          "name": "Freestyle jet ski rental, Isla Verde",
+          "operator": "Archie's Jet Skis / Kenny Jetski (aggregators)",
+          "url": "https://www.expedia.co.nz/things-to-do/puerto-rico-isla-verde-beach-2026-brand-new-jet-ski-rentals.a52841839.activity-details",
+          "price_pp": "~$115-160 per ski per 30 min; ~$230-315 per hr (CAD/NZD listings converted, unverified)",
+          "duration": "30-60 min",
+          "location": "Isla Verde beach",
+          "pickup_included": false,
+          "group_of_12": "Walk-up is possible on weekdays",
+          "book_ahead": "Same week",
+          "age_license": "Usually 18+ with ID; the operator holds the PR navigation license",
+          "bring": "ID, cash/card",
+          "caveat": "Freestyle zones are small, buoy-marked areas off the beach. 30 min goes fast.",
+          "verified": false
+        },
+        {
+          "name": "San Juan Bay / Old San Juan jet ski tour",
+          "operator": "Various (AAA/Greetwell listings)",
+          "url": "https://ww2.aaa.com/tripcanvas/thing-to-do/jet-ski-tour-through-san-juan-bay-395618P1",
+          "price_pp": "From ~$169 per ski; a sunset version ~$212 per ski incl. taxes (unverified)",
+          "duration": "45-60 min",
+          "location": "San Juan Bay / near Old San Juan; ~20 min",
+          "pickup_included": false,
+          "group_of_12": "Ask for a private group slot",
+          "book_ahead": "1 week",
+          "age_license": "Driver 21+ with license, passengers 12+ (per listing)",
+          "bring": "License",
+          "caveat": "Calmer water and you ride past El Morro from the sea, which is the coolest view. Pricier.",
+          "verified": false
+        }
+      ],
+      "rules": "PR law requires the operator/business to hold DNER navigation licensing and PRTC nautical-tourism certification. Renters ride under the operator's supervision. Company policies set the age: typically 18+ (some 21+) with a valid driver's license to drive. Condado Lagoon is mainly paddleboard/kayak/water-bike territory; no jet ski operator was confirmed there.",
+      "best_day_notes": "Easy to slot into any morning or afternoon since it's 10 minutes away: e.g. arrival-day morning slack, or the Old San Juan day morning. Mornings have calmer water.",
+      "photo_query": "jet ski Isla Verde beach San Juan Puerto Rico"
+    },
+    {
+      "id": "atv",
+      "title": "ATV / UTV tours",
+      "status": "vote",
+      "category": "adventure",
+      "summary": "Muddy guided ATV rides: Carabali (El Yunque foothills + river swim), Campo Rico (20 min away), or Toro Verde in the mountains (pair with The Monster zipline).",
+      "options": [
+        {
+          "name": "Carabali guided ATV (El Yunque foothills, Mameyes River swim stop)",
+          "operator": "Carabali Rainforest Adventure Park",
+          "url": "https://carabalirainforestpark.com/adventures/fourtrack/",
+          "price_pp": "From $80 (1 hr; seen 2026-11-30, verified). 2-hr and double-rider prices aren't shown; aggregators list ~$151-229. Taxes not stated.",
+          "duration": "1 or 2 hrs (+ 45 min check-in)",
+          "location": "Luquillo; ~45-50 min from Ocean Park",
+          "pickup_included": "Optional: $105 for 1-3 + $35 each extra, max 11 per van",
+          "group_of_12": "Book as one group. 6 doubles is cheaper; singles are more fun.",
+          "book_ahead": "1-3 weeks",
+          "age_license": "Drivers 16+ with a PHYSICAL valid driver's license; passengers 16+ with proof of age; 450 lb per ATV",
+          "bring": "Closed-toe shoes, swimsuit underneath, sunglasses, clothes you can ruin, the ORIGINAL booking card + matching ID",
+          "caveat": "The same strict card/ID rule as the horses. You'll get muddy. Same-day bookings are non-refundable; cancel 24 hrs out.",
+          "verified": true
+        },
+        {
+          "name": "Campo Rico ATV / UTV",
+          "operator": "Campo Rico Trail Rides (Hacienda Campo Rico)",
+          "url": "https://camporicotrailrides.com/",
+          "price_pp": "ATV $80 (1 hr) / $120 (2 hrs); UTV from $199 (2 hrs). Seen 2026-11-30, verified on the official site, which doesn't say whether that's per person or per vehicle; tax not stated. Aggregators: ~$189-221 single ATV, ~$279-289 double with transfer.",
+          "duration": "1-2 hrs",
+          "location": "Carolina; ~20-25 min from Ocean Park",
+          "pickup_included": "Not on the official site; the aggregator versions include a hotel transfer",
+          "group_of_12": "Private ATV/UTV tours on request (call). The same ranch does horses, a mojito bar, archery and a ziplines partner (EcoQuest).",
+          "book_ahead": "1-2 weeks",
+          "age_license": "Not stated online; expect a driver's license for drivers",
+          "bring": "Closed-toe shoes, clothes that can get muddy, bug spray",
+          "caveat": "Cheapest and closest, but private ranch trails, no rainforest views or river swim.",
+          "verified": true
+        },
+        {
+          "name": "Toro Verde ATV + The Monster zipline",
+          "operator": "Toro Verde Adventure Park",
+          "url": "https://toroverdepr.com/",
+          "price_pp": "TORO ATV $99.99 per ATV (1-2 riders, 1 hr). The Monster zipline $114.99; Extreme Combo (Monster + Beast) $109.99; TriCombo $144.99. Seen 2026-11-30, verified; taxes not stated.",
+          "duration": "Full day with the drive",
+          "location": "Carr. 155 km 32.9, Orocovis (central mountains); ~1 hr 15-1 hr 30 from Ocean Park",
+          "pickup_included": "No; a third-party shuttle (787-245-9002)",
+          "group_of_12": "Reservations are required for everything, but turns are first-come at the park, with 1-1.5 hr waits in peak season. Many combos are FINAL SALE.",
+          "book_ahead": "2-3 weeks",
+          "age_license": "ATV driver 18+ with license and 5 ft+; passengers 12+; 450 lb per ATV. The ATV is a 14-mph guided caravan. Ziplines are mostly 100-270 lb.",
+          "bring": "Long pants + closed-toe shoes for the ATV, sunglasses",
+          "caveat": "The ATV itself is tame (14 mph caravan). The real draw is The Monster, one of the world's longest ziplines (~2.5 km), which is a different day from the El Yunque/Fajardo side.",
+          "verified": true
+        }
+      ],
+      "combos_note": "Carabali has no published combo package but runs ATV, horses, UTV and hayride at one site; ask for a group package by phone. Campo Rico: ATV + horseback + mojito bar on one ranch. Toro Verde: TriCombo ziplines + add the ATV. Geography: Carabali pairs with El Yunque (15 min apart) and the Luquillo kiosks. Campo Rico pairs with anything, or with an arrival/departure day. Toro Verde is its own day.",
+      "best_day_notes": "On the El Yunque day, book a 2-hr Carabali ATV at ~1:30-2 PM after the forest, then the kiosks for a late lunch/dinner. Low-effort version: Campo Rico ATV any afternoon, 20 min from the house.",
+      "photo_query": "ATV tour Puerto Rico rainforest mud El Yunque"
+    }
+  ],
+  "combos": [
+    {
+      "name": "Luquillo day: El Yunque AM + Carabali ATV or beach horses PM + kiosks",
+      "best_dates": ["2027-03-08", "2027-03-09"],
+      "plan": [
+        "7:30 AM leave Ocean Park (3 cars; no Uber inside the forest)",
+        "8:30 AM PR-191 gate: La Coca Falls, Yokahu Tower, Juan Diego lower falls, Mt. Britton lower trail",
+        "12:30 PM lunch at the Luquillo kiosks (15 min)",
+        "1:45 PM check-in at Carabali (45 min early): 2-hr ATV (river swim stop) OR the 2.5-hr Luquillo beach horse ride, or split the group between them",
+        "~5:00 PM Luquillo beach swim or back to the kiosks for drinks and dinner; home by ~7:30"
+      ],
+      "est_cost_pp": "~$80-160 activity + gas/parking; El Yunque free",
+      "why": "Everything is within 15 min of the El Yunque gate. ATV/horse prep (closed-toe shoes, swimsuit, physical card + ID) also works for hiking."
+    },
+    {
+      "name": "Fajardo day: Icacos catamaran + bio bay at night",
+      "best_dates": ["2027-03-09", "2027-03-10"],
+      "plan": [
+        "7:45 AM leave Ocean Park",
+        "9:00 AM-~3:00 PM catamaran to Icacos (snorkel, lunch, pina coladas)",
+        "3:30 PM downtime/shower at a Seven Seas or Las Croabas beach; early dinner in Las Croabas (seafood)",
+        "8:30 PM check-in (spring schedule) for the Laguna Grande kayak (Kayaking Puerto Rico); Mon-Sat only",
+        "~11:00 PM back in Ocean Park (needs a sober driver, or book a transport version)"
+      ],
+      "est_cost_pp": "~$90-190 boat + ~$70-80 kayak + dinner",
+      "why": "The marina and lagoon are ~15 min apart in the same town, so one long round trip instead of two. Mar 8-10 sit right on the new moon, the darkest skies of the month."
+    },
+    {
+      "name": "Bonus: Close-to-home adrenaline afternoon",
+      "best_dates": ["2027-03-07", "2027-03-11"],
+      "plan": [
+        "Morning: Old San Juan forts (El Morro at 9 AM)",
+        "2:00 PM Campo Rico (20 min): ATV or horses, mojito bar after",
+        "Or swap in an Isla Verde jet ski tour (10 min)"
+      ],
+      "est_cost_pp": "$10 forts + $70-120 ranch",
+      "why": "Uses the Sunday, when the Fajardo kayak op is closed and El Yunque is busiest, for close-by things."
+    }
+  ],
+  "moon": {
+    "new_moon": "2027-03-08 09:29 UTC = 5:29 AM AST (Puerto Rico, UTC-4) on Mon Mar 8 (Star Walk, TheSkyLive; one calendar says Mar 7, an outlier)",
+    "first_quarter": "2027-03-15",
+    "previous_full_moon": "~2027-02-20",
+    "next_full_moon": "2027-03-22 10:44 UTC",
+    "nightly": [
+      {"date": "2027-03-06", "phase": "thin waning crescent (~3%)", "moon_in_sky_at_9pm": false, "biobay": "excellent (arrival night, likely too tight to get to Fajardo)"},
+      {"date": "2027-03-07", "phase": "waning crescent (~1%), rises just before dawn", "moon_in_sky_at_9pm": false, "biobay": "excellent, but it's Sunday: Kayaking Puerto Rico closed"},
+      {"date": "2027-03-08", "phase": "NEW MOON", "moon_in_sky_at_9pm": false, "biobay": "best"},
+      {"date": "2027-03-09", "phase": "waxing crescent (~2%), sets ~7:30 PM", "moon_in_sky_at_9pm": false, "biobay": "best"},
+      {"date": "2027-03-10", "phase": "waxing crescent (~6%), sets ~8:20 PM", "moon_in_sky_at_9pm": false, "biobay": "excellent"},
+      {"date": "2027-03-11", "phase": "waxing crescent (~12%), sets ~9:10 PM", "moon_in_sky_at_9pm": "low on the horizon early, gone by the late tour", "biobay": "very good (take the 8:30 PM slot); but you fly 6:54 AM next morning"}
+    ],
+    "summary": "The whole trip falls in the darkest window of the month. Moonset times are approximate (computed from the phase, not an almanac lookup). Best: Mon Mar 8-Wed Mar 10, late (8:30 PM) slot. Clouds and rain matter more than the moon now; also note that recent heavy rain dims Laguna Grande.",
+    "sources": [
+      "https://starwalk.space/en/news/full-moon-march",
+      "https://theskylive.com/new-moon-march-2027",
+      "https://aa.usno.navy.mil/calculated/moon/phases?year=2027"
+    ]
+  },
+  "surprises": [
+    "El Yunque: no reservation needed anymore (the recreation.gov system is suspended), but La Mina Falls is still closed with no reopening date, and the Mt. Britton Spur / Upper El Yunque Trail to Los Picachos is closed through ~April 2027.",
+    "El Yunque: Uber/rideshare can't pick up inside the forest corridor or at El Portal (USFS alert). Drive or take a tour.",
+    "Kayaking Puerto Rico (Fajardo biobay) doesn't run on Sundays.",
+    "Carabali requires the original physical card used to book plus matching ID at check-in, and the payer must be present. Drivers need a physical license (16+).",
+    "Toro Verde's ATV is a 14 mph caravan; many combos are final sale and peak waits run 1-1.5 hrs even with reservations.",
+    "Erin Go Bragh's website domain is parked for sale; possibly defunct.",
+    "The El Morro/San Cristobal forts are card-only ($10 covers both for 24 hrs).",
+    "Vieques Mosquito Bay effectively needs an overnight; rental cars can't go on the ferry."
+  ]
+}

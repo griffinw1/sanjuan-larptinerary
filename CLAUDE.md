@@ -1,0 +1,147 @@
+# CLAUDE.md — The Larptinerary · San Juan (Spring Break '27)
+
+Auto-loaded by Claude Code. Read it fully before editing.
+
+## What this is
+
+A screen-first, **mobile-first** itinerary site for the "Senior Spreak" group trip to **San Juan, Puerto Rico,
+Sat Mar 6 – Fri Mar 12, 2027**. It follows the Aspen trip site's approach (`~/code/Aspen Trip 2/itinerary.html`):
+an opening gate, "who are you", tabbed panels, day timelines, a map, eggs. It has its own **Old San Juan pastel** theme,
+and dark mode is "bio bay night".
+
+- **Live:** https://griffinw1.github.io/sanjuan-larptinerary/ (GitHub Pages, public repo `griffinw1/sanjuan-larptinerary`).
+- **Sister site:** https://griffinw1.github.io/sanjuan-spring-break/ (house ranking + house voting, repo `~/code/sanjuan-spring-break`).
+- `~/code/spring-trip-2027` is an older, unrelated 4-person luxury plan. It is NOT this trip.
+
+## How it's built
+
+```
+src/template.html   the app: all CSS + JS, renders from window.TRIP / window.MEDIA
+data/trip.json      ALL trip content (days, stops, activities, house, flights, food, booking, packing, places)
+media/*.webp        photos (CC / PD; credits in media/manifest.json)
+research/*.json     raw research from agents (activities.json, food_nightlife.json); source material only
+_dev/build.py       template + trip.json + manifest.json → index.html
+index.html          the BUILT page (what Pages serves). Never hand-edit; rebuild.
+```
+
+**To change content:** edit `data/trip.json`, then run `python3 _dev/build.py`.
+**To change look or behaviour:** edit `src/template.html`, then rebuild.
+**Preview:** `python3 -I -m http.server 8793` in the repo, then open http://127.0.0.1:8793/. Opening the file directly works
+too (no fetches), but the map and fonts need internet.
+**Deploy:** commit and push to `main`; Pages serves the repo root. Ask Griffin before pushing anything new that's public.
+
+**Never build HTML through a Python f-string or a shell heredoc containing `$`**: prices get corrupted. Use
+`str.replace` on tokens (that's what build.py does).
+
+## Design system: "Old San Juan pastel"
+
+- Tokens live in `:root` at the top of the template. Light: cream `#FFF4E6` background, white cards; accents are coral
+  `#E8705A`, mango `#F2B544`, turquoise `#1B9AA0`, sea `#0F6F8A`, pink `#E3638C`, lilac `#8E7CCB`, and adoquín blue `#3F6E8F`.
+- Dark (`[data-theme="dark"]`): "bio bay night", navy `#06161F` with glowing teal `#3EE6CF`. Tapping empty page space in
+  dark mode spawns bioluminescent glow (sprites on the `#fx` canvas).
+- Fonts: **Fraunces** (display serif) + **Outfit** (sans).
+- The gate's row of colonial houses is procedural SVG (`drawFacades()`), so there's no image to load.
+- **Tactile rules:** tap targets ≥44px (most are 48–56). `.tap` elements get a press state (scale + shadow "push"),
+  plus `navigator.vibrate` on Android through `buzz()`. Phones (<1000px) get a bottom tab bar (Home · Days · Vote · Map ·
+  More sheet); desktop gets top tabs. You can swipe between days (touch handlers on `#daysTrack`) or use the arrow keys.
+- **Performance:** no per-frame `shadowBlur` or `fillText`. All canvas effects draw pre-rendered sprites, and the loop
+  stops when there are no particles. Everything respects `prefers-reduced-motion`.
+- Photo plates: `.plate` (a dashed mango inner frame) and `.plate.tile` (an azulejo-striped frame). Captions + credits
+  are inside them, and tapping opens the lightbox.
+
+## Features / state
+
+- **Who are you:** chosen on the gate or from the pill in the top bar. Stored in `localStorage.sjWho`. It drives the
+  "Your trip" card, vote identity and "You" tags on booking items.
+- **Voting (Plans tab):** In / Maybe / Pass per activity, shared live with no login, using the free KV store the house-voting
+  site uses (`keyvalue.immanuel.co`, app `va3p6x28`, keys `lpv_<slug>`; the value looks like `biobay.2~atv.1`). Writes are
+  blind (`no-cors`), then read back to confirm. Leaderboard score = 2×in + 1×maybe.
+- **Booking ticks / packing ticks:** per device (`sjTicks`, `sjPacked`). Items with `done:true` in trip.json show as done for
+  everyone. (Shared ticks would need Firebase like Aspen. Not done yet.)
+- **Countdown:** to takeoff, 2027-03-06 11:08 EST. Then "In San Juan · Day N", then "Until next time".
+- **Eggs:** 5 hidden coquí frogs (`.coqui[data-egg=c1..c5]` plus the SVG one on the gate, `c2`); finding all five unlocks the
+  Golden Coquí plus confetti, with a real coquí chirp from WebAudio. Extras: tap the countdown 5× and an iguana walks across;
+  long-press the brand for a "salsa break"; dark-mode bio-bay glow taps. Progress is in `sjEggs`.
+
+## Rules (Griffin's)
+
+- Every external link opens in a **new tab** (a capture handler enforces it).
+- The page is **public**: no confirmation codes, Airbnb manage links, door codes, Wi-Fi, exact address, or the Splitwise
+  invite link.
+- Never send messages, book, sign in or enter payment details without Griffin's explicit OK.
+- Reading the group chat: **only scroll, click and zoom in Messages, never type or press keys there.** (On Nov 30, a search
+  keystroke landed in the compose box and sent "frontier" to the group.) macOS blocks `chat.db` without Full Disk Access.
+
+## The trip (facts as of Nov 30, 2026)
+
+- **Group (12):** Griffin, Maddie, Noah, Andrew, Reyna, Anna B., Anna N., Patty, Marco, Tony, Pablo, Ben.
+  Emma and Xander are maybes, shown only as a side note (not in rooms or the split).
+- **House: BOOKED by Noah.** Airbnb "Ocean Pacific beach Residence" (host Francheska), https://www.airbnb.com/rooms/802338516522279234.
+  - Ocean Park, by Parque Barbosa, a short walk to Calle Loíza.
+  - Check-in Sat Mar 6 after 4 PM; checkout Fri Mar 12 by 11 AM. 12 adults.
+  - **$4,794 for 6 nights (~$399.50/pp)**. Free cancellation before **Feb 20, 2027**.
+  - 7 BR / 11 beds / 2 baths, private pool with a peacock mural, 4.77★ (86).
+  - Beds: BR1 queen, BR2 queen, BR3 2 bunks, BR4 queen, BR5 queen, BR6 king, BR7 king + sofa bed. Rooms are unassigned.
+- **Flights: FOUND, NOT BOOKED.** Frontier nonstop:
+  - Out: BOS 11:08 AM → SJU 4:13 PM, Sat Mar 6.
+  - Back: SJU 6:54 AM → BOS 10:13 AM, Fri Mar 12.
+  - ~$518 on Expedia with the Economy Bundle (carry-on included); ~$550 realistic.
+  - Maddie + Reyna asked about a group deal; otherwise everyone buys their own seat. No flight numbers yet.
+- **Money:** Noah is tracking the house cost himself. Anna N. made a Splitwise group "Spring Break 2027" for everything else.
+- **Activities:** El Yunque + an Old San Juan day are definite. Bio bay kayak, a boat day, horses, jet ski and ATV (hyped)
+  are up for a vote on the site.
+
+## Media
+
+- `media/*.webp`: scene photos (Wikimedia Commons / Flickr CC via Openverse), credited in `media/manifest.json`. MEDIA keys are
+  `subject` or `subject_N`. Hand-checked Nov 30: the cruise-ship horse photo was cut; the bio bay, ATV and jet ski photos were
+  swapped for the `_2` versions.
+- `media/opt/*.webp`: per-option photos scraped from each operator's official site (Griffin OK'd this, as with Element 47
+  on Aspen), credited "<Operator> (official site)" with a source link. They live in `activities[].options[].photos`.
+
+## Ambient + tactile layer
+
+- `#amb` canvas: bougainvillea petals tumble down behind the cards in light mode; teal sparkles rise in dark mode. Sprites
+  only, ~30fps cap, paused when hidden, off with reduced motion.
+- `.palm` swaying frond shadows (procedural SVG, CSS animation).
+- `.tilt` cards follow the cursor on desktop and lean toward your thumb on press, with a sheen. `.wave` edges sit on the hero
+  and day banners and surge on tab/day change (`sj:tab` event).
+- Cursor follower (fine pointer only): small petals, or glow specks in dark mode, on the `#fx` canvas.
+- Map: Map / Satellite switch (Esri World Imagery + the reference labels layer), remembered in `sjMapSat`.
+- Ideas not built yet: passport stamps on visited days, gate sky that matches real San Juan time, a night coquí chirp
+  (with a sound toggle).
+
+## Restaurant rule (Griffin)
+
+Every restaurant pick is either something most people would like, or Puerto Rican, ideally both. It must work for **12**:
+takes a big-group booking, isn't a tiny tasting-menu room, and the price is OK for everyone. The Beli shortlist + the plan
+for pulling exact scores is in `research/beli_shortlist.md`.
+
+## Copy tone
+
+Griffin's rule: nothing corny or earnest. Blunt, deadpan, group-chat funny ("12 gooners on an island", "Please find them or
+I'll touch you"). Facts first (time, place, cost), at most one joke per spot, nothing mean about one person, nothing a
+parent would flinch at about drinking. No "vibes / epic / paradise".
+
+## Texting the group (separate, private)
+
+`~/code/sanjuan-texts/` (NOT a repo; never commit or deploy). `send.py` texts the 11 trip-mates through Griffin's existing
+Twilio account and A2P campaign (the same one as Phi Delt dues, creds copied from that repo's `.env`). It's a dry run by
+default; `--send` asks you to type SEND. Risk: the campaign is registered for dues reminders, so heavy trip use could get it
+filtered.
+
+## Open questions / decisions (Nov 30, 2026)
+
+1. **Flights:** everyone needs to buy the Frontier seats this week unless Maddie + Reyna's group-deal ask comes back. Add
+   flight numbers once someone books.
+2. **Rooms:** 7 rooms, 11 beds, unassigned. Who goes where (the bunk room is the hard sell)?
+3. **Activity vote:** bio bay / boat / horses / jet ski / ATV. Book the winners (Carabalí needs the physical card + ID; 2 vans
+   for 12).
+4. **Cars for Mon/Tue:** Uber can't pick up in El Yunque. Rent 2 cars or a van? Who drives?
+5. **Dinners for 12:** Santaella's group menu is ~$125pp prepaid and non-refundable. Keep it, or swap for something cheaper?
+6. **Vote store reliability:** keyvalue.immanuel.co throws 503s/CORS errors at times (retries are in). Move to Firebase like
+   Aspen if it keeps flaking.
+7. **Shared booking ticks:** they're per-device right now. Make them shared (Firebase)?
+8. **Emma / Xander:** if either confirms, add them to `people`, the split and the rooms.
+9. **Unverified:** some dinner phone numbers and catamaran/jet-ski prices (marked in the research JSON). Beli scores for the
+   dinner picks aren't pulled yet (beli-lookup skill).

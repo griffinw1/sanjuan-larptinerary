@@ -1,0 +1,5 @@
+_dev/shots/
+_dev/cdp/
+*.log
+.DS_Store
+__pycache__/

@@ -1,0 +1,42 @@
+/* ---------- gate button ---------- */
+#gateTour{width:100%;margin-top:10px}
+#gateTour .sjt-min{font:600 12px var(--sans);color:var(--muted);padding:3px 8px;border-radius:999px;background:var(--card2);border:1px solid var(--line)}
+
+/* ---------- the spotlight ---------- */
+html.sjt-lock{overscroll-behavior:none}
+#sjTour{position:fixed;inset:0;z-index:140;display:none}
+#sjTour.on{display:block}
+.sjt-block{position:absolute;inset:0;background:transparent}
+.sjt-hole{position:fixed;border-radius:16px;box-shadow:0 0 0 200vmax rgba(8,18,24,.62),0 0 0 3px color-mix(in srgb,var(--mango) 90%,transparent) inset;pointer-events:none;transition:top .32s var(--ease),left .32s var(--ease),width .32s var(--ease),height .32s var(--ease)}
+.sjt-hole.none{top:50%!important;left:50%!important;width:0!important;height:0!important;box-shadow:0 0 0 200vmax rgba(8,18,24,.62)}
+[data-theme="dark"] .sjt-hole{box-shadow:0 0 0 200vmax rgba(2,8,12,.72),0 0 0 3px color-mix(in srgb,var(--turq) 85%,transparent) inset,0 0 24px 2px color-mix(in srgb,var(--turq) 40%,transparent)}
+
+/* ---------- the card ---------- */
+.sjt-card{position:fixed;width:min(360px,calc(100vw - 32px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:16px 18px 16px;box-shadow:0 24px 60px -18px rgba(0,0,0,.55);transition:top .32s var(--ease),left .32s var(--ease)}
+#sjTour.in .sjt-card{animation:sjtIn .3s var(--spring)}
+@keyframes sjtIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+.sjt-grab{display:none}
+.sjt-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:-4px -6px 4px 0}
+.sjt-n{font:700 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.sjt-skip{background:none;border:0;color:var(--muted);text-decoration:underline;min-height:44px;padding:0 6px;font-size:14px;cursor:pointer}
+.sjt-title{font-size:22px;margin:0 0 6px}
+.sjt-text{margin:0;color:var(--soft);font-size:16px;line-height:1.45}
+.sjt-text b{color:var(--ink)}
+.sjt-dots{display:flex;gap:5px;margin:14px 0 12px;flex-wrap:wrap}
+.sjt-dots i{width:7px;height:7px;border-radius:99px;background:var(--line);transition:width .25s var(--ease),background .25s}
+.sjt-dots i.done{background:color-mix(in srgb,var(--accent) 45%,transparent)}
+.sjt-dots i.on{width:20px;background:var(--accent)}
+.sjt-nav{display:flex;gap:10px}
+.sjt-nav .btn{flex:1;min-height:48px}
+.sjt-nav .btn:disabled{opacity:.4;pointer-events:none}
+
+/* phones: the card is a bottom sheet */
+@media(max-width:759px){
+  .sjt-card{left:0!important;right:0;bottom:0;top:auto!important;width:100%;border-radius:22px 22px 0 0;border-bottom:0;padding:8px 18px calc(16px + var(--safe-b))}
+  #sjTour.in .sjt-card{animation:sjtUp .32s var(--ease)}
+  @keyframes sjtUp{from{transform:translateY(40%);opacity:.4}to{transform:none;opacity:1}}
+  .sjt-grab{display:block;width:40px;height:5px;border-radius:9px;background:var(--line);margin:2px auto 6px}
+  .sjt-title{font-size:20px}
+  .sjt-text{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){.sjt-hole,.sjt-card{transition:none}#sjTour.in .sjt-card{animation:none}}

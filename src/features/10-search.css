@@ -1,0 +1,51 @@
+/* ---------- search button in the top bar ---------- */
+.sjs-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.sjs-btn .sjs-lbl,.sjs-btn kbd{display:none}
+@media(min-width:1480px){
+  .sjs-btn{width:auto;padding:0 10px 0 12px;gap:8px;display:inline-flex;align-items:center;font-size:14px;font-weight:600;color:var(--soft)}
+  .sjs-btn .sjs-lbl{display:inline}
+  .sjs-btn kbd{display:inline-block}
+}
+#sjSearch kbd,.sjs-btn kbd{font:600 11px/1 var(--sans);padding:4px 6px;border-radius:6px;border:1px solid var(--line);background:var(--card2);color:var(--muted);box-shadow:0 1px 0 var(--line)}
+
+/* ---------- the sheet ---------- */
+html.sjs-lock,html.sjs-lock body{overflow:hidden}
+#sjSearch{position:fixed;inset:0;z-index:125;display:flex;justify-content:center;align-items:flex-start;padding:0;background:rgba(10,20,26,.45);opacity:0;pointer-events:none;transition:opacity .2s var(--ease)}
+#sjSearch.on{opacity:1;pointer-events:auto}
+.sjs-panel{position:relative;display:flex;flex-direction:column;width:100%;height:100%;background:var(--bg);transform:translateY(16px);transition:transform .28s var(--ease)}
+#sjSearch.on .sjs-panel{transform:none}
+@media(min-width:760px){
+  #sjSearch{padding:9vh 16px 16px}
+  .sjs-panel{width:min(680px,100%);height:auto;max-height:78vh;border-radius:22px;border:1px solid var(--line);box-shadow:0 30px 80px -20px rgba(0,0,0,.5);overflow:hidden}
+}
+.sjs-bar{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px 16px;border-bottom:1px solid var(--line);background:var(--card)}
+.sjs-bar>svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linecap:round}
+#sjsQ{flex:1;min-width:0;min-height:48px;border:0;outline:0;background:none;color:var(--ink);font:500 18px var(--sans)}
+#sjsQ::placeholder{color:var(--muted)}
+#sjsQ::-webkit-search-cancel-button{display:none}
+.sjs-x{flex:none;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card2);font-weight:600;font-size:14px;color:var(--soft)}
+.sjs-list{flex:1;overflow:auto;overscroll-behavior:contain;padding:6px 10px calc(16px + var(--safe-b));-webkit-overflow-scrolling:touch}
+.sjs-h{font:700 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:16px 8px 8px}
+.sjs-r{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:8px 10px;border:0;border-radius:14px;background:none;text-align:left;cursor:pointer;transition:background .12s}
+.sjs-r.on{background:color-mix(in srgb,var(--accent) 12%,var(--card))}
+.sjs-i{flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);font-size:17px}
+.sjs-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.sjs-t b{font-weight:600;font-size:16px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sjs-t small{font-size:13px;color:var(--soft);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sjs-t mark{background:color-mix(in srgb,var(--mango) 55%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+[data-theme="dark"] .sjs-t mark{background:color-mix(in srgb,var(--turq) 35%,transparent)}
+.sjs-go{flex:none;color:var(--muted);opacity:0;font-size:14px}
+.sjs-r.on .sjs-go{opacity:1}
+.sjs-more{font-size:13px;padding:2px 10px 6px}
+.sjs-empty{padding:14px 8px}
+.sjs-empty .sjs-h{padding-left:0}
+.sjs-chips{display:flex;flex-wrap:wrap;gap:8px}
+.sjs-chips .chip{min-height:44px;padding:0 14px;cursor:pointer;font-size:15px}
+.sjs-foot{display:none;gap:16px;padding:10px 16px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);background:var(--card)}
+.sjs-foot kbd{margin-right:3px}
+@media(min-width:760px) and (pointer:fine){.sjs-foot{display:flex}}
+
+/* ---------- the highlight pulse on whatever you jumped to ---------- */
+.sj-pulse{position:relative;animation:sjPulse 1.1s var(--ease) 2;outline:3px solid color-mix(in srgb,var(--accent) 70%,transparent);outline-offset:4px;border-radius:14px;transition:outline-color .6s}
+@keyframes sjPulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 55%,transparent)}70%{box-shadow:0 0 0 16px color-mix(in srgb,var(--accent) 0%,transparent)}100%{box-shadow:0 0 0 0 transparent}}
+@media(prefers-reduced-motion:reduce){.sj-pulse{animation:none}#sjSearch,.sjs-panel{transition:none}}

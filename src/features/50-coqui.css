@@ -1,0 +1,15 @@
+/* coquí chorus toggle: a row on Overview under the coquí card, dark mode only */
+.cq-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
+.cq-row[hidden]{display:none}
+.cq-txt{display:flex;flex-direction:column;min-width:0}
+.cq-txt span{font-size:13px;color:var(--soft)}
+#coquiBtn{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:0 14px 0 10px;border-radius:999px;
+  border:1px solid var(--line);background:var(--card2);color:var(--soft);font:600 13px var(--sans);cursor:pointer}
+#coquiBtn .cq-frog{font-size:18px;filter:grayscale(.7);transition:filter .3s,transform .3s var(--spring)}
+#coquiBtn .cq-st{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:2px 7px;border-radius:99px;border:1px solid var(--line)}
+#coquiBtn.on{color:var(--turq);border-color:color-mix(in srgb,var(--turq) 45%,transparent);box-shadow:0 0 18px -4px color-mix(in srgb,var(--turq) 60%,transparent)}
+#coquiBtn.on .cq-frog{filter:none;animation:cqHop 2.6s ease-in-out infinite}
+#coquiBtn.on .cq-st{color:var(--turq);border-color:currentColor}
+@keyframes cqHop{0%,80%,100%{transform:none}86%{transform:translateY(-4px) rotate(-8deg)}92%{transform:translateY(0) rotate(4deg)}}
+@media(max-width:400px){#coquiBtn .cq-lbl{display:none}}
+@media(prefers-reduced-motion:reduce){#coquiBtn.on .cq-frog{animation:none}}
