@@ -19,7 +19,8 @@
      "photos": [
       "media/house/f1_room1_1.webp",
       "media/house/f1_room1_2.webp"
-     ]
+     ],
+     "who": "Anna N. + Pablo (tentative)"
     },
     {
      "id": "f1r2",
@@ -31,7 +32,8 @@
      "notes": "Navy curtains, white headboard",
      "photos": [
       "media/house/f1_room2_1.webp"
-     ]
+     ],
+     "who": "Marco + Maddie (tentative)"
     },
     {
      "id": "f1r3",
@@ -43,7 +45,8 @@
      "notes": "Wall AC unit",
      "photos": [
       "media/house/f1_room3_1.webp"
-     ]
+     ],
+     "who": "Anna B. (tentative)"
     },
     {
      "id": "f1r4",
@@ -55,7 +58,8 @@
      "notes": "Wood-plank headboard with bedside lamp",
      "photos": [
       "media/house/f1_room4_1.webp"
-     ]
+     ],
+     "who": "Reyna (tentative)"
     }
    ]
   },
@@ -73,7 +77,8 @@
      "notes": "",
      "photos": [
       "media/house/f2_room1_1.webp"
-     ]
+     ],
+     "who": "Andrew (tentative)"
     },
     {
      "id": "f2r2",
@@ -85,7 +90,8 @@
      "notes": "Wall AC unit",
      "photos": [
       "media/house/f2_room2_1.webp"
-     ]
+     ],
+     "who": "Noah (tentative)"
     },
     {
      "id": "f2r3",
@@ -97,7 +103,8 @@
      "notes": "Two metal bunk beds, ceiling fan",
      "photos": [
       "media/house/f2_room3_1.webp"
-     ]
+     ],
+     "who": "Griffin, Patty, Tony, Ben (tentative)"
     }
    ]
   }
