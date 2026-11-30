@@ -81,7 +81,7 @@
    "date_short": "Sat Mar 6",
    "date_long": "Saturday, March 6",
    "title": "Arrive",
-   "glance": "Land 4:13 PM. Two Ubers. Pool. Walk to dinner. La Placita if you're alive.",
+   "glance": "Fly in, check in, eat at the house, pool and drinking games, then La Placita.",
    "intro": "Land 4:13 PM local. Two Uber XLs to the house, ~10 min. Check-in is after 4. Dinner is a 12-minute walk. Saturday is La Placita's big night, optional.",
    "banner": "landing",
    "stops": [
@@ -125,7 +125,7 @@
      "id": "s0-house",
      "time": "5:15",
      "title": "Check in, pool",
-     "text": "Check-in after 4:00 PM. Noah has the address and door code in the Airbnb app. Pick beds, then pool. Sunset ~6:35 PM.",
+     "text": "Check-in after 4:00 PM. Noah has the address and door code in the Airbnb app. Pick beds, then pool. Sunset ~6:35 PM. Someone does the grocery + drinks run (Uber to the supermarket or delivery): breakfast stuff, Mon–Tue dinners, beer pong cups.",
      "chips": [
       "Pool",
       "Sunset ~6:35"
@@ -141,61 +141,42 @@
     },
     {
      "id": "s0-dinner",
-     "time": "7:30",
-     "title": "Dinner: La Cueva del Mar",
-     "text": "Criollo seafood on Calle Loíza, ~12 min walk. Shrimp mofongo, or pick a whole fried snapper from the case. Call ahead for 12. Not a fish person? Chicken or churrasco mofongo.",
+     "time": "7:00",
+     "title": "Dinner at the house",
+     "text": "Order in or cook something easy. If people would rather sit down, La Cueva del Mar is a 12-min walk on Calle Loíza (walk-in).",
      "chips": [
-      "Walkable",
-      "~$30–45 pp",
-      "Suggestion"
+      "~$10–20 pp",
+      "At the house"
      ],
-     "links": [
-      {
-       "url": "https://www.discoverpuertorico.com/profile/la-cueva-del-mar-calle-loiza",
-       "label": "Info",
-       "icon": "↗"
-      },
-      {
-       "url": "tel:+17877268700",
-       "label": "Call",
-       "icon": "📞"
-      }
-     ]
+     "links": [],
+     "kind": "easy"
     },
     {
-     "id": "s0-tap",
-     "time": "9:30",
-     "title": "El Tap on Calle Loíza",
-     "text": "46 taps, 18 Puerto Rican beers, around the corner from dinner. Open till 2 AM Saturday.",
+     "id": "s0-pregame",
+     "time": "8:00",
+     "title": "Pool + drinking games",
+     "text": "Break in the house: pool, drinks, games.",
      "chips": [
-      "Walkable",
-      "Suggestion"
+      "At the house"
      ],
-     "links": [
-      {
-       "url": "https://www.discoverpuertorico.com/profile/el-tap",
-       "label": "Info",
-       "icon": "↗"
-      }
-     ]
+     "star": true
     },
     {
-     "id": "s0-placita",
-     "time": "11:00",
-     "title": "La Placita de Santurce",
-     "text": "Market square that turns into a street party Thu–Sat. Saturday is the busiest, peaks ~midnight–2 AM. No cover. Uber there (6 min), don't walk it at night.",
+     "id": "s0-out",
+     "time": "10:30",
+     "title": "Going out",
+     "kind": "out",
+     "text": "Options: El Tap (beer, walkable on Calle Loíza), then La Placita, the market square that turns into a street party Thu–Sat. Saturday is its busiest night, peaking midnight–2 AM. No cover. <b>Uber to La Placita (6 min), don't walk it at night.</b>",
      "chips": [
       "No cover",
-      "Uber ~6 min",
-      "Optional"
+      "Walk or Uber"
      ],
-     "star": true,
      "photo": "placita",
      "photo_caption": "La Placita, Saturday night",
      "links": [
       {
        "url": "https://www.google.com/maps/search/?api=1&query=Plaza+del+Mercado+de+Santurce",
-       "label": "Map",
+       "label": "La Placita",
        "icon": "📍"
       }
      ]
@@ -324,13 +305,14 @@
        "label": "Resy",
        "icon": "📅"
       }
-     ]
+     ],
+     "kind": "reserved"
     },
     {
      "id": "s1-factoria",
      "time": "9:30",
-     "title": "La Factoría: Sunday salsa",
-     "text": "Six connected bars, live salsa in the back room Sundays and Mondays. Free entry. El Batey (dive bar) is a few blocks over if it's open; hours unverified.",
+     "title": "Going out",
+     "text": "<b>Sunday: La Factoría</b> in Old San Juan, live salsa in the back room, no cover. Go early: spring-break lines get long. La Placita is dead on Sundays. El Batey (dive bar) is a few blocks over if it's open.",
      "chips": [
       "No cover",
       "Dancing"
@@ -341,7 +323,8 @@
        "label": "Call",
        "icon": "📞"
       }
-     ]
+     ],
+     "kind": "out"
     }
    ]
   },
@@ -433,21 +416,15 @@
     },
     {
      "id": "s2-dinner",
-     "time": "8:00",
-     "title": "Dinner: Casita Miramar",
-     "text": "Puerto Rican home cooking, done properly. Whole chillo frito, cabrito stew, buñuelos. Open Mondays, good with big groups. Resy or call.",
+     "time": "7:30",
+     "title": "Dinner at the house",
+     "text": "Cook at the house after the rainforest. Pasta or the grill; nobody wants to go back out after the ATVs.",
      "chips": [
-      "~$45–65 pp",
-      "Book ahead",
-      "Suggestion"
+      "~$10–15 pp",
+      "At the house"
      ],
-     "links": [
-      {
-       "url": "https://casita-miramar.com",
-       "label": "Casita Miramar",
-       "icon": "📅"
-      }
-     ]
+     "links": [],
+     "kind": "easy"
     }
    ]
   },
@@ -513,7 +490,8 @@
      "chips": [
       "~$10–20 pp",
       "At the house"
-     ]
+     ],
+     "kind": "easy"
     },
     {
      "id": "s3-chill",
@@ -541,8 +519,8 @@
    "stops": [
     {
      "id": "s4-cars",
-     "time": "9:30",
-     "title": "Slow morning, coffee",
+     "time": "9:00",
+     "title": "Coffee, then jet skis",
      "text": "Pinky's on Calle Loíza for wraps and batidos, or Café con Cé for coffee.",
      "chips": [
       "Slow morning"
@@ -550,12 +528,13 @@
     },
     {
      "id": "s4-jetski",
-     "time": "10:30",
-     "title": "Jet skis at Isla Verde",
-     "text": "10 min away. Guided ride to Piñones or a freestyle rental. Two per ski. Drivers 18+ (some places 21+) with a license. Mornings are calmer.<br><b>Skipping jet skis?</b> Same beach, no cost: Isla Verde sand and water, or stay at Ocean Park. It's the beach day either way.",
+     "time": "10:00",
+     "title": "Jet skis first (Ocean Pro, Piñones)",
+     "text": "First thing, while the water is calm; the wind picks up in the afternoon. Ocean Pro's guided 90-min ride leaves from Boca de Cangrejos in Piñones, ~10 min by Uber. Two per ski. Driver 18+ with a physical ID. Then straight to the beach.<br><b>Skipping jet skis?</b> Sleep in and meet everyone at the beach.",
      "chips": [
-      "~$75–110 pp shared",
-      "~90 min"
+      "~$132 pp (2 per ski)",
+      "90 min",
+      "10 AM slot"
      ],
      "vote": "jetski",
      "links": [
@@ -568,7 +547,7 @@
     },
     {
      "id": "s4-beach",
-     "time": "12:30",
+     "time": "12:00",
      "title": "Ocean Park beach + pool",
      "text": "Parque Barbosa beach is a short walk. Ocean Park has almost no beach bars, so bring food and drinks from Kasalta or Pinky's. Then pool.",
      "chips": [
@@ -585,16 +564,18 @@
      "chips": [
       "~$15–30 pp",
       "Walk-in"
-     ]
+     ],
+     "kind": "easy"
     },
     {
      "id": "s4-bars",
      "time": "10:00",
-     "title": "JungleBird + La Placita",
-     "text": "JungleBird (tiki) and the plaza, ten minutes from the house. Wednesday is quieter than the weekend.",
+     "title": "Going out",
+     "text": "Options: JungleBird (tiki), La Placita, El Tap, Furtivo (speakeasy). All ten minutes or less from the house. Wednesday is quieter than the weekend.",
      "chips": [
-      "Walk out the door"
-     ]
+      "Walk or Uber"
+     ],
+     "kind": "out"
     }
    ]
   },
@@ -630,14 +611,15 @@
     {
      "id": "s5-sunset",
      "time": "4:30",
-     "title": "Condado drinks on Ashford Ave",
+     "title": "Going out: drinks before dinner (optional)",
      "text": "La Concha's lobby bar or a rooftop. No beachwear.",
      "chips": [
       "Uber ~8 min"
      ],
      "star": true,
      "photo": "sunset",
-     "photo_caption": "Condado, last evening"
+     "photo_caption": "Condado, last evening",
+     "kind": "out"
     },
     {
      "id": "s5-dinner",
@@ -660,7 +642,8 @@
        "label": "OpenTable",
        "icon": "📅"
       }
-     ]
+     ],
+     "kind": "reserved"
     },
     {
      "id": "s5-bed",
@@ -1454,21 +1437,22 @@
   }
  ],
  "food": {
-  "lead": "Two nice dinners, both in a private room: Vianda (Sun) and Mario Pagán (Thu). Every other night is cheap, local, or walk-in. One of us doesn't eat fish or shellfish, so every pick below has a non-seafood option. Expect an automatic service charge on every 12-person bill; check before tipping.",
+  "lead": "Only two real reservations, both private rooms: Vianda (Sun) and Mario Pagán (Thu). One of us doesn't eat fish or shellfish, so every pick has a non-seafood option. Expect an automatic service charge on every 12-person bill; check before tipping.",
   "nights": [
    {
     "dow": "Sat",
     "dnum": "6",
-    "name": "La Cueva del Mar (Calle Loíza)",
-    "area": "Calle Loíza",
-    "cuisine": "Puerto Rican criollo seafood",
-    "price": "~$30–45 pp",
-    "text": "Arrival night, a ~12-minute walk from the house. Open till 11 PM Saturdays. Don't mix it up with the closed Old San Juan branch. Not a fish person? Chicken or churrasco mofongo.",
-    "order": "Shrimp mofongo; whole fried snapper picked from the display",
-    "url": "https://www.discoverpuertorico.com/profile/la-cueva-del-mar-calle-loiza",
+    "name": "Eat at the house",
+    "area": "Ocean Park",
+    "cuisine": "Order in or cook",
+    "price": "~$10–20 pp",
+    "text": "Arrival night. Order in or cook something easy, then pool, drinks and out. Fallback: La Cueva del Mar, a 12-min walk (walk-in).",
+    "order": "",
+    "url": "",
     "book_url": "",
     "book_label": "",
-    "phone": "(787) 726-8700"
+    "phone": "",
+    "kind": "easy"
    },
    {
     "dow": "Sun",
@@ -1482,35 +1466,38 @@
     "url": "https://viandapr.com",
     "book_url": "https://viandapr.com/private-events",
     "book_label": "Private room",
-    "phone": ""
+    "phone": "",
+    "kind": "reserved"
    },
    {
     "dow": "Mon",
     "dnum": "8",
-    "name": "Casita Miramar",
-    "area": "Miramar",
-    "cuisine": "Elevated Puerto Rican home cooking",
-    "price": "~$45–65 pp",
-    "text": "After El Yunque. Open Monday (closed Tuesday), and good for big groups on a weeknight.",
-    "order": "Whole chillo frito; cabrito stew; buñuelos with chorizo",
-    "url": "https://casita-miramar.com",
-    "book_url": "https://casita-miramar.com",
-    "book_label": "Resy (via site)",
-    "phone": "(787) 631-8265"
+    "name": "Cook at the house",
+    "area": "Ocean Park",
+    "cuisine": "Whatever we make",
+    "price": "~$10–15 pp",
+    "text": "After the rainforest. Cook at the house.",
+    "order": "Pasta or the grill.",
+    "url": "",
+    "book_url": "",
+    "book_label": "",
+    "phone": "",
+    "kind": "easy"
    },
    {
     "dow": "Tue",
     "dnum": "9",
-    "name": "House night: grill or order in",
+    "name": "Cook at the house",
     "area": "Ocean Park",
     "cuisine": "Whatever we make",
     "price": "~$10–20 pp",
-    "text": "After the boat. Eat at the house, then beer pong.",
+    "text": "After the boat. Cook or order in, then beer pong.",
     "order": "Burgers on the grill or Uber Eats.",
     "url": "",
     "book_url": "",
     "book_label": "",
-    "phone": ""
+    "phone": "",
+    "kind": "easy"
    },
    {
     "dow": "Wed",
@@ -1524,7 +1511,8 @@
     "url": "",
     "book_url": "",
     "book_label": "",
-    "phone": ""
+    "phone": "",
+    "kind": "easy"
    },
    {
     "dow": "Thu",
@@ -1538,7 +1526,8 @@
     "url": "",
     "book_url": "https://www.opentable.com/r/mario-pagan-restaurant-reservations-san-juan",
     "book_label": "OpenTable",
-    "phone": "(787) 522-6444"
+    "phone": "(787) 522-6444",
+    "kind": "reserved"
    }
   ],
   "casual": [
@@ -1860,18 +1849,6 @@
    "url_label": "Vianda private room"
   },
   {
-   "id": "dinners",
-   "title": "Call ahead for the other dinners",
-   "text": "La Cueva del Mar (Sat, walk-in), Casita Miramar (Mon, call for 12). Online booking usually caps at 6–10, so call.",
-   "urgency": "later",
-   "when": "1–2 weeks ahead",
-   "done": false,
-   "who": "all",
-   "owner": "",
-   "url": "https://casita-miramar.com",
-   "url_label": "Casita Miramar"
-  },
-  {
    "id": "cancel",
    "title": "House free-cancellation deadline",
    "text": "Free cancellation ends Feb 20, 2027. After that the $4,794 is locked in.",
@@ -2169,18 +2146,6 @@
    "note": "ATV (up for a vote). Bring a physical license + card.",
    "day": "d2",
    "zoom": 14
-  },
-  {
-   "id": "casita",
-   "name": "Casita Miramar",
-   "short": "Casita Miramar",
-   "lat": 18.45586,
-   "lng": -66.08514,
-   "cat": "food",
-   "letter": "3",
-   "note": "Mon dinner.",
-   "day": "d2",
-   "zoom": 16
   },
   {
    "id": "marina",

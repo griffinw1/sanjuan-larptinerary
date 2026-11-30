@@ -96,6 +96,12 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;op
 .pill.later{background:color-mix(in srgb,var(--info) 16%,transparent);color:var(--info)}
 .pill.vote{background:color-mix(in srgb,var(--lilac) 20%,transparent);color:var(--lilac)}
 .pill.def{background:color-mix(in srgb,var(--turq) 20%,transparent);color:var(--turq)}
+.pill.res{background:var(--coral);color:#fff}
+.pill.easy{background:color-mix(in srgb,var(--turq) 14%,transparent);color:color-mix(in srgb,var(--turq) 70%,var(--ink))}
+.pill.out{background:color-mix(in srgb,var(--lilac) 18%,transparent);color:color-mix(in srgb,var(--lilac) 75%,var(--ink))}
+.stop.k-res .bd{border-width:2px;border-color:var(--coral)}
+.stop.k-easy .bd{border-style:dashed}
+.night.easy .d{background:color-mix(in srgb,var(--ink) 55%,var(--bg))}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px}
 .grid{display:grid;gap:14px}
 @media(min-width:720px){.grid.g2{grid-template-columns:1fr 1fr}.grid.g3{grid-template-columns:repeat(3,1fr)}}
@@ -876,6 +882,7 @@ function stopHTML(s){
   if(s.vote){var a=T.activities.filter(function(x){return x.id===s.vote})[0];meta='<span class="pill vote">Up for a vote</span>'+meta;}
   if(s.definite)meta='<span class="pill def">Definite</span>'+meta;
   if(s.booked)meta='<span class="pill done">Booked</span>'+meta;
+  var K={reserved:['res','Reserved spot'],easy:['easy','Easy meal'],out:['out','Going out']}[s.kind];if(K){meta='<span class="pill '+K[0]+'">'+K[1]+'</span>'+meta;cls+=' k-'+K[0];}
   var links=(s.links||[]).map(function(l){return ext(l.url,l.label,l.icon||'↗')}).join('');
   if(s.vote)links+='<button class="lk tap" data-go="plans">🗳️ Vote on this</button>';
   return '<li class="'+cls+'" id="'+esc(s.id||'')+'"><div class="tm">'+esc(s.time||'')+'</div><div class="bd"><h4>'+esc(s.title)+'</h4>'+(s.text?'<p>'+s.text+'</p>':'')+(meta?'<div class="meta">'+meta+'</div>':'')+(links?'<div class="links">'+links+'</div>':'')+(s.vote?'<div class="vote-inline" data-tally="'+esc(s.vote)+'"></div>':'')+(s.rphotos&&s.rphotos.length?photoStrip(s.rphotos,s.title):(s.photo&&!/^food(_\d)?$/.test(s.photo)?plate(s.photo,s.photo_caption,s.tile):''))+'</div></li>';
@@ -1060,8 +1067,9 @@ function renderTravel(){var f=T.flights;
 
 /* ---------- FOOD ---------- */
 function renderFood(){var F=T.food;
+  function nightHTML(n){return '<div class="night'+(n.kind==='reserved'?'':' easy')+'"><div class="d"><span>'+esc(n.dow)+'</span><b>'+esc(n.dnum)+'</b></div><div>'+item(n)+'</div></div>'}
   function item(x){return '<div class="card fitem"><h4>'+esc(x.name)+'</h4><div class="sub">'+esc([x.area,x.cuisine,x.price].filter(Boolean).join(' · '))+'</div>'+(x.text?'<p>'+esc(x.text)+'</p>':'')+(x.photos&&x.photos.length?photoStrip(x.photos,x.name):'')+(x.order?'<p><b>Order:</b> '+esc(x.order)+'</p>':'')+'<div class="links" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">'+ext(x.url,'Website','↗')+ext(x.book_url,x.book_label||'Reserve','📅')+(x.phone?'<a class="lk tap" href="tel:'+esc(x.phone.replace(/[^+\d]/g,''))+'">📞 '+esc(x.phone)+'</a>':'')+'</div></div>'}
-  $('#foodWrap').innerHTML='<div class="sec-head"><div class="eyebrow">Dinners for 12</div><h2>Night by night</h2><p>'+esc(F.lead)+'</p></div><div class="nights">'+F.nights.map(function(n){return '<div class="night"><div class="d"><span>'+esc(n.dow)+'</span><b>'+esc(n.dnum)+'</b></div><div>'+item(n)+'</div></div>'}).join('')+'</div>'+
+  $('#foodWrap').innerHTML='<div class="sec-head"><div class="eyebrow">Dinners for 12</div><h2>Reserved spots</h2><p>'+esc(F.lead)+'</p></div><div class="nights">'+F.nights.filter(function(n){return n.kind==='reserved'}).map(nightHTML).join('')+'</div><div class="sec-head"><div class="eyebrow">No reservation needed</div><h2>Easy meals</h2><p>Every other night. Walk in, call ahead the same day for 12, or eat at the house.</p></div><div class="nights">'+F.nights.filter(function(n){return n.kind!=='reserved'}).map(nightHTML).join('')+'</div>'+
    '<div class="sec-head"><div class="eyebrow">Near the house</div><h2>Casual, coffee & lunch</h2></div><div class="food-list">'+F.casual.map(item).join('')+'</div>'+
    '<div class="sec-head"><div class="eyebrow">After dark</div><h2>Nightlife</h2></div><div class="food-list">'+F.nightlife.map(item).join('')+'</div>'+plate('food',null,true)+plate('placita',null,false);}
 
