@@ -62,16 +62,6 @@ function steps(fromGate) {
     text: phone() ? 'Tap a day, or swipe sideways on the timeline. Every stop has a time, a place and what it costs.' : 'Tap a day, or use the ← → keys. Every stop has a time, a place and what it costs.'
   });
   S.push({
-    tab: 'days', day: 1, el: ['#day1 li.stop .seg', '#day1 li.stop.star', '#day1 li.stop'],
-    title: 'In or skip',
-    text: function () { return me() ? 'Every stop has <b>✓ I\'m in</b> and <b>Skip</b>. Skip the forts, sleep in. Nobody will text you about it.' : 'Pick who you are and every stop gets <b>✓ I\'m in</b> / <b>Skip</b>. Everyone can see who\'s doing what.' }
-  });
-  S.push({
-    tab: 'days', day: 1, el: ['#day1 .addown', '#day1 .tl'],
-    title: 'Add your own plan',
-    text: function () { return me() ? 'Going rogue? Add your own plan to any day. It slots in by time, and other people can join it.' : 'Once you pick a name, you can add your own plans to any day and others can join them.' }
-  });
-  S.push({
     tab: 'plans', el: ['#rank', '#acts'],
     title: 'Vote on the plans',
     text: function () {

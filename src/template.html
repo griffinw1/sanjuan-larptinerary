@@ -97,6 +97,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;op
 .pill.vote{background:color-mix(in srgb,var(--lilac) 20%,transparent);color:var(--lilac)}
 .pill.def{background:color-mix(in srgb,var(--turq) 20%,transparent);color:var(--turq)}
 .pill.res{background:var(--coral);color:#fff}
+.chatnote{font-size:13px;color:var(--soft);margin:-4px 0 14px}
 .pill.easy{background:color-mix(in srgb,var(--turq) 14%,transparent);color:color-mix(in srgb,var(--turq) 70%,var(--ink))}
 .pill.out{background:color-mix(in srgb,var(--lilac) 18%,transparent);color:color-mix(in srgb,var(--lilac) 75%,var(--ink))}
 .stop.k-res .bd{border-width:2px;border-color:var(--coral)}
@@ -1335,7 +1336,10 @@ function fmt12(hm){var m=toMin(hm);if(m==null)return hm||'';var h=Math.floor(m/6
 function faceStack(list,max){var a=list.slice(0,max).map(function(p){return avatar(p)}).join('');return a+(list.length>max?'<span class="av more" title="'+esc(list.slice(max).map(function(p){return p.name}).join(', '))+'">+'+(list.length-max)+'</span>':'')}
 function ownersPlans(dayIdx){var out=[];T.people.forEach(function(p){pRec(p.slug).c.forEach(function(c){if(c.d===dayIdx)out.push({owner:p,c:c})})});return out}
 function joinedBy(owner,id){return T.people.filter(function(p){return p.slug!==owner&&pRec(p.slug).j.indexOf(owner+':'+id)>=0})}
+var STOP_RSVP=false; /* I'm in / Skip + own plans on the Days tab. Off: people tell Griffin in the group chat instead. */
 function personalize(){
+  if(!STOP_RSVP){$$('#daysRail .mine,#daysRail .skipline,#daysRail .owntip,#daysRail .addown,#daysRail .ownthing,#daysRail li.own,#daysRail .viewbar').forEach(function(x){x.parentNode.removeChild(x)});$$('#daysRail li.skipped').forEach(function(x){x.classList.remove('skipped')});
+    T.days.forEach(function(d,di){var art=document.getElementById('day'+di);if(!art||art.querySelector('.chatnote'))return;var n=document.createElement('p');n.className='chatnote';n.textContent='Not into something, or want to do something else? Tell Griffin in the group chat.';var it=art.querySelector('.dayintro');if(it)it.parentNode.insertBefore(n,it.nextSibling)});return}
   var subj=viewAs||who,P=subj?PBY[subj]:null,mineView=!!who&&subj===who;
   T.days.forEach(function(d,di){var art=document.getElementById('day'+di);if(!art)return;var ol=art.querySelector('.tl');if(!ol)return;
     /* banner for "viewing someone else" */
