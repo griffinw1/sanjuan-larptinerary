@@ -73,7 +73,14 @@ function filterBar() {
   var bar = document.createElement('div'); bar.className = 'rd-filter';
   bar.innerHTML = '<div class="card rd-privcard"><div class="eyebrow">For 12 of us</div><h3 style="margin:.1em 0 .3em">Places with a private room</h3>' +
     '<p class="soft" style="margin:0 0 10px">One table, our own room, nobody shushing us. Book these early.</p><div class="rd-privlist">' +
-    priv.map(function (k) { var d = D[k]; return '<div class="rd-pv"><b>' + esc(k.replace(/\s*\(.*\)$/, '')) + '</b><span>' + esc((d.price || '') + (d.area ? ' · ' + d.area : '')) + '</span><span class="soft">' + esc((d.groups || '').slice(0, 140)) + ((d.groups || '').length > 140 ? '…' : '') + '</span></div>' }).join('') + '</div></div>' +
+    /* full cards (photos + details + drive/walk) for every private-room place, including ones with no Food card of their own */
+    priv.map(function (k) {
+      var d = D[k], nm = k.replace(/\s*\(.*\)$/, ''), RP = SJ.T.restaurant_photos || {}, ph = (RP[k] || []).slice(0, 3);
+      var night = ((SJ.T.food || {}).nights || []).filter(function (n) { return base(n.name) === base(nm) })[0];
+      return '<div class="card fitem rd-pvcard" data-rtags="private twelve">' + (night ? '<span class="pill done" style="margin-bottom:6px">Picked: ' + esc(night.dow) + ' Mar ' + esc(night.dnum) + '</span>' : '<span class="pill later" style="margin-bottom:6px">Backup</span>') +
+        '<h4>' + esc(nm) + '</h4><div class="sub">' + esc([d.area, d.price].filter(Boolean).join(' · ')) + '</div>' +
+        (ph.length ? '<div class="ostrip">' + ph.map(function (p) { return '<figure class="oph tap" data-lb="' + esc(p.file) + '" data-cap="' + esc(nm + ' · ' + (p.credit || '')) + '"><img loading="lazy" src="' + esc(p.file) + '" alt="' + esc(p.alt || nm) + '"></figure>' }).join('') + '</div>' : '') + '</div>';
+    }).join('') + '</div></div>' +
     '<div class="rd-chips" role="group" aria-label="Filter places"><button class="tap on" data-rf="all">All</button><button class="tap" data-rf="private">🚪 Private room</button><button class="tap" data-rf="twelve">👥 Good for 12</button><button class="tap" data-rf="walkin">🚶 Walk-in</button></div>';
   var head = wrap.querySelector('.sec-head'); if (head) head.parentNode.insertBefore(bar, head.nextSibling); else wrap.prepend(bar);
   bar.addEventListener('click', function (e) {

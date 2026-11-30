@@ -1269,21 +1269,50 @@
    "title": "ATV in the rainforest foothills",
    "emoji": "🏍️",
    "status": "vote",
-   "summary": "Guided ATV ride at Carabalí with a river swim, right after El Yunque. Campo Rico (20 min) and Toro Verde (mountains, giant zipline) are the alternatives.",
+   "summary": "ATV is the rainforest for that day, so no El Yunque hike too. Top pick: a pickup-included day with ATV in the El Yunque foothills, a swimming hole and Luquillo Beach. Beach-only UTVs leave from Ocean Park; Isabela has the best coast but no ride there.",
    "facts": [
-    "From $80 pp",
-    "1–2 hrs",
-    "Physical license",
-    "Clothes you can ruin"
+    "Rainforest, river, beach",
+    "Half or full day",
+    "From ~$90 pp",
+    "Pickup options",
+    "Physical license"
    ],
-   "caveat": "At Carabalí drivers need a physical driver's license (16+), and the person who booked needs the original card + ID at check-in. Same-day bookings are non-refundable; cancel 24 hrs out.",
+   "caveat": "Drivers need a physical driver's license (16+, 18+ at Toro Verde and Aventoura) and usually a card for a damage hold. Uber can drop at Carabalí or Campo Rico, but rides back from rural ranches are unreliable, so prefer the pickup options. Same-day cancellations are non-refundable almost everywhere.",
    "photo": "atv_2",
    "options": [
     {
-     "name": "Carabalí guided ATV",
-     "price": "From $80 (1 hr); 2-hr ~$150–230 (unverified)",
-     "duration": "1–2 hrs + 45 min check-in",
-     "note": "El Yunque foothills with a Mameyes River swim. Doubles are cheaper; singles are more fun.",
+     "name": "Rainforest ATV + swim + Luquillo Beach (Puerto Rico As A Local)",
+     "price": "$135 passenger / $160 driver (1-hr ATV); $160 / $210 (2-hr) + 11.5% tax. ~$165 pp for 6 doubles",
+     "duration": "7–8 hrs, door to door",
+     "note": "Hotel pickup (Old San Juan, Condado, Isla Verde; ask about Ocean Park), ATV at the 600-acre ranch under El Yunque, a rope-swing swimming hole, then an hour at Luquillo Beach. Group cap is 13, so 12 fits; lunch isn't included and it eats the whole day.",
+     "url": "https://puertoricoasalocal.com/packages/rainforest-atv-swimming-and-beach-adventure-in-puerto-rico/",
+     "url_label": "Puerto Rico As A Local",
+     "photos": [
+      {
+       "file": "media/opt/atv_pral_1.webp",
+       "credit": "Puerto Rico As A Local (official site)",
+       "source_url": "https://puertoricoasalocal.com/packages/rainforest-atv-swimming-and-beach-adventure-in-puerto-rico/",
+       "alt": "ATV splashing through a shallow rainforest river"
+      },
+      {
+       "file": "media/opt/atv_pral_2.webp",
+       "credit": "Puerto Rico As A Local (official site)",
+       "source_url": "https://puertoricoasalocal.com/packages/rainforest-atv-swimming-and-beach-adventure-in-puerto-rico/",
+       "alt": "Aerial view of the river swimming hole in the forest"
+      },
+      {
+       "file": "media/opt/atv_pral_3.webp",
+       "credit": "Puerto Rico As A Local (official site)",
+       "source_url": "https://puertoricoasalocal.com/packages/rainforest-atv-swimming-and-beach-adventure-in-puerto-rico/",
+       "alt": "Riders parked at a mountain overlook above the valley"
+      }
+     ]
+    },
+    {
+     "name": "Carabalí 2-hr ATV or UTV + park van",
+     "price": "ATV from $80 (1 hr); UTV from $145. Van $105 for 1–3 + $35 each extra (~$420 for 12)",
+     "duration": "2 hrs + 45 min check-in + ~45 min each way",
+     "note": "El Yunque foothills, creek splashes, east-coast views and a 30-min Mameyes River swim. The park's own van does Metro-area pickup; UTVs seat up to 6, so two of them carry all 12. Same ranch as the package above, minus the beach.",
      "url": "https://carabalirainforestpark.com/adventures/fourtrack/",
      "url_label": "Carabalí",
      "photos": [
@@ -1308,11 +1337,39 @@
      ]
     },
     {
-     "name": "Campo Rico ATV / UTV",
-     "price": "ATV $80 (1 hr) / $120 (2 hrs)",
-     "duration": "1–2 hrs",
-     "note": "~20 min from the house. Ranch trails, no rainforest.",
-     "url": "https://camporicotrailrides.com/",
+     "name": "Royal Adventures beach UTV (from Ocean Park)",
+     "price": "$350 per UTV (1–3 riders) + $111.50 insurance/tax. ~$155 pp for 4 UTVs",
+     "duration": "2 hrs",
+     "note": "Leaves from Ocean Park itself, then Isla Verde, Vacía Talega and Piñones: palm-lined sand tracks, ocean lookouts, a food stop. No rainforest, and 12 people means four Can-Ams at once; confirm they have four.",
+     "url": "https://www.royaladventurespr.com/beach.html",
+     "url_label": "Royal Adventures",
+     "photos": [
+      {
+       "file": "media/opt/atv_royal_1.webp",
+       "credit": "Royal Adventures PR (official site)",
+       "source_url": "https://www.royaladventurespr.com/beach.html",
+       "alt": "Black Can-Am UTV parked on a sandy beach track"
+      },
+      {
+       "file": "media/opt/atv_royal_2.webp",
+       "credit": "Royal Adventures PR (official site)",
+       "source_url": "https://www.royaladventurespr.com/beach.html",
+       "alt": "Two UTVs on a palm-shaded sand trail"
+      },
+      {
+       "file": "media/opt/atv_royal_3.webp",
+       "credit": "Royal Adventures PR (official site)",
+       "source_url": "https://www.royaladventurespr.com/beach.html",
+       "alt": "Can-Am UTV on the sand under coconut palms"
+      }
+     ]
+    },
+    {
+     "name": "Campo Rico ATV (Carolina)",
+     "price": "2 hrs: $120 single / $175 double; private $175 / $230",
+     "duration": "2 hrs",
+     "note": "Ranch trails past a lake, limestone hills and bat caves with Taíno petroglyphs, plus a hilltop mojito bar. No pickup on the official site; it's ~20 min, so two UberXLs each way (est. $30–45 each), but book the ride back ahead since it's a rural ranch.",
+     "url": "https://camporicotrailrides.com/trail-rides/atv-tours/",
      "url_label": "Campo Rico",
      "photos": [
       {
@@ -1336,11 +1393,39 @@
      ]
     },
     {
+     "name": "Aventoura Isabela coastal UTV",
+     "price": "$425 per UTV (up to 3) or $525 per 4-seat UTV. ~$130 pp for 3 UTVs",
+     "duration": "2.5 hrs + ~2 hrs drive each way",
+     "note": "The best coastline on this list: off-road to Punta Aguacate beach, the Pozo de Jacinto blowhole, Jobos, and the El Redondel overlook. Meets in Aguadilla with no transport, so it needs a hired van for 12; the FAQ says guides drive even though one price tier says self-drive.",
+     "url": "https://aventourapr.com/our-tours/",
+     "url_label": "Aventoura",
+     "photos": [
+      {
+       "file": "media/opt/atv_aventoura_1.webp",
+       "credit": "Aventoura Puerto Rico (official site)",
+       "source_url": "https://aventourapr.com/our-tours/",
+       "alt": "Pozo de Jacinto blowhole in the coastal rock, Isabela"
+      },
+      {
+       "file": "media/opt/atv_aventoura_2.webp",
+       "credit": "Aventoura Puerto Rico (official site)",
+       "source_url": "https://aventourapr.com/our-tours/",
+       "alt": "Aventoura UTVs at the Faro ruins at sunset (sister tour)"
+      },
+      {
+       "file": "media/opt/atv_aventoura_3.webp",
+       "credit": "Aventoura Puerto Rico (official site)",
+       "source_url": "https://aventourapr.com/our-tours/",
+       "alt": "Aventoura UTV at the Crash Boat sign in Aguadilla (sister tour)"
+      }
+     ]
+    },
+    {
      "name": "Toro Verde ATV + The Monster zipline",
-     "price": "ATV $99.99 per ATV; Monster $114.99",
-     "duration": "Full day",
-     "note": "In the central mountains, ~1.5 hrs away. The ATV is a tame caravan; the 2.5 km zipline is the real draw.",
-     "url": "https://toroverdepr.com/",
+     "price": "ATV $99.99 per ATV (1–2 riders) + tax; Monster $114.99",
+     "duration": "Full day with ~1.5 hrs each way",
+     "note": "Central mountains: an hour-long 14-mph caravan to an observation peak. The 2.5 km zipline is the real reason to go. No park transport; a third-party shuttle (787-245-9002) is the only no-car option.",
+     "url": "https://toroverdepr.com/tour/toro-atv/reserve",
      "url_label": "Toro Verde",
      "photos": [
       {
@@ -1741,18 +1826,6 @@
     "book_url": "",
     "book_label": "",
     "phone": "(939) 204-6350"
-   },
-   {
-    "name": "El Asador",
-    "area": "Old San Juan",
-    "cuisine": "Puerto Rican grill",
-    "price": "~$40–55",
-    "text": "It advertises itself for large groups. It's the alternative if Raíces can't fit us. Hours unconfirmed.",
-    "order": "Churrasco; mofongo de yuca",
-    "url": "https://www.elasadorpr.com",
-    "book_url": "",
-    "book_label": "",
-    "phone": "(787) 382-0325"
    },
    {
     "name": "Numero Uno Beach House",

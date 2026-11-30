@@ -187,6 +187,7 @@ def main():
     rp = os.path.join(ROOT, "data", "restaurant_photos.json")
     if os.path.exists(rp):
         rph = json.load(open(rp, encoding="utf-8"))
+        trip["restaurant_photos"] = rph  # 85-food uses it for places that have no Food card (private-room picks)
         norm = lambda s: "".join(c for c in (s or "").lower() if c.isalnum())
         keys = {norm(k): v for k, v in rph.items() if v}
         hits = 0
