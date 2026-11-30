@@ -115,6 +115,20 @@ main script, in filename order, each JS file wrapped in its own IIFE.
     all,refresh,sync}`.
   - Screenshots: `_dev/shots/inbox/`.
 
+- **Secrets chip** (`src/features/65-secretchip.*`, after Aspen's eggs chip): a subtle "🐸 3/14" pill showing found / total
+  across the 5 coquís + 9 secrets.
+  - **Look:** muted, about 28px tall with a 44px tap area, brightening on hover or press.
+  - **Placement:** in the top bar before the countdown, but only when the section tabs still fit (≈1600px+); otherwise a small
+    pill bottom-left, level with the inbox button on the right. The top bar on phones (320/390) has no room.
+  - **Tap:** opens a dropdown (bottom sheet on phones) with:
+    - stat tiles: Coquís x/5, Secrets x/9, Golden Ticket 🔒/🎟️;
+    - pips for each find;
+    - a deadpan note;
+    - the next unfound clue, rotating on each open;
+    - "See all clues →", which jumps to Home's Secrets card and opens it.
+  - **Live updates:** the chip pulses and ticks up on each find. 60-eggs2 now fires `sj:secret` and exposes
+    `SJEggs2.meta() / coqs() / gold()`.
+
 ## Eggs (spoilers)
 
 There are 14 for the Golden Ticket: the 5 coquís plus 9 secrets from `src/features/60-eggs2.*`, all picked by Griffin.

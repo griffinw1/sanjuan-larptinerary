@@ -1,0 +1,115 @@
+/* 65-secretchip: the low-key "🐸 3/14" secrets chip (after Aspen's eggs chip). Desktop: in the top bar before the
+   countdown. Phones / narrow: a small pill bottom-left, level with the inbox button (which sits bottom-right).
+   Tap → a dropdown (bottom sheet on phones): stat tiles, pips, a deadpan note, the next unfound clue (rotates each open),
+   "See all clues →". Reads window.SJEggs2 (60-eggs2) and the core's sjEggs; pulses on the 'sj:secret' event. */
+var SJ = window.SJ; if (!SJ) return;
+var E = window.SJEggs2; if (!E) return;
+var esc = SJ.esc, reduce = !!SJ.reduce;
+var $ = function (s, r) { return (r || document).querySelector(s) };
+var COQ = ['c1', 'c2', 'c3', 'c4', 'c5'];
+var COQCLUE = ['One is in the coquí heading on Home.', 'One is on the welcome screen.', 'One is on the map tab.', 'One hides in a weekday.', 'One is in the footer.'];
+
+function state() {
+  var f = E.found(), meta = E.meta(), eg = SJ.LS.get('sjEggs', {}) || {};
+  var coq = COQ.map(function (c) { return !!eg[c] });
+  return { meta: meta, got: meta.map(function (m) { return f.indexOf(m.id) >= 0 }), coq: coq, n: E.count(), total: E.total };
+}
+
+/* ---------- the chip ---------- */
+var chip = document.createElement('button');
+chip.type = 'button'; chip.className = 'sc-chip tap'; chip.setAttribute('aria-haspopup', 'dialog'); chip.setAttribute('aria-expanded', 'false');
+chip.innerHTML = '<span class="sc-f" aria-hidden="true">🐸</span><b class="sc-n">0/14</b>';
+var nc = $('#navCount'), tr = $('.top-right');
+var wide = matchMedia('(min-width:1100px)');
+/* in the top bar only when it fits without squeezing the section tabs; otherwise float bottom-left */
+function toBody() { if (chip.parentNode !== document.body) document.body.appendChild(chip); chip.classList.add('float') }
+function place() {
+  var dt = document.getElementById('dtabs');
+  if (!wide.matches || !tr) return toBody();
+  if (chip.parentNode !== tr) tr.insertBefore(chip, nc && nc.parentNode === tr ? nc : tr.firstChild);
+  chip.classList.remove('float');
+  if (dt && dt.scrollWidth > dt.clientWidth + 1) toBody();
+}
+place();
+var rt = 0; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(place, 150) });
+document.fonts && document.fonts.ready && document.fonts.ready.then(place);
+function paintChip() {
+  var s = state();
+  $('.sc-n', chip).textContent = s.n + '/' + s.total;
+  chip.setAttribute('aria-label', 'Secrets: ' + s.n + ' of ' + s.total + ' found');
+  chip.classList.toggle('gold', s.n >= s.total);
+}
+paintChip();
+
+/* ---------- the dropdown ---------- */
+var drop = document.createElement('div'); drop.className = 'sc-drop'; drop.setAttribute('role', 'dialog'); drop.setAttribute('aria-label', 'Secrets'); drop.hidden = true;
+var bg = document.createElement('div'); bg.className = 'sc-bg'; bg.hidden = true;
+document.body.appendChild(bg); document.body.appendChild(drop);
+var clueIx = 0;
+function note(n, t) {
+  if (n === 0) return 'Nothing yet. They\'re not hiding that well.';
+  if (n < 4) return 'A start. Most people stop here.';
+  if (n < 9) return 'Halfway-ish. Keep poking things.';
+  if (n < t) return 'Close. The last few are the annoying ones.';
+  return 'All of them. Nobody asked you to, and yet.';
+}
+function render() {
+  var s = state(), cq = s.coq.filter(Boolean).length, sg = s.got.filter(Boolean).length;
+  var unfound = [];
+  s.meta.forEach(function (m, i) { if (!s.got[i]) unfound.push(m.clue) });
+  s.coq.forEach(function (g, i) { if (!g) unfound.push(COQCLUE[i]) });
+  var clue = unfound.length ? unfound[clueIx % unfound.length] : null;
+  var pips = s.coq.map(function (g) { return '<i class="' + (g ? 'on c' : 'c') + '"></i>' }).join('') + '<span class="sc-sep"></span>' + s.got.map(function (g) { return '<i class="' + (g ? 'on' : '') + '"></i>' }).join('');
+  drop.innerHTML = '<div class="sc-grab" aria-hidden="true"></div><div class="sc-k">Secrets · ' + s.n + ' of ' + s.total + '</div>' +
+    '<div class="sc-stats"><div><b>' + cq + '<i>/5</i></b><span>Coquís</span></div><div><b>' + sg + '<i>/' + s.meta.length + '</i></b><span>Secrets</span></div><div class="' + (s.n >= s.total ? 'gold' : '') + '"><b>' + (s.n >= s.total ? '🎟️' : '🔒') + '</b><span>Golden Ticket</span></div></div>' +
+    '<div class="sc-pips" aria-hidden="true">' + pips + '</div>' +
+    '<p class="sc-note">' + esc(note(s.n, s.total)) + '</p>' +
+    (clue ? '<div class="sc-clue"><small>Try this' + (unfound.length > 1 ? ' · ' + ((clueIx % unfound.length) + 1) + ' of ' + unfound.length : '') + '</small>' + esc(clue) + '</div>' : '<div class="sc-clue"><small>Done</small>Golden Ticket\'s on Home. Gold mode is in there too.</div>') +
+    '<button class="sc-all tap" type="button">See all clues <span aria-hidden="true">→</span></button>';
+}
+function position() {
+  if (innerWidth < 760) { drop.classList.add('sheet'); drop.style.left = drop.style.top = ''; return }
+  drop.classList.remove('sheet');
+  var r = chip.getBoundingClientRect(), w = drop.offsetWidth || 320;
+  var left = Math.min(Math.max(12, r.left + r.width / 2 - w / 2), innerWidth - w - 12);
+  if (chip.classList.contains('float')) { drop.style.left = left + 'px'; drop.style.top = Math.max(12, r.top - drop.offsetHeight - 10) + 'px' }
+  else { drop.style.left = left + 'px'; drop.style.top = (r.bottom + 10) + 'px' }
+}
+function open() {
+  render(); drop.hidden = false; bg.hidden = false; chip.setAttribute('aria-expanded', 'true');
+  position(); requestAnimationFrame(function () { drop.classList.add('on'); bg.classList.add('on') });
+  clueIx++; SJ.buzz(6);
+}
+function close() {
+  if (drop.hidden) return;
+  drop.classList.remove('on'); bg.classList.remove('on'); chip.setAttribute('aria-expanded', 'false');
+  setTimeout(function () { if (!drop.classList.contains('on')) { drop.hidden = true; bg.hidden = true } }, reduce ? 0 : 200);
+}
+chip.addEventListener('click', function (e) { e.stopPropagation(); drop.hidden ? open() : close() });
+bg.addEventListener('click', close);
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close() });
+addEventListener('resize', function () { if (!drop.hidden) position() });
+drop.addEventListener('click', function (e) {
+  if (!e.target.closest('.sc-all')) return;
+  close(); SJ.buzz(8); SJ.go('overview');
+  setTimeout(function () {
+    var c = document.getElementById('secretsCard'); if (!c) return;
+    var d = c.querySelector('details'); if (d) d.open = true;
+    var y = c.getBoundingClientRect().top + scrollY - 80; window.scrollTo({ top: Math.max(0, y), behavior: 'instant' });
+    if (window.SJSearch) window.SJSearch.pulse(c);
+  }, 60);
+});
+/* swipe the sheet down to close */
+var sy = null;
+drop.addEventListener('touchstart', function (e) { sy = e.touches[0].clientY }, { passive: true });
+drop.addEventListener('touchend', function (e) { if (sy != null && e.changedTouches[0].clientY - sy > 60) close(); sy = null });
+
+/* ---------- live updates ---------- */
+function bump() {
+  paintChip(); if (!drop.hidden) render();
+  if (reduce) return;
+  chip.classList.remove('bump'); void chip.offsetWidth; chip.classList.add('bump');
+}
+document.addEventListener('sj:secret', bump);
+document.addEventListener('click', function (e) { if (e.target.closest('.coqui,.svgcoqui')) setTimeout(bump, 120) }, true);
+document.addEventListener('sj:who', function () { paintChip(); close() });

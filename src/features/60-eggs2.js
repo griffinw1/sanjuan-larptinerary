@@ -44,6 +44,7 @@ function find(id, line, x, y) {
   SJ.buzz([8, 40, 14]);
   popBadge('🔓 Secret ' + count() + ' / ' + TOTAL + ' · ' + e.name); SJ.confetti(16, x, y);
   paint(); checkGold(true);
+  document.dispatchEvent(new CustomEvent('sj:secret', { detail: { id: id } }));
   return true;
 }
 
@@ -358,7 +359,7 @@ checkGold(false); paint();
 window.SJEggs2 = {
   list: function () { return EGGS.map(function (e) { return e.id }) },
   found: function () { return Object.keys(mine()) },
-  total: TOTAL, count: count,
+  total: TOTAL, count: count, coqs: coqs, meta: function () { return EGGS.slice() }, gold: function () { return count() >= TOTAL },
   find: function (id, line) { return find(id, line) },
   force: function (id) { if (id === 'wepa') return wepa(); if (id === 'balloon') { throwBalloon(innerWidth / 2, innerHeight / 2, true); return find('balloon', 'Water balloon fight. Nobody\'s dry.') } return find(id, byId(id) ? byId(id).name : '') },
   reset: function () { var A = all(); delete A[key()]; SJ.LS.set('sjSecrets', A); setGold(false); goldShown = {}; paint() }

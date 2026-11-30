@@ -23,13 +23,31 @@
   "sources": [
    "https://frankiapp.com/business/la-cueva-del-mar-98986.md",
    "https://wanderlog.com/place/details/470576/la-cueva-del-mar-calle-loiza"
-  ]
+  ],
+  "menu_images": [
+   {
+    "file": "media/menus/cueva_del_mar_1.webp",
+    "credit": "La Cueva del Mar via Google Maps",
+    "source_url": "https://lh3.googleusercontent.com/grass-cs/AABkmLeIebMm8bk8UjwhdulFcmjFmigEtbRsx9b4yGVTAphjLoEXjTwscfoRwMDBOU2dZNf0FTr-TYK2hXZqdwt0qLceOhpcpMmyAWMA0rmbpnNfKvKlaPb9Wkj0B5aX9BCq2fW6f2hZ0Y5y9LuG=w1600"
+   },
+   {
+    "file": "media/menus/cueva_del_mar_2.webp",
+    "credit": "La Cueva del Mar via Google Maps",
+    "source_url": "https://lh3.googleusercontent.com/grass-cs/AABkmLdjEGsi52N7yf3ZZ4wjUhypzStg2pulZVx3iVO0zKIMj33YbOa3mHIMACOb0hpKrkUH6esWPG6MaD1cbcDMOGie1vE5o67RkaApn-PuGo_p56jMEkKqB0z_ivc_RFEVM7T-Nw2Gbw0ikFTx=w1600"
+   },
+   {
+    "file": "media/menus/cueva_del_mar_3.webp",
+    "credit": "La Cueva del Mar via Google Maps",
+    "source_url": "https://lh3.googleusercontent.com/grass-cs/AABkmLdkmEkWr-x3Fth4xyYUcUxXeCEEqw1UBSgPlxUqTKDrtJofJ7Y0ERCk-Dzsd_gvZG5Pi7Vvo_txjquHM8DWNSYrm_PetSljwU2hqMO_HRWxTt7kjV-8abDVGTJSxPFfWTvOechahU9K_DhK=w1600"
+   }
+  ],
+  "menu_seen": "Mar 2026 (last page Jun 2025)"
  },
  "Raíces": {
   "address": "315 Calle Recinto Sur, San Juan, PR 00901",
   "area": "Old San Juan",
   "hours": "Daily ~11 AM–11 PM Mon–Sat, 11 AM–10 PM Sun (directory listings; one says 10 PM Sun–Mon). Open Sun Mar 7.",
-  "menu_url": "",
+  "menu_url": "https://qrco.de/bgkjUI",
   "book": {
    "method": "walk-in",
    "url": "https://restauranteraices.com"
@@ -211,7 +229,15 @@
    "https://frankiapp.com/business/pinky-s-98987.md",
    "https://wanderlog.com/place/details/55720/pinkys-calle-loíza",
    "https://www.frommers.com/destinations/san-juan/restaurants/pinkys"
-  ]
+  ],
+  "menu_images": [
+   {
+    "file": "media/menus/pinkys_1.webp",
+    "credit": "Pinky's via Google Maps",
+    "source_url": "https://lh3.googleusercontent.com/grass-cs/AABkmLcH-fYjvWpHNX1kAuJVsR2tzahb0LJ0WyE0lWgEb6Wy0R8gIS7ellmhe6nrBA19oXtsvod8aHVE_xq9lcy2dlkUdkd4dD6KOYIbzE71iLE31dV-YpHERjMy24OcxDkfbG9uAZ5R2l4mQxGK=w1600"
+   }
+  ],
+  "menu_seen": "Oct 2025"
  },
  "A Pie Cafe": {
   "address": "1964 Calle Loíza, San Juan, PR 00911",
@@ -262,7 +288,15 @@
   "verified": false,
   "sources": [
    "https://frankiapp.com/business/cafe-con-ce-99655.md"
-  ]
+  ],
+  "menu_images": [
+   {
+    "file": "media/menus/cafe_con_ce_1.webp",
+    "credit": "Café con Cé via Google Maps",
+    "source_url": "https://lh3.googleusercontent.com/grass-cs/AABkmLfyIuOAB47qQxgOnPHUGzD93AdogO1XrAVYeJEIMGeD1l9FyV8VvkCgd_2WGXnJ4Kv3tk-aMijR6KJ1_-O9PW8mkA2BRd_IDxHfGo-6tNotpSRpppQGSbIug1x8-iQTm8TO0OA4WSrU249I=w1600"
+   }
+  ],
+  "menu_seen": "Aug 2026"
  },
  "El Jibarito": {
   "address": "280 Calle Sol, San Juan, PR 00901",
@@ -289,13 +323,21 @@
    "https://www.tripadvisor.com/--d904703.html",
    "https://www.arrivalguides.com/en/Travelguide/SANJUAN/dining/el-jibarito-85401",
    "https://cronica.cronicaurbana.com/blog/best-restaurants-in-old-san-juan"
-  ]
+  ],
+  "menu_images": [
+   {
+    "file": "media/menus/el_jibarito_1.webp",
+    "credit": "El Jibarito via Google Maps",
+    "source_url": "https://lh3.googleusercontent.com/grass-cs/AABkmLdjMj662ZSePO2OcveiBYE-3zckgnV7GYrnPckuypyfxa1Ho9RX1AFOgcuB2s973Jy8yG1Tv6X8L6IyCnZmG-vEaHsvzq4bT_j7UTIUQi601Ph5gVCasqQDYF-QZ7z5BkX8ei0Vyv_Qw28=w1600"
+   }
+  ],
+  "menu_seen": "Aug 2026"
  },
  "La Alcapurria Quemá": {
   "address": "251 Calle Duffaut, San Juan, PR 00907",
   "area": "La Placita / Santurce",
   "hours": "CLOSED Monday (Mar 8); roughly Tue–Thu to ~12:30 AM, Fri–Sat to ~1:30 AM; hours are variable (listings conflict).",
-  "menu_url": "",
+  "menu_url": "https://www.ubereats.com/store/la-alcapurria-quema/tWuMFbJTX-6MSsq3_s0BWQ",
   "book": {
    "method": "walk-in",
    "url": ""
@@ -316,7 +358,15 @@
    "https://alcapurriaquema.com",
    "https://foodle.pro/restaurants/san-juan/la-alcapurria-quema",
    "https://theinfatuation.com/san-juan/guides/best-restaurants-san-juan-puerto-rico"
-  ]
+  ],
+  "menu_images": [
+   {
+    "file": "media/menus/alcapurria_quema_1.webp",
+    "credit": "La Alcapurria Quemá via Google Maps",
+    "source_url": "https://lh3.googleusercontent.com/grass-cs/AABkmLfkdjI8bDpOsaL6K3FhgasU1vfeq0q7VtBqAQ3IAMcydDwcqO2l7bAuOXlwpkG7TeYZYPdiFu_tVSPYq1Wd1kauc5-qMWnqeqrTnL9Mdfx2wZ4lsEhdUZitSdd8BRV7NeCSi9q8=w1600"
+   }
+  ],
+  "menu_seen": "Mar 2025"
  },
  "El Asador": {
   "address": "350 Calle San Francisco, San Juan, PR 00901",
@@ -403,7 +453,7 @@
   "address": "148 Calle San Sebastián (at Calle San José), San Juan, PR 00901",
   "area": "Old San Juan",
   "hours": "Nightly, opens late afternoon/evening and runs late (no official posted hours found). Live salsa in the back dancehall Sun & Mon (Infatuation, 2023).",
-  "menu_url": "",
+  "menu_url": "https://qrco.de/bdWdSh",
   "book": {
    "method": "walk-in",
    "url": ""
@@ -430,7 +480,7 @@
   "address": "254 Calle Canals, San Juan, PR 00907",
   "area": "La Placita / Santurce",
   "hours": "Likely Wed–Sat 6 PM–1 AM, Sun 6 PM–midnight; likely CLOSED Mon–Tue (weak source; earlier research said closed Mon only). Wed Mar 10 should be fine.",
-  "menu_url": "",
+  "menu_url": "http://qrco.de/bdMzSa",
   "book": {
    "method": "walk-in",
    "url": ""
@@ -476,7 +526,15 @@
   "sources": [
    "https://www.aol.com/news/best-breweries-bars-puerto-rico-155909997.html",
    "https://welcome.discoverpuertorico.com/article/guide-to-breweries-puerto-rico"
-  ]
+  ],
+  "menu_images": [
+   {
+    "file": "media/menus/el_tap_1.webp",
+    "credit": "El Tap via Google Maps",
+    "source_url": "https://lh3.googleusercontent.com/grass-cs/AABkmLcDx0VSiP75Uz50SmLgJLOzT_BIcNlT17k0NLQPATqfMHg_ibI7pjXWqP_ryzThg1iAoNum1jsXSTOLiAQ0KRkqeSjkL6Psz30d83qgC8LhvdLxxktYkJNaKrhpTOgACMHucmobVujnsXwJ=w1600"
+   }
+  ],
+  "menu_seen": "Dec 2025"
  },
  "Furtivo Speakeasy": {
   "address": "1501 Calle Loíza, San Juan, PR 00911 (unmarked entrance, across from Gallery Plaza)",
@@ -529,7 +587,15 @@
   "sources": [
    "https://savingplaces.org/stories/el-batey-in-san-juan-puerto-rico",
    "https://atlasobscura.com/places/el-batey-pr"
-  ]
+  ],
+  "menu_images": [
+   {
+    "file": "media/menus/el_batey_1.webp",
+    "credit": "El Batey via Google Maps",
+    "source_url": "https://lh3.googleusercontent.com/grass-cs/AABkmLd0DpEhCAavmBOuWjlOGIgzY3UctcoFUT1Xt1UzI0DubxpM3Rw4-FEhARiQMwu3R_2wvKyw7bCQyNfn2FGFgcRATisKpyxXuUrk5RAMk2TZjMq5tgqoKzKTud_jjbPvmHmPYcKhOcChwww=w1600"
+   }
+  ],
+  "menu_seen": "Sep 2026"
  },
  "Condado / Ashford Ave": {
   "address": "Ashford Ave, Condado (La Concha Resort = 1077 Ashford Ave, San Juan, PR 00907)",
