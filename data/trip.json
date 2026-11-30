@@ -839,7 +839,7 @@
      "name": "Royal Adventures beach UTV (from Ocean Park)",
      "price": "$350 per UTV (1–3 riders) + $111.50 insurance/tax. ~$155 pp for 4 UTVs",
      "duration": "2 hrs",
-     "note": "Leaves from Ocean Park itself, then Isla Verde, Vacía Talega and Piñones: palm-lined sand tracks, ocean lookouts, a food stop. No rainforest, and 12 people means four Can-Ams at once; confirm they have four.",
+     "note": "Leaves from Ocean Park itself, then Isla Verde, Vacía Talega and Piñones: palm-lined sand tracks, ocean lookouts, a food stop. No rainforest, and 12 people means four Can-Ams at once; confirm they have four. UTV drivers must be 22+.",
      "url": "https://www.royaladventurespr.com/beach.html",
      "url_label": "Royal Adventures",
      "photos": [
@@ -1041,7 +1041,7 @@
      "name": "Laguna Grande, Fajardo (Kayaking Puerto Rico)",
      "price": "$70 pp + tax/fees",
      "duration": "2 hrs",
-     "note": "Mon–Sat. Spring check-ins at 6:15 and 8:30 PM. Tandem kayaks, 6+ only. Pair it with the Fajardo boat day.",
+     "note": "Mon–Sat. Spring check-ins at 6:15 and 8:30 PM. Tandem kayaks, 6+ only. Pair it with the Fajardo boat day. No ride included: pre-book the round trip from Fajardo.",
      "url": "https://www.kayakingpuertorico.com/home/tours/bio-bay-kayak-tour/",
      "url_label": "Kayaking Puerto Rico",
      "photos": [
@@ -1077,7 +1077,7 @@
      "name": "Mosquito Bay, Vieques (the brightest)",
      "price": "~$60–95 pp + ferry (unverified)",
      "duration": "~2 hrs + overnight",
-     "note": "Spectacular, but it needs an overnight on Vieques and rental cars can't take the ferry. It eats ~1.5 days.",
+     "note": "Skip it: El Nuevo Día reported in Oct 2026 that the glow has blacked out, no recovery date. Spectacular, but it needs an overnight on Vieques and rental cars can't take the ferry. It eats ~1.5 days.",
      "url": "https://jakwatersports.com/biobay-tour/",
      "url_label": "JAK Water Sports",
      "photos": [
@@ -1346,7 +1346,7 @@
      "name": "Guided tour, Isla Verde → Piñones (Ocean Pro)",
      "price": "~$150–215 per ski (unverified)",
      "duration": "~90 min",
-     "note": "Includes a swim stop. Call ahead, since 12 may go in 2 waves.",
+     "note": "Includes a swim stop. Call ahead, since 12 may go in 2 waves. Leaves from Cangrejos Yacht Club in Piñones, not Isla Verde beach.",
      "url": "https://www.discoverpuertorico.com/profile/ocean-pro-adventure-jet-ski-tour-boat-rental/9639",
      "url_label": "Ocean Pro (Discover PR)",
      "photos": [
@@ -1667,7 +1667,7 @@
   }
  ],
  "food": {
-  "lead": "Two nice dinners, both in a private room: Vianda (Wed) and Mario Pagán (Thu). Every other night is cheap, local, or walk-in. One of us doesn't eat fish or shellfish, so every pick below has a non-seafood option.",
+  "lead": "Two nice dinners, both in a private room: Vianda (Wed) and Mario Pagán (Thu). Every other night is cheap, local, or walk-in. One of us doesn't eat fish or shellfish, so every pick below has a non-seafood option. Expect an automatic service charge on every 12-person bill; check before tipping.",
   "nights": [
    {
     "dow": "Sat",
@@ -1718,7 +1718,7 @@
     "area": "Fajardo",
     "cuisine": "Seafood, walk-in",
     "price": "~$20–35 pp",
-    "text": "An early dinner where the kayaks launch. The Luquillo kiosks are mostly closed Mon–Tue, so eat here instead. Unverified which spots are open that night; check Google Maps the day before. Non-fish: chicken, pinchos, tostones.",
+    "text": "An early dinner where the kayaks launch. The Luquillo kiosks are mostly closed Mon–Tue, so eat here instead. Unverified which spots are open that night; check Google Maps the day before. Non-fish: chicken, pinchos, tostones. Heads-up: La Estación, the obvious pick, is reportedly closed Tue–Wed.",
     "order": "Whatever fish is fresh, fried. Mofongo on the side.",
     "url": "",
     "book_url": "",
