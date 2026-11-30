@@ -482,6 +482,18 @@
      ],
      "links": [],
      "kind": "easy"
+    },
+    {
+     "id": "s2-games",
+     "time": "9:00",
+     "start": "21:00",
+     "end": "00:00",
+     "cat": "loose",
+     "title": "Pool + games",
+     "text": "Stay in. Catamaran pickup is 7:45 tomorrow.",
+     "chips": [
+      "At the house"
+     ]
     }
    ]
   },
