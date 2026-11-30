@@ -357,6 +357,7 @@
   "Dishes and silverware": "Platos y cubiertos",
   "Do now": "Hazlo ya",
   "Documents & money": "Documentos y chavos",
+  "Doing their own thing": "Haciendo lo suyo",
   "Doing your own thing? Let Griffin know what you're doing and he'll build your itinerary for it. Or hit Skip / add a plan yourself.": "¿Vas por tu cuenta? Dile a Griffin qué vas a hacer y él te arma tu itinerario. O dale a Paso / añade un plan tú mismo.",
   "Doing your own thing? Say when and what.": "¿Vas por tu cuenta? Di cuándo y qué.",
   "Don't park in front of neighbouring properties": "No te estaciones frente a las propiedades vecinas",
@@ -517,6 +518,7 @@
   "HappyCow reported it closed in July 2025, but the redesigned official site says 'newly renovated' and open daily 8–8, so call before walking over.": "HappyCow dijo que cerró en julio de 2025, pero la web oficial rediseñada dice 'recién renovado' y abierto todos los días 8–8, así que llama antes de ir.",
   "Has a private dining room plus partial or full buyouts (OpenTable). For 12, call (787) 522-6444 to book the private room or a long table rat…": "Tiene comedor privado y se puede cerrar parcial o completo (OpenTable). Para 12, llama al (787) 522-6444 para reservar el salón privado o una mesa larga en vez…",
   "He reads these. Then he fixes the plan.": "Él lee esto. Y después arregla el plan.",
+  "Headcount": "Conteo",
   "Headcount confirmed. 12 gooners on an island.": "Conteo confirmado. 12 gooners en una isla.",
   "Headcount:": "Conteo:",
   "Health": "Salud",
@@ -740,6 +742,7 @@
   "Not confirmed (official site lists no hours).": "Sin confirmar (el sitio oficial no publica horario).",
   "Not included: exterior security cameras, heating": "No incluye: cámaras de seguridad exteriores, calefacción",
   "Note": "Nota",
+  "Nothing sent yet.": "No has enviado nada todavía.",
   "Nothing's assigned yet. Tap a room to see it. Sort it out in the chat and this fills in.": "Nada está asignado todavía. Toca un cuarto para verlo. Resuélvanlo en el chat y esto se llena.",
   "Nothing's locked except the house. Everyone's open to everything; this is just a base to work off. Got an idea or want something different? Say it in the group chat or": "Nada está cerrado excepto la casa. Todos estamos abiertos a todo; esto es solo una base para trabajar. ¿Tienes una idea o quieres algo distinto? Dilo en el chat grupal o",
   "Numero Uno (official site)": "Numero Uno (web oficial)",
@@ -981,6 +984,7 @@
   "Seven Seas beach, rinse off": "Playa Seven Seas, a enjuagarse",
   "Seven days": "Siete días",
   "Shake it. On a laptop, shake the cursor.": "Sacúdelo. En laptop, sacude el cursor.",
+  "Shake it. Your phone, specifically.": "Sacúdelo. El teléfono, digo.",
   "Shake permission on. Now shake.": "Permiso de sacudir activado. Ahora sacude.",
   "Shampoo": "Champú",
   "Shared beach access (nearby beach)": "Acceso compartido a la playa (playa cerca)",
@@ -1253,6 +1257,7 @@
   "Your trip,": "Tu viaje,",
   "Your trip, Griffin": "Tu viaje, Griffin",
   "Your version:": "Tu versión:",
+  "Yours:": "Lo tuyo:",
   "Zoom in": "Acercar",
   "Zoom out": "Alejar",
   "a hidden coquí": "un coquí escondido",
@@ -1341,6 +1346,7 @@
   "today": "hoy",
   "unconfirmed": "sin confirmar",
   "until takeoff": "para despegar",
+  "vote.": "voto.",
   "votes.": "votos.",
   "warm enough": "bastante tibio",
   "water temp right now": "temperatura del agua ahora",
@@ -1348,7 +1354,7 @@
   "~$125 pp prix fixe": "~$125 pp menú fijo",
   "~$15–25 per car": "~$15–25 por carro",
   "~$399.50 each (÷ 12)": "~$399.50 cada uno (÷ 12)",
-  "~$399.50 each (÷ 12), through the Splitwise from the chat. Noah is keeping track of kneecaps.": "~$399.50 cada uno (÷ 12), por el Splitwise del chat. Noah lleva la cuenta de las rodillas.",
+  "~$399.50 each (÷ 12), through the Splitwise from the chat. Noah is keeping track of kneecaps.": "~$399.50 cada uno (÷ 12), por el Splitwise del chat. Noah está apuntando a quién romperle las rodillas.",
   "~$518 w/ Economy Bundle": "~$518 con Economy Bundle",
   "~$518 w/ bundle": "~$518 con paquete",
   "~$520–550 each (not booked)": "~$520–550 cada uno (sin reservar)",
@@ -1448,6 +1454,7 @@
   "📜 Menu": "📜 Menú",
   "📜 Menu photo": "📜 Foto del menú",
   "📞 Call": "📞 Llamar",
+  "📳 Allow shake (for one secret)": "📳 Permitir sacudir (para un secreto)",
   "🔒 Don't put confirmation codes or anything private here. Everyone can technically see it.": "🔒 No pongas códigos de confirmación ni nada privado aquí. Técnicamente todo el mundo lo puede ver.",
   "🗳️ Vote on this": "🗳️ Votar esto",
   "🗳️ Voted": "🗳️ Votado",
@@ -1681,6 +1688,22 @@
   [
    "^Photo: (.+)$",
    "Foto: $1"
+  ],
+  [
+   "^(.+) skipping$",
+   "$1 se lo salta"
+  ],
+  [
+   "^Hi (.+)\\. What do you need\\. Pick one below\\. Be specific, I'm not a mind reader\\.$",
+   "Hola, $1. ¿Qué necesitas? Escoge uno abajo. Sé específico, no leo mentes."
+  ],
+  [
+   "^Stuff you owe the group shows up here first: votes, bookings, deadlines\\. (.+)$",
+   "Lo que le debes al grupo sale aquí primero: votos, reservas, fechas límite. $1"
+  ],
+  [
+   "^\\. Plus (\\d+) things everyone has to do\\. Ticks save on this phone\\.$",
+   ". Y $1 cosas que todos tienen que hacer. Lo que marques se guarda en este teléfono."
   ],
   [
    "^📜 Menu photos \\((\\d+)\\)$",

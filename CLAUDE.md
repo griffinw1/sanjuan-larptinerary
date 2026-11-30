@@ -156,6 +156,27 @@ When Griffin says "integrate the inbox":
 Testing: only ever write to `griffin`'s key (`--reset griffin --write` clears it; resetting anyone else needs `--force`
 and Griffin's OK). The store is live and shared with the whole group.
 
+## Spanish lock (`src/features/05-lang.*`, OFF by default)
+
+The joke: the site is in Spanish until Noah or Pablo solves a Spanish scavenger hunt that unlocks English for everyone.
+It ships **off**. While off, the site is plain English with zero visible change. It makes one cheap read of `lpl_on`
+on load and nothing else.
+
+- **Turn it on for everyone:** set the KV key `lpl_on` to `1`. That's a POST to
+  `https://keyvalue.immanuel.co/api/KeyVal/UpdateValue/va3p6x28/lpl_on/1`; send `Content-Length: 0` with curl or IIS returns 411.
+  Read it back to confirm. Or set `var LANG_LOCK_ON = true;` at the top of `05-lang.js` and rebuild.
+  Any other `lpl_on` value (`-`) means off.
+- **Reset the hunt / re-lock English:** set `lpl_unlock` to `-` (same URL pattern) and read it back. When unlocked, it holds
+  `<slug>~<unixSeconds>` of whoever pressed the button. Keys found are per device (`sjLangKeys`); `SJLang.resetKeys()` clears them.
+- **Owner bypass (this device only, never unlocks anyone):** add `?lang=en` to the URL, or set `localStorage.sjLangDev = 'en'`.
+  `es` works too.
+- **Preview the lock locally without touching the store:** add `?langlock=1`, or set `localStorage.sjLangLockDev = '1'`.
+- **Translations** live in `data/es.json`: `exact` (English → Spanish) plus `patterns` (regex, `$1` groups) for names and
+  numbers. `build.py` inlines it as `window.ES` through the `/*__ES__*/` token. New copy shows in English until it's added
+  there. Mark anything that must stay English with `data-no-translate`.
+- Translation happens in the DOM after render. Code that reads text back (85-food / 88-distances match restaurant names
+  in `h4`) still works because the names survive translation. Re-check if you add matching on translated words.
+
 ## Texting the group (separate, private)
 
 `~/code/sanjuan-texts/` (NOT a repo; never commit or deploy). `send.py` texts the 11 trip-mates through Griffin's existing

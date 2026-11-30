@@ -222,7 +222,7 @@ function placeKeys() {
     if (!k || k.parentNode !== stage) { if (k) k.remove(); k = keyBtn('k1'); k.classList.add('lk-abs'); stage.appendChild(k) }
     var sr = stage.getBoundingClientRect(), pr = pool.getBoundingClientRect();
     if (!pr.width) return;
-    k.style.left = Math.round(pr.right - sr.left - 30) + 'px'; k.style.top = Math.round(pr.bottom - sr.top - 30) + 'px';
+    k.style.left = Math.round(pr.left - sr.left + pr.width * 0.5 - 22) + 'px'; k.style.top = Math.round(pr.top - sr.top + pr.height * 0.56) + 'px';
   } else {
     var id = cur === 'k2' ? K2_ID : K3_ID, li = id && document.getElementById(id), bd = li && li.querySelector('.bd');
     if (!bd || bd.querySelector('.lang-key')) return;
@@ -333,6 +333,18 @@ document.addEventListener('keydown', function (e) { var s = document.getElementB
 /* ---------- ES / EN toggle (after the unlock) ---------- */
 function ensureToggle() {
   var t = document.getElementById('lpLang'), want = on && !!unlock && !force;
+  /* phones: the top bar is full, so the switch lives in the More sheet */
+  var g = document.getElementById('sheetGrid'), sb = document.getElementById('lpLangSheet');
+  if (!want || !g || g.dataset.mode === 'who') { if (sb) sb.remove() }
+  else {
+    if (!sb) {
+      sb = document.createElement('button'); sb.id = 'lpLangSheet'; sb.type = 'button'; sb.className = 'sheet-b tap'; sb.setAttribute('data-no-translate', '');
+      sb.addEventListener('click', function () { SJ.buzz(8); setLS('sjLangPref', lang === 'es' ? 'en' : 'es'); apply() });
+      g.appendChild(sb);
+    }
+    var lbl = lang === 'es' ? '<span>🇺🇸</span>English' : '<span>🇵🇷</span>Español';
+    if (sb.innerHTML !== lbl) sb.innerHTML = lbl;
+  }
   if (!want) { if (t) t.remove(); return }
   if (!t) {
     var tr0 = document.querySelector('.topbar .top-right'); if (!tr0) return;
@@ -341,7 +353,8 @@ function ensureToggle() {
     tr0.insertBefore(t, tr0.firstChild);
     t.addEventListener('click', function () { SJ.buzz(8); setLS('sjLangPref', lang === 'es' ? 'en' : 'es'); apply() });
   }
-  t.innerHTML = '<b class="' + (lang === 'es' ? 'on' : '') + '">ES</b><b class="' + (lang === 'en' ? 'on' : '') + '">EN</b>';
+  var h = '<b class="' + (lang === 'es' ? 'on' : '') + '">ES</b><b class="' + (lang === 'en' ? 'on' : '') + '">EN</b>';
+  if (t.innerHTML !== h) t.innerHTML = h;
 }
 
 var uiPending = false;

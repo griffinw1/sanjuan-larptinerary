@@ -1,12 +1,13 @@
 /* 05-lang: Spanish lock (banner, hunt card, keys, how-it-works sheet, ES/EN toggle) */
-#lpBanner{position:sticky;top:var(--toph);z-index:39;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;
-  padding:7px 14px;font:500 13.5px/1.35 var(--sans);color:var(--ink);text-align:center;
+#lpBanner{position:sticky;top:var(--toph);z-index:39;display:block;
+  padding:6px 14px;font:500 13.5px/1.35 var(--sans);color:var(--ink);text-align:center;
   background:color-mix(in srgb,var(--mango) 30%,var(--card));border-bottom:1px solid var(--line)}
-#lpBanner .lp-how,#lpGateNote .lp-how{min-height:32px;padding:4px 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);
+#lpBanner .lp-how,#lpGateNote .lp-how{position:relative;margin-left:6px;vertical-align:middle;min-height:28px;padding:3px 11px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);
   background:var(--card);color:var(--ink);font:600 13px var(--sans);cursor:pointer;white-space:nowrap}
 #lpGateNote{margin:8px auto 10px;max-width:460px;padding:9px 12px;border-radius:var(--r-sm);font:500 14px/1.4 var(--sans);color:var(--ink);
   background:color-mix(in srgb,var(--mango) 26%,var(--card));border:1px dashed color-mix(in srgb,var(--mango) 70%,transparent)}
-#lpGateNote .lp-how{margin-left:4px;vertical-align:middle}
+/* the pill is small; its hit area is 44px tall */
+#lpBanner .lp-how::before,#lpGateNote .lp-how::before{content:'';position:absolute;left:-4px;right:-4px;top:50%;height:44px;transform:translateY(-50%)}
 
 /* hunt card (Home) */
 .lp-hunt{margin:14px 0;border:2px dashed color-mix(in srgb,var(--mango) 75%,transparent);background:color-mix(in srgb,var(--mango) 10%,var(--card))}
@@ -53,4 +54,8 @@
   background:var(--card);cursor:pointer}
 #lpLang b{padding:3px 7px;border-radius:999px;font:700 11.5px var(--sans);color:var(--muted);letter-spacing:.04em}
 #lpLang b.on{background:var(--accent);color:#fff}
-@media(max-width:440px){#lpBanner{font-size:12.5px;padding:6px 10px;gap:6px}#lpLang b{padding:3px 5px}}
+@media(max-width:999px){#lpLang{display:none}}
+@media(max-width:440px){#lpBanner{font-size:12.5px;line-height:1.3;padding:5px 10px}#lpBanner .lp-how{min-height:24px;padding:2px 9px;font-size:12px}}
+/* Spanish labels run longer: keep the top bar on one line */
+html[lang="es"] .talkbtn .tl-lbl{white-space:nowrap}
+@media(max-width:1360px){html[lang="es"] .talkbtn .tl-lbl{display:none}}

@@ -129,6 +129,31 @@ main script, in filename order, each JS file wrapped in its own IIFE.
   - **Live updates:** the chip pulses and ticks up on each find. 60-eggs2 now fires `sj:secret` and exposes
     `SJEggs2.meta() / coqs() / gold()`.
 
+- **Spanish lock** (`src/features/05-lang.*`, dictionary `data/es.json`). **OFF by default**: see CLAUDE.md for turning it on
+  (`lpl_on` = `1` or `LANG_LOCK_ON`), resetting (`lpl_unlock` = `-`) and the `?lang=en` / `?langlock=1` overrides.
+  - **While on:** every visible string is translated to Puerto Rican / Latin American Spanish in the DOM.
+    - 1,487 exact strings + 62 patterns, with a WeakMap of originals so English restores instantly.
+    - A MutationObserver, batched per frame, translates anything added later.
+    - Sets `<html lang="es">`.
+  - **The English note:** a slim English banner under the top bar, plus the same note on the gate. "How it works" opens an
+    English explainer sheet. All of it is `data-no-translate`.
+  - **Unlock:** the button writes `lpl_unlock` = `<slug>~<ts>` and reads it back. Then everyone gets English by default,
+    plus a one-time toast "🇺🇸 Noah unlocked English for everyone.".
+  - **ES / EN switch after the unlock:** in the top bar on desktop, in the More sheet on phones.
+  - **Polling:** `lpl_unlock` is read on load, every 60 s and on focus, only while the lock is on.
+  - **Coverage (Nov 30, headless at 390 + 1280):** 98.6% of visible letters on average, 99–100% on every tab.
+    What stays English: search result snippets (cut up by `<mark>` highlights; search also only matches English words),
+    photo-credit titles, and proper nouns.
+  - **Hunt (spoilers).** Riddles are in the "Búsqueda" card on Home (Spanish only). The next riddle shows after each key.
+    After 2 min without progress, a Spanish hint appears. Keys are 44px 🔑 buttons, `.lang-key`, faded with a slow wiggle,
+    and only the current one exists.
+    1. "Donde se juntan los doce cada noche…": **The House → floor plan → Afuera (Outside)**, on the pool.
+    2. "La fortaleza que mira al mar el domingo…": **Days → Sun (d1) → the El Morro stop** (`s1-morro`), next to its title.
+    3. "El último día, antes de que salga el sol…": **Days → Fri (d6) → the first stop** (`s6-alarm`), next to its title.
+    - After 3 keys, a big "🔓 Desbloquear inglés para todos" button appears (confetti).
+  - **API:** `window.SJLang.{state, lang, setLang, refresh, translate, hint, resetKeys}`.
+  - **Screenshots:** `_dev/shots/lang/`.
+
 ## Eggs (spoilers)
 
 There are 14 for the Golden Ticket: the 5 coquís plus 9 secrets from `src/features/60-eggs2.*`, all picked by Griffin.
