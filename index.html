@@ -2510,6 +2510,155 @@ html.sv-lock,html.sv-lock body{overflow:hidden}
 #days.cd-on li.stop[id].cd-open > .bd{animation:cdopen .22s var(--ease)}
 @keyframes cdopen{from{opacity:.6;transform:translateY(-3px)}}
 @media(prefers-reduced-motion:reduce){#days.cd-on li.stop[id].cd-open > .bd{animation:none}#days.cd-on li.stop[id] .cd-tg span{transition:none}}
+
+/* 95-weekgrid.css */
+/* 95-weekgrid: "The week, hour by hour" */
+.wg-wrap{margin:4px auto 12px}
+.wg.card{padding:0;overflow:visible}
+.wg-sum{list-style:none;display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 16px;cursor:pointer;border-radius:var(--r)}
+.wg-sum::-webkit-details-marker{display:none}
+.wg-sum:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 60%,transparent);outline-offset:2px}
+.wg-h{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
+.wg-h b{font:700 19px/1.15 var(--serif);color:var(--ink)}
+.wg-tot{flex:none;font-size:13px;font-weight:600;color:var(--soft);padding:5px 11px;border-radius:999px;background:color-mix(in srgb,var(--turq) 12%,var(--card2));border:1px solid var(--line);white-space:nowrap}
+.wg-tot b{color:color-mix(in srgb,var(--turq) 70%,var(--ink));font-variant-numeric:tabular-nums}
+.wg-car{flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:10px;color:var(--muted);font-size:18px;transition:transform .25s var(--ease)}
+.wg[open] .wg-car{transform:rotate(180deg)}
+.wg-in{padding:0 16px 14px}
+
+/* legend */
+.wg-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 10px;font-size:12.5px;font-weight:500;color:var(--soft)}
+.wg-lg{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.wg-sw{display:inline-block;width:16px;height:12px;border-radius:4px;flex:none}
+
+/* category colours (fill tinted from the token, text darkened/lightened toward ink for contrast) */
+.c-activity{--wc:var(--lilac)} .c-meal{--wc:var(--coral)} .c-out{--wc:var(--pink)} .c-loose{--wc:var(--turq)} .c-travel{--wc:var(--muted)}
+.wg-sw.c-activity,.wg-sw.c-meal,.wg-sw.c-out,.wg-sw.c-travel{background:color-mix(in srgb,var(--wc) 34%,var(--card));box-shadow:inset 3px 0 0 var(--wc)}
+.wg-sw.c-loose{background:color-mix(in srgb,var(--wc) 12%,var(--card));border:1.5px dashed var(--wc)}
+.wg-sw.c-free{background:var(--card2);border:1px solid var(--line)}
+
+/* grid: desktop = one row per day */
+.wg-body{position:relative}
+.wg-grid{display:flex;flex-direction:column;gap:4px}
+.wg-axis,.wg-row{display:grid;grid-template-columns:58px minmax(0,1fr) 52px;gap:8px;align-items:stretch}
+.wg-axis{height:18px}
+.wg-ticks{position:relative}
+.wg-tk{position:absolute;left:calc(var(--s)*100%);top:0;bottom:0;width:0}
+.wg-tk em{position:absolute;left:0;transform:translateX(-50%);font:600 11px/18px var(--sans);font-style:normal;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.wg-tk.odd em{display:none}
+.wg-fh{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:center;line-height:18px}
+
+.wg-dl{display:flex;align-items:center;justify-content:flex-start;gap:5px;border:0;background:none;padding:0 6px;border-radius:12px;color:var(--soft);min-height:44px;font:inherit;cursor:pointer}
+.wg-dl b{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.wg-dl span{font:700 17px/1 var(--serif);color:var(--ink)}
+.wg-axis .wg-dl{min-height:0}
+.wg-row.on .wg-dl{background:var(--ink);color:color-mix(in srgb,var(--bg) 75%,transparent)}
+.wg-row.on .wg-dl span{color:var(--bg)}
+
+.wg-track{position:relative;height:46px;border-radius:12px;background-color:var(--card2);border:1px solid var(--line);overflow:hidden;
+  background-image:repeating-linear-gradient(to right,var(--line) 0 1px,transparent 1px calc(100% / 19))}
+.wg-row.on .wg-track{border-color:color-mix(in srgb,var(--accent) 55%,var(--line));box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 16%,transparent)}
+.wg-win{position:absolute;left:calc(var(--s)*100%);width:calc((var(--e) - var(--s))*100%);top:0;bottom:0;background:color-mix(in srgb,var(--card) 70%,transparent);pointer-events:none}
+.wg-away{position:absolute;left:calc(var(--s)*100%);width:calc((var(--e) - var(--s))*100%);top:0;bottom:0;pointer-events:none;
+  background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--muted) 16%,transparent) 0 6px,transparent 6px 12px);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.wg-away em{font-size:11px;font-style:normal;font-weight:600;color:var(--muted);white-space:nowrap;padding:0 6px;background:var(--card2);border-radius:6px}
+
+/* blocks */
+.wg-b{position:absolute;box-sizing:border-box;margin:0;padding:0 6px;border:0;border-radius:8px;cursor:pointer;font:inherit;
+  left:calc(var(--s)*100% + 1px);width:calc((var(--e) - var(--s))*100% - 2px);
+  top:calc(var(--l) / var(--n) * (100% - 6px) + 3px);height:calc((100% - 6px) / var(--n) - (var(--n) - 1) * 2px);
+  background:color-mix(in srgb,var(--wc) 30%,var(--card));box-shadow:inset 3px 0 0 var(--wc);
+  color:color-mix(in srgb,var(--wc) 45%,var(--ink));display:flex;align-items:center;justify-content:center;
+  transition:transform .15s var(--ease),filter .15s var(--ease),box-shadow .15s var(--ease)}
+.wg-b.c-loose{background:color-mix(in srgb,var(--wc) 10%,var(--card));box-shadow:none;border:1.5px dashed color-mix(in srgb,var(--wc) 80%,transparent)}
+.wg-b.c-travel{color:var(--soft)}
+.wg-b.cut{border-top-left-radius:0;border-bottom-left-radius:0}
+.wg-b:hover,.wg-b.sel{filter:saturate(1.25) brightness(1.03);z-index:2;box-shadow:inset 3px 0 0 var(--wc),0 0 0 2px var(--wc)}
+.wg-b.c-loose:hover,.wg-b.c-loose.sel{box-shadow:0 0 0 1px var(--wc)}
+.wg-b:active{transform:scale(.97)}
+.wg-b:focus-visible{outline:3px solid var(--ink);outline-offset:1px;z-index:3}
+.wg-b.star .wg-lab b::after{content:" ★";color:var(--warn)}
+.wg-lab{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;height:100%;overflow:hidden;white-space:nowrap;min-width:0}
+.wg-lab i{font-style:normal;font-size:13px;line-height:1;flex:none}
+.wg-lab b{font-size:12px;font-weight:600;line-height:1.15}
+.wg-b[data-fit="lab"] .wg-lab i,.wg-b[data-fit="ico"] .wg-lab b,.wg-b[data-fit="none"] .wg-lab{display:none}
+
+/* before-7-AM notch (Fri's 4 AM alarm) */
+.wg-pre{position:absolute;left:0;top:3px;bottom:3px;width:26px;border:0;padding:0;border-radius:0 8px 8px 0;cursor:pointer;
+  background:color-mix(in srgb,var(--muted) 30%,var(--card));color:var(--soft);font:700 10px/1 var(--sans);z-index:1;display:flex;align-items:center;justify-content:center}
+.wg-pre::before{content:"◂";margin-right:1px;font-size:9px}
+.wg-pre.sel,.wg-pre:hover{box-shadow:0 0 0 2px var(--muted)}
+
+/* now line */
+.wg-now{position:absolute;left:calc(var(--s)*100%);top:-1px;bottom:-1px;width:2px;margin-left:-1px;background:var(--bad);z-index:4;pointer-events:none;box-shadow:0 0 0 2px color-mix(in srgb,var(--card) 70%,transparent)}
+.wg-now em{position:absolute;top:0;left:3px;font:700 9px/1 var(--sans);font-style:normal;color:#fff;background:var(--bad);padding:2px 4px;border-radius:4px;letter-spacing:.06em;text-transform:uppercase}
+
+/* free column */
+.wg-free{display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
+.wg-free b{font-weight:700;color:color-mix(in srgb,var(--turq) 70%,var(--ink))}
+.wg-free.home{color:var(--muted)}
+
+/* tooltip */
+.wg-tip{position:absolute;z-index:6;max-width:300px;padding:10px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);pointer-events:none;font-size:14px}
+.wg-tip[hidden]{display:none}
+.wg-tip.dock{position:relative;max-width:none;margin-top:10px;pointer-events:auto;left:auto;top:auto}
+.wg-tt{display:flex;gap:9px;align-items:flex-start}
+.wg-tt + .wg-tt{margin-top:8px}
+.wg-tt .wg-sw{margin-top:4px}
+.wg-tt b{display:block;font-weight:600;line-height:1.3;color:var(--ink)}
+.wg-tm{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.wg-st{color:var(--mango)}
+.wg-go{margin-top:10px;width:100%;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--ink);color:var(--bg);font:600 15px var(--sans);cursor:pointer}
+
+.wg-note{margin:10px 0 0;font-size:12.5px;color:var(--muted)}
+.wg-hint-c{display:none}
+@media (hover:none),(pointer:coarse){.wg-hint-f{display:none}.wg-hint-c{display:inline}}
+.wg-hit{outline:3px solid color-mix(in srgb,var(--accent) 70%,transparent);outline-offset:4px;border-radius:14px}
+
+/* phones: days become columns, time runs down. No sideways scroll. */
+@media (max-width:600px){
+  .wg-wrap{padding:0 10px}
+  .wg-sum{padding:10px 12px;gap:8px}
+  .wg-h b{font-size:17px}
+  .wg-tot{font-size:12px;padding:4px 9px}
+  .wg-in{padding:0 8px 12px}
+  .wg-legend{gap:5px 10px;font-size:12px}
+  .wg-grid{display:grid;grid-template-columns:26px repeat(7,minmax(0,1fr));gap:3px}
+  .wg-axis,.wg-row{display:flex;flex-direction:column;gap:4px;height:auto;min-width:0}
+  .wg-dl{flex-direction:column;justify-content:center;gap:1px;padding:4px 0;height:48px;min-height:48px}
+  .wg-dl b{font-size:10.5px;letter-spacing:.04em}
+  .wg-dl span{font-size:16px}
+  .wg-axis .wg-dl{height:48px}
+  .wg-ticks{height:532px}
+  .wg-tk{left:0;right:0;top:calc(var(--s)*100%);bottom:auto;height:0;width:auto}
+  .wg-tk em{left:auto;right:2px;transform:translateY(-50%);font-size:9.5px;line-height:1}
+  .wg-fh{font-size:9px;letter-spacing:.02em;height:28px;line-height:28px}
+  .wg-track{height:532px;border-radius:9px;background-image:repeating-linear-gradient(to bottom,var(--line) 0 1px,transparent 1px calc(100% / 19))}
+  .wg-win{left:0;width:auto;right:0;top:calc(var(--s)*100%);bottom:auto;height:calc((var(--e) - var(--s))*100%)}
+  .wg-away{left:0;right:0;width:auto;top:calc(var(--s)*100%);bottom:auto;height:calc((var(--e) - var(--s))*100%)}
+  .wg-away em{writing-mode:vertical-rl;padding:6px 0;font-size:10px}
+  .wg-wide{display:none}
+  .wg-b{padding:2px 1px;border-radius:6px;
+    top:calc(var(--s)*100% + 1px);height:calc((var(--e) - var(--s))*100% - 2px);
+    left:calc(var(--l) / var(--n) * (100% - 4px) + 2px);width:calc((100% - 4px) / var(--n) - (var(--n) - 1) * 1px);
+    box-shadow:inset 0 3px 0 var(--wc)}
+  .wg-b:hover,.wg-b.sel{box-shadow:inset 0 3px 0 var(--wc),0 0 0 2px var(--wc)}
+  .wg-b.cut{border-radius:0 0 6px 6px}
+  .wg-lab{flex-direction:column;gap:2px;white-space:normal;text-align:center}
+  .wg-lab i{font-size:12px}
+  .wg-lab b{font-size:9.5px;line-height:1.1;font-weight:600;overflow-wrap:normal;word-break:normal;hyphens:none}
+  .wg-b.star .wg-lab b::after{content:none}
+  .wg-pre{left:3px;right:3px;top:0;bottom:auto;width:auto;height:18px;border-radius:0 0 6px 6px}
+  .wg-pre::before{content:"▴"}
+  .wg-now{left:-1px;right:-1px;width:auto;top:calc(var(--s)*100%);bottom:auto;height:2px;margin:-1px 0 0}
+  .wg-now em{top:3px;left:1px;font-size:8px;padding:1px 3px}
+  .wg-free{height:28px;font-size:12px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .wg-car,.wg-b{transition:none}
+  .wg-b:active{transform:none}
+}
 </style>
 <script>/* 05-lang.js */
 ;(function(){
@@ -6377,6 +6526,255 @@ document.addEventListener('sj:tab', function () { if (SJ.cur() === 'days') decor
 /* a search jump into a folded stop should show it whole */
 document.addEventListener('animationstart', function (e) { if (on && e.animationName && /pulse/i.test(e.animationName)) { var li = e.target.closest && e.target.closest('li.stop[id]'); if (li && !li.classList.contains('cd-open')) { li.classList.add('cd-open'); decorate() } } }, true);
 window.SJCompact = { set: function (v) { on = !!v; LS.set('sjDaysCompact', on); apply(); decorate() }, on: function () { return on } };
+
+})();
+/* 95-weekgrid.js */
+;(function(){
+/* 95-weekgrid: "The week, hour by hour", a time-block chart at the top of the Days tab.
+   One row per day (Sat–Fri) on a shared 7 AM → 2 AM axis. Each stop is a block coloured by its `cat` in trip.json
+   (activity / meal / out / loose / travel), from its start to its explicit `end`. A "Free" column counts the hours
+   between 9 AM and 11 PM with nothing booked (house / pool / beach time counts as free; gaps under 30 min don't).
+   Data: stops carry `end` ("HH:MM", 24 h, AST; earlier than the start = after midnight), `cat`, and an optional
+   `start` ("HH:MM", 24 h) where `time` is misleading (Sat's flight is Boston time; Mon's van-back is the ride).
+   Otherwise the start comes from `time`, read the same way 92-nextup does.
+   Desktop: rows across, hover for the full title, click to jump to the stop. Phones (≤600px): days become columns
+   with time running down, so nothing scrolls sideways; first tap shows the details, a second tap (or "Open") jumps.
+   Labels never truncate: a block shows icon + label, label, icon, or nothing, whichever fits; the tooltip has it all.
+   Testing: ?now=2027-03-08T13:00 (San Juan time) shows the "now" line. Open/closed is per device in 'sjWeekGrid'.
+   Read-only; writes nothing shared. API: window.SJWeekGrid.{render, free}. */
+var SJ = window.SJ; if (!SJ) return;
+var T = SJ.T, esc = SJ.esc, LS = SJ.LS;
+var $ = function (s, r) { return (r || document).querySelector(s) };
+var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)) };
+var panel = document.getElementById('days'); if (!panel || !T || !T.days) return;
+
+var A0 = 7 * 60, A1 = 26 * 60, SPAN = A1 - A0;      /* axis: 7 AM → 2 AM next day, in minutes from midnight */
+var W0 = 9 * 60, W1 = 23 * 60, GAP = 30;            /* free window + the transit gap that doesn't count */
+var AST = -4 * 60, DAY0 = Date.UTC(2027, 2, 6) - AST * 60000;
+var CATS = {
+  activity: { lab: 'Planned activity' }, meal: { lab: 'Sit-down meal' }, out: { lab: 'Going out' },
+  loose: { lab: 'House / beach (counts as free)' }, travel: { lab: 'Travel' }
+};
+/* short chart label + icon per stop. Unknown ids fall back to the title before any ":" / "(" */
+var LAB = {
+  's0-fly': [['Flight in', 'Flight'], '✈️'], 's0-uber': ['Ubers', '🚕'], 's0-house': [['Check in, pool', 'Check in'], '🏠'], 's0-dinner': ['Dinner in', '🍝'],
+  's0-pregame': [['Pool + games', 'Games'], '🍻'], 's0-out': [['Going out', 'Out'], '🪩'],
+  's1-kasalta': ['Kasalta', '☕'], 's1-morro': ['El Morro', '🏰'], 's1-walk': ['The walk', '🚶'], 's1-lunch': [['El Jibarito', 'Jibarito'], '🍛'],
+  's1-sancris': [['San Cristóbal', 'San Cris'], '🏰'], 's1-pool': ['Pool + nap', '🏊'], 's1-dinner': ['Vianda', '🍽️'], 's1-factoria': [['La Factoría', 'Factoría'], '💃'],
+  's2-leave': ['Van', '🚐'], 's2-atv': ['ATV', '🏍️'], 's2-yunque': [['El Yunque hike', 'Hike'], '🥾'], 's2-kiosks': [['Luquillo kiosks', 'Kiosks'], '🌮'],
+  's2-home': ['Van back', '🚐'], 's2-dinner': ['Dinner in', '🍝'],
+  's3-leave': ['Pickup', '🚐'], 's3-boat': [['Catamaran to Icacos', 'Catamaran', 'Boat'], '⛵'], 's3-home': ['Pool + nap', '🏊'], 's3-dinner': ['Dinner in', '🍔'],
+  's3-chill': [['Beer pong', 'Pong'], '🏓'],
+  's4-cars': ['Coffee', '☕'], 's4-jetski': ['Jet skis', '🌊'], 's4-beach': [['Beach + pool', 'Beach'], '🏖️'], 's4-dinner': ['Dinner', '🌮'],
+  's4-bars': [['Going out', 'Out'], '🍹'],
+  's5-beach': ['Beach', '🏖️'], 's5-pack': ['Pack', '🧳'], 's5-sunset': ['Drinks', '🍸'], 's5-dinner': [['Mario Pagán', 'Pagán'], '🍽️'],
+  's5-bed': [['Last swim', 'Swim'], '🛏️'],
+  's6-alarm': ['Alarm', '⏰'], 's6-cars': ['Ubers', '🚕'], 's6-fly': [['Flight home', 'Flight'], '✈️']
+};
+var ICON = { activity: '📍', meal: '🍽️', out: '🪩', loose: '🌴', travel: '🚐' };
+
+function hm(v) { var m = /^(\d{1,2}):(\d{2})$/.exec(String(v || '')); return m ? +m[1] * 60 + +m[2] : null }
+/* same reading as 92-nextup: first stop is morning, then the earliest reading not >3 h before the previous one */
+function dayMins(d) {
+  var prev = null;
+  return d.stops.map(function (s) {
+    var m = /^(\d{1,2}):(\d{2})$/.exec(String(s.time || '')); if (!m) return prev == null ? 9 * 60 : prev;
+    var h = +m[1], mi = +m[2], base = (h % 12) * 60 + mi, c = h === 12 ? [720 + mi, mi] : [base, base + 720], v;
+    if (prev == null) v = c[0];
+    else { v = c.filter(function (x) { return x >= prev - 180 }).sort(function (a, b) { return a - b })[0]; if (v == null) v = c[1] }
+    prev = v; return v;
+  });
+}
+function catOf(s) {
+  if (s.cat && CATS[s.cat]) return s.cat;
+  return s.kind === 'reserved' ? 'meal' : s.kind === 'out' ? 'out' : s.kind === 'easy' ? 'loose' : 'activity';
+}
+function fmt(m) { m = ((m % 1440) + 1440) % 1440; var h = Math.floor(m / 60), mi = m % 60; return ((h + 11) % 12 + 1) + (mi ? ':' + (mi < 10 ? '0' : '') + mi : '') + (h < 12 ? ' AM' : ' PM') }
+function range(a, b) { return fmt(a) + ' – ' + fmt(b) }
+function hrs(x) { var r = Math.round(x * 2) / 2; return (r % 1 ? r.toFixed(1) : String(r)) + 'h' }
+function strip(h) { var d = document.createElement('div'); d.innerHTML = h || ''; return (d.textContent || '').replace(/\s+/g, ' ').trim() }
+
+/* ---------- model ---------- */
+var LAST = T.days.length - 1;
+var MODEL = T.days.map(function (d, di) {
+  var mins = dayMins(d), blocks = [];
+  d.stops.forEach(function (s, k) {
+    var a = hm(s.start); if (a == null) a = mins[k];
+    var b = hm(s.end); if (b == null) b = a + 60; else { while (b <= a - 0) b += 1440; if (b - a > 1440) b -= 1440 }
+    var lb = LAB[s.id] || [String(s.title || '').split(/[:(]/)[0].trim(), null];
+    var labs = [].concat(lb[0]);
+    blocks.push({ id: s.id, di: di, a: a, b: b, cat: catOf(s), title: s.title, lab: labs[0], labs: labs, ico: lb[1] || ICON[catOf(s)], star: !!s.star, vote: s.vote || null, text: s.text });
+  });
+  /* lanes for overlapping blocks (Mon: ATV or the hike, same slot) */
+  var sorted = blocks.slice().sort(function (x, y) { return x.a - y.a || y.b - x.b }), lanes = [], cluster = [], cEnd = -1;
+  function close() { var n = 0; cluster.forEach(function (x) { n = Math.max(n, x.l + 1) }); cluster.forEach(function (x) { x.n = n }); cluster = []; lanes = [] }
+  sorted.forEach(function (x) {
+    if (x.a >= cEnd) { close(); cEnd = -1 }
+    var l = 0; while (lanes[l] != null && lanes[l] > x.a) l++;
+    lanes[l] = x.b; x.l = l; cluster.push(x); cEnd = Math.max(cEnd, x.b);
+  });
+  close();
+  /* on-island span: before the first stop on day 1 and after the last one on the final day you're in Boston */
+  var on0 = di === 0 ? Math.min.apply(null, blocks.map(function (x) { return x.a })) : -Infinity;
+  var on1 = di === LAST ? Math.max.apply(null, blocks.map(function (x) { return x.b })) : Infinity;
+  /* free hours: window minus booked (non-loose) time, with booked blocks ≤30 min apart merged */
+  var bk = blocks.filter(function (x) { return x.cat !== 'loose' }).map(function (x) { return [x.a, x.b] }).sort(function (p, q) { return p[0] - q[0] }), mg = [];
+  bk.forEach(function (iv) { var t = mg[mg.length - 1]; if (t && iv[0] - t[1] <= GAP) t[1] = Math.max(t[1], iv[1]); else mg.push(iv.slice()) });
+  var w0 = Math.max(W0, on0), w1 = Math.min(W1, on1), free = Math.max(0, w1 - w0);
+  mg.forEach(function (iv) { free -= Math.max(0, Math.min(iv[1], w1) - Math.max(iv[0], w0)) });
+  return { d: d, di: di, blocks: blocks, on0: on0, on1: on1, free: Math.max(0, free) / 60, home: di === LAST };
+});
+var TOTAL = MODEL.reduce(function (t, r) { return t + r.free }, 0);
+var BY = {}; MODEL.forEach(function (r) { r.blocks.forEach(function (b) { BY[b.id] = b }) });
+
+/* ---------- DOM ---------- */
+function pos(m) { return Math.max(0, Math.min(1, (m - A0) / SPAN)) }
+function vars(a, b, l, n) { return '--s:' + pos(a).toFixed(4) + ';--e:' + pos(b).toFixed(4) + ';--l:' + (l || 0) + ';--n:' + (n || 1) }
+function tickLab(m) { var h = Math.floor(m / 60) % 24; return h === 0 ? '12a' : h === 12 ? '12p' : (h % 12) + (h < 12 ? 'a' : 'p') }
+
+var host = document.createElement('div'); host.className = 'wrap wg-wrap';
+var det = document.createElement('details'); det.className = 'wg card'; det.id = 'weekGrid';
+var saved = LS.get('sjWeekGrid', null);
+det.open = saved == null ? innerWidth > 600 : !!saved;
+host.appendChild(det);
+
+function render() {
+  var h = '<summary class="wg-sum tap"><span class="wg-h"><span class="eyebrow">At a glance</span><b>The week, hour by hour</b></span>' +
+    '<span class="wg-tot" title="Free hours, 9 AM–11 PM, Sat–Fri"><b>' + hrs(TOTAL) + '</b> free this week</span><span class="wg-car" aria-hidden="true">⌄</span></summary>';
+  h += '<div class="wg-in"><div class="wg-legend" aria-hidden="true">' + Object.keys(CATS).map(function (k) {
+    return '<span class="wg-lg"><i class="wg-sw c-' + k + '"></i>' + esc(k === 'loose' ? 'House / beach' : CATS[k].lab) + '</span>';
+  }).join('') + '<span class="wg-lg"><i class="wg-sw c-free"></i>Free</span></div>';
+  h += '<div class="wg-body"><div class="wg-grid" role="list" aria-label="Time blocks per day">';
+  /* axis */
+  h += '<div class="wg-axis" aria-hidden="true"><div class="wg-dl"></div><div class="wg-ticks">';
+  for (var m = A0; m <= A1; m += 60) h += '<span class="wg-tk' + ((m - A0) % 120 ? ' odd' : '') + '" style="--s:' + pos(m).toFixed(4) + '"><em>' + tickLab(m) + '</em></span>';
+  h += '</div><div class="wg-fh">Free</div></div>';
+  MODEL.forEach(function (r) {
+    var d = r.d, pre = [];
+    h += '<div class="wg-row" role="listitem" data-di="' + r.di + '">';
+    h += '<button type="button" class="wg-dl tap" data-wday="' + r.di + '" aria-label="Open ' + esc(d.date_long || d.date_short) + '"><b>' + esc(d.dow) + '</b><span>' + esc(String(d.dnum)) + '</span></button>';
+    h += '<div class="wg-track"><i class="wg-win" style="' + vars(W0, W1) + '" aria-hidden="true"></i>';
+    if (r.on0 > A0) h += '<i class="wg-away" style="' + vars(A0, r.on0) + '" aria-hidden="true"><em>Boston</em></i>';
+    if (r.on1 < A1) h += '<i class="wg-away" style="' + vars(r.on1, A1) + '" aria-hidden="true"><em><span class="wg-wide">Back in </span>Boston</em></i>';
+    r.blocks.forEach(function (b) {
+      if (b.b <= A0) { pre.push(b); return }
+      var cut = b.a < A0 ? ' cut' : '';
+      h += '<button type="button" class="wg-b c-' + b.cat + cut + (b.star ? ' star' : '') + '" data-wid="' + esc(b.id) + '" style="' + vars(b.a, b.b, b.l, b.n) + '" ' +
+        'aria-label="' + esc(b.title + ', ' + range(b.a, b.b) + ', ' + CATS[b.cat].lab) + '"><span class="wg-lab"><i>' + b.ico + '</i><b>' + esc(b.lab) + '</b></span></button>';
+    });
+    if (pre.length) h += '<button type="button" class="wg-pre tap" data-wid="' + esc(pre[0].id) + '" data-wpre="' + esc(pre.map(function (b) { return b.id }).join(' ')) + '" aria-label="Before 7 AM: ' +
+      esc(pre.map(function (b) { return fmt(b.a) + ' ' + b.title }).join('; ')) + '"><span>' + esc(fmt(pre[0].a).replace(':00', '').replace(' AM', 'a')) + '</span></button>';
+    h += '</div><div class="wg-free' + (r.home ? ' home' : '') + '" title="' + (r.home ? 'Flying home' : hrs(r.free) + ' free between 9 AM and 11 PM') + '">' +
+      (r.home ? '—' : '<b>' + hrs(r.free) + '</b>') + '</div></div>';
+  });
+  h += '</div><div class="wg-tip" role="status" aria-live="polite" hidden></div></div>';
+  h += '<p class="wg-note">Free = 9 AM–11 PM with nothing booked. House, pool and beach time counts as free; gaps under 30 min are just getting there. ' +
+    '<span class="wg-hint-f">Hover a block for details, click to jump to it.</span><span class="wg-hint-c">Tap a block for details, tap again to jump to it.</span></p></div>';
+  det.innerHTML = h;
+  mark(); nowLine(); requestAnimationFrame(fit);
+}
+
+/* labels: icon + label → label → icon → nothing, whichever fits without clipping */
+function fit() {
+  if (!det.open) return;
+  $$('.wg-b', det).forEach(function (el) {
+    var lab = el.firstChild, txt = lab.querySelector('b'), b = BY[el.dataset.wid]; if (!b) return;
+    var tries = [];
+    b.labs.forEach(function (v) { tries.push(['full', v], ['lab', v]) });
+    tries.push(['ico', b.labs[0]], ['none', b.labs[0]]);
+    for (var i = 0; i < tries.length; i++) {
+      el.setAttribute('data-fit', tries[i][0]);
+      if (txt.textContent !== tries[i][1]) txt.textContent = tries[i][1];
+      if (tries[i][0] === 'none') break;
+      if (lab.scrollWidth <= lab.clientWidth + 1 && lab.scrollHeight <= lab.clientHeight + 1) break;
+    }
+  });
+}
+
+/* current day row + the live "now" line */
+function mark() { var c = SJ.curDay(); $$('.wg-row', det).forEach(function (r) { var on = +r.dataset.di === c; r.classList.toggle('on', on); var b = r.querySelector('.wg-dl'); if (b) b.setAttribute('aria-current', on ? 'date' : 'false') }) }
+function forced() { var m = /[?&]now=([0-9T:\-]+)/.exec(location.search); if (!m) return null; var v = Date.parse(m[1] + (m[1].length <= 16 ? ':00' : '') + '-04:00'); return isNaN(v) ? null : v - Date.now() }
+var SKEW = forced();
+function nowLine() {
+  $$('.wg-now', det).forEach(function (n) { n.remove() });
+  var t = Date.now() + (SKEW || 0), rel = (t - DAY0) / 60000, di = Math.floor(rel / 1440), m = rel - di * 1440;
+  if (m < 120) { di -= 1; m += 1440 }
+  if (di < 0 || di > LAST || m < A0 || m > A1) return;
+  var r = MODEL[di]; if (m < r.on0 || m > r.on1) return;
+  var track = $('.wg-row[data-di="' + di + '"] .wg-track', det); if (!track) return;
+  var n = document.createElement('i'); n.className = 'wg-now'; n.style.cssText = '--s:' + pos(m).toFixed(4); n.setAttribute('aria-hidden', 'true');
+  n.innerHTML = '<em>now</em>'; track.appendChild(n);
+}
+
+/* tooltip */
+var hoverable = matchMedia('(hover:hover) and (pointer:fine)');
+var tipFor = null;
+function tipHTML(ids) {
+  return ids.map(function (id) {
+    var b = BY[id]; if (!b) return '';
+    var d = T.days[b.di];
+    return '<div class="wg-tt"><span class="wg-sw c-' + b.cat + '"></span><div><b>' + esc(b.title) + (b.star ? ' <span class="wg-st">★</span>' : '') + '</b>' +
+      '<span class="wg-tm">' + esc(d.dow) + ' · ' + range(b.a, b.b) + ' · ' + esc(CATS[b.cat].lab) + (b.vote ? ' · on the vote' : '') + '</span></div></div>';
+  }).join('') + (hoverable.matches ? '' : '<button type="button" class="wg-go tap" data-wgo="' + esc(ids[0]) + '">Open on ' + esc(T.days[BY[ids[0]].di].dow) + ' →</button>');
+}
+function showTip(el) {
+  var tip = $('.wg-tip', det), body = $('.wg-body', det); if (!tip || !body) return;
+  var ids = (el.dataset.wpre || el.dataset.wid).split(' ');
+  tip.innerHTML = tipHTML(ids); tip.hidden = false; tipFor = el;
+  $$('.wg-b.sel,.wg-pre.sel', det).forEach(function (x) { x.classList.remove('sel') }); el.classList.add('sel');
+  if (!hoverable.matches) { tip.classList.add('dock'); tip.style.left = tip.style.top = ''; return }
+  tip.classList.remove('dock');
+  var br = body.getBoundingClientRect(), r = el.getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight;
+  var x = r.left - br.left + r.width / 2 - tw / 2; x = Math.max(4, Math.min(br.width - tw - 4, x));
+  var y = r.top - br.top - th - 8; if (y < 0) y = r.bottom - br.top + 8;
+  tip.style.left = x + 'px'; tip.style.top = y + 'px';
+}
+function hideTip() { var tip = $('.wg-tip', det); if (tip) tip.hidden = true; tipFor = null; $$('.sel', det).forEach(function (x) { x.classList.remove('sel') }) }
+
+/* jump to a stop: switch day, scroll it under the bars, pulse */
+function openStop(id) {
+  var b = BY[id]; if (!b) return;
+  hideTip(); SJ.buzz && SJ.buzz(8);
+  SJ.showDay(b.di);
+  setTimeout(function () {
+    var el = document.getElementById(id); if (!el) return;
+    var tb = $('.topbar'), db = $('.daybar'), off = (tb ? tb.getBoundingClientRect().height : 60) + (db ? db.getBoundingClientRect().height : 0) + 14;
+    var rr = el.getBoundingClientRect(), room = innerHeight - off, y = rr.top + scrollY - off;
+    if (rr.height < room) y -= (room - rr.height) / 3;
+    window.scrollTo({ top: Math.max(0, y), behavior: 'instant' });
+    if (window.SJSearch && SJSearch.pulse) SJSearch.pulse(el);
+    else { el.classList.remove('wg-hit'); void el.offsetWidth; el.classList.add('wg-hit'); setTimeout(function () { el.classList.remove('wg-hit') }, 2300) }
+  }, 60);
+}
+
+det.addEventListener('click', function (e) {
+  var g = e.target.closest('[data-wgo]'); if (g) { openStop(g.dataset.wgo); return }
+  var dl = e.target.closest('[data-wday]'); if (dl) { SJ.buzz && SJ.buzz(6); SJ.showDay(+dl.dataset.wday, true); return }
+  var b = e.target.closest('.wg-b,.wg-pre');
+  if (!b) { if (!e.target.closest('.wg-tip')) hideTip(); return }
+  /* keyboard Enter (detail 0) and fine pointers jump straight away; touch: first tap = details, second = jump */
+  if (hoverable.matches || e.detail === 0 || tipFor === b) openStop(b.dataset.wid);
+  else { showTip(b); SJ.buzz && SJ.buzz(5) }
+});
+det.addEventListener('mouseover', function (e) { if (!hoverable.matches) return; var b = e.target.closest('.wg-b,.wg-pre'); if (b && b !== tipFor) showTip(b) });
+det.addEventListener('mouseleave', function () { if (hoverable.matches) hideTip() });
+det.addEventListener('focusin', function (e) { var b = e.target.closest('.wg-b,.wg-pre'); if (b && hoverable.matches) showTip(b) });
+det.addEventListener('keydown', function (e) { if (e.key === 'Escape') hideTip() });
+det.addEventListener('toggle', function () { LS.set('sjWeekGrid', det.open); if (det.open) requestAnimationFrame(fit); else hideTip() });
+
+/* place it above the day chips; re-place if the panel is ever rebuilt */
+function place() {
+  if (document.getElementById('weekGrid')) return;
+  var bar = $('.daybar', panel); if (!bar) return;
+  panel.insertBefore(host, bar);
+}
+render(); place();
+document.addEventListener('sj:tab', function () { setTimeout(function () { mark(); if (SJ.cur() === 'days') requestAnimationFrame(fit) }, 0) });
+if (window.ResizeObserver) { var rw = 0; new ResizeObserver(function (en) { var w = Math.round(en[0].contentRect.width); if (w !== rw) { rw = w; hideTip(); fit() } }).observe(det) }
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+setInterval(function () { if (!document.hidden) nowLine() }, 60000);
+
+window.SJWeekGrid = { render: function () { render() }, free: function () { return { total: TOTAL, days: MODEL.map(function (r) { return r.home ? null : r.free }) } } };
 
 })();</script>
 </body>

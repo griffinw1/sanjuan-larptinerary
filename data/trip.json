@@ -88,6 +88,9 @@
     {
      "id": "s0-fly",
      "time": "11:08",
+     "start": "12:08",
+     "end": "16:45",
+     "cat": "travel",
      "title": "Frontier nonstop BOS → SJU",
      "text": "Lands 4:13 PM. Puerto Rico is an hour ahead of Boston this week. <b>Not booked yet</b>: everyone buys their own seat. Checked bags are ~$100, which is highway robbery.",
      "chips": [
@@ -107,6 +110,8 @@
     {
      "id": "s0-uber",
      "time": "4:45",
+     "end": "17:15",
+     "cat": "travel",
      "title": "Two Uber XLs to Ocean Park",
      "text": "Request both XLs at once from the rideshare pickup. 6 per car. ~10 min to the house.",
      "chips": [
@@ -124,6 +129,8 @@
     {
      "id": "s0-house",
      "time": "5:15",
+     "end": "19:00",
+     "cat": "loose",
      "title": "Check in, pool",
      "text": "Check-in after 4:00 PM. Noah has the address and door code in the Airbnb app. Pick beds, then pool. Sunset ~6:35 PM. Someone does the grocery + drinks run (Uber to the supermarket or delivery): breakfast stuff, Mon–Tue dinners, beer pong cups.",
      "chips": [
@@ -142,6 +149,8 @@
     {
      "id": "s0-dinner",
      "time": "7:00",
+     "end": "20:00",
+     "cat": "loose",
      "title": "Dinner at the house",
      "text": "Order in or cook something easy. If people would rather sit down, La Cueva del Mar is a 12-min walk on Calle Loíza (walk-in).",
      "chips": [
@@ -154,6 +163,8 @@
     {
      "id": "s0-pregame",
      "time": "8:00",
+     "end": "22:30",
+     "cat": "loose",
      "title": "Pool + drinking games",
      "text": "Break in the house: pool, drinks, games.",
      "chips": [
@@ -164,6 +175,8 @@
     {
      "id": "s0-out",
      "time": "10:30",
+     "end": "02:00",
+     "cat": "out",
      "title": "Going out",
      "kind": "out",
      "text": "Options: El Tap (beer, walkable on Calle Loíza), then La Placita, the market square that turns into a street party Thu–Sat. Saturday is its busiest night, peaking midnight–2 AM. No cover. <b>Uber to La Placita (6 min), don't walk it at night.</b>",
@@ -197,6 +210,8 @@
     {
      "id": "s1-kasalta",
      "time": "9:00",
+     "end": "10:00",
+     "cat": "meal",
      "title": "Breakfast at Kasalta",
      "text": "Ocean Park bakery. Mallorca with ham and cheese, café con leche. Counter service, handles 12 fine.",
      "chips": [
@@ -214,6 +229,8 @@
     {
      "id": "s1-morro",
      "time": "10:30",
+     "end": "12:30",
+     "cat": "activity",
      "title": "Castillo San Felipe del Morro",
      "text": "Two Uber XLs (~$20–32 per car). $10 covers <b>both</b> forts for 24 hours. <b>Card or contactless only, no cash.</b> 1.5–2 hrs.",
      "chips": [
@@ -236,6 +253,8 @@
     {
      "id": "s1-walk",
      "time": "12:30",
+     "end": "13:30",
+     "cat": "activity",
      "title": "The walk: Calle del Cristo, Fortaleza, La Perla overlook",
      "text": "Downhill from El Morro: Capilla del Cristo, Calle Fortaleza (umbrellas if they're up), the La Perla overlook, Paseo de la Princesa. Free.",
      "chips": [
@@ -247,6 +266,8 @@
     {
      "id": "s1-lunch",
      "time": "1:30",
+     "end": "14:45",
+     "cat": "meal",
      "title": "Lunch: El Jibarito",
      "text": "Cheap homestyle Puerto Rican food. Small room, so split into two tables.",
      "chips": [
@@ -264,6 +285,8 @@
     {
      "id": "s1-sancris",
      "time": "2:45",
+     "end": "16:00",
+     "cat": "activity",
      "title": "Castillo San Cristóbal",
      "text": "The bigger fort. Same $10 ticket from the morning. Tunnels and sentry boxes.",
      "chips": [
@@ -275,6 +298,8 @@
     {
      "id": "s1-pool",
      "time": "4:00",
+     "end": "19:00",
+     "cat": "loose",
      "title": "Back to the house: pool + nap",
      "text": "Uber home, nap, pool. Sunset ~6:35 PM.",
      "chips": [
@@ -284,6 +309,8 @@
     {
      "id": "s1-dinner",
      "time": "7:30",
+     "end": "21:30",
+     "cat": "meal",
      "title": "Nice dinner #1: Vianda (private room)",
      "text": "Our own room for 12 (it seats up to 14) with a set menu from the chef. Puerto Rican produce, European cooking. Sunday dinner after the forts; Uber to La Factoría after (~10 min). ~$90–110 pp with a drink. The room is booked through their private-events form, not Resy.",
      "chips": [
@@ -311,6 +338,8 @@
     {
      "id": "s1-factoria",
      "time": "9:30",
+     "end": "01:30",
+     "cat": "out",
      "title": "Going out",
      "text": "<b>Sunday: La Factoría</b> in Old San Juan, live salsa in the back room, no cover. Go early: spring-break lines get long. La Placita is dead on Sundays. El Batey (dive bar) is a few blocks over if it's open.",
      "chips": [
@@ -342,6 +371,8 @@
     {
      "id": "s2-leave",
      "time": "7:30",
+     "end": "08:30",
+     "cat": "travel",
      "title": "Tour van picks us up at the house",
      "text": "Book whichever tour wins <b>with San Juan pickup</b> (most offer it; a private van for 12 is simplest). Uber can't pick up inside El Yunque, so don't plan on it out there. Grab Kasalta to go.",
      "chips": [
@@ -352,6 +383,8 @@
     {
      "id": "s2-atv",
      "time": "8:30",
+     "end": "12:30",
+     "cat": "activity",
      "title": "Option A: ATV through the rainforest",
      "text": "Mud, river crossings and views, with the rainforest included, so no hike after. See the ATV options on the Vote tab; most include pickup. Drivers need a <b>physical license</b>.<br><b>Not paying for ATV?</b> Take the same van and do the free stuff at the ranch's beach end, or stay back: Ocean Park beach, pool, Kasalta. Meet up for dinner.",
      "chips": [
@@ -370,6 +403,8 @@
     {
      "id": "s2-yunque",
      "time": "8:30",
+     "end": "12:30",
+     "cat": "activity",
      "title": "Option B: guided El Yunque hike",
      "text": "A guide, a van and the open trails: La Coca Falls, Yokahú Tower, lower Juan Diego Falls, the Angelito swimming hole. La Mina Falls is closed. Skip this if ATV wins.",
      "chips": [
@@ -398,6 +433,8 @@
     {
      "id": "s2-kiosks",
      "time": "12:30",
+     "end": "13:45",
+     "cat": "meal",
      "title": "Lunch on the way back (Luquillo)",
      "text": "Beach kiosks in Luquillo if the tour stops there. Some stalls close Mon–Tue, so it's whichever ones are open. Alcapurrias, bacalaítos, piña coladas.",
      "chips": [
@@ -408,6 +445,9 @@
     {
      "id": "s2-home",
      "time": "3:30",
+     "start": "13:45",
+     "end": "15:30",
+     "cat": "travel",
      "title": "Van back to the house, shower",
      "text": "Pool, nap, rinse off the mud.",
      "chips": [
@@ -417,6 +457,8 @@
     {
      "id": "s2-dinner",
      "time": "7:30",
+     "end": "21:00",
+     "cat": "loose",
      "title": "Dinner at the house",
      "text": "Cook at the house after the rainforest. Pasta or the grill; nobody wants to go back out after the ATVs.",
      "chips": [
@@ -442,6 +484,8 @@
     {
      "id": "s3-leave",
      "time": "7:45",
+     "end": "09:00",
+     "cat": "travel",
      "title": "Catamaran pickup at the house",
      "text": "Book the catamaran <b>with San Juan pickup</b> (East Island and others offer it), or 2 Uber XLs to the marina (~1 hr).",
      "chips": [
@@ -452,6 +496,8 @@
     {
      "id": "s3-boat",
      "time": "9:00",
+     "end": "15:30",
+     "cat": "activity",
      "title": "Catamaran to Icacos",
      "text": "Snorkel and beach at the uninhabited cays. Lunch and piña coladas on board. Shared boat ~$80–140 pp, private boat for 12 ~$75–190 pp. <b>Reef-safe sunscreen only.</b><br><b>Not doing the boat?</b> Stay in San Juan: Ocean Park beach, a Condado Lagoon paddleboard (~$30), or Piñones by Uber for the boardwalk and kiosks. Rejoin at the bio bay or dinner.",
      "chips": [
@@ -476,6 +522,8 @@
     {
      "id": "s3-home",
      "time": "3:30",
+     "end": "19:00",
+     "cat": "loose",
      "title": "Back to the house",
      "text": "Shuttle drops us home. Shower, pool, nap.",
      "chips": [
@@ -485,6 +533,8 @@
     {
      "id": "s3-dinner",
      "time": "7:00",
+     "end": "20:30",
+     "cat": "loose",
      "title": "Dinner at the house",
      "text": "Grill, or order in (Uber Eats reaches Ocean Park). Cheapest night of the trip.",
      "chips": [
@@ -496,6 +546,8 @@
     {
      "id": "s3-chill",
      "time": "8:30",
+     "end": "00:00",
+     "cat": "loose",
      "title": "House night: beer pong",
      "text": "Nobody goes anywhere. Beer pong, cards, pool. Grab cups and balls on the first grocery run.",
      "chips": [
@@ -520,6 +572,8 @@
     {
      "id": "s4-cars",
      "time": "9:00",
+     "end": "10:00",
+     "cat": "meal",
      "title": "Coffee, then jet skis",
      "text": "Pinky's on Calle Loíza for wraps and batidos, or Café con Cé for coffee.",
      "chips": [
@@ -529,6 +583,8 @@
     {
      "id": "s4-jetski",
      "time": "10:00",
+     "end": "11:30",
+     "cat": "activity",
      "title": "Jet skis first (Ocean Pro, Piñones)",
      "text": "First thing, while the water is calm; the wind picks up in the afternoon. Ocean Pro's guided 90-min ride leaves from Boca de Cangrejos in Piñones, ~10 min by Uber. Two per ski. Driver 18+ with a physical ID. Then straight to the beach.<br><b>Skipping jet skis?</b> Sleep in and meet everyone at the beach.",
      "chips": [
@@ -548,6 +604,8 @@
     {
      "id": "s4-beach",
      "time": "12:00",
+     "end": "18:30",
+     "cat": "loose",
      "title": "Ocean Park beach + pool",
      "text": "Parque Barbosa beach is a short walk. Ocean Park has almost no beach bars, so bring food and drinks from Kasalta or Pinky's. Then pool.",
      "chips": [
@@ -559,6 +617,8 @@
     {
      "id": "s4-dinner",
      "time": "7:30",
+     "end": "21:00",
+     "cat": "meal",
      "title": "Dinner: cheap, near the house",
      "text": "Free night. Walk Calle Loíza and split up, or eat at La Placita before the bars get going. La Cueva del Mar is 12 minutes on foot if people want mofongo again.",
      "chips": [
@@ -570,6 +630,8 @@
     {
      "id": "s4-bars",
      "time": "10:00",
+     "end": "02:00",
+     "cat": "out",
      "title": "Going out",
      "text": "Options: JungleBird (tiki), La Placita, El Tap, Furtivo (speakeasy). All ten minutes or less from the house. Wednesday is quieter than the weekend.",
      "chips": [
@@ -593,6 +655,8 @@
     {
      "id": "s5-beach",
      "time": "10:00",
+     "end": "13:00",
+     "cat": "loose",
      "title": "Last beach morning",
      "text": "Ocean Park or Condado beach. Or the boat, if Tuesday got rained out.",
      "chips": [
@@ -602,6 +666,8 @@
     {
      "id": "s5-pack",
      "time": "3:00",
+     "end": "16:00",
+     "cat": "loose",
      "title": "Pack + checkout chores",
      "text": "Bags by the door tonight. Do the host's checkout list now, not at 4 AM.",
      "chips": [
@@ -611,6 +677,8 @@
     {
      "id": "s5-sunset",
      "time": "4:30",
+     "end": "17:30",
+     "cat": "out",
      "title": "Going out: drinks before dinner (optional)",
      "text": "La Concha's lobby bar or a rooftop. No beachwear.",
      "chips": [
@@ -624,6 +692,8 @@
     {
      "id": "s5-dinner",
      "time": "5:30",
+     "end": "19:30",
+     "cat": "meal",
      "title": "Nice dinner #2: Mario Pagán (private room)",
      "text": "Farewell dinner. Puerto Rican chef Mario Pagán, private dining room in Condado. ~$80–110 pp with drinks. Book the room by phone, not online. Early, because the cars come at 4:30 AM.",
      "chips": [
@@ -648,6 +718,8 @@
     {
      "id": "s5-bed",
      "time": "8:00",
+     "end": "22:30",
+     "cat": "loose",
      "title": "Home, last swim, lights out by 10:30",
      "text": "Confirm the two scheduled Uber XLs for 4:30 AM. Set two alarms.",
      "chips": [
@@ -670,6 +742,8 @@
     {
      "id": "s6-alarm",
      "time": "4:00",
+     "end": "04:30",
+     "cat": "travel",
      "title": "Alarm. Lock up.",
      "text": "Follow the host's checkout notes for keys and the door. Last sweep for chargers and IDs.",
      "chips": [
@@ -679,6 +753,8 @@
     {
      "id": "s6-cars",
      "time": "4:30",
+     "end": "06:54",
+     "cat": "travel",
      "title": "Two pre-scheduled Uber XLs",
      "text": "Scheduled the night before. ~10 min to SJU. At the airport by ~5:00.",
      "chips": [
@@ -689,6 +765,8 @@
     {
      "id": "s6-fly",
      "time": "6:54",
+     "end": "11:13",
+     "cat": "travel",
      "title": "Frontier SJU → BOS",
      "text": "Nonstop, 4h 19m. Lands Boston 10:13 AM. <b>Not booked yet.</b>",
      "chips": [
