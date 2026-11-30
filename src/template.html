@@ -220,6 +220,8 @@ main{padding-bottom:calc(var(--tabh) + 28px + var(--safe-b))}
 /* ================= DAYS ================= */
 .daybar{position:sticky;top:var(--toph);z-index:30;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:10px 0;border-bottom:1px solid var(--line)}
 .dchips{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 16px;scrollbar-width:none}
+/* wide screens: the strip sits centred over the content column instead of hugging the left edge */
+@media(min-width:760px){.dchips{width:max-content;max-width:100%;margin:0 auto;gap:10px}}
 .dchips::-webkit-scrollbar{display:none}
 .dchip{scroll-snap-align:center;flex:none;min-width:66px;min-height:62px;border-radius:16px;border:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;box-shadow:0 3px 0 var(--line)}
 .dchip b{font:800 20px/1 var(--serif)}

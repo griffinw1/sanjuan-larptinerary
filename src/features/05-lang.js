@@ -366,5 +366,6 @@ window.SJLang = {
   setLang: function (l) { setLS('sjLangPref', l === 'es' ? 'es' : 'en'); apply() },
   refresh: function () { return readOn().then(readUnlock) },
   translate: tr,
+  hint: function () { lastProgress = Date.now() - 120001; paintHunt() },
   resetKeys: function () { found = []; setLS('sjLangKeys', null); lastProgress = Date.now(); paintHunt(); placeKeys() }
 };
