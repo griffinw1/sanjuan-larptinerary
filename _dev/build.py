@@ -7,6 +7,7 @@ Injects the data with plain str.replace on two tokens (never f-strings, so "$"
 in prices can't get mangled). "</" is escaped as "<\\/" so nothing in the JSON
 can close the <script> tag.
 """
+import hashlib
 import json
 import os
 import re
@@ -175,6 +176,14 @@ def main():
     if os.path.exists(hp):
         trip["house_layout"] = json.load(open(hp, encoding="utf-8"))
         print("  house layout: %d floors, %d spaces" % (len(trip["house_layout"].get("floors", [])), len(trip["house_layout"].get("spaces", []))))
+    xp = os.path.join(ROOT, "data", "distances.json")
+    if os.path.exists(xp):
+        trip["distances"] = json.load(open(xp, encoding="utf-8"))
+        print("  distances: %d places" % len(trip["distances"]))
+    dp = os.path.join(ROOT, "data", "restaurant_details.json")
+    if os.path.exists(dp):
+        trip["restaurant_details"] = json.load(open(dp, encoding="utf-8"))
+        print("  restaurant details: %d places" % len(trip["restaurant_details"]))
     rp = os.path.join(ROOT, "data", "restaurant_photos.json")
     if os.path.exists(rp):
         rph = json.load(open(rp, encoding="utf-8"))
@@ -196,6 +205,26 @@ def main():
                         s["rphotos"] = v; hits += 1
                         break
         print("  restaurant photos merged into %d items" % hits)
+    # cache-bust: every "media/..." path in the data gets ?v=<short hash of the file's bytes>,
+    # so a re-cropped photo shows up on GitHub Pages without waiting out its cache
+    hashes = {}
+
+    def bust(v):
+        if isinstance(v, dict):
+            return {k: bust(x) for k, x in v.items()}
+        if isinstance(v, list):
+            return [bust(x) for x in v]
+        if isinstance(v, str) and v.startswith("media/") and "?" not in v:
+            fp = os.path.join(ROOT, v)
+            if v not in hashes:
+                hashes[v] = hashlib.sha1(open(fp, "rb").read()).hexdigest()[:8] if os.path.isfile(fp) else None
+            if hashes[v]:
+                return v + "?v=" + hashes[v]
+        return v
+
+    trip = bust(trip)
+    media_list = bust(media_list)
+    print("  cache-busted %d media files" % sum(1 for h in hashes.values() if h))
     html = tpl.replace(TOK_TRIP, js(trip)).replace(TOK_MEDIA, js(media_list))
     # feature modules: src/features/*.css and *.js, inlined in name order (str.replace, never f-strings)
     fdir = os.path.join(ROOT, "src", "features")
@@ -207,6 +236,13 @@ def main():
                 fcss.append("/* " + name + " */\n" + open(p, encoding="utf-8").read())
             elif name.endswith(".js"):
                 fjs.append("/* " + name + " */\n;(function(){\n" + open(p, encoding="utf-8").read().replace("</script", "<\\/script") + "\n})();")
+    # Spanish dictionary for 05-lang.js (window.ES), inlined before the features script
+    esp = os.path.join(ROOT, "data", "es.json")
+    tok_es = "/*__ES__*/{}"
+    if html.count(tok_es) == 1:
+        es = json.load(open(esp, encoding="utf-8")) if os.path.exists(esp) else {}
+        html = html.replace(tok_es, js(es))
+        print("  es: %d exact, %d patterns" % (len(es.get("exact", {})), len(es.get("patterns", []))))
     html = html.replace("/*__FEATURES_CSS__*/", "\n".join(fcss)).replace("/*__FEATURES_JS__*/", "\n".join(fjs))
     if fcss or fjs:
         print(f"  features: {len(fcss)} css, {len(fjs)} js")

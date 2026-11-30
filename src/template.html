@@ -8,10 +8,24 @@
 <title>The Larptinerary · San Juan · Spring Break '27</title>
 <meta name="description" content="Senior Spreak: San Juan, Puerto Rico, Mar 6–12, 2027. Days, the house, flights, plans to vote on, food, map, booking and packing.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23E8705A'/%3E%3Cpath d='M14 50V26l18-12 18 12v24z' fill='%23FFD27A'/%3E%3Cpath d='M26 50V36h12v14z' fill='%231B7F8C'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://griffinw1.github.io/sanjuan-larptinerary/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Larptinerary">
+<meta property="og:title" content="The Larptinerary · San Juan">
+<meta property="og:description" content="12 of us, Mar 6–12, 2027. Days, the house, votes, food, map.">
+<meta property="og:url" content="https://griffinw1.github.io/sanjuan-larptinerary/">
+<meta property="og:image" content="https://griffinw1.github.io/sanjuan-larptinerary/media/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Larptinerary: San Juan, Mar 6–12, 2027">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Larptinerary · San Juan">
+<meta name="twitter:description" content="12 of us, Mar 6–12, 2027. Days, the house, votes, food, map.">
+<meta name="twitter:image" content="https://griffinw1.github.io/sanjuan-larptinerary/media/og.jpg">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <script>
 /* pre-paint theme (no flash) */
 (function(){try{var t=localStorage.getItem('sjTheme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.setAttribute('data-theme','dark');}else{document.documentElement.setAttribute('data-theme','light');}}catch(e){document.documentElement.setAttribute('data-theme','light');}})();
@@ -114,6 +128,11 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;op
 .who-b{min-height:52px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:15px;box-shadow:0 3px 0 var(--line)}
 .who-b.on{background:var(--accent);color:#fff;border-color:transparent;box-shadow:0 3px 0 color-mix(in srgb,var(--accent) 65%,#000)}
 [data-theme="dark"] .who-b.on{color:#05201C}
+/* each name wears that person's color: a dot + a colored bottom edge; selected = filled in their color */
+.who-b{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-bottom:3px solid var(--pc,var(--line))}
+.who-dot{width:10px;height:10px;border-radius:50%;background:var(--pc,var(--muted));flex:none;box-shadow:0 0 0 2px color-mix(in srgb,var(--pc,#888) 30%,transparent)}
+.who-b.on[style*="--pc"]{background:var(--pc);color:#fff;border-color:transparent;box-shadow:0 3px 0 color-mix(in srgb,var(--pc) 60%,#000)}
+.who-b.on .who-dot{background:#fff}
 .who-b:active{transform:translateY(2px) scale(.97);box-shadow:0 1px 0 var(--line)}
 .gate-skip{background:none;border:0;color:var(--muted);text-decoration:underline;min-height:44px;padding:0 10px}
 .maybe-note{font-size:13px;color:var(--muted);margin:4px 0 0}
@@ -137,6 +156,14 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;op
 @media(min-width:1000px){.dtabs{display:flex}.bottombar{display:none!important}main{padding-bottom:40px!important}}
 @media(max-width:560px){.navcount .lbl{display:none}.brand small{display:none}.whopill>span:not(.av){display:none}.whopill{padding:0 8px}}
 html,body{max-width:100%;overflow-x:clip}
+/* "Tell Griffin" in the top bar: labelled pill on wide screens, icon-only on phones */
+.talkbtn{position:relative;display:inline-flex;align-items:center;gap:6px;min-height:44px;min-width:44px;padding:0 12px;border-radius:14px;border:0;font-weight:700;font-size:14px;color:#fff;
+  background:linear-gradient(135deg,var(--coral),var(--pink));box-shadow:0 3px 0 color-mix(in srgb,var(--coral) 60%,#000);justify-content:center}
+[data-theme="dark"] .talkbtn{background:linear-gradient(135deg,var(--turq),var(--sea));color:#05201C;box-shadow:0 3px 0 color-mix(in srgb,var(--turq) 50%,#000)}
+.talkbtn:active{transform:translateY(2px) scale(.97);box-shadow:0 1px 0 color-mix(in srgb,var(--coral) 60%,#000)}
+.tl-badge{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--mango);color:#3a2600;font:800 11px/18px var(--sans);font-style:normal;text-align:center}
+@media(max-width:1100px){.talkbtn .tl-lbl{display:none}.talkbtn{padding:0;font-size:18px}}
+@media(max-width:440px){#themeBtn{display:none}} /* phones: Light/dark lives in the More sheet; room for Tell Griffin */
 @media(max-width:440px){.topbar{gap:6px;padding:0 10px}.top-right{gap:4px}.brand{font-size:17px;gap:6px}.brand .dot{width:24px;height:24px}.navcount{padding:0 8px;gap:0}.navcount i{display:none}}
 @media(max-width:380px){.navcount{display:none}}
 
@@ -293,6 +320,10 @@ main{padding-bottom:calc(var(--tabh) + 28px + var(--safe-b))}
 .faces .av{width:28px;height:28px;font-size:11px}
 .faces .av.m{opacity:.65}
 .vstatus{font-size:13px;color:var(--muted);min-height:20px}
+.rank-empty{margin:6px 0 2px;font:600 16px var(--serif);color:var(--soft)}
+.rank-happening{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
+.rank-happening .eyebrow{margin-right:4px}
+.rank-happening .chip{min-height:44px;cursor:pointer;font:inherit;font-size:13px}
 .rank{counter-reset:r;display:grid;gap:8px}
 .rank .r{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--card2);border:1px solid var(--line)}
 .rank .r::before{counter-increment:r;content:counter(r);font:800 18px var(--serif);width:24px;color:var(--accent)}
@@ -377,6 +408,15 @@ main{padding-bottom:calc(var(--tabh) + 28px + var(--safe-b))}
 .maprail button i{width:10px;height:10px;border-radius:50%}
 .pinx{width:34px;height:34px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);display:grid;place-items:center;border:3px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.35)}
 .pinx b{transform:rotate(45deg);color:#fff;font:800 13px var(--sans)}
+/* the house: big gold pin with a pulsing halo and a label */
+.pinhome{position:relative;width:56px;height:56px;display:flex;justify-content:center;align-items:flex-end}
+.pinhome .ph-pin{width:46px;height:46px;background:linear-gradient(135deg,#FFE08A,#F2B544 45%,#D4922A);border:3px solid #fff;box-shadow:0 0 0 3px #D4922A,0 6px 16px rgba(0,0,0,.45),0 0 22px 6px rgba(255,200,80,.75);position:relative;z-index:2}
+.pinhome .ph-pin b{font-size:20px}
+.pinhome .ph-ring{position:absolute;left:50%;bottom:-6px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:rgba(255,196,64,.55);animation:phPulse 2.2s ease-out infinite;z-index:1}
+.pinhome .ph-ring.r2{animation-delay:1.1s}
+.pinhome .ph-label{position:absolute;bottom:-26px;left:50%;transform:translateX(-50%);white-space:nowrap;font:800 12px var(--sans);color:#3a2600;background:#FFD27A;border:2px solid #fff;padding:2px 8px;border-radius:999px;box-shadow:0 3px 8px rgba(0,0,0,.35);z-index:3}
+@keyframes phPulse{0%{transform:scale(1);opacity:.9}100%{transform:scale(5);opacity:0}}
+@media (prefers-reduced-motion:reduce){.pinhome .ph-ring{animation:none;opacity:.5;transform:scale(2.5)}}
 .leaflet-popup-content{font:500 14px/1.4 var(--sans)}
 .leaflet-popup-content b{font-size:15px}
 [data-theme="dark"] .leaflet-bar a{background:var(--card);color:var(--ink);border-bottom-color:var(--line)}
@@ -419,6 +459,13 @@ main,footer{position:relative;z-index:1}
 #prog::after{content:"";position:absolute;right:-5px;top:-3px;width:10px;height:10px;border-radius:50%;background:var(--card);border:2px solid var(--coral);opacity:var(--pdot,0)}
 @keyframes progshine{to{background-position:-200% 0}}
 body.gated #prog{display:none}
+/* ================= CONTRAST (light mode): coral text on cream was ~2.8:1 → darker text tone ≥4.5:1 ================= */
+[data-theme="light"] .eyebrow{color:#A8432C}
+[data-theme="light"] .chip[style*="var(--accent)"]{color:#A8432C!important;border-color:#A8432C!important}
+[data-theme="light"] .rd-unv{color:#8A5200}
+[data-theme="light"] .pill.soon{color:#8A5200}
+[data-theme="light"] .pill.now{color:#A3352B}
+
 /* ================= DRAFT NOTE ================= */
 .draftnote{margin:14px 0 10px;padding:12px 14px;border-radius:14px;font-size:15px;line-height:1.45;color:var(--soft);
   background:color-mix(in srgb,var(--mango) 13%,var(--card));border:1.5px dashed color-mix(in srgb,var(--mango) 65%,transparent)}
@@ -461,7 +508,12 @@ body.gated #prog{display:none}
 .seg button{border:0;background:none;min-height:40px;padding:0 14px;border-radius:9px;font-weight:700;font-size:14px;color:var(--muted)}
 .seg button.on[data-v="1"]{background:var(--good);color:#fff}
 .seg button.on[data-v="0"]{background:var(--muted);color:#fff}
-.whoin{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);min-width:0;flex:1 1 180px}
+.whoin{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:12px;color:var(--muted);min-width:0;flex:1 1 180px}
+.whoin .wl{min-width:0;overflow-wrap:anywhere;white-space:normal;font-weight:600}
+.whoin .faces .av.more{background:var(--card2);color:var(--soft);font-weight:700;font-size:9px;width:auto;min-width:22px;padding:0 4px;border-radius:11px}
+.unsync{display:inline-flex;align-items:center;gap:5px;margin-top:6px;font-size:12px;font-weight:700;color:var(--warn);flex-basis:100%}
+.unsync::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--warn)}
+[data-theme="light"] .unsync{color:#9A5B0B}
 .whoin .faces{display:flex;flex:none}
 .whoin .faces .av{width:22px;height:22px;font-size:9px;margin-left:-6px;border:2px solid var(--card)}
 .whoin .faces .av:first-child{margin-left:0}
@@ -472,6 +524,9 @@ body.gated #prog{display:none}
 .linkbtn{border:0;background:none;color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:12px;min-height:32px;padding:0 4px;text-decoration:underline}
 .stop.own .bd{border:2px solid color-mix(in srgb,var(--turq) 55%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--turq) 10%,var(--card)),var(--card))}
 .stop.own .bd::before{border-color:var(--turq);background:var(--turq)}
+.stop.own.sj-newpulse .bd{animation:newpulse 1.8s var(--ease)}
+@keyframes newpulse{0%,100%{box-shadow:var(--shadow)}25%,60%{box-shadow:0 0 0 4px color-mix(in srgb,var(--turq) 55%,transparent),var(--shadow)}}
+@media (prefers-reduced-motion:reduce){.stop.own.sj-newpulse .bd{animation:none;outline:3px solid var(--turq)}}
 .pill.own{background:color-mix(in srgb,var(--turq) 20%,transparent);color:var(--turq);margin-bottom:4px}
 .addown{margin:14px 0 6px 72px}
 @media(max-width:520px){.addown{margin-left:0}}
@@ -543,6 +598,7 @@ body.gated #prog{display:none}
   <div class="top-right">
     <span class="navcount" id="navCount" title="Until takeoff"><i></i><span class="lbl"></span><b></b></span>
     <button class="whopill tap" id="whoPill" aria-label="Change who you are"></button>
+    <button class="talkbtn tap" id="talkBtn" data-open-inbox aria-label="Tell Griffin">💬<span class="tl-lbl">Tell Griffin</span><i class="tl-badge" id="talkBadge" hidden></i></button>
     <button class="icon-b tap" id="themeBtn" aria-label="Toggle dark mode">🌙</button>
   </div>
 </header>
@@ -550,7 +606,7 @@ body.gated #prog{display:none}
 <div id="prog" aria-hidden="true"></div>
 <main id="main">
   <!-- OVERVIEW -->
-  <section class="panel on" id="overview" data-title="Overview">
+  <section class="panel on" id="overview" data-title="Home">
     <div class="hero">
       <img id="heroImg" alt="" fetchpriority="high">
       <span class="credit" id="heroCredit"></span>
@@ -580,7 +636,7 @@ body.gated #prog{display:none}
   </section>
 
   <!-- PLANS (vote) -->
-  <section class="panel" id="plans" data-title="Plans">
+  <section class="panel" id="plans" data-title="Vote">
     <div class="wrap">
       <div class="sec-head"><div class="eyebrow">Activities</div><h2>Vote on the plans</h2><p id="plansLead"></p></div>
       <div class="draftnote" style="margin:-4px 0 14px"><b>All of this is tentative.</b> These are starting points, not the menu. If there's something you want to do that isn't here, put it in iMessage or <button class="linkbtn tap" data-open-inbox>tell Griffin here</button> and it gets added.</div>
@@ -606,7 +662,7 @@ body.gated #prog{display:none}
   <!-- MAP -->
   <section class="panel" id="map-tab" data-title="Map">
     <div class="wrap">
-      <div class="sec-head"><div class="eyebrow">The island</div><h2>Map</h2><p>Tap a place to fly there. The house is the coral pin.</p></div>
+      <div class="sec-head"><div class="eyebrow">The island</div><h2>Map</h2><p>Tap a place to fly there. The house is the big gold pin.</p></div>
       <div class="maprail" id="mapRail"></div>
       <div class="mapwrap"><div id="map" role="application" aria-label="Map of the trip"></div>
         <div class="layerswitch" role="group" aria-label="Map style"><button class="tap on" data-layer="map">Map</button><button class="tap" data-layer="sat">Satellite</button></div></div>
@@ -653,7 +709,6 @@ body.gated #prog{display:none}
 <canvas id="amb" aria-hidden="true"></canvas>
 <div class="palm l" aria-hidden="true"></div><div class="palm r" aria-hidden="true"></div>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script>
 window.TRIP = /*__TRIP__*/null;
 window.MEDIA = /*__MEDIA__*/[];
@@ -661,7 +716,7 @@ window.MEDIA = /*__MEDIA__*/[];
 <script>
 (function(){
 "use strict";
-var T=window.TRIP, MEDIA={}; (window.MEDIA||[]).forEach(function(m){MEDIA[m.subject+(m.file.match(/_(\d)\.webp$/)?'_'+RegExp.$1:'')]=m;});
+var T=window.TRIP, MEDIA={}; (window.MEDIA||[]).forEach(function(m){MEDIA[m.subject+(m.file.match(/_(\d)\.webp(\?|$)/)?'_'+RegExp.$1:'')]=m;});
 var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 var esc=function(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
 var LS={get:function(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -681,22 +736,24 @@ var PBY={};T.people.forEach(function(p){PBY[p.slug]=p});
 var who=LS.get('sjWho',null); if(who&&!PBY[who])who=null;
 function me(){return who?PBY[who]:null}
 function setWho(s){who=s;LS.set('sjWho',s);renderWho();renderYou();renderVotes();renderBooking();document.dispatchEvent(new CustomEvent('sj:who'))}
-function renderWho(){var p=me();$('#whoPill').innerHTML=p?avatar(p)+'<span>'+esc(p.name)+'</span>':'👤 <span>Who?</span>';
+function paintEnter(){var b=$('#enterBtn');if(!b)return;var p=me();b.textContent=p?'Enter as '+p.name+' →':'Enter the Larptinerary →'}
+function renderWho(){var p=me();paintEnter();$('#whoPill').innerHTML=p?avatar(p)+'<span>'+esc(p.name)+'</span>':'👤 <span>Who?</span>';
   $$('.crew .p').forEach(function(el){el.classList.toggle('me',el.dataset.slug===who)});
   $$('.who-b').forEach(function(b){b.classList.toggle('on',b.dataset.slug===who)});}
 
 /* ---------- GATE ---------- */
 function buildGate(){
-  var g=$('#whoGrid');g.innerHTML=T.people.map(function(p){return '<button class="who-b tap" data-slug="'+p.slug+'">'+esc(p.name)+'</button>'}).join('');
+  var g=$('#whoGrid');g.innerHTML=T.people.map(function(p){return '<button class="who-b tap" data-slug="'+p.slug+'" style="--pc:'+p.color+'"><i class="who-dot"></i>'+esc(p.name)+'</button>'}).join('');
   g.addEventListener('click',function(e){var b=e.target.closest('.who-b');if(!b)return;buzz(10);who=b.dataset.slug;LS.set('sjWho',who);renderWho();});
   $('#maybeNote').textContent=T.maybe_note||'';
   $('#enterBtn').addEventListener('click',function(){buzz(14);openGate()});
+  paintEnter();
   $('#lookBtn').addEventListener('click',function(){who=null;LS.set('sjWho',null);openGate()});
   renderWho();
   drawFacades();
   if(LS.get('sjEntered',false)&&location.hash){openGate(true)}
 }
-function openGate(instant){var g=$('#gate');LS.set('sjEntered',true);document.body.classList.remove('gated');if(instant){g.remove();}else{g.classList.add('gone');setTimeout(function(){g.remove()},500)}renderWho();renderYou();renderVotes();renderBooking();}
+function openGate(instant){var g=$('#gate');LS.set('sjEntered',true);document.body.classList.remove('gated');if(g){if(instant){g.remove();}else{g.classList.add('gone');setTimeout(function(){g.remove()},500)}}renderWho();renderYou();renderVotes();renderBooking();document.dispatchEvent(new Event('sj:gate-closed'));}
 function drawFacades(){
   /* procedural row of Old San Juan houses: pastel walls, white trim, balconies, arched doors */
   var s=$('#facadeSvg');if(!s)return;var cols=['#F28B74','#F6C453','#5EC2C0','#F4A3BD','#A897E0','#9ED07A','#7FB6E0','#F7A65A'],x=0,out='',i=0;
@@ -731,7 +788,7 @@ function tickCount(){
 }
 
 /* ---------- NAV ---------- */
-var TABS=[['overview','Overview','🏠'],['days','Days','📅'],['plans','Vote','🗳️'],['lodging','The House','🏡'],['travel','Flights','✈️'],['map-tab','Map','🗺️'],['food','Food','🍽️'],['booking','Booking','✅'],['packing','Packing','🧳']];
+var TABS=[['overview','Home','🏠'],['days','Days','📅'],['plans','Vote','🗳️'],['lodging','The House','🏡'],['travel','Flights','✈️'],['map-tab','Map','🗺️'],['food','Food','🍽️'],['booking','Booking','✅'],['packing','Packing','🧳']];
 function buildNav(){
   $('#dtabs').innerHTML=TABS.map(function(t){return '<button class="dtab tap" data-go="'+t[0]+'">'+t[1]+'</button>'}).join('');
   $('#sheetGrid').innerHTML=TABS.filter(function(t){return ['overview','days','plans','map-tab'].indexOf(t[0])<0}).map(function(t){return '<button class="sheet-b tap" data-go="'+t[0]+'"><span>'+t[2]+'</span>'+t[1]+'</button>'}).join('')+'<button class="sheet-b tap" id="sheetTheme"><span>🌗</span>Light / dark</button>';
@@ -752,7 +809,8 @@ function go(id,fromHash){
   cur=id;$$('.panel').forEach(function(p){p.classList.toggle('on',p.id===id)});
   $$('[data-go]').forEach(function(b){if(b.classList.contains('bt')||b.classList.contains('dtab'))b.classList.toggle('on',b.dataset.go===id)});
   var more=['lodging','travel','food','booking','packing'].indexOf(id)>=0;$('#moreBtn').classList.toggle('on',more);
-  if(!fromHash)history.replaceState(null,'','#'+id);
+  /* real history entries, so the browser Back button goes to the previous tab instead of leaving the site */
+  if(!fromHash&&location.hash!=='#'+id)history.pushState(null,'','#'+id);
   window.scrollTo({top:0,behavior:'instant'});
   document.dispatchEvent(new Event('sj:tab'));
   if(id==='map-tab')initMap();
@@ -805,7 +863,7 @@ function stopHTML(s){
 function renderDays(){
   $('#dchips').innerHTML=T.days.map(function(d,i){return '<button class="dchip tap" role="tab" data-day="'+i+'"><span>'+esc(d.dow)+'</span><b>'+esc(d.dnum)+'</b><span>'+esc(d.chip)+'</span></button>'}).join('');
   $('#daysRail').innerHTML=T.days.map(function(d,i){var m=media(d.banner);
-    return '<article class="day" id="day'+i+'" aria-label="'+esc(d.date_long)+'"><div class="daybanner">'+(m?'<img src="'+esc(m.file)+'" alt="'+esc(m.alt||'')+'" loading="'+(i?'lazy':'eager')+'"><span class="credit">'+credit(m)+'</span>':'')+'<div class="t"><div class="eyebrow">'+esc(d.date_long)+'</div><h2>'+esc(d.title)+'</h2></div></div>'+
+    return '<article class="day" id="day'+i+'" aria-label="'+esc(d.date_long)+'"><div class="daybanner">'+(m?'<img src="'+esc(m.file)+'" alt="'+esc(m.alt||'')+'" loading="lazy" fetchpriority="low" decoding="async"><span class="credit">'+credit(m)+'</span>':'')+'<div class="t"><div class="eyebrow">'+esc(d.date_long)+'</div><h2>'+esc(d.title)+'</h2></div></div>'+
     '<div class="wrap"><div class="swipehint"><button class="tap" data-step="-1" '+(i?'':'disabled style="opacity:.4"')+'>← '+(i?esc(T.days[i-1].dow):'')+'</button><span>Swipe between days</span><button class="tap" data-step="1" '+(i<T.days.length-1?'':'disabled style="opacity:.4"')+'>'+(i<T.days.length-1?esc(T.days[i+1].dow):'')+' →</button></div>'+
     '<p class="dayintro">'+d.intro+(i===4?' <span class="coqui" data-egg="c4" aria-label="a hidden coquí"></span>':'')+'</p><ol class="tl">'+d.stops.map(stopHTML).join('')+'</ol></div></article>'}).join('');
   $('#dchips').addEventListener('click',function(e){var b=e.target.closest('.dchip');if(!b)return;buzz(6);showDay(+b.dataset.day)});
@@ -829,9 +887,12 @@ function showDay(i,noscroll){if(curDay!==i)document.dispatchEvent(new Event('sj:
 }
 
 /* ---------- VOTING (shared, no login: keyvalue.immanuel.co, one key per person) ---------- */
-var KV=T.votes_store, votes=LS.get('sjVotesCache',{}), mine=LS.get('sjMyVotes',{}), dirty=false;
-function enc(o){return Object.keys(o).filter(function(k){return /^[a-z]+$/.test(k)&&(o[k]===0||o[k]===1||o[k]===2)}).map(function(k){return k+'.'+o[k]}).join('~')||'-'}
-function dec(s){var o={};String(s||'').split('~').forEach(function(p){var m=/^([a-z]+)\.([012])$/.exec(p);if(m)o[m[1]]=+m[2]});return o}
+var KV=T.votes_store, votes=LS.get('sjVotesCache',{}), mine=LS.get('sjMyVotes',{}), vDirty=LS.get('sjVotesDirty',{}), vSrv={};
+if(!vDirty||typeof vDirty!=='object')vDirty={};
+/* value looks like "biobay2~atv1". No dots: the store's IIS server 404s any write whose value contains a "." (it reads it as a file
+   extension), which silently ate every "biobay.2" vote. dec() still reads the old dotted form. */
+function enc(o){return Object.keys(o).sort().filter(function(k){return /^[a-z]+$/.test(k)&&(o[k]===0||o[k]===1||o[k]===2)}).map(function(k){return k+o[k]}).join('~')||'-'}
+function dec(s){var o={};String(s||'').split('~').forEach(function(p){var m=/^([a-z]+)\.?([012])$/.exec(p);if(m)o[m[1]]=+m[2]});return o}
 function kvGet(slug){return fetch(KV.base+'/GetValue/'+KV.app+'/'+encodeURIComponent(KV.prefix+slug),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(v){return dec(typeof v==='string'?v:'')})}
 function kvPut(slug,o){return fetch(KV.base+'/UpdateValue/'+KV.app+'/'+encodeURIComponent(KV.prefix+slug)+'/'+encodeURIComponent(enc(o)),{method:'POST',mode:'no-cors'})}
 function loadVotes(){
@@ -839,18 +900,57 @@ function loadVotes(){
   var q=T.people.slice(),n=0,ok=0;
   /* the free store drops the odd request (no CORS header on its error replies), so retry each read up to three times */
   function getRetry(slug,n){return kvGet(slug).catch(function(e){if(n<=0)throw e;return new Promise(function(r){setTimeout(r,350+Math.random()*400)}).then(function(){return getRetry(slug,n-1)})})}
-  function worker(){if(!q.length)return Promise.resolve();var p=q.shift();return getRetry(p.slug,3).then(function(v){votes[p.slug]=v;ok++}).catch(function(){}).then(worker)}
+  function worker(){if(!q.length)return Promise.resolve();var p=q.shift();return getRetry(p.slug,3).then(function(v){votes[p.slug]=v;vSrv[p.slug]=Object.assign({},v);ok++}).catch(function(){}).then(worker)}
   return Promise.all([worker(),worker(),worker()]).then(function(){
-    if(who&&mine[who]&&dirty)votes[who]=mine[who];LS.set('sjVotesCache',votes);
-    $('#vstatus').textContent=ok?'Live · '+ok+'/'+T.people.length+' loaded':'Offline: showing saved votes';renderVotes();renderYou();});
+    /* a vote this device couldn't confirm beats whatever the server has: keep it and push it again */
+    Object.keys(vDirty).forEach(function(s){if(mine[s])votes[s]=mine[s]});LS.set('sjVotesCache',votes);
+    $('#vstatus').textContent=ok?'Live · '+ok+'/'+T.people.length+' loaded':'Offline: showing saved votes';renderVotes();renderYou();
+    if(Object.keys(vDirty).length)syncAll();});
 }
+/* ---------- SYNC: write, read back, only then call it saved. Unconfirmed writes stay flagged in localStorage and retry. ---------- */
+function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
+var vBusy=null,vAgain=false,syncFail=false,retryN=0,retryT=null;
+function pushVotes(){if(vBusy){vAgain=true;return vBusy}
+  var slugs=Object.keys(vDirty);if(!slugs.length)return Promise.resolve(true);var allOk=true;
+  function one(){if(!slugs.length)return Promise.resolve();var s=slugs.shift(),o=mine[s]||{},sent=enc(o);
+    return kvPut(s,o).then(function(){return wait(700)}).then(function(){return kvGet(s)}).then(function(back){
+      if(enc(back)===sent){vSrv[s]=back;if(enc(mine[s]||{})===sent){delete vDirty[s];LS.set('sjVotesDirty',vDirty)}else vAgain=true}else allOk=false}).catch(function(){allOk=false}).then(one)}
+  vBusy=one().then(function(){vBusy=null;if(vAgain&&allOk){vAgain=false;return pushVotes()}vAgain=false;return allOk&&!Object.keys(vDirty).length});
+  return vBusy}
+function anyDirty(){return Object.keys(vDirty).length>0||!!pDirtySlug()}
+function schedRetry(){clearTimeout(retryT);var d=Math.min(60000,3000*Math.pow(2,retryN++));retryT=setTimeout(function(){syncAll()},d)}
+function outcome(ok){
+  if(!ok){if(!syncFail){syncFail=true;toast('Couldn\'t sync. Saved on this phone, will retry.',3600)}schedRetry()}
+  else if(!anyDirty()){clearTimeout(retryT);retryN=0;if(syncFail){syncFail=false;toast('Synced.')}}
+  var vs=$('#vstatus');if(vs&&who){if(vDirty[who]&&!ok)vs.textContent='Saved on this phone · will retry';else if(!vDirty[who]&&/Saving|retry/.test(vs.textContent))vs.textContent='Saved ✓ everyone can see it'}
+  paintUnsynced();
+}
+var syncing=null;
+function syncAll(){if(syncing)return syncing;if(!anyDirty()){outcome(true);return Promise.resolve(true)}
+  syncing=pushVotes().then(function(a){return pushPersonal().then(function(b){return a&&b})}).then(function(ok){syncing=null;outcome(ok);return ok},function(){syncing=null;outcome(false);return false});
+  return syncing}
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&anyDirty()){retryN=0;syncAll()}});
+addEventListener('online',function(){if(anyDirty()){retryN=0;syncAll()}});
+/* "Saved on this phone" notes on the vote cards / stops whose change the server hasn't confirmed yet */
+function paintUnsynced(){
+  /* only after a write has actually failed; a save in flight shows nothing */
+  var vd=syncFail&&who&&vDirty[who],srv=(who&&vSrv[who])||null,myv=(who&&mine[who])||{};
+  $$('.vbtns').forEach(function(g){var aid=g.dataset.act,un=!!vd&&(srv?srv[aid]!==myv[aid]:myv[aid]!=null);setNote(g,un)});
+  var ps=pDirtySlug(),on=syncFail&&!!who&&ps===who,r=pRec(who||''),sv=(on&&pSrv[who])||{s:{},c:[]};sv.s=sv.s||{};sv.c=sv.c||[];
+  $$('li.stop[id]').forEach(function(li){var bar=li.querySelector('.mine');if(!bar)return;setNote(bar,on&&r.s[li.id]!==sv.s[li.id])});
+  $$('li.stop.own[data-own]').forEach(function(li){var id=li.dataset.own,a=r.c.filter(function(x){return x.id===id})[0],b=sv.c.filter(function(x){return x.id===id})[0];setNote(li.querySelector('.bd'),on&&!!a&&JSON.stringify(a)!==JSON.stringify(b||null))});
+}
+function setNote(el,show){if(!el)return;var inside=el.classList.contains('mine')||el.classList.contains('bd');
+  var n=inside?el.querySelector(':scope>.unsync'):(el.nextElementSibling&&el.nextElementSibling.classList.contains('unsync')?el.nextElementSibling:null);
+  if(show&&!n){n=document.createElement('div');n.className='unsync';n.textContent='Saved on this phone';if(inside)el.appendChild(n);else el.parentNode.insertBefore(n,el.nextSibling)}
+  else if(!show&&n)n.remove()}
 function castVote(aid,v){
   if(!who){openPicker();toast('Pick who you are first');return}
   var o=Object.assign({},votes[who]||{});if(o[aid]===v){delete o[aid]}else{o[aid]=v}
-  votes[who]=o;mine[who]=o;dirty=true;LS.set('sjMyVotes',mine);LS.set('sjVotesCache',votes);buzz(v===2?[10,30,10]:10);renderVotes();renderYou();
+  setTimeout(function(){try{personalize()}catch(e){}},0); /* a Pass vote skips the matching stop right away */
+  votes[who]=o;mine[who]=o;vDirty[who]=true;LS.set('sjVotesDirty',vDirty);LS.set('sjMyVotes',mine);LS.set('sjVotesCache',votes);buzz(v===2?[10,30,10]:10);renderVotes();renderYou();
   $('#vstatus').textContent='Saving…';
-  kvPut(who,o).then(function(){return new Promise(function(r){setTimeout(r,700)})}).then(function(){return kvGet(who)}).then(function(back){
-    if(enc(back)===enc(o)){dirty=false;$('#vstatus').textContent='Saved ✓ everyone can see it'}else{$('#vstatus').textContent='Saved on this phone; will retry'}}).catch(function(){$('#vstatus').textContent='Saved on this phone (offline)'});
+  pushVotes().then(function(ok){if(ok&&!vDirty[who])$('#vstatus').textContent='Saved ✓ everyone can see it';outcome(ok)});
   if(v===2&&aid)confetti(14);
 }
 function tallyOf(aid){var y=[],m=[],n=[];T.people.forEach(function(p){var v=(votes[p.slug]||{})[aid];if(v===2)y.push(p);else if(v===1)m.push(p);else if(v===0)n.push(p)});return {y:y,m:m,n:n}}
@@ -873,12 +973,15 @@ function renderVotes(){
   if(!$('#acts'))return;var p=me();$('#voteAs').textContent=p?'Voting as '+p.name:'Pick who you are to vote';
   var myv=p?(votes[p.slug]||{}):{};
   $$('.vbtns').forEach(function(g){var aid=g.dataset.act;$$('.vb',g).forEach(function(b){b.classList.toggle('on',myv[aid]===+b.dataset.v)})});
-  var rows=T.activities.map(function(a){var t=tallyOf(a.id);return {a:a,t:t,score:t.y.length*2+t.m.length}}).sort(function(x,y){return y.score-x.score});
+  var rows=T.activities.filter(function(a){return a.status==='vote'}).map(function(a){var t=tallyOf(a.id);return {a:a,t:t,score:t.y.length*2+t.m.length}}).sort(function(x,y){return y.score-x.score});
+  var anyV=rows.some(function(r){return r.t.y.length+r.t.m.length+r.t.n.length>0});
+  var happening=T.activities.filter(function(a){return a.status==='definite'});
   $$('[data-tally]').forEach(function(el){var t=tallyOf(el.dataset.tally),N=T.people.length;
     el.innerHTML='<div class="tbar"><i class="y" style="width:'+(t.y.length/N*100)+'%"></i><i class="m" style="width:'+(t.m.length/N*100)+'%"></i><i class="n" style="width:'+(t.n.length/N*100)+'%"></i></div><span><b>'+t.y.length+'</b> in · '+t.m.length+' maybe · '+t.n.length+' pass</span>'});
   $$('[data-faces]').forEach(function(el){var t=tallyOf(el.dataset.faces);el.innerHTML=t.y.map(function(p){return avatar(p)}).join('')+t.m.map(function(p){return avatar(p,'m')}).join('')});
-  $('#rank').innerHTML=rows.map(function(r){var N=T.people.length;return '<div class="r tap" data-scroll="act-'+r.a.id+'"><span>'+esc(r.a.emoji||'')+' '+esc(r.a.title)+'</span><div class="bar"><div class="tbar"><i class="y" style="width:'+(r.t.y.length/N*100)+'%"></i><i class="m" style="width:'+(r.t.m.length/N*100)+'%"></i></div></div><b>'+r.t.y.length+'</b></div>'}).join('');
-  var left=p?T.activities.filter(function(a){return a.status==='vote'&&myv[a.id]==null}).length:0;var bd=$('#voteBadge');bd.hidden=!left;bd.textContent=left;
+  $('#rank').innerHTML=(anyV?rows.map(function(r){var N=T.people.length;return '<div class="r tap" data-scroll="act-'+r.a.id+'"><span>'+esc(r.a.emoji||'')+' '+esc(r.a.title)+'</span><div class="bar"><div class="tbar"><i class="y" style="width:'+(r.t.y.length/N*100)+'%"></i><i class="m" style="width:'+(r.t.m.length/N*100)+'%"></i></div></div><b>'+r.t.y.length+'</b></div>'}).join(''):'<p class="rank-empty">No votes yet. Be first.</p>')+
+    (happening.length?'<div class="rank-happening"><span class="eyebrow">Happening</span>'+happening.map(function(a){return '<button class="chip tap" data-scroll="act-'+a.id+'">'+esc(a.emoji||'')+' '+esc(a.title)+'</button>'}).join('')+'</div>':'');
+  var left=p?T.activities.filter(function(a){return a.status==='vote'&&myv[a.id]==null}).length:0;var bd=$('#voteBadge');bd.hidden=!left;bd.textContent=left;paintUnsynced();
 }
 document.addEventListener('click',function(e){var r=e.target.closest('[data-scroll]');if(!r)return;var t=document.getElementById(r.dataset.scroll);if(t){buzz(6);t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}});
 
@@ -889,7 +992,7 @@ function renderLodging(){var h=T.house;
    '<p class="muted" style="font-size:12px;margin:6px 2px 0">'+esc(h.photo_credit||'')+'</p>'+
    '<div class="checkio" style="margin-top:14px"><div class="card"><div class="eyebrow">Check in</div><b>'+esc(h.checkin_day)+'</b><span class="soft">'+esc(h.checkin_time)+'</span></div><div class="card"><div class="eyebrow">Check out</div><b>'+esc(h.checkout_day)+'</b><span class="soft">'+esc(h.checkout_time)+'</span></div></div>'+
    '<div class="grid g2" style="margin-top:14px"><div class="card"><h3>The place</h3><dl class="kv">'+h.facts.map(function(f){return '<dt>'+esc(f[0])+'</dt><dd>'+f[1]+'</dd>'}).join('')+'</dl><div class="links" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:12px">'+ext(h.url,'Airbnb listing','🏠')+ext(h.maps_url,'Area in Google Maps','📍')+'</div></div>'+
-   '<div class="card"><h3>House notes</h3><dl class="kv">'+h.notes.map(function(f){return '<dt>'+esc(f[0])+'</dt><dd>'+(f[1]?esc(f[1]):'<span class="fillin">Fill in</span>')+'</dd>'}).join('')+'</dl><p class="muted" style="font-size:13px;margin-bottom:0">Door codes and Wi-Fi stay off this public page. Noah has them in the Airbnb app.</p></div></div>'+
+   '<div class="card"><h3>House notes</h3><dl class="kv">'+h.notes.filter(function(f){return f[1]}).map(function(f){return '<dt>'+esc(f[0])+'</dt><dd>'+esc(f[1])+'</dd>'}).join('')+'</dl><p class="muted" style="font-size:13px;margin-bottom:0">Door codes and Wi-Fi stay off this public page. Noah has them in the Airbnb app.</p></div></div>'+
    houseLayoutHTML(h)+
    '<div class="sec-head"><div class="eyebrow">Money</div><h2>The split</h2></div><div class="card"><dl class="kv">'+h.money.map(function(f){return '<dt>'+esc(f[0])+'</dt><dd>'+esc(f[1])+'</dd>'}).join('')+'</dl>'+(h.splitwise?'<div style="margin-top:12px">'+ext(h.splitwise,'Splitwise: Spring Break 2027','💸')+'</div>':'')+'</div>'+
    plate('oceanpark',null,true);}
@@ -962,10 +1065,25 @@ function renderPacking(){var P=T.packing;
 document.addEventListener('click',function(e){var t=e.target.closest('[data-pk]');if(!t)return;var id=t.dataset.pk;packed[id]=!packed[id];LS.set('sjPacked',packed);buzz(6);t.classList.toggle('on',packed[id]);t.querySelector('.tick').classList.toggle('on',packed[id])});
 
 /* ---------- MAP ---------- */
-var map=null;
-function initMap(){if(map){setTimeout(function(){map.invalidateSize()},60);return}
-  if(!window.L){$('#map').innerHTML='<p style="padding:20px">The map needs an internet connection.</p>';return}
-  map=L.map('map',{zoomControl:true,scrollWheelZoom:false,tap:true}).setView([18.43,-66.0],10);
+var map=null,leafletP=null,mapP=null,pendingFly=null;
+var CAT={home:'#E8705A',activity:'#1B9AA0',food:'#E3638C',night:'#8E7CCB',travel:'#3F6E8F'};
+/* Leaflet loads the first time the Map tab opens, not with the page */
+function loadLeaflet(){if(window.L&&window.L.map)return Promise.resolve();if(leafletP)return leafletP;
+  leafletP=new Promise(function(res,rej){var c=document.createElement('link');c.rel='stylesheet';c.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';c.crossOrigin='';document.head.appendChild(c);
+    var j=document.createElement('script');j.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';j.crossOrigin='';j.onload=function(){res()};j.onerror=function(){leafletP=null;rej()};document.head.appendChild(j)});
+  return leafletP}
+/* default view: the San Juan metro (house, Old SJ, Condado, Isla Verde, airport). El Yunque + Fajardo are under "Whole island". */
+function isMetro(p){return p.lng<-65.95}
+function mapRail(){var r=$('#mapRail');if(!r||r.dataset.built)return;r.dataset.built='1';
+  r.innerHTML='<button class="tap" data-fly="__metro"><i style="background:var(--coral)"></i>San Juan</button><button class="tap" data-fly="__all"><i style="background:var(--ink)"></i>Whole island</button>'+T.places.map(function(p){return '<button class="tap" data-fly="'+p.id+'"><i style="background:'+(CAT[p.cat]||'#555')+'"></i>'+esc(p.short||p.name)+'</button>'}).join('');
+  r.addEventListener('click',function(e){var b=e.target.closest('[data-fly]');if(!b)return;buzz(6);if(map)flyTo(b.dataset.fly);else pendingFly=b.dataset.fly})}
+var flyTo=function(){};
+function initMap(){mapRail();if(map){setTimeout(function(){map.invalidateSize()},60);return Promise.resolve(map)}
+  if(mapP)return mapP;
+  mapP=loadLeaflet().then(buildMap,function(){mapP=null;$('#map').innerHTML='<p style="padding:20px">The map needs an internet connection.</p>'});
+  return mapP}
+function buildMap(){if(map)return map;
+  map=L.map('map',{zoomControl:true,scrollWheelZoom:false,tap:true}).setView([18.44,-66.06],12);
   var street=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'});
   var sat=L.layerGroup([
     L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Imagery © Esri, Maxar, Earthstar Geographics'}),
@@ -973,16 +1091,18 @@ function initMap(){if(map){setTimeout(function(){map.invalidateSize()},60);retur
   var useSat=LS.get('sjMapSat',false);(useSat?sat:street).addTo(map);
   function setLayer(s){if(s===useSat&&map.hasLayer(s?sat:street))return;useSat=s;LS.set('sjMapSat',s);map.removeLayer(s?street:sat);(s?sat:street).addTo(map);$('#map').classList.toggle('sat',s);$$('.layerswitch button').forEach(function(b){b.classList.toggle('on',(b.dataset.layer==='sat')===s)})}
   $('#map').classList.toggle('sat',useSat);$$('.layerswitch button').forEach(function(b){b.classList.toggle('on',(b.dataset.layer==='sat')===useSat);b.addEventListener('click',function(){buzz(8);setLayer(b.dataset.layer==='sat')})});
-  var CAT={home:'#E8705A',activity:'#1B9AA0',food:'#E3638C',night:'#8E7CCB',travel:'#3F6E8F'};
-  var mk={},bounds=[];
-  T.places.forEach(function(p){var ic=L.divIcon({className:'',html:'<div class="pinx" style="background:'+(CAT[p.cat]||'#555')+'"><b>'+esc(p.letter||'•')+'</b></div>',iconSize:[34,34],iconAnchor:[17,34],popupAnchor:[0,-30]});
-    var m=L.marker([p.lat,p.lng],{icon:ic}).addTo(map).bindPopup('<b>'+esc(p.name)+'</b><br>'+esc(p.note||'')+(p.day?'<br><a href="#'+p.day+'" data-go="'+p.day+'">See the day →</a>':'')+'<br><a href="https://www.google.com/maps/search/?api=1&query='+p.lat+','+p.lng+'" target="_blank" rel="noopener">Directions ↗</a>');
-    mk[p.id]=m;bounds.push([p.lat,p.lng]);});
-  map.fitBounds(bounds,{padding:[30,30]});
-  $('#mapRail').innerHTML='<button class="tap" data-fly="__all"><i style="background:var(--ink)"></i>Whole island</button>'+T.places.map(function(p){return '<button class="tap" data-fly="'+p.id+'"><i style="background:'+(CAT[p.cat]||'#555')+'"></i>'+esc(p.short||p.name)+'</button>'}).join('');
-  $('#mapRail').addEventListener('click',function(e){var b=e.target.closest('[data-fly]');if(!b)return;buzz(6);if(b.dataset.fly==='__all'){map.flyToBounds(bounds,{padding:[30,30]});return}var p=T.places.filter(function(x){return x.id===b.dataset.fly})[0];map.flyTo([p.lat,p.lng],p.zoom||14,{duration:reduce?0:1.1});setTimeout(function(){mk[p.id].openPopup()},reduce?0:1100)});
+  var mk={},bounds=[],metro=[];
+  T.places.forEach(function(p){var home=p.cat==='home';
+    var ic=home?L.divIcon({className:'',html:'<div class="pinhome"><span class="ph-ring"></span><span class="ph-ring r2"></span><div class="pinx ph-pin"><b>🏠</b></div><span class="ph-label">The house</span></div>',iconSize:[56,56],iconAnchor:[28,56],popupAnchor:[0,-52]})
+      :L.divIcon({className:'',html:'<div class="pinx" style="background:'+(CAT[p.cat]||'#555')+'"><b>'+esc(p.letter||'•')+'</b></div>',iconSize:[34,34],iconAnchor:[17,34],popupAnchor:[0,-30]});
+    var m=L.marker([p.lat,p.lng],{icon:ic,zIndexOffset:home?1000:0}).addTo(map).bindPopup('<b>'+esc(p.name)+'</b><br>'+esc(p.note||'')+(p.day?'<br><a href="#'+p.day+'" data-go="'+p.day+'">See the day →</a>':'')+'<br><a href="https://www.google.com/maps/search/?api=1&query='+p.lat+','+p.lng+'" target="_blank" rel="noopener">Directions ↗</a>');
+    mk[p.id]=m;bounds.push([p.lat,p.lng]);if(isMetro(p))metro.push([p.lat,p.lng]);});
+  map.fitBounds(metro.length?metro:bounds,{padding:[30,30]});
+  if(window.SJ){SJ.map=map;SJ.markers=mk;document.dispatchEvent(new Event('sj:map'))}
+  flyTo=function(id){if(id==='__all'||id==='__metro'){map.flyToBounds(id==='__all'?bounds:metro,{padding:[30,30],duration:reduce?0:1.1});return}var p=T.places.filter(function(x){return x.id===id})[0];if(!p)return;map.flyTo([p.lat,p.lng],p.zoom||14,{duration:reduce?0:1.1});setTimeout(function(){mk[p.id].openPopup()},reduce?0:1100)};
   map.on('click',function(){map.scrollWheelZoom.enable()});
-  setTimeout(function(){map.invalidateSize()},80);
+  setTimeout(function(){map.invalidateSize();if(pendingFly){var f=pendingFly;pendingFly=null;flyTo(f)}},80);
+  return map;
 }
 
 /* ---------- LIGHTBOX ---------- */
@@ -1021,7 +1141,7 @@ document.addEventListener('pointerdown',function(e){if(document.documentElement.
 /* ---------- EGGS: five coquís + extras ---------- */
 var COQ='<svg viewBox="0 0 32 32"><ellipse cx="16" cy="20" rx="9" ry="7" fill="#8A6A45"/><circle cx="11" cy="12" r="4" fill="#8A6A45"/><circle cx="21" cy="12" r="4" fill="#8A6A45"/><circle cx="11" cy="11.5" r="1.8" fill="#111"/><circle cx="21" cy="11.5" r="1.8" fill="#111"/><path d="M11 22q5 3 10 0" stroke="#5C4630" stroke-width="1.5" fill="none"/><circle cx="7" cy="26" r="2" fill="#8A6A45"/><circle cx="25" cy="26" r="2" fill="#8A6A45"/></svg>';
 var EGG_IDS=['c1','c2','c3','c4','c5'],found=LS.get('sjEggs',{});
-var actx=null;function chirp(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();var t=actx.currentTime;[[1150,.0,.09],[2100,.13,.16]].forEach(function(n){var o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.setValueAtTime(n[0],t+n[1]);if(n[0]>2000)o.frequency.exponentialRampToValueAtTime(2600,t+n[1]+n[2]);g.gain.setValueAtTime(0,t+n[1]);g.gain.linearRampToValueAtTime(.18,t+n[1]+.015);g.gain.exponentialRampToValueAtTime(.001,t+n[1]+n[2]);o.connect(g);g.connect(actx.destination);o.start(t+n[1]);o.stop(t+n[1]+n[2]+.02)})}catch(e){}}
+var actx=null;function chirp(){if(!LS.get('sjCoquiSound',false))return;/* respect the sound toggle */try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();var t=actx.currentTime;[[1150,.0,.09],[2100,.13,.16]].forEach(function(n){var o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.setValueAtTime(n[0],t+n[1]);if(n[0]>2000)o.frequency.exponentialRampToValueAtTime(2600,t+n[1]+n[2]);g.gain.setValueAtTime(0,t+n[1]);g.gain.linearRampToValueAtTime(.18,t+n[1]+.015);g.gain.exponentialRampToValueAtTime(.001,t+n[1]+n[2]);o.connect(g);g.connect(actx.destination);o.start(t+n[1]);o.stop(t+n[1]+n[2]+.02)})}catch(e){}}
 function paintEggs(){$$('.coqui').forEach(function(el){if(!el.innerHTML)el.innerHTML=COQ;el.classList.toggle('found',!!found[el.dataset.egg]);el.setAttribute('role','button');el.setAttribute('tabindex','0')});
   var n=EGG_IDS.filter(function(i){return found[i]}).length;$('#eggDots').innerHTML=EGG_IDS.map(function(i){return '<i class="'+(found[i]?'on':'')+'"></i>'}).join('');
   $('#eggTxt').innerHTML=n>=5?'🏆 <b>Golden Coquí unlocked.</b> You found every frog. Tap the sun on the welcome screen next time… or just tell the chat "co-quí".':(n?'<b>'+n+' of 5</b> found. Keep looking: the welcome screen, the map, a weekday, the footer…':'None found yet. One is in this heading.')}
@@ -1120,7 +1240,9 @@ function renderCredits(){$('#credits').innerHTML='<ul style="padding-left:18px">
 (function(){
   function wavePath(amp,period,phase){var d='M0 34 L0 '+(17).toFixed(1);for(var x=0;x<=2400;x+=20){d+=' L'+x+' '+(17+amp*Math.sin((x/period)*Math.PI*2+phase)).toFixed(1)}return d+' L2400 34 Z'}
   var html='<svg class="back" viewBox="0 0 2400 34" preserveAspectRatio="none"><path d="'+wavePath(7,300,1.3)+'"/></svg><svg viewBox="0 0 2400 34" preserveAspectRatio="none"><path d="'+wavePath(6,400,0)+'"/></svg>';
-  $$('.hero,.daybanner').forEach(function(el){var w=document.createElement('div');w.className='wave';w.setAttribute('aria-hidden','true');w.innerHTML=html;el.appendChild(w)});
+  /* runs now (hero) and again once the days exist (renderDays runs at boot, after this block) */
+  function addWaves(){$$('.hero,.daybanner').forEach(function(el){if(el.querySelector(':scope > .wave'))return;var w=document.createElement('div');w.className='wave';w.setAttribute('aria-hidden','true');w.innerHTML=html;el.appendChild(w)})}
+  addWaves();document.addEventListener('sj:ready',addWaves);
   function surge(){if(reduce)return;$$('.panel.on .wave').forEach(function(w){w.classList.remove('surge');void w.offsetWidth;w.classList.add('surge');setTimeout(function(){w.classList.remove('surge')},1000)})}
   document.addEventListener('sj:tab',surge);
 })();
@@ -1134,12 +1256,40 @@ function pRec(slug){var r=ME_DATA[slug]||{};r.s=r.s||{};r.c=r.c||[];r.j=r.j||[];
 function b64e(o){return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function b64d(s){try{s=String(s||'').replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return JSON.parse(decodeURIComponent(escape(atob(s))))}catch(e){return null}}
 function pKey(slug){return KV.base+'/GetValue/'+KV.app+'/'+encodeURIComponent('lpi_'+slug)}
-function pGet(slug,tries){tries=tries||3;return fetch(pKey(slug),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(v){return typeof v==='string'&&v.length>2?b64d(v):null}).catch(function(e){if(tries>1)return new Promise(function(r){setTimeout(r,350)}).then(function(){return pGet(slug,tries-1)});throw e})}
-function pPut(slug){var r=pRec(slug),v=b64e({s:r.s,c:r.c.slice(0,30),j:r.j.slice(0,30)});return fetch(KV.base+'/UpdateValue/'+KV.app+'/'+encodeURIComponent('lpi_'+slug)+'/'+encodeURIComponent(v),{method:'POST',mode:'no-cors'})}
-function pLoadAll(){var q=T.people.map(function(p){return p.slug}),dirtyMe=LS.get('sjPersonalDirty',false);
-  function w(){if(!q.length)return Promise.resolve();var s=q.shift();return pGet(s).then(function(v){if(v&&!(s===who&&dirtyMe))ME_DATA[s]=v}).catch(function(){}).then(w)}
-  return Promise.all([w(),w(),w()]).then(function(){LS.set('sjPersonal',ME_DATA);personalize()})}
-function pSave(){if(!who)return;LS.set('sjPersonal',ME_DATA);LS.set('sjPersonalDirty',true);clearTimeout(psaveT);psaveT=setTimeout(function(){pPut(who).then(function(){LS.set('sjPersonalDirty',false)}).catch(function(){})},600)}
+/* The store 400s any value over ~214 chars, so a record is CHUNKED like the inbox's: header lpi_<slug> = "<chunks>-<fnv32 base36>"
+   (no dots: IIS 404s them), chunks lpi_<slug>_<i> = ≤190-char slices of the base64url record. Chunks are written first, the header
+   last; a read reassembles, checks the hash and parses. A header that is itself a base64url record is the old one-key format. */
+var PCH=190;
+function fnv(s){var h=0x811c9dc5;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h.toString(36)}
+function rawGet(key){return fetch(KV.base+'/GetValue/'+KV.app+'/'+encodeURIComponent(key),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(v){return typeof v==='string'?v:''})}
+function rawPut(key,val){return fetch(KV.base+'/UpdateValue/'+KV.app+'/'+encodeURIComponent(key)+'/'+encodeURIComponent(val),{method:'POST',mode:'no-cors'})}
+function pGetOnce(slug){return rawGet('lpi_'+slug).then(function(h){var m=/^(\d{1,2})-([0-9a-z]{1,8})$/.exec(h||'');
+  if(!m)return h&&h.length>2?b64d(h):null;
+  var n=+m[1],parts=[],i=0;function next(){if(i>=n)return Promise.resolve();var k=i++;return rawGet('lpi_'+slug+'_'+k).then(function(v){parts[k]=v}).then(next)}
+  return Promise.all([next(),next()]).then(function(){var e=parts.join('');if(fnv(e)!==m[2])throw new Error('torn read');var o=b64d(e);if(!o)throw new Error('bad record');return o})})}
+function pGet(slug,tries){tries=tries||3;return pGetOnce(slug).catch(function(e){if(tries>1)return wait(350*(4-tries)).then(function(){return pGet(slug,tries-1)});throw e})}
+function pPayload(slug){var r=pRec(slug);return b64e({s:r.s,c:r.c.slice(0,30),j:r.j.slice(0,30)})}
+/* one write at a time (bursts get 503s). no-cors hides a 503, so each chunk is read back (and rewritten up to 3×) before the
+   header goes out; a chunk that's already right is skipped. A blocked/offline fetch rejects, which fails the save fast. */
+function putSure(key,val,tries){return rawGet(key).catch(function(){return null}).then(function(cur){if(cur===val)return;
+  return rawPut(key,val).then(function(){return wait(250)}).then(function(){return rawGet(key).catch(function(){return null})}).then(function(back){if(back!==val){if(tries>1)return wait(400).then(function(){return putSure(key,val,tries-1)});throw new Error('chunk not saved')}})})}
+function pPut(slug,v){var n=Math.ceil(v.length/PCH),ks=[];for(var i=0;i<n;i++)ks.push(i);
+  return ks.reduce(function(p,i){return p.then(function(){return putSure('lpi_'+slug+'_'+i,v.slice(i*PCH,(i+1)*PCH),3)})},Promise.resolve())
+    .then(function(){return rawPut('lpi_'+slug,n+'-'+fnv(v))})}
+/* sjPersonalDirty holds the slug whose plans this device couldn't confirm (old builds stored true = the current person) */
+var pSrv={},pBusy=null,pAgain=false;
+function pDirtySlug(){var d=LS.get('sjPersonalDirty',false);return d===true?who:(typeof d==='string'&&PBY[d]?d:null)}
+function pushPersonal(){if(pBusy){pAgain=true;return pBusy}var slug=pDirtySlug();if(!slug)return Promise.resolve(true);
+  var v=pPayload(slug);
+  /* no-cors hides a 503, so the write only counts once a read-back returns the same bytes */
+  pBusy=pPut(slug,v).then(function(){return wait(700)}).then(function(){return pGet(slug)}).then(function(back){
+    if(back&&b64e(back)===v){pSrv[slug]=back;if(pPayload(slug)===v){if(pDirtySlug()===slug)LS.set('sjPersonalDirty',false);return true}pAgain=true;return true}return false}).catch(function(){return false})
+   .then(function(ok){pBusy=null;if(ok&&pAgain){pAgain=false;return pushPersonal()}pAgain=false;return ok&&!pDirtySlug()});
+  return pBusy}
+function pLoadAll(){var q=T.people.map(function(p){return p.slug}),dirtyMe=pDirtySlug();
+  function w(){if(!q.length)return Promise.resolve();var s=q.shift();return pGet(s).then(function(v){if(v){pSrv[s]=JSON.parse(JSON.stringify(v));if(s!==dirtyMe)ME_DATA[s]=v}}).catch(function(){}).then(w)}
+  return Promise.all([w(),w(),w()]).then(function(){LS.set('sjPersonal',ME_DATA);personalize();if(pDirtySlug())syncAll()})}
+function pSave(){if(!who)return;LS.set('sjPersonal',ME_DATA);LS.set('sjPersonalDirty',who);clearTimeout(psaveT);psaveT=setTimeout(function(){pushPersonal().then(outcome)},600)}
 /* is person `slug` doing stop `s`? explicit choice > their vote on that activity (Pass = skip) > in */
 function isIn(slug,s){var r=pRec(slug);if(r.s[s.id]===0)return false;if(r.s[s.id]===1)return true;if(s.vote){var v=(votes[slug]||{})[s.vote];if(v===0)return false}return true}
 function toMin(t){var m=/^(\d{1,2}):(\d{2})$/.exec(String(t||''));return m?(+m[1])*60+(+m[2]):null}
@@ -1147,6 +1297,7 @@ function dayMinutes(d){/* stop times have no AM/PM: read forward, add 12h whenev
   d.stops.forEach(function(s,k){var m=toMin(s.time);if(m==null){out.push(prev<0?0:prev);return}if(k===0&&m<6*60&&d.stops.length>1&&(toMin(d.stops[1].time)||0)<6*60){}else if(k===0&&m<=12*60&&m>=6*60){}
     while(prev>=0&&m<prev)m+=12*60;out.push(m);prev=m});return out}
 function fmt12(hm){var m=toMin(hm);if(m==null)return hm||'';var h=Math.floor(m/60)%24,mi=m%60;return ((h+11)%12+1)+':'+(mi<10?'0':'')+mi+(h<12?' AM':' PM')}
+function faceStack(list,max){var a=list.slice(0,max).map(function(p){return avatar(p)}).join('');return a+(list.length>max?'<span class="av more" title="'+esc(list.slice(max).map(function(p){return p.name}).join(', '))+'">+'+(list.length-max)+'</span>':'')}
 function ownersPlans(dayIdx){var out=[];T.people.forEach(function(p){pRec(p.slug).c.forEach(function(c){if(c.d===dayIdx)out.push({owner:p,c:c})})});return out}
 function joinedBy(owner,id){return T.people.filter(function(p){return p.slug!==owner&&pRec(p.slug).j.indexOf(owner+':'+id)>=0})}
 function personalize(){
@@ -1162,14 +1313,14 @@ function personalize(){
       var me=P?isIn(P.slug,s):true;li.classList.toggle('skipped',!!P&&!me);
       var bar=li.querySelector('.mine');if(!bar){bar=document.createElement('div');bar.className='mine';li.querySelector('.bd').appendChild(bar)}
       var ctl=mineView?'<div class="seg" role="group" aria-label="Are you doing this?"><button class="tap'+(me?' on':'')+'" data-stopin="'+s.id+'" data-v="1">✓ I\'m in</button><button class="tap'+(!me?' on':'')+'" data-stopin="'+s.id+'" data-v="0">Skip</button></div>':(P&&!me?'<span class="chip">'+esc(P.name)+' is skipping</span>':'');
-      bar.innerHTML=ctl+'<div class="whoin"><span class="faces">'+ins.slice(0,12).map(function(p){return avatar(p)}).join('')+'</span><span>'+(outs.length?ins.length+' in · skipping: '+outs.map(function(p){return esc(p.name)}).join(', '):'Everyone')+'</span></div>';
+      bar.innerHTML=ctl+'<div class="whoin"><span class="faces">'+faceStack(ins,6)+'</span><span class="wl">'+(outs.length?ins.length+' in · skipping: '+outs.map(function(p){return esc(p.name)}).join(', '):'All '+T.people.length)+'</span></div>';
       var sk=li.querySelector('.skipline');if(P&&!me){if(!sk){sk=document.createElement('div');sk.className='skipline';li.querySelector('.bd').insertBefore(sk,li.querySelector('.bd').firstChild)}sk.innerHTML=(mineView?'You\'re skipping this':esc(P.name)+' is skipping this')+(mineView?' · <button class="linkbtn tap" data-stopin="'+s.id+'" data-v="1">Undo</button>':'')}else if(sk)sk.remove();
     });
     /* own + joined plans, slotted in by time */
     $$('li.own',ol).forEach(function(x){x.remove()});
     var mins=dayMinutes(d),lis=$$('li.stop[id]',ol);
     var mine=[];if(P){pRec(P.slug).c.forEach(function(c){if(c.d===di)mine.push({owner:P,c:c,own:true})});pRec(P.slug).j.forEach(function(k){var a=k.split(':'),o=PBY[a[0]];if(!o)return;var c=pRec(a[0]).c.filter(function(x){return x.id===a[1]})[0];if(c&&c.d===di)mine.push({owner:o,c:c,own:false})})}
-    mine.sort(function(a,b){return (toMin(a.c.t)||0)-(toMin(b.c.t)||0)}).forEach(function(it){var m=toMin(it.c.t)||0,li=document.createElement('li');li.className='stop own';
+    mine.sort(function(a,b){return (toMin(a.c.t)||0)-(toMin(b.c.t)||0)}).forEach(function(it){var m=toMin(it.c.t)||0,li=document.createElement('li');li.className='stop own';if(it.own)li.dataset.own=it.c.id;
       var others=joinedBy(it.owner.slug,it.c.id).filter(function(p){return p.slug!==(P&&P.slug)}),withTxt=it.own?(others.length?'With '+others.map(function(p){return p.name}).join(', '):'Just '+(mineView?'you':esc(P.name))):'With '+esc(it.owner.name)+(others.length?', '+others.map(function(p){return p.name}).join(', '):'');
       li.innerHTML='<div class="tm">'+esc(fmt12(it.c.t).replace(/ (AM|PM)/,''))+'</div><div class="bd"><span class="pill own">'+(it.own?'Own plan':'Joined')+'</span><h4>'+esc(it.c.n)+'</h4>'+(it.c.x?'<p>'+esc(it.c.x)+'</p>':'')+'<div class="whoin"><span class="faces">'+(it.own?avatar(P):avatar(it.owner))+others.map(function(p){return avatar(p)}).join('')+'</span><span>'+withTxt+'</span></div>'+
         (mineView?'<div class="links">'+(it.own?'<button class="lk tap" data-editown="'+it.c.id+'">Edit</button><button class="lk tap" data-delown="'+it.c.id+'">Remove</button>':'<button class="lk tap" data-join="'+it.owner.slug+':'+it.c.id+'">Leave</button>'):'')+'</div></div>';
@@ -1186,7 +1337,7 @@ function personalize(){
       od.innerHTML='<h3>Doing their own thing</h3>'+list.map(function(x){var joined=P&&pRec(P.slug).j.indexOf(x.owner.slug+':'+x.c.id)>=0;return '<div class="otrow">'+avatar(x.owner)+'<div><b>'+esc(x.owner.name)+'</b> · '+esc(fmt12(x.c.t))+' · '+esc(x.c.n)+(x.c.x?'<div class="soft">'+esc(x.c.x)+'</div>':'')+'</div>'+(mineView?'<button class="lk tap" data-join="'+x.owner.slug+':'+x.c.id+'">'+(joined?'Leave':'Join')+'</button>':'')+'</div>'}).join('')+
         skips.map(function(k){return '<div class="otrow skiprow"><span class="faces">'+k.outs.map(function(p){return avatar(p)}).join('')+'</span><div>'+k.outs.map(function(p){return esc(p.name)}).join(', ')+' skipping <b>'+esc(k.s.title)+'</b></div></div>'}).join('')}else if(od)od.remove();
   });
-  renderYouPersonal();
+  renderYouPersonal();paintUnsynced();
 }
 function renderYouPersonal(){var c=$('#youCard');if(!c||!who)return;var r=pRec(who),sk=0;T.days.forEach(function(d){d.stops.forEach(function(s){if(!isIn(who,s))sk++})});
   var line=c.querySelector('.pline');if(!line){line=document.createElement('button');line.className='it tap pline';line.dataset.go='days';line.style.cursor='pointer';line.style.textAlign='left';var tm=c.querySelector('.todo-mini');if(tm)tm.appendChild(line)}
@@ -1200,12 +1351,15 @@ document.addEventListener('click',function(e){
   var dl=e.target.closest('[data-delown]');if(dl&&who){var r3=pRec(who);ME_DATA[who]=r3;r3.c=r3.c.filter(function(x){return x.id!==dl.dataset.delown});buzz(10);pSave();personalize();toast('Removed');return}
   var op=e.target.closest('[data-openadd],[data-editown]');if(op&&who){openAddForm(op);return}
 });
+/* first sensible free slot: Sat lands 4:13 PM, Fri is the 6:54 AM flight home */
+function defTime(di){var d=T.days[di]||{};return d.dow==='Sat'?'18:00':d.dow==='Fri'?'10:00':'14:00'}
 function openAddForm(btn){var di=btn.dataset.openadd!=null?+btn.dataset.openadd:curDay,ed=btn.dataset.editown?pRec(who).c.filter(function(x){return x.id===btn.dataset.editown})[0]:null;
   var art=document.getElementById('day'+(ed?ed.d:di)),add=art.querySelector('.addown');if(!add)return;
-  add.innerHTML='<form class="card ownform"><h3>'+(ed?'Edit your plan':'Your own plan · '+esc(T.days[ed?ed.d:di].dow))+'</h3><label>Time<input type="time" name="t" required value="'+esc(ed?ed.t:'14:00')+'"></label><label>What<input name="n" maxlength="60" required placeholder="Golf, nap, see a friend in Condado…" value="'+esc(ed?ed.n:'')+'"></label><label>Note (optional)<input name="x" maxlength="120" placeholder="Where, who to text, anyone can join" value="'+esc(ed?ed.x:'')+'"></label><p class="muted" style="font-size:13px;margin:4px 0 10px">Everyone can see this and tap Join.</p><div style="display:flex;gap:8px"><button class="btn tap" type="submit">Save</button><button class="btn ghost tap" type="button" data-cancelform>Cancel</button></div></form>';
+  add.innerHTML='<form class="card ownform"><h3>'+(ed?'Edit your plan':'Your own plan · '+esc(T.days[ed?ed.d:di].dow))+'</h3><label>Time<input type="time" name="t" required value="'+esc(ed?ed.t:defTime(di))+'"></label><label>What<input name="n" maxlength="60" required placeholder="Golf, nap, see a friend in Condado…" value="'+esc(ed?ed.n:'')+'"></label><label>Note (optional)<input name="x" maxlength="120" placeholder="Where, who to text, anyone can join" value="'+esc(ed?ed.x:'')+'"></label><p class="muted" style="font-size:13px;margin:4px 0 10px">Everyone can see this and tap Join.</p><div style="display:flex;gap:8px"><button class="btn tap" type="submit">Save</button><button class="btn ghost tap" type="button" data-cancelform>Cancel</button></div></form>';
   var f=add.querySelector('form');f.querySelector('[name=n]').focus();
   f.addEventListener('submit',function(e){e.preventDefault();var r=pRec(who);ME_DATA[who]=r;var o={id:ed?ed.id:Date.now().toString(36),d:ed?ed.d:di,t:f.t.value,n:f.n.value.trim(),x:f.x.value.trim()};if(!o.n)return;
-    if(ed){r.c=r.c.map(function(x){return x.id===ed.id?o:x})}else r.c.push(o);buzz([8,40,8]);pSave();add.innerHTML='';personalize();toast('Added to your '+T.days[o.d].dow);confetti(10)});
+    if(ed){r.c=r.c.map(function(x){return x.id===ed.id?o:x})}else r.c.push(o);buzz([8,40,8]);pSave();add.innerHTML='';personalize();toast((ed?'Updated your ':'Added to your ')+T.days[o.d].dow);confetti(10);
+    var nl=document.querySelector('#day'+o.d+' li.stop.own[data-own="'+o.id+'"]');if(nl){nl.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'});nl.classList.remove('sj-newpulse');void nl.offsetWidth;nl.classList.add('sj-newpulse');setTimeout(function(){nl.classList.remove('sj-newpulse')},1900)}});
   f.querySelector('[data-cancelform]').addEventListener('click',function(){add.innerHTML='';personalize()});
 }
 document.addEventListener('sj:who',function(){viewAs=null;personalize()});
@@ -1219,12 +1373,17 @@ personalize();
 /* API for feature modules in src/features/*.js (inlined by the build after this script) */
 window.SJ={T:T,PBY:PBY,MEDIA:MEDIA,go:go,showDay:showDay,cur:function(){return cur},curDay:function(){return curDay},who:function(){return who},
   setWho:setWho,openPicker:openPicker,toast:toast,buzz:buzz,confetti:confetti,esc:esc,avatar:avatar,reduce:reduce,
-  personalize:personalize,isIn:isIn,votes:function(){return votes},LS:LS};
+  personalize:personalize,isIn:isIn,votes:function(){return votes},LS:LS,
+  /* own plans for the current person (used by the inbox's "My plan"): addPlan({d:dayIndex,t:"HH:MM",n,x}) → id or null */
+  addPlan:function(o){if(!who||!o||!o.n||!T.days[+o.d])return null;var r=pRec(who);ME_DATA[who]=r;var c={id:Date.now().toString(36),d:+o.d,t:/^\d{1,2}:\d{2}$/.test(o.t||'')?o.t:defTime(+o.d),n:String(o.n).trim().slice(0,60),x:String(o.x||'').trim().slice(0,120)};r.c.push(c);pSave();personalize();return c.id},
+  removePlan:function(id){if(!who)return false;var r=pRec(who),k=r.c.length;r.c=r.c.filter(function(x){return x.id!==id});ME_DATA[who]=r;if(r.c.length===k)return false;pSave();personalize();return true}};
 document.dispatchEvent(new Event('sj:ready'));
 var h=location.hash.slice(1);if(h)go(h,true);
-loadVotes().then(function(){personalize()});pLoadAll();
+var synced=false;function startSync(){if(synced)return;synced=true;loadVotes().then(function(){personalize()});pLoadAll()}
+document.addEventListener('sj:gate-closed',startSync);setTimeout(startSync,1500);if(!$('#gate'))startSync();
 })();
 </script>
+<script>window.ES=/*__ES__*/{};</script>
 <style>/*__FEATURES_CSS__*/</style>
 <script>/*__FEATURES_JS__*/</script>
 </body>

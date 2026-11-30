@@ -81,7 +81,7 @@ function steps(fromGate) {
     }
   });
   S.push({
-    tab: 'lodging', el: ['#lodgingWrap .rooms'],
+    tab: 'lodging', el: ['#lodgingWrap .hplan', '#lodgingWrap .hroom', '#lodgingWrap .rooms'],
     title: 'Who sleeps where',
     text: slug === 'noah' ? '7 rooms, 11 beds, one bunk room. You booked it, so you get first pick. Probably.' : '7 rooms, 11 beds, one bunk room. Nobody\'s assigned yet. Choose your fighter in the chat.'
   });
@@ -204,7 +204,7 @@ function paint() {
   $('.sjt-title', root).innerHTML = s.title;
   $('.sjt-text', root).innerHTML = typeof s.text === 'function' ? s.text() : s.text;
   $('.sjt-dots', root).innerHTML = S.map(function (_, k) { return '<i class="' + (k === i ? 'on' : k < i ? 'done' : '') + '"></i>' }).join('');
-  $('.sjt-back', root).disabled = i === 0;
+  $('.sjt-back', root).disabled = i === 0 || !canBackTo(i - 1);
   var last = i === S.length - 1, nb = $('.sjt-next', root);
   nb.textContent = last ? 'Done' : (S[i].where === 'gate' ? 'Enter →' : 'Next →');
 }
@@ -226,7 +226,9 @@ function show(n) {
   }, s.tab === 'map-tab' ? 160 : 40);
 }
 function next() { if (i >= S.length - 1) return stop(false); show(i + 1) }
-function back() { if (i > 0) show(i - 1) }
+/* the gate step only makes sense while the gate is still up */
+function canBackTo(n) { var t = S[n]; return !!t && !(t.where === 'gate' && !document.body.classList.contains('gated')) }
+function back() { if (i > 0 && canBackTo(i - 1)) show(i - 1) }
 function start(opts) {
   opts = opts || {};
   if (window.SJSearch) window.SJSearch.close(true);
@@ -247,7 +249,8 @@ function stop(skipped) {
   target = null;
   if ($('#gate')) { var eb = $('#enterBtn'); if (eb) eb.click() }
   try { SJ.LS.set('sjTourDone', true) } catch (e) { }
-  if (!skipped) { SJ.toast('That\'s the tour. Go vote.'); SJ.confetti(14) }
+  if (!skipped) { SJ.toast('That\'s the tour. Go vote.'); SJ.confetti(14); try { SJ.LS.set('sjTourFinished', true) } catch (e) { } }
+  document.dispatchEvent(new CustomEvent('sj:tour-end', { detail: { finished: !skipped } }));
 }
 
 /* ---------- entry point on the gate ---------- */
@@ -255,7 +258,7 @@ var eb = $('#enterBtn');
 if (eb && $('#gate')) {
   var b = document.createElement('button');
   b.type = 'button'; b.id = 'gateTour'; b.className = 'btn ghost tap';
-  b.innerHTML = '🧭 Show me around <span class="sjt-min">1 min</span>';
+  b.innerHTML = '<span class="sjt-rec">Recommended</span>🧭 Show me around <span class="sjt-min">1 min</span>';
   eb.parentNode.insertBefore(b, eb.nextSibling);
   b.addEventListener('click', function () { SJ.buzz(10); start() });
 }

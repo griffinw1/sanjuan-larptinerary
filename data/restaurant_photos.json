@@ -1,0 +1,760 @@
+{
+ "Casita Miramar": [
+  {
+   "file": "media/food/casita-miramar_1.webp",
+   "credit": "Casita Miramar (official site)",
+   "source_url": "https://images.squarespace-cdn.com/content/v1/639cf255e9631a38fe34119e/2d05bae0-8950-464f-aee6-6cd072bbb9a8/293038385_5438808259474850_7455167398361308417_n.jpg?format=1500w",
+   "alt": "Casita Miramar's red-walled bar with chairs hung on the ceiling",
+   "kind": "room"
+  },
+  {
+   "file": "media/food/casita-miramar_2.webp",
+   "credit": "Casita Miramar (official site)",
+   "source_url": "https://images.squarespace-cdn.com/content/v1/639cf255e9631a38fe34119e/99517906-8db6-4033-8dd8-916ee1ea499e/casitaMiramar-17.jpeg?format=1500w",
+   "alt": "Casita Miramar's lit sign and string lights on Ave. Miramar at night",
+   "kind": "exterior"
+  },
+  {
+   "file": "media/food/casita-miramar_3.webp",
+   "credit": "Casita Miramar (official site)",
+   "source_url": "https://images.squarespace-cdn.com/content/v1/639cf255e9631a38fe34119e/993b817f-8e74-44f3-9ead-00b3f68579bc/TRAGO.png?format=1500w",
+   "alt": "A Casita Miramar cocktail by the blue window",
+   "kind": "drink"
+  }
+ ],
+ "Santaella": [
+  {
+   "file": "media/food/santaella_1.webp",
+   "credit": "Santaella (official site)",
+   "source_url": "https://images.getbento.com/accounts/2d129dac3e491fb5d5302a31948bf929/media/images/77403Santaella_005930.jpg",
+   "alt": "Santaella's long dining room opening onto the garden",
+   "kind": "room"
+  },
+  {
+   "file": "media/food/santaella_2.webp",
+   "credit": "Santaella (official site)",
+   "source_url": "https://images.getbento.com/accounts/2d129dac3e491fb5d5302a31948bf929/media/images/64638Chillo_Frito_40163.jpg",
+   "alt": "Santaella's whole fried chillo (snapper) with tostones",
+   "kind": "dish"
+  },
+  {
+   "file": "media/food/santaella_3.webp",
+   "credit": "Santaella (official site)",
+   "source_url": "https://images.getbento.com/accounts/2d129dac3e491fb5d5302a31948bf929/media/images/6760182983119_10158310456697612_7126501567666061312_n.jpg",
+   "alt": "Santaella's garden-side tables",
+   "kind": "room"
+  }
+ ],
+ "Cocina al Fondo": [
+  {
+   "file": "media/food/cocina-al-fondo_1.webp",
+   "credit": "Cocina al Fondo (official site)",
+   "source_url": "https://cdn.prod.website-files.com/685320747f841f5d8bdc6ac8/685320747f841f5d8bdc6b80_CaF-09023-p-1600.jpeg",
+   "alt": "Cocina al Fondo's leafy back patio",
+   "kind": "room"
+  },
+  {
+   "file": "media/food/cocina-al-fondo_2.webp",
+   "credit": "Cocina al Fondo (official site)",
+   "source_url": "https://cdn.prod.website-files.com/685320747f841f5d8bdc6ac8/685320747f841f5d8bdc6b84_CaF-00274-p-1600.jpeg",
+   "alt": "A Cocina al Fondo beet and greens plate",
+   "kind": "dish"
+  },
+  {
+   "file": "media/food/cocina-al-fondo_3.webp",
+   "credit": "Cocina al Fondo (official site)",
+   "source_url": "https://cdn.prod.website-files.com/685320747f841f5d8bdc6ac8/685320747f841f5d8bdc6b86_CaF-00662-p-1600.jpeg",
+   "alt": "A Cocina al Fondo cocktail on the patio rail",
+   "kind": "drink"
+  }
+ ],
+ "Kasalta": [
+  {
+   "file": "media/food/kasalta_1.webp",
+   "credit": "Kasalta (official site)",
+   "source_url": "https://kasalta.com/images/slide01.jpg",
+   "alt": "Kasalta's storefront sign on Calle McLeary",
+   "kind": "exterior"
+  },
+  {
+   "file": "media/food/kasalta_2.webp",
+   "credit": "Kasalta (official site)",
+   "source_url": "https://kasalta.com/images/slide03.jpg",
+   "alt": "Kasalta's pastry counter",
+   "kind": "room"
+  },
+  {
+   "file": "media/food/kasalta_3.webp",
+   "credit": "Kasalta (official site)",
+   "source_url": "https://kasalta.com/images/slide05.jpg",
+   "alt": "Kasalta's Spanish tortilla",
+   "kind": "dish"
+  }
+ ],
+ "El Asador": [
+  {
+   "file": "media/food/el-asador_1.webp",
+   "credit": "El Asador (official site)",
+   "source_url": "https://images.squarespace-cdn.com/content/v1/64623bea3c2b13018b0245d5/5ab08598-ce0e-4dd7-858d-e2dba5acdb6e/469069714_17930443874963597_1951846501431306972_n.jpg?format=1500w",
+   "alt": "El Asador's arched stone courtyard in Old San Juan",
+   "kind": "room"
+  },
+  {
+   "file": "media/food/el-asador_2.webp",
+   "credit": "El Asador (official site)",
+   "source_url": "https://images.squarespace-cdn.com/content/v1/64623bea3c2b13018b0245d5/a96b0437-3be0-47a2-8d14-409a2aaf272c/488258592_1227236042745427_6650098170917991646_n.webp?format=1500w",
+   "alt": "El Asador's courtyard set for a long group table",
+   "kind": "room"
+  }
+ ],
+ "Numero Uno Beach House": [
+  {
+   "file": "media/food/numero-uno_1.webp",
+   "credit": "Numero Uno (official site)",
+   "source_url": "https://numerounopr.com/wp-content/uploads/2026/05/homepagebh.jpg",
+   "alt": "Numero Uno Beach House on the sand in Ocean Park",
+   "kind": "exterior"
+  },
+  {
+   "file": "media/food/numero-uno_2.webp",
+   "credit": "Numero Uno (official site)",
+   "source_url": "https://numerounopr.com/wp-content/uploads/2026/05/tacos.webp",
+   "alt": "Numero Uno fish tacos",
+   "kind": "dish"
+  }
+ ],
+ "Furtivo Speakeasy": [
+  {
+   "file": "media/food/furtivo_1.webp",
+   "credit": "Furtivo Speakeasy (official site)",
+   "source_url": "https://static.wixstatic.com/media/746c0a_bd5247e7429b4e48bdc6319fb4f1ed9c~mv2.jpeg",
+   "alt": "Furtivo's bar under its red-flower ceiling",
+   "kind": "room"
+  },
+  {
+   "file": "media/food/furtivo_2.webp",
+   "credit": "Furtivo Speakeasy (official site)",
+   "source_url": "https://static.wixstatic.com/media/746c0a_a4fe9cf686904c7aaa32f0e133509bca~mv2.jpeg",
+   "alt": "A Furtivo bartender finishing a red cocktail",
+   "kind": "drink"
+  },
+  {
+   "file": "media/food/furtivo_3.webp",
+   "credit": "Furtivo Speakeasy (official site)",
+   "source_url": "https://static.wixstatic.com/media/746c0a_d5288ceea97c42349912d1fb720aab1b~mv2.jpg",
+   "alt": "A Furtivo stirred drink on a marble table",
+   "kind": "drink"
+  }
+ ],
+ "Club Brava (Fairmont El San Juan)": [
+  {
+   "file": "media/food/club-brava_1.webp",
+   "credit": "Fairmont El San Juan (official site)",
+   "source_url": "https://m.ahstatic.com/is/image/accorhotels/TEMP_ASSET_HCM_P_7152413?fmt=jpg&wid=900&qlt=80",
+   "alt": "Club Brava's dance floor under purple lights",
+   "kind": "room"
+  }
+ ],
+ "El Batey": [
+  {
+   "file": "media/food/el-batey_1.webp",
+   "credit": "batschmidt · CC BY-NC 2.0",
+   "source_url": "https://www.flickr.com/photos/40305490@N00/7204643266",
+   "alt": "El Batey's graffiti-covered bar on Calle del Cristo",
+   "kind": "room"
+  },
+  {
+   "file": "media/food/el-batey_2.webp",
+   "credit": "macabrephotographer · CC BY-SA 2.0",
+   "source_url": "https://www.flickr.com/photos/25598800@N02/9318363984",
+   "alt": "Behind El Batey's bar, walls covered in notes",
+   "kind": "room"
+  },
+  {
+   "file": "media/food/el-batey_3.webp",
+   "credit": "krikordaglian · CC BY-NC-ND 2.0",
+   "source_url": "https://www.flickr.com/photos/60226159@N00/4389654725",
+   "alt": "El Batey's jukebox and back room",
+   "kind": "room"
+  }
+ ],
+ "Kioskos de Luquillo": [
+  {
+   "file": "media/food/kioskos-luquillo_1.webp",
+   "credit": "Kevin Baird · CC BY-NC-ND 2.0",
+   "source_url": "https://www.flickr.com/photos/35928519@N00/13279595993",
+   "alt": "A Luquillo kiosk open at night",
+   "kind": "exterior"
+  },
+  {
+   "file": "media/food/kioskos-luquillo_2.webp",
+   "credit": "petit hiboux · CC BY-NC-ND 2.0",
+   "source_url": "https://www.flickr.com/photos/37996634689@N01/4145570839",
+   "alt": "Fritters in a Luquillo kiosk display case",
+   "kind": "dish"
+  },
+  {
+   "file": "media/food/kioskos-luquillo_3.webp",
+   "credit": ".ahd. · CC BY-NC-SA 2.0",
+   "source_url": "https://www.flickr.com/photos/12316830@N00/5553185882",
+   "alt": "A seafood plate with mofongo at the Luquillo kiosks",
+   "kind": "dish"
+  }
+ ],
+ "El Jibarito": [
+  {
+   "file": "media/food/el-jibarito_1.webp",
+   "credit": "BrentOzar · CC BY-SA 2.0",
+   "source_url": "https://www.flickr.com/photos/56756426@N00/3111534285",
+   "alt": "El Jibarito's busy dining room on Calle Sol",
+   "kind": "room"
+  },
+  {
+   "file": "media/food/el-jibarito_2.webp",
+   "credit": "viviandnguyen_ · CC BY-SA 2.0",
+   "source_url": "https://www.flickr.com/photos/11849171@N00/8301722005",
+   "alt": "Shrimp mofongo at El Jibarito",
+   "kind": "dish"
+  }
+ ],
+ "La Factoría": [
+  {
+   "file": "media/food/la-factoria_1.webp",
+   "credit": "Darth Stabro · CC BY-SA 4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:La_Factoria_Feb_2025.jpg",
+   "alt": "Salsa dancers in La Factoría's back room",
+   "kind": "room"
+  }
+ ],
+ "La Placita de Santurce": [
+  {
+   "file": "media/food/la-placita_1.webp",
+   "credit": "Steam Pipe Trunk Distribution Venue · CC BY 2.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:La_Placita_de_Santurce_en_Santurce,_San_Juan,_Puerto_Rico.jpg",
+   "alt": "A night crowd outside the bars at La Placita",
+   "kind": "exterior"
+  },
+  {
+   "file": "media/food/la-placita_2.webp",
+   "credit": "Steam Pipe Trunk Distribution Venue · CC BY 2.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:La_Placita_de_Santurce.jpg",
+   "alt": "La Placita's bars lighting up at dusk",
+   "kind": "exterior"
+  },
+  {
+   "file": "media/food/la-placita_3.webp",
+   "credit": "Betxypr · CC BY-SA 4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:La_Placita_en_Santurce,_Puerto_Rico.jpg",
+   "alt": "Murals and bar fronts around La Placita by day",
+   "kind": "exterior"
+  }
+ ],
+ "Condado / Ashford Ave": [
+  {
+   "file": "media/food/condado-ashford_1.webp",
+   "credit": "Moebiusuibeom-en · CC BY-SA 4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:La_Concha_Resort_lobby.jpg",
+   "alt": "La Concha Resort's open-air lobby bar",
+   "kind": "room"
+  },
+  {
+   "file": "media/food/condado-ashford_2.webp",
+   "credit": "Moebiusuibeom-en · CC BY-SA 4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Ashford_Avenue_(01).jpg",
+   "alt": "Palm-lined Ashford Avenue in Condado",
+   "kind": "exterior"
+  },
+  {
+   "file": "media/food/condado-ashford_3.webp",
+   "credit": "Toddbyers · CC BY-SA 3.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:La_Concha,_Puerto_Rico.jpg",
+   "alt": "La Concha's shell-shaped Perla building on the water",
+   "kind": "exterior"
+  }
+ ],
+ "La Cueva del Mar (Calle Loíza)": [
+  {
+   "file": "media/food/la-cueva-del-mar_1.webp",
+   "credit": "La Cueva del Mar via Google Maps",
+   "source_url": "https://www.google.com/maps/search/La+Cueva+del+Mar+Calle+Loiza+San+Juan",
+   "alt": "La Cueva del Mar's yellow-and-teal storefront on Calle Loíza",
+   "kind": "exterior"
+  },
+  {
+   "file": "media/food/la-cueva-del-mar_2.webp",
+   "credit": "La Cueva del Mar via Google Maps",
+   "source_url": "https://www.google.com/maps/search/La+Cueva+del+Mar+Calle+Loiza+San+Juan",
+   "alt": "Whole fried red snapper with tostones and salad",
+   "kind": "dish"
+  },
+  {
+   "file": "media/food/la-cueva-del-mar_3.webp",
+   "credit": "La Cueva del Mar via Google Maps",
+   "source_url": "https://www.google.com/maps/search/La+Cueva+del+Mar+Calle+Loiza+San+Juan",
+   "alt": "The dining room and bar under rope-and-wood decor",
+   "kind": "room"
+  }
+ ],
+ "Raíces": [
+  {
+   "file": "media/food/raices_1.webp",
+   "credit": "Raíces via Google Maps",
+   "source_url": "https://www.google.com/maps/search/Restaurante+Raices+Old+San+Juan",
+   "alt": "Raíces' dining room with hand-carved jíbaro murals",
+   "kind": "room"
+  },
+  {
+   "file": "media/food/raices_2.webp",
+   "credit": "Raíces via Google Maps",
+   "source_url": "https://www.google.com/maps/search/Restaurante+Raices+Old+San+Juan",
+   "alt": "Mofongo topped with churrasco, served in a wooden pilón",
+   "kind": "dish"
+  },
+  {
+   "file": "media/food/raices_3.webp",
+   "credit": "Raíces via Google Maps",
+   "source_url": "https://www.google.com/maps/search/Restaurante+Raices+Old+San+Juan",
+   "alt": "Raíces' painted entrance on Recinto Sur",
+   "kind": "exterior"
+  }
+ ],
+ "Pinky's": [
+  {
+   "file": "media/food/pinkys_1.webp",
+   "credit": "Pinky's via Google Maps",
+   "source_url": "https://www.google.com/maps/search/Pinky's+Calle+Loiza+San+Juan",
+   "alt": "Pinky's pink-and-lime breakfast room",
+   "kind": "room"
+  },
+  {
+   "file": "media/food/pinkys_2.webp",
+   "credit": "Pinky's via Google Maps",
+   "source_url": "https://www.google.com/maps/search/Pinky's+Calle+Loiza+San+Juan",
+   "alt": "A frosty Pinky's smoothie against the pink neon logo",
+   "kind": "drink"
+  },
+  {
+   "file": "media/food/pinkys_3.webp",
+   "credit": "Pinky's via Google Maps",
+   "source_url": "https://www.google.com/maps/search/Pinky's+Calle+Loiza+San+Juan",
+   "alt": "French toast sandwich dusted with powdered sugar",
+   "kind": "dish"
+  }
+ ],
+ "A Pie Cafe": [
+  {
+   "file": "media/food/a-pie-cafe_1.webp",
+   "credit": "A Pie Café via Google Maps",
+   "source_url": "https://www.google.com/maps/search/A+Pie+Cafe+Calle+Loiza+San+Juan",
+   "alt": "A Pie Café's counter and tables on Calle Loíza",
+   "kind": "room"
+  },
+  {
+   "file": "media/food/a-pie-cafe_2.webp",
+   "credit": "A Pie Café via Google Maps",
+   "source_url": "https://www.google.com/maps/search/A+Pie+Cafe+Calle+Loiza+San+Juan",
+   "alt": "Churrasco with tostones and slaw",
+   "kind": "dish"
+  },
+  {
+   "file": "media/food/a-pie-cafe_3.webp",
+   "credit": "A Pie Café via Google Maps",
+   "source_url": "https://www.google.com/maps/search/A+Pie+Cafe+Calle+Loiza+San+Juan",
+   "alt": "Shrimp salad over a tostón cup",
+   "kind": "dish"
+  }
+ ],
+ "Café con Cé": [
+  {
+   "file": "media/food/cafe-con-ce_1.webp",
+   "credit": "Café con Cé via Google Maps",
+   "source_url": "https://www.google.com/maps/search/Cafe+con+Ce+Calle+Loiza+San+Juan",
+   "alt": "Café con Cé's bright white room by the front windows",
+   "kind": "room"
+  },
+  {
+   "file": "media/food/cafe-con-ce_2.webp",
+   "credit": "Café con Cé via Google Maps",
+   "source_url": "https://www.google.com/maps/search/Cafe+con+Ce+Calle+Loiza+San+Juan",
+   "alt": "A latte and flaky pastry on green ceramics",
+   "kind": "drink"
+  },
+  {
+   "file": "media/food/cafe-con-ce_3.webp",
+   "credit": "Café con Cé via Google Maps",
+   "source_url": "https://www.google.com/maps/search/Cafe+con+Ce+Calle+Loiza+San+Juan",
+   "alt": "The leafy back patio with green bistro tables",
+   "kind": "room"
+  }
+ ],
+ "La Alcapurria Quemá": [
+  {
+   "file": "media/food/la-alcapurria-quema_1.webp",
+   "credit": "La Alcapurria Quemá via Google Maps",
+   "source_url": "https://www.google.com/maps/search/La+Alcapurria+Quema+Santurce",
+   "alt": "Two golden alcapurrias on a sea-grape leaf",
+   "kind": "dish"
+  },
+  {
+   "file": "media/food/la-alcapurria-quema_2.webp",
+   "credit": "La Alcapurria Quemá via Google Maps",
+   "source_url": "https://www.google.com/maps/search/La+Alcapurria+Quema+Santurce",
+   "alt": "Mofongo with plantains and broth",
+   "kind": "dish"
+  },
+  {
+   "file": "media/food/la-alcapurria-quema_3.webp",
+   "credit": "La Alcapurria Quemá via Google Maps",
+   "source_url": "https://www.google.com/maps/search/La+Alcapurria+Quema+Santurce",
+   "alt": "The turquoise bar with the Puerto Rican flag",
+   "kind": "room"
+  }
+ ],
+ "JungleBird": [
+  {
+   "file": "media/food/junglebird_1.webp",
+   "credit": "JungleBird via Google Maps",
+   "source_url": "https://www.google.com/maps/search/JungleBird+Santurce+San+Juan",
+   "alt": "JungleBird's neon-lit patio with tropical murals and yellow chairs",
+   "kind": "room"
+  },
+  {
+   "file": "media/food/junglebird_2.webp",
+   "credit": "JungleBird via Google Maps",
+   "source_url": "https://www.google.com/maps/search/JungleBird+Santurce+San+Juan",
+   "alt": "A frothy tiki cocktail among palm fronds",
+   "kind": "drink"
+  },
+  {
+   "file": "media/food/junglebird_3.webp",
+   "credit": "JungleBird via Google Maps",
+   "source_url": "https://www.google.com/maps/search/JungleBird+Santurce+San+Juan",
+   "alt": "The long JungleBird bar",
+   "kind": "room"
+  }
+ ],
+ "El Tap": [
+  {
+   "file": "media/food/el-tap_1.webp",
+   "credit": "El Tap Beer Co. via Google Maps",
+   "source_url": "https://www.google.com/maps/search/El+Tap+Beer+Co+Calle+Loiza+San+Juan",
+   "alt": "El Tap's wall of taps under the neon sign",
+   "kind": "room"
+  },
+  {
+   "file": "media/food/el-tap_2.webp",
+   "credit": "El Tap Beer Co. via Google Maps",
+   "source_url": "https://www.google.com/maps/search/El+Tap+Beer+Co+Calle+Loiza+San+Juan",
+   "alt": "Two craft pours in El Tap glasses",
+   "kind": "drink"
+  },
+  {
+   "file": "media/food/el-tap_3.webp",
+   "credit": "El Tap Beer Co. via Google Maps",
+   "source_url": "https://www.google.com/maps/search/El+Tap+Beer+Co+Calle+Loiza+San+Juan",
+   "alt": "The growler wall and lounge seating",
+   "kind": "room"
+  }
+ ],
+ "Cui Cui Viejo San Juan": [
+  {
+   "file": "media/food/cui-cui_1.webp",
+   "credit": "Cui Cui VSJ (restaurant-uploaded photo on OpenTable)",
+   "source_url": "https://resizer.otstatic.com/v3/photos/92249790-2",
+   "alt": "PR Highball on the dark bar at Cui Cui, Old San Juan",
+   "kind": "drink"
+  },
+  {
+   "file": "media/food/cui-cui_2.webp",
+   "credit": "Cui Cui VSJ (restaurant-uploaded photo on OpenTable)",
+   "source_url": "https://resizer.otstatic.com/v3/photos/92249805-2",
+   "alt": "Piquillo Relleno coming out of the oven at Cui Cui",
+   "kind": "dish"
+  },
+  {
+   "file": "media/food/cui-cui_3.webp",
+   "credit": "Cui Cui VSJ (restaurant-uploaded photo on OpenTable)",
+   "source_url": "https://resizer.otstatic.com/v3/photos/92249836-2",
+   "alt": "Tray of martinis carried past Cui Cui's slatted wall",
+   "kind": "room"
+  }
+ ],
+ "Manzana de Java": [
+  {
+   "file": "media/food/manzana-de-java_1.webp",
+   "credit": "Manzana de Java (restaurant-uploaded photo on OpenTable)",
+   "source_url": "https://resizer.otstatic.com/v3/photos/70018231-1",
+   "alt": "A plated dish under the copper lamp at Manzana de Java's counter",
+   "kind": "room"
+  },
+  {
+   "file": "media/food/manzana-de-java_2.webp",
+   "credit": "Manzana de Java (restaurant-uploaded photo on OpenTable)",
+   "source_url": "https://resizer.otstatic.com/v3/photos/71715922-2",
+   "alt": "Dish served in a charred breadfruit shell at Manzana de Java",
+   "kind": "dish"
+  },
+  {
+   "file": "media/food/manzana-de-java_3.webp",
+   "credit": "Manzana de Java (restaurant-uploaded photo on OpenTable)",
+   "source_url": "https://resizer.otstatic.com/v3/photos/71715852-2",
+   "alt": "Braised meat with pickled red onion in a gratin dish",
+   "kind": "dish"
+  }
+ ],
+ "Vianda (Santurce)": [
+  {
+   "file": "media/food/vianda_1.webp",
+   "credit": "Vianda (official site)",
+   "source_url": "https://images.squarespace-cdn.com/content/v1/69d41ded00e90e495717dea3/e2e1f567-283d-46c0-a975-dd538a776d0c/Viandapr_3.jpg?format=1500w",
+   "alt": "Vianda's long bar and dining room with floor-to-ceiling windows",
+   "kind": "room"
+  },
+  {
+   "file": "media/food/vianda_2.webp",
+   "credit": "Vianda (official site)",
+   "source_url": "https://images.squarespace-cdn.com/content/v1/69d41ded00e90e495717dea3/53f9a9d7-40d5-46c5-806f-430377ad094c/MAIN.jpg?format=1500w",
+   "alt": "A Vianda main course on a speckled ceramic plate",
+   "kind": "dish"
+  },
+  {
+   "file": "media/food/vianda_3.webp",
+   "credit": "Vianda (official site)",
+   "source_url": "https://images.squarespace-cdn.com/content/v1/69d41ded00e90e495717dea3/2cca337a-010d-4ab4-be38-d9d93c17c7f1/canapes.jpg?format=1500w",
+   "alt": "Three boards of Vianda canapés",
+   "kind": "dish"
+  }
+ ],
+ "Cholo's Bistro": [
+  {
+   "file": "media/food/cholos-bistro_1.webp",
+   "credit": "Cholo's Bistro via Google Maps",
+   "source_url": "https://www.google.com/maps/search/Cholo's+Bistro+San+Juan",
+   "alt": "Cholo's open kitchen and chalkboard menu",
+   "kind": "room"
+  },
+  {
+   "file": "media/food/cholos-bistro_2.webp",
+   "credit": "Cholo's Bistro via Google Maps",
+   "source_url": "https://www.google.com/maps/search/Cholo's+Bistro+San+Juan",
+   "alt": "Seared pork chop over purée",
+   "kind": "dish"
+  },
+  {
+   "file": "media/food/cholos-bistro_3.webp",
+   "credit": "Cholo's Bistro via Google Maps",
+   "source_url": "https://www.google.com/maps/search/Cholo's+Bistro+San+Juan",
+   "alt": "Plated bites with pickled onion and herb sauce",
+   "kind": "dish"
+  }
+ ],
+ "Mario Pagán (Condado)": [
+  {
+   "file": "media/food/mario-pagan_1.webp",
+   "credit": "Mario Pagán Restaurant (restaurant-uploaded photo on OpenTable)",
+   "source_url": "https://resizer.otstatic.com/v3/photos/89979997-2",
+   "alt": "Mario Pagán Restaurant dining room in Condado, set for dinner",
+   "kind": "room"
+  },
+  {
+   "file": "media/food/mario-pagan_2.webp",
+   "credit": "Mario Pagán Restaurant Group (official site)",
+   "source_url": "https://static.wixstatic.com/media/7b88e9_984313d574bb4335adabc7d2dc49fb87~mv2.jpg",
+   "alt": "Overhead spread of Mario Pagán Restaurant plates for sharing",
+   "kind": "dish"
+  },
+  {
+   "file": "media/food/mario-pagan_3.webp",
+   "credit": "Mario Pagán Restaurant Group (official site)",
+   "source_url": "https://static.wixstatic.com/media/7b88e9_4d376542ce144628bc47b0982d5b9db0~mv2.jpg",
+   "alt": "Tropical cocktail garnished with a Mario Pagán seal",
+   "kind": "drink"
+  }
+ ],
+ "MĀRO (San Juan sushi)": [
+  {
+   "file": "media/food/maro_1.webp",
+   "credit": "MĀRO (official site)",
+   "source_url": "http://static1.squarespace.com/static/67d8d338b0593d104bee7f93/t/6afe87ac60048051644d46fe/1795065772159/maro-dining-room.jpg?format=1500w",
+   "alt": "MĀRO's main dining room with round tables and coral accents",
+   "kind": "room"
+  },
+  {
+   "file": "media/food/maro_2.webp",
+   "credit": "MĀRO (official site)",
+   "source_url": "https://images.squarespace-cdn.com/content/v1/67d8d338b0593d104bee7f93/a912b909-b100-4eb7-89b9-4dabe8e169a2/maro-private-dining-room-long-tables.jpg?format=1500w",
+   "alt": "MĀRO's glass-walled private dining room set with long tables",
+   "kind": "room"
+  },
+  {
+   "file": "media/food/maro_3.webp",
+   "credit": "MĀRO (official site)",
+   "source_url": "https://images.squarespace-cdn.com/content/v1/67d8d338b0593d104bee7f93/1758874524221-1N63TU72Z88SHVO20SH3/236A4568.jpg?format=1500w",
+   "alt": "Raw-fish crudo ring with dots of sauce on a black plate at MĀRO",
+   "kind": "dish"
+  }
+ ],
+ "Café Regina (Parque)": [
+  {
+   "file": "media/food/cafe-regina_1.webp",
+   "credit": "Café Regina (official site)",
+   "source_url": "https://images.squarespace-cdn.com/content/v1/5ebab73b7f182412584550ac/c8ede18e-43a7-4382-afeb-c3a75345b90a/321A7012.jpg?format=1500w",
+   "alt": "Bright counter and shelves inside Café Regina, Ocean Park",
+   "kind": "room"
+  },
+  {
+   "file": "media/food/cafe-regina_2.webp",
+   "credit": "Café Regina (official site)",
+   "source_url": "https://images.squarespace-cdn.com/content/v1/5ebab73b7f182412584550ac/1590795463744-1MPQHM6EWXZPKIV0UPH3/cashew-milk-latte-cafe-regina.jpg?format=1500w",
+   "alt": "Café Regina's cashew-milk iced latte",
+   "kind": "drink"
+  },
+  {
+   "file": "media/food/cafe-regina_3.webp",
+   "credit": "Café Regina (official site)",
+   "source_url": "https://images.squarespace-cdn.com/content/v1/5ebab73b7f182412584550ac/1590782107264-52CYJ03SKAULYAV4GJFN/IMG_2682-crop.jpg?format=1500w",
+   "alt": "Two avocado toasts, one with soft eggs",
+   "kind": "dish"
+  }
+ ],
+ "Spiga (Old San Juan)": [
+  {
+   "file": "media/food/spiga_1.webp",
+   "credit": "Spiga via Google Maps",
+   "source_url": "https://www.google.com/maps/search/Spiga+Old+San+Juan",
+   "alt": "Spiga's yellow façade on Calle San Justo",
+   "kind": "exterior"
+  },
+  {
+   "file": "media/food/spiga_2.webp",
+   "credit": "Spiga via Google Maps",
+   "source_url": "https://www.google.com/maps/search/Spiga+Old+San+Juan",
+   "alt": "A tray of glazed knotted pastries",
+   "kind": "dish"
+  },
+  {
+   "file": "media/food/spiga_3.webp",
+   "credit": "Spiga via Google Maps",
+   "source_url": "https://www.google.com/maps/search/Spiga+Old+San+Juan",
+   "alt": "The bakery room with the Spiga wall mural",
+   "kind": "room"
+  }
+ ],
+ "Lucía Patisserie + Café (Miramar)": [
+  {
+   "file": "media/food/lucia-patisserie_1.webp",
+   "credit": "Lucía Pâtisserie & Café (official site)",
+   "source_url": "https://luciapatisserie.com/cdn/shop/files/untitled-00238.jpg?v=1733569619",
+   "alt": "Sugared danishes with custard and cream",
+   "kind": "dish"
+  },
+  {
+   "file": "media/food/lucia-patisserie_2.webp",
+   "credit": "Lucía Pâtisserie & Café (official site)",
+   "source_url": "https://luciapatisserie.com/cdn/shop/files/DSC02840_804d207f-698d-4412-aac7-ac7e23e28fbf.jpg?v=1773928085",
+   "alt": "Passion-fruit tartlets topped with edible flowers",
+   "kind": "dish"
+  },
+  {
+   "file": "media/food/lucia-patisserie_3.webp",
+   "credit": "Lucía Pâtisserie & Café (official site)",
+   "source_url": "https://luciapatisserie.com/cdn/shop/files/LuPat-08358.jpg?v=1613516914",
+   "alt": "Savory scones stacked on parchment",
+   "kind": "dish"
+  }
+ ],
+ "Anita Gelato (Condado + Old San Juan)": [
+  {
+   "file": "media/food/anita-gelato_1.webp",
+   "credit": "Anita Gelato via Google Maps",
+   "source_url": "https://www.google.com/maps/search/Anita+Gelato+Condado+San+Juan",
+   "alt": "Anita Gelato's long gelato case under globe lights",
+   "kind": "room"
+  },
+  {
+   "file": "media/food/anita-gelato_2.webp",
+   "credit": "Anita Gelato via Google Maps",
+   "source_url": "https://www.google.com/maps/search/Anita+Gelato+Condado+San+Juan",
+   "alt": "Cups of gelato topped with cookies",
+   "kind": "dish"
+  },
+  {
+   "file": "media/food/anita-gelato_3.webp",
+   "credit": "Anita Gelato via Google Maps",
+   "source_url": "https://www.google.com/maps/search/Anita+Gelato+Condado+San+Juan",
+   "alt": "The mint-green Anita Gelato storefront on Ashford Ave",
+   "kind": "exterior"
+  }
+ ],
+ "Peccas Helado Artesanal (Miramar)": [
+  {
+   "file": "media/food/peccas_1.webp",
+   "credit": "Peccas Helado Artesanal (official site)",
+   "source_url": "https://images.squarespace-cdn.com/content/v1/67a5935a2ca1f6445f81c5fd/33d374f6-ff28-4fb8-aee2-c7f68aeed65a/Cheesecake+Guayaba.png?format=1500w",
+   "alt": "Scoop of guava cheesecake ice cream with guava drizzle",
+   "kind": "dish"
+  },
+  {
+   "file": "media/food/peccas_2.webp",
+   "credit": "Peccas Helado Artesanal (official site)",
+   "source_url": "https://images.squarespace-cdn.com/content/v1/67a5935a2ca1f6445f81c5fd/8267a550-3794-4c74-8521-83d2dcf0f2c4/Mango+Parcha.png?format=1500w",
+   "alt": "Scoop of mango-passion-fruit (parcha) sorbet",
+   "kind": "dish"
+  }
+ ],
+ "173° (Bayola)": [
+  {
+   "file": "media/food/173-bayola_1.webp",
+   "credit": "173° via Google Maps",
+   "source_url": "https://www.google.com/maps/search/173+Av+Wilson+San+Juan",
+   "alt": "173°'s moody blue lounge and dining room",
+   "kind": "room"
+  },
+  {
+   "file": "media/food/173-bayola_2.webp",
+   "credit": "173° via Google Maps",
+   "source_url": "https://www.google.com/maps/search/173+Av+Wilson+San+Juan",
+   "alt": "A bartender garnishing a pink coupe cocktail",
+   "kind": "drink"
+  },
+  {
+   "file": "media/food/173-bayola_3.webp",
+   "credit": "173° via Google Maps",
+   "source_url": "https://www.google.com/maps/search/173+Av+Wilson+San+Juan",
+   "alt": "The backlit 173° bar",
+   "kind": "room"
+  }
+ ],
+ "La Disquera (Miramar)": [
+  {
+   "file": "media/food/la-disquera_1.webp",
+   "credit": "La Disquera (official site)",
+   "source_url": "https://images.squarespace-cdn.com/content/v1/60aad568d20de561856cb2b9/7571baea-ad5a-4fd8-8903-b188ea9a6b50/IMG_9898.jpeg?format=1500w",
+   "alt": "The dim alley entrance to La Disquera off Calle Cerra at night",
+   "kind": "exterior"
+  },
+  {
+   "file": "media/food/la-disquera_2.webp",
+   "credit": "La Disquera (official site)",
+   "source_url": "https://images.squarespace-cdn.com/content/v1/60aad568d20de561856cb2b9/16f309ef-ba74-4053-aaf8-34b6fbab298e/alex+small+knot.jpg?format=1500w",
+   "alt": "Corridor inside La Disquera with a knot-printed noren curtain",
+   "kind": "room"
+  }
+ ],
+ "El Más Allá (Old San Juan)": [
+  {
+   "file": "media/food/el-mas-alla_1.webp",
+   "credit": "El Más Allá (restaurant-uploaded photo on OpenTable)",
+   "source_url": "https://resizer.otstatic.com/v3/photos/89071240-2",
+   "alt": "El Más Allá's bar, a wall of speakers and records",
+   "kind": "room"
+  },
+  {
+   "file": "media/food/el-mas-alla_2.webp",
+   "credit": "El Más Allá (restaurant-uploaded photo on OpenTable)",
+   "source_url": "https://resizer.otstatic.com/v3/photos/93075429-2",
+   "alt": "El Más Allá's listening room with red curtains and lamp-lit tables",
+   "kind": "room"
+  }
+ ]
+}

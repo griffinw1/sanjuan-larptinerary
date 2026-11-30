@@ -60,7 +60,7 @@ var FLOORS = {
       { id: 'f2liv', kind: 'living', space: 'f2living', x: 170, y: 74, w: 130, h: 126, name: 'Living room', sub: 'sectional · TV' },
       { id: 'f2st', kind: 'stairs', space: 'stairs', x: 300, y: 40, w: 50, h: 210, name: 'Stairs', dir: 'down' },
       { id: 'f2kit', kind: 'kitchen', space: 'f2kitchen', x: 10, y: 160, w: 90, h: 140, name: 'Kitchen', sub: 'galley' },
-      { id: 'f2bath', kind: 'bath', bath: 'f2bath', x: 100, y: 160, w: 70, h: 140, name: 'Full bath', sub: 'shower' },
+      { id: 'f2bath', kind: 'bath', bath: 'f2bath', x: 100, y: 160, w: 70, h: 140, name: 'Bath', sub: 'shower' },
       { id: 'f2hall', kind: 'hall', x: 170, y: 200, w: 60, h: 240, name: 'Hall' },
       { id: 'f2wd', kind: 'util', x: 230, y: 200, w: 70, h: 50, name: 'W/D?', sub: 'guess', guess: 1 },
       { id: 'f2r3', kind: 'bed', room: 'f2r3', x: 230, y: 250, w: 120, h: 190 },
@@ -199,15 +199,15 @@ function outsideSVG() {
   s += '<g class="fp-entry"><circle cx="344" cy="100" r="10"/><text x="344" y="104" text-anchor="middle">B</text></g>';
   /* patio (whole yard base) */
   s += rect(10, 232, 340, 318, 'fp-concrete');
-  s += text(108, 360, 'Patio', 'fp-name sm', ' text-anchor="middle"') + text(108, 375, 'concrete', 'fp-sleeps', ' text-anchor="middle"');
+  s += text(120, 384, 'Patio', 'fp-name sm', ' text-anchor="middle"') + text(120, 398, 'concrete', 'fp-sleeps', ' text-anchor="middle"');
   /* back door */
-  s += line(196, 232, 234, 232, 'fp-gap ext') + '<path class="fp-arrow" d="M215 236 L215 252 M209 246 L215 253 L221 246"/>';
-  s += text(215, 266, 'back door?', 'fp-minor', ' text-anchor="middle"');
+  s += line(192, 232, 222, 232, 'fp-gap ext') + '<path class="fp-arrow" d="M207 236 L207 252 M201 246 L207 253 L213 246"/>';
+  s += text(186, 268, 'back door?', 'fp-minor', ' text-anchor="middle"');
   /* hedges: left boundary + far boundary */
-  s += rect(10, 240, 14, 310, 'fp-hedge', ' rx="7"') + rect(10, 536, 186, 14, 'fp-hedge', ' rx="7"');
+  s += rect(10, 240, 14, 310, 'fp-hedge', ' rx="7"') + rect(10, 536, 216, 14, 'fp-hedge', ' rx="7"');
   /* BBQ (listed; spot unknown) */
-  s += '<g class="fp-item k-bbq fp-tap" data-fp="obbq" tabindex="0" role="button" aria-label="BBQ grill (spot unknown)">' + rect(34, 252, 66, 44, 'fp-room dashed', ' rx="8"') +
-    text(67, 272, 'BBQ', 'fp-name sm', ' text-anchor="middle"') + text(67, 286, 'spot unknown', 'fp-sleeps', ' text-anchor="middle"') + '</g>';
+  s += '<g class="fp-item k-bbq fp-tap" data-fp="obbq" tabindex="0" role="button" aria-label="BBQ grill (spot unknown)">' + rect(32, 250, 80, 46, 'fp-room dashed', ' rx="8"') +
+    text(72, 270, 'BBQ', 'fp-name sm', ' text-anchor="middle"') + text(72, 285, 'spot unknown', 'fp-sleeps', ' text-anchor="middle"') + '</g>';
   /* turf + pergola (backyard) */
   s += '<g class="fp-item k-yard fp-tap" data-fp="oyard" tabindex="0" role="button" aria-label="Gazebo and turf">' +
     rect(36, 410, 140, 120, 'fp-turf', ' rx="3"') +
@@ -217,29 +217,29 @@ function outsideSVG() {
   s += '<circle cx="46" cy="420" r="9" class="fp-pot"/><circle cx="166" cy="420" r="9" class="fp-pot"/>';
   /* pool enclosure (turf), mural wall, fountain, loungers, umbrella, fence */
   s += '<g class="fp-item k-pool fp-tap" data-fp="opool" tabindex="0" role="button" aria-label="Private pool">' +
-    rect(200, 262, 150, 278, 'fp-turf') +
-    rect(236, 274, 82, 166, 'fp-coping', ' rx="4"') + rect(241, 279, 72, 156, 'fp-water', ' rx="3"') +
-    '<path class="fp-ripple" d="M252 330 q8 -5 16 0 t16 0 t16 0 M252 370 q8 -5 16 0 t16 0 t16 0 M252 410 q8 -5 16 0 t16 0 t16 0"/>' +
-    text(277, 352, 'Pool', 'fp-name inv', ' text-anchor="middle"') + text(277, 366, 'no diving', 'fp-sleeps inv', ' text-anchor="middle"') +
+    rect(232, 262, 118, 278, 'fp-turf') +
+    rect(252, 274, 70, 166, 'fp-coping', ' rx="4"') + rect(257, 279, 60, 156, 'fp-water', ' rx="3"') +
+    '<path class="fp-ripple" d="M263 320 q8 -5 16 0 t16 0 t16 0 M263 395 q8 -5 16 0 t16 0 t16 0 M263 420 q8 -5 16 0 t16 0 t16 0"/>' +
+    text(287, 352, 'Pool', 'fp-name inv', ' text-anchor="middle"') + text(287, 366, 'no diving', 'fp-sleeps inv', ' text-anchor="middle"') +
     rect(322, 330, 22, 56, 'fp-fountain', ' rx="3"') + '<circle cx="333" cy="342" r="4" class="fp-plant"/><circle cx="333" cy="358" r="4" class="fp-plant"/><circle cx="333" cy="374" r="4" class="fp-plant"/>' +
-    [214, 246, 278].map(function (lx) { return rect(lx, 470, 24, 52, 'fp-lounger', ' rx="4"') + rect(lx + 3, 473, 18, 12, 'fp-pil', ' rx="2"') }).join('') +
-    '<circle cx="328" cy="492" r="17" class="fp-umbrella"/><circle cx="328" cy="492" r="2.5" class="fp-post"/>' +
-    '<circle cx="212" cy="282" r="8" class="fp-pot"/>' +
+    [240, 266, 292].map(function (lx) { return rect(lx, 470, 22, 52, 'fp-lounger', ' rx="4"') + rect(lx + 3, 473, 16, 12, 'fp-pil', ' rx="2"') }).join('') +
+    '<circle cx="334" cy="492" r="14" class="fp-umbrella"/><circle cx="334" cy="492" r="2.5" class="fp-post"/>' +
+    '<circle cx="242" cy="280" r="7" class="fp-pot"/>' +
     '</g>';
   /* mural wall along the enclosure's near side (it reflects in the pool) */
-  s += '<g class="fp-item k-mural fp-tap" data-fp="omural" tabindex="0" role="button" aria-label="Peacock mural wall">' + rect(200, 252, 150, 12, 'fp-mural') +
-    [214, 238, 262, 286, 310, 334].map(function (mx, i) { return '<circle cx="' + mx + '" cy="258" r="3.6" class="fp-eye e' + (i % 3) + '"/>' }).join('') + '</g>';
+  s += '<g class="fp-item k-mural fp-tap" data-fp="omural" tabindex="0" role="button" aria-label="Peacock mural wall">' + rect(232, 252, 118, 12, 'fp-mural') +
+    [244, 265, 286, 307, 328].map(function (mx, i) { return '<circle cx="' + mx + '" cy="258" r="3.6" class="fp-eye e' + (i % 3) + '"/>' }).join('') + '</g>';
   /* far wall + right boundary wall */
-  s += line(200, 540, 350, 540, 'fp-bwall') + line(350, 252, 350, 540, 'fp-bwall');
+  s += line(232, 540, 350, 540, 'fp-bwall') + line(350, 252, 350, 540, 'fp-bwall');
   /* black mesh pool fence along the enclosure's patio side, with a gate */
-  s += line(200, 264, 200, 290, 'fp-fence') + line(200, 318, 200, 540, 'fp-fence') + '<path class="fp-gatearc" d="M200 290 A28 28 0 0 0 172 318"/>';
+  s += line(232, 264, 232, 300, 'fp-fence') + line(232, 326, 232, 540, 'fp-fence') + '<path class="fp-gatearc" d="M232 300 A26 26 0 0 0 206 326"/>';
   /* string lights over the patio */
-  s += '<path class="fp-lights" d="M24 240 L196 300 L24 360 L196 420 M200 250 L350 330"/>';
-  [[60, 252], [110, 270], [160, 287], [60, 347], [110, 330], [160, 313], [60, 372], [110, 390], [160, 407], [240, 271], [290, 298], [330, 319]].forEach(function (p) { s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="2.2" class="fp-bulb"/>' });
+  s += '<path class="fp-lights" d="M24 310 Q126 362 228 300"/>';
+  [[50, 323], [80, 331], [110, 335], [140, 335], [170, 330], [200, 319]].forEach(function (p) { s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="2.2" class="fp-bulb"/>' });
   /* labels outside the tappables */
-  s += text(275, 247, 'Peacock mural', 'fp-minor', ' text-anchor="middle"');
-  s += text(275, 530, 'Loungers + umbrella', 'fp-minor', ' text-anchor="middle"');
-  s += text(184, 310, 'gate', 'fp-minor', ' text-anchor="middle"');
+  s += text(291, 247, 'Peacock mural', 'fp-minor', ' text-anchor="middle"');
+  s += text(291, 532, 'Loungers + umbrella', 'fp-minor', ' text-anchor="middle"');
+  s += text(208, 346, 'gate', 'fp-minor', ' text-anchor="middle"');
   s += text(-8, 400, 'hedge', 'fp-minor', ' transform="rotate(-90 -8 400)" text-anchor="middle"');
   s += text(180, 556, 'Neighbours on all sides · string lights everywhere', 'fp-edge sm', ' text-anchor="middle"');
   return s + '</svg>';
@@ -305,7 +305,7 @@ function paintInfo(wrap) {
   }
   var openAttr = d.open ? (d.open.room ? ' data-room="' + esc(d.open.room) + '"' : ' data-space="' + esc(d.open.space) + '"') : '';
   box.innerHTML = '<div class="fp-pick">' +
-    (d.photo ? '<figure class="fp-ph tap" data-lb="' + esc(d.photo) + '" data-cap="' + esc(d.title) + '"><img src="' + esc(d.photo) + '" alt="' + esc(d.title) + '" loading="lazy"></figure>' : '<div class="fp-ph none" aria-hidden="true">' + (d.guess ? '?' : '🏠') + '</div>') +
+    (d.photo ? '<figure class="fp-ph tap" data-lb="' + esc(d.photo) + '" data-cap="' + esc(d.title) + '"><img src="' + esc(d.photo) + '" alt="' + esc(d.title) + '"></figure>' : '<div class="fp-ph none" aria-hidden="true">' + (d.guess ? '?' : '🏠') + '</div>') +
     '<div class="fp-txt"><b>' + esc(d.title) + (d.guess ? ' <span class="fp-q">?</span>' : '') + '</b>' +
     d.lines.filter(Boolean).map(function (l) { return '<span>' + esc(l) + '</span>' }).join('') +
     (d.who ? '<span class="fp-whoL">' + (d.who === 'Unassigned' ? 'Unassigned. Fight about it in the chat.' : 'Sleeping here: ' + esc(d.who)) + '</span>' : '') +
@@ -369,10 +369,11 @@ function insert() {
   var lod = document.getElementById('lodging'); if (!lod) return;
   var plan = lod.querySelector('.hplan'); if (!plan) return;
   var existing = document.getElementById('sjFloorplan');
+  if (existing && !existing._fp) { existing.remove(); existing = null } /* a dead copy (e.g. re-rendered HTML): rebuild */
   var anchor = plan.previousElementSibling && plan.previousElementSibling.classList.contains('sec-head') ? plan.previousElementSibling : plan;
   if (existing && existing.nextElementSibling === anchor) return; /* already in place */
   var wrap = existing && lod.contains(existing) ? existing : build();
-  if (wrap !== existing) { if (existing) existing.remove(); wire(wrap); }
+  if (wrap !== existing) { if (existing) existing.remove(); wire(wrap); wrap._fp = 1 }
   anchor.parentNode.insertBefore(wrap, anchor);
   setFloor(wrap, state.floor, false);
 }

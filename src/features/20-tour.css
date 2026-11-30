@@ -1,5 +1,13 @@
 /* ---------- gate button ---------- */
-#gateTour{width:100%;margin-top:10px}
+#gateTour{width:100%;margin-top:12px;position:relative;min-height:54px;font-size:17px;font-weight:700;color:var(--ink);
+  background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(90deg,var(--turq),var(--mango),var(--coral),var(--pink),var(--lilac),var(--turq)) border-box;
+  border:2.5px solid transparent;background-size:100% 100%,200% 100%;animation:sjtBorder 5s linear infinite,sjtPulse 2.4s ease-in-out infinite}
+#gateTour .sjt-rec{position:absolute;top:-11px;left:50%;transform:translateX(-50%);font:800 11px var(--sans);letter-spacing:.1em;text-transform:uppercase;
+  color:#fff;background:var(--coral);padding:3px 10px;border-radius:999px;box-shadow:0 3px 0 color-mix(in srgb,var(--coral) 65%,#000);white-space:nowrap}
+[data-theme="dark"] #gateTour .sjt-rec{color:#05201C;background:var(--turq);box-shadow:0 3px 0 color-mix(in srgb,var(--turq) 55%,#000)}
+@keyframes sjtBorder{to{background-position:0 0,-200% 0}}
+@keyframes sjtPulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--coral) 35%,transparent)}50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--coral) 0%,transparent)}}
+@media (prefers-reduced-motion:reduce){#gateTour{animation:none}}
 #gateTour .sjt-min{font:600 12px var(--sans);color:var(--muted);padding:3px 8px;border-radius:999px;background:var(--card2);border:1px solid var(--line)}
 
 /* ---------- the spotlight ---------- */

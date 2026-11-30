@@ -1,0 +1,1050 @@
+{
+ "La Cueva del Mar (Calle Loíza)": {
+  "address": "1904 Calle Loíza, San Juan, PR 00911",
+  "area": "Calle Loíza / Ocean Park edge",
+  "hours": "Mon–Thu 11 AM–9:30 PM; Fri–Sat 11 AM–11 PM; Sun 11 AM–9:30 PM (directory listings, not official). Open every day of Mar 6–12.",
+  "menu_url": "",
+  "book": {
+   "method": "phone",
+   "url": ""
+  },
+  "phone": "(787) 726-8700",
+  "price": "$$ · ~$30–45 pp",
+  "dress": "Casual (beach-town casual is fine)",
+  "groups": "No published policy. Call a few days ahead to have tables pushed together for 12; expect a service charge on a big check.",
+  "order": [
+   "Shrimp mofongo",
+   "Whole fried red snapper (chillo frito), picked from the display",
+   "Seafood empanadillas"
+  ],
+  "good_to_know": "Make sure it's the Calle Loíza branch: the Recinto Sur (Old San Juan) branch is listed permanently closed.",
+  "rating": null,
+  "verified": false,
+  "sources": [
+   "https://frankiapp.com/business/la-cueva-del-mar-98986.md",
+   "https://wanderlog.com/place/details/470576/la-cueva-del-mar-calle-loiza"
+  ]
+ },
+ "Raíces": {
+  "address": "315 Calle Recinto Sur, San Juan, PR 00901",
+  "area": "Old San Juan",
+  "hours": "Daily ~11 AM–11 PM Mon–Sat, 11 AM–10 PM Sun (directory listings; one says 10 PM Sun–Mon). Open Sun Mar 7.",
+  "menu_url": "",
+  "book": {
+   "method": "walk-in",
+   "url": "https://restauranteraices.com"
+  },
+  "phone": "(787) 289-2121",
+  "price": "$$ · ~$30–45 pp",
+  "dress": "Casual",
+  "groups": "The official site's event form says the Old San Juan location is 'first come, first served only'. Reservations and events go through its Caguas and Calle Loíza locations. For 12, arrive early (before ~6 PM) or use the event form to ask about the Calle Loíza branch.",
+  "order": [
+   "Churrasco mofongo",
+   "Pernil / lechón plate",
+   "Mofongo-stuffed 'Raíces' sampler"
+  ],
+  "good_to_know": "No reservations in Old San Juan, and reviews mention ~30-min waits and slow service, so go early and hungry-tolerant.",
+  "rating": null,
+  "verified": false,
+  "sources": [
+   "https://restauranteraices.com",
+   "https://frankiapp.com/business/restaurante-raices-112061.md"
+  ]
+ },
+ "Casita Miramar": {
+  "address": "605 Ave. Miramar, San Juan, PR 00907",
+  "area": "Miramar (Santurce)",
+  "hours": "Mon, Wed, Thu, Sun 4–10 PM; Fri–Sat 4–11 PM; CLOSED Tuesday (Mar 9). Open Mon Mar 8.",
+  "menu_url": "https://casita-miramar.com/ourmenu",
+  "book": {
+   "method": "Resy",
+   "url": "https://resy.com/cities/sjn/casita-miramar"
+  },
+  "phone": "(787) 631-8265 / (787) 200-8227",
+  "price": "$$–$$$ · ~$45–65 pp (mains $24–44, cocktails $14–17)",
+  "dress": "Smart casual",
+  "groups": "No group policy published. Resy usually caps well under 12, so call to book a 12-top; weeknights are much easier than weekends.",
+  "order": [
+   "Whole fish with smoked criolla sauce + tostones",
+   "Cabrito al vino (slow-braised goat)",
+   "Churrasco with mojo verde",
+   "Alcapurrias de corned beef"
+  ],
+  "good_to_know": "Free bacalaítos + sopita de plátano to start and chichaíto + coffee to finish; closed Tuesdays.",
+  "rating": null,
+  "verified": true,
+  "sources": [
+   "https://casita-miramar.com",
+   "https://casita-miramar.com/ourmenu"
+  ]
+ },
+ "Kioskos de Luquillo": {
+  "address": "PR-3 (Carr. 3), by Balneario La Monserrate, Luquillo, PR 00773",
+  "area": "Luquillo (east coast, ~45 min from San Juan)",
+  "hours": "Varies by kiosk, roughly 11 AM/noon–9/10 PM. Many kiosks close Mon and/or Tue (e.g. Ely's Place #10 closed Mon–Tue), so Mon Mar 8 and Tue Mar 9 will have fewer open. Weekends and Thu–Sun are busiest.",
+  "menu_url": "",
+  "book": {
+   "method": "walk-in",
+   "url": ""
+  },
+  "phone": "",
+  "price": "$ · ~$12–25 pp",
+  "dress": "Beachwear OK",
+  "groups": "No reservations. 60 stalls, so a group of 12 can split up and graze; a few have big covered seating areas.",
+  "order": [
+   "Bacalaítos, alcapurrias, empanadillas de jueyes",
+   "Red snapper ceviche at Ceviche Hut (#42)",
+   "Spicy crab + fried cheese at kiosk #20",
+   "Piña colada"
+  ],
+  "good_to_know": "Mon–Tue is the thin part of the week here, so walk the strip and eat wherever is open rather than counting on one kiosk.",
+  "rating": null,
+  "verified": false,
+  "sources": [
+   "https://puertoricodaytrips.com/luquillo-kiosks",
+   "https://wanderlog.com/place/details/859875/elys-place-kiosco-10",
+   "https://www.rainforestinn.com/myblog/a-cornucopia-of-colmados-and-cuisines-the-luquillo-kioskos"
+  ]
+ },
+ "Santaella": {
+  "address": "219 Calle Canals, San Juan, PR 00907",
+  "area": "La Placita / Santurce",
+  "hours": "Tue–Fri 11:30 AM–11 PM; Sat 5–11 PM; Sun 5–11 PM rooftop (Azotea) ONLY; CLOSED Monday (Mar 8). Last seating 10 PM. Open Wed Mar 10.",
+  "menu_url": "https://www.josesantaella.com/menus/",
+  "book": {
+   "method": "OpenTable",
+   "url": "https://www.opentable.com/r/santaella-san-juan"
+  },
+  "phone": "(939) 221-0575",
+  "price": "$$$ · ~$125 pp group prix fixe (≈$160–190 all-in)",
+  "dress": "Smart casual / dressy",
+  "groups": "Parties of 11+ must take the custom 3-course prix fixe (~$125 pp, prepaid, non-refundable) per the OpenTable listing. Official site: large groups use the event form or events@santaellapr.com (general: reservations@santaellapr.com).",
+  "order": [
+   "Tuna tacos",
+   "Pastelón",
+   "Guava & cream cheese budín"
+  ],
+  "good_to_know": "Phone is now (939) 221-0575 and Sundays are rooftop-only, so stick with the Wednesday plan and email events@ early.",
+  "rating": null,
+  "verified": true,
+  "sources": [
+   "https://www.josesantaella.com/location/santaella/",
+   "https://www.josesantaella.com",
+   "https://www.opentable.com/r/santaella-san-juan"
+  ]
+ },
+ "Cocina al Fondo": {
+  "address": "658 Calle San Juan, San Juan, PR 00907",
+  "area": "Santurce (Condado edge)",
+  "hours": "Wed–Sat 5–10 PM; Sun 5–10 PM; CLOSED Mon–Tue (Mar 8–9). Open Thu Mar 11.",
+  "menu_url": "https://cocinaalfondo.com/menu-eng",
+  "book": {
+   "method": "OpenTable",
+   "url": "https://www.opentable.com/r/cocina-al-fondo-san-juan"
+  },
+  "phone": "(787) 469-5527",
+  "price": "$$$ · ~$55–80 pp (cocktails $11–16)",
+  "dress": "Smart casual",
+  "groups": "No group policy published. For 12, use the site's reservation request form (party size + notes) or call / email info@cocinaalfondo.com; private events form also on site.",
+  "order": [
+   "Corn arepas",
+   "Roasted eggplant with minced lamb and dates",
+   "De Cayey a Santurce (Barrilito rum cocktail)"
+  ],
+  "good_to_know": "James Beard-winning chef Natalia Vallejo's small farm-to-table room, so ask for the earliest 5 PM 12-top weeks out.",
+  "rating": null,
+  "verified": true,
+  "sources": [
+   "https://cocinaalfondo.com",
+   "https://cocinaalfondo.com/reservations",
+   "https://cocinaalfondo.com/menu-eng"
+  ]
+ },
+ "Kasalta": {
+  "address": "1966 Calle McLeary, San Juan, PR 00911",
+  "area": "Ocean Park",
+  "hours": "Daily 7 AM–9 PM (official site; posted schedule dated 2020, others list ~6 AM–10 PM).",
+  "menu_url": "https://kasalta.com",
+  "book": {
+   "method": "walk-in",
+   "url": ""
+  },
+  "phone": "(787) 727-7340 / (787) 727-6593",
+  "price": "$ · ~$10–18 pp",
+  "dress": "Beachwear OK",
+  "groups": "Counter service; 12 can order at the counter and grab tables. Platters (bandejas) can be pre-ordered by phone.",
+  "order": [
+   "Mallorca with ham & cheese",
+   "Café con leche",
+   "Cuban sandwich",
+   "Quesitos"
+  ],
+  "good_to_know": "Walkable from the house; order at the counter, take a number, and go before 9 AM on weekends.",
+  "rating": null,
+  "verified": true,
+  "sources": [
+   "https://kasalta.com"
+  ]
+ },
+ "Pinky's": {
+  "address": "1902 Calle Loíza, San Juan, PR 00911",
+  "area": "Calle Loíza",
+  "hours": "Daily ~7 AM–4 PM (some listings: to 9 PM Fri–Sat). Not official.",
+  "menu_url": "",
+  "book": {
+   "method": "walk-in",
+   "url": ""
+  },
+  "phone": "(787) 222-5222",
+  "price": "$ · ~$12–20 pp",
+  "dress": "Beachwear OK",
+  "groups": "Small café; 12 should order to go or split up.",
+  "order": [
+   "All-day breakfast wraps",
+   "Batidas (fruit smoothies)",
+   "Sandwiches"
+  ],
+  "good_to_know": "There's also a Pinky's at 1451 Ashford Ave in Condado, so don't mix up the two in a map app.",
+  "rating": null,
+  "verified": false,
+  "sources": [
+   "https://frankiapp.com/business/pinky-s-98987.md",
+   "https://wanderlog.com/place/details/55720/pinkys-calle-loíza",
+   "https://www.frommers.com/destinations/san-juan/restaurants/pinkys"
+  ]
+ },
+ "A Pie Cafe": {
+  "address": "1964 Calle Loíza, San Juan, PR 00911",
+  "area": "Calle Loíza",
+  "hours": "Not confirmed (no hours on its site or reliable listings).",
+  "menu_url": "https://apiecafe.com",
+  "book": {
+   "method": "walk-in",
+   "url": ""
+  },
+  "phone": "",
+  "price": "$ · ~$6–12 pp (breakfast plates $5.50–7, sandwiches ~$4–6)",
+  "dress": "Casual",
+  "groups": "Small counter café; split up or take out.",
+  "order": [
+   "Revoltillo (scrambled eggs) with ham + cheese",
+   "Mortadella, cheese & egg sandwich",
+   "Café con leche"
+  ],
+  "good_to_know": "Cheap old-school breakfast counter, but hours are unknown, so check Google Maps the night before.",
+  "rating": null,
+  "verified": false,
+  "sources": [
+   "https://apiecafe.com",
+   "https://pos.do/en/san-juan/restaurant/a-pie-cafe-289764"
+  ]
+ },
+ "Café con Cé": {
+  "address": "1765 Calle Loíza, San Juan, PR 00911",
+  "area": "Calle Loíza",
+  "hours": "~Mon–Fri 7 AM–7 PM; Sat–Sun 8 AM–5 PM (unclaimed directory listing).",
+  "menu_url": "",
+  "book": {
+   "method": "walk-in",
+   "url": ""
+  },
+  "phone": "",
+  "price": "$ · ~$4–8 pp",
+  "dress": "Casual",
+  "groups": "Tiny coffee bar; send a coffee runner with a list instead of 12 people.",
+  "order": [
+   "Pour-over of Puerto Rican beans",
+   "Cortadito",
+   "House pastries"
+  ],
+  "good_to_know": "Small, minimalist PR-coffee spot at the far (west) end of Calle Loíza, so it's a longer walk than the other Loíza stops.",
+  "rating": null,
+  "verified": false,
+  "sources": [
+   "https://frankiapp.com/business/cafe-con-ce-99655.md"
+  ]
+ },
+ "El Jibarito": {
+  "address": "280 Calle Sol, San Juan, PR 00901",
+  "area": "Old San Juan",
+  "hours": "Daily ~11 AM–9 PM (some list 10 AM; Sunday unclear).",
+  "menu_url": "",
+  "book": {
+   "method": "walk-in",
+   "url": ""
+  },
+  "phone": "(787) 725-8375",
+  "price": "$ · ~$18–28 pp",
+  "dress": "Casual",
+  "groups": "Small, casual room with no group policy. Go before noon or split into two tables.",
+  "order": [
+   "Mofongo with red snapper",
+   "Tostones + carne frita",
+   "Pollo guisado"
+  ],
+  "good_to_know": "Cheap, homestyle, and touristy-but-real; arrive right at opening with 12.",
+  "rating": null,
+  "verified": false,
+  "sources": [
+   "https://www.tripadvisor.com/--d904703.html",
+   "https://www.arrivalguides.com/en/Travelguide/SANJUAN/dining/el-jibarito-85401",
+   "https://cronica.cronicaurbana.com/blog/best-restaurants-in-old-san-juan"
+  ]
+ },
+ "La Alcapurria Quemá": {
+  "address": "251 Calle Duffaut, San Juan, PR 00907",
+  "area": "La Placita / Santurce",
+  "hours": "CLOSED Monday (Mar 8); roughly Tue–Thu to ~12:30 AM, Fri–Sat to ~1:30 AM; hours are variable (listings conflict).",
+  "menu_url": "",
+  "book": {
+   "method": "walk-in",
+   "url": ""
+  },
+  "phone": "(787) 990-9444 (official site) / (939) 204-6350",
+  "price": "$ · ~$10–20 pp",
+  "dress": "Casual",
+  "groups": "Counter/fritura stand with lines; one person orders for the group.",
+  "order": [
+   "Beef alcapurrias",
+   "Carne frita with tostones",
+   "Pastelillos"
+  ],
+  "good_to_know": "The official site is just an 'under construction' page with contacts, so expect a line and variable hours.",
+  "rating": null,
+  "verified": false,
+  "sources": [
+   "https://alcapurriaquema.com",
+   "https://foodle.pro/restaurants/san-juan/la-alcapurria-quema",
+   "https://theinfatuation.com/san-juan/guides/best-restaurants-san-juan-puerto-rico"
+  ]
+ },
+ "El Asador": {
+  "address": "350 Calle San Francisco, San Juan, PR 00901",
+  "area": "Old San Juan",
+  "hours": "Not confirmed (official site lists no hours).",
+  "menu_url": "https://www.elasadorpr.com/menu",
+  "book": {
+   "method": "OpenTable",
+   "url": "https://www.opentable.com/el-asador"
+  },
+  "phone": "(787) 289-9966",
+  "price": "$$ · ~$40–55 pp (grill mains $28–36)",
+  "dress": "Casual",
+  "groups": "Markets itself for large groups and private events (OpenTable private-dining page). For 12, email info@elasadorpr.com.",
+  "order": [
+   "Churrasco a la parrilla",
+   "Ropa vieja",
+   "Camarones al ajillo"
+  ],
+  "good_to_know": "The easiest Old San Juan group backup if Raíces can't seat 12, but email first since hours aren't posted.",
+  "rating": null,
+  "verified": false,
+  "sources": [
+   "https://www.elasadorpr.com/contact-us",
+   "https://www.elasadorpr.com/menu",
+   "https://opentable.co.uk/el-asador"
+  ]
+ },
+ "Numero Uno Beach House": {
+  "address": "1 Calle Santa Ana, San Juan, PR 00911",
+  "area": "Ocean Park (on the beach)",
+  "hours": "Daily 8 AM–8 PM; breakfast Mon–Thu 8–11 AM, Fri–Sun 8 AM–2 PM (official site).",
+  "menu_url": "https://numerounopr.com/dining/",
+  "book": {
+   "method": "walk-in",
+   "url": ""
+  },
+  "phone": "(787) 726-5010",
+  "price": "$$ · ~$15–30 pp",
+  "dress": "Beachwear OK",
+  "groups": "Beach bar tables on the sand with no group policy; call ahead to have tables pushed together for 12.",
+  "order": [
+   "Mahi fish tacos (tempura or grilled)",
+   "Passion fruit mojito",
+   "Spicy margarita",
+   "Açaí bowl"
+  ],
+  "good_to_know": "HappyCow reported it closed in July 2025, but the redesigned official site says 'newly renovated' and open daily 8–8, so call before walking over.",
+  "rating": null,
+  "verified": true,
+  "sources": [
+   "https://numerounopr.com/dining/",
+   "https://numerounopr.com/beach-house/",
+   "https://www.happycow.net/reviews/numero-uno-beach-house-san-juan-184296"
+  ]
+ },
+ "La Placita de Santurce": {
+  "address": "Plaza del Mercado, Calle Dos Hermanos at Calle Capitol, San Juan, PR 00907",
+  "area": "Santurce",
+  "hours": "Bars ring the plaza. Busiest Thu–Sat after ~9 PM (Sat peaks midnight–2 AM; Thu ~11 PM–1 AM). Mon–Tue are dead. The market itself is daytime.",
+  "menu_url": "",
+  "book": {
+   "method": "walk-in",
+   "url": ""
+  },
+  "phone": "",
+  "price": "$ · no cover; ~$5–12 per drink",
+  "dress": "Casual",
+  "groups": "Public plaza, no cover, so 12 just roam. Pick a meeting spot (the market building) since it gets packed.",
+  "order": [
+   "Medalla or a local beer from a plaza bar",
+   "Mojito / chichaíto",
+   "Late-night alcapurrias at La Alcapurria Quemá"
+  ],
+  "good_to_know": "Street party, not a venue: Wed after Santaella is quieter, Sat is the real thing, and you should take a car home late.",
+  "rating": null,
+  "verified": false,
+  "sources": [
+   "https://backup.discoverpuertorico.com/article/restaurant-bar-hopping-la-placita",
+   "https://theinfatuation.com/san-juan/guides/best-restaurants-san-juan-puerto-rico"
+  ]
+ },
+ "La Factoría": {
+  "address": "148 Calle San Sebastián (at Calle San José), San Juan, PR 00901",
+  "area": "Old San Juan",
+  "hours": "Nightly, opens late afternoon/evening and runs late (no official posted hours found). Live salsa in the back dancehall Sun & Mon (Infatuation, 2023).",
+  "menu_url": "",
+  "book": {
+   "method": "walk-in",
+   "url": ""
+  },
+  "phone": "(787) 412-4251",
+  "price": "$$ · cocktails ~$12–16; no cover",
+  "dress": "Casual / smart casual",
+  "groups": "Walk-in only. Six connected bars, so a group of 12 can spread out; arrive before 10 PM to get a corner.",
+  "order": [
+   "Lavender mule",
+   "House tequila shot at the front bar",
+   "Salsa in Shing-A-Ling (back room)"
+  ],
+  "good_to_know": "No sign out front: look for the corner of San Sebastián and San José, and go Sunday for salsa.",
+  "rating": null,
+  "verified": false,
+  "sources": [
+   "https://theinfatuation.com/san-juan/reviews/la-factoria",
+   "https://www.worlds50bestbars.com/the-list/la-factoria.html",
+   "https://en.wikipedia.org/wiki/La_Factor%C3%ADa_(bar)"
+  ]
+ },
+ "JungleBird": {
+  "address": "254 Calle Canals, San Juan, PR 00907",
+  "area": "La Placita / Santurce",
+  "hours": "Likely Wed–Sat 6 PM–1 AM, Sun 6 PM–midnight; likely CLOSED Mon–Tue (weak source; earlier research said closed Mon only). Wed Mar 10 should be fine.",
+  "menu_url": "",
+  "book": {
+   "method": "walk-in",
+   "url": ""
+  },
+  "phone": "",
+  "price": "$$ · cocktails ~$13–16",
+  "dress": "Casual",
+  "groups": "Walk-in with a waitlist (30–60 min on weekend peaks). 12 won't sit together, so expect standing/bar space or split.",
+  "order": [
+   "Jungle Bird (the namesake rum-Campari tiki drink)",
+   "Rotating tropical tiki cocktails",
+   "Bar snacks from the kitchen"
+  ],
+  "good_to_know": "Tiki bar from the La Factoría team, steps from Santaella; go right after dinner before La Placita fills up.",
+  "rating": null,
+  "verified": false,
+  "sources": [
+   "https://thediscreetgentleman.pages.dev/countries/puerto-rico/san-juan/la-placita/jungle-bird",
+   "https://wanderlog.com/place/details/409408/junglebird",
+   "https://fodors.fodors.com/world/caribbean/puerto-rico/san-juan/things-to-do/nightlife/reviews/junglebird-318571270"
+  ]
+ },
+ "El Tap": {
+  "address": "1969 Calle Loíza, San Juan, PR 00911",
+  "area": "Calle Loíza",
+  "hours": "CLOSED Monday (Mar 8). Roughly Thu to midnight, Fri–Sat to 2 AM (directory info; not official).",
+  "menu_url": "",
+  "book": {
+   "method": "walk-in",
+   "url": ""
+  },
+  "phone": "",
+  "price": "$ · ~$7–10 per pour",
+  "dress": "Casual",
+  "groups": "Walk-in taproom; 12 fits fine early in the evening.",
+  "order": [
+   "Flight of Puerto Rican craft beers (18 local taps)",
+   "Growler/crowler to take back to the house"
+  ],
+  "good_to_know": "46+ taps, walkable from the house, and closed Mondays.",
+  "rating": null,
+  "verified": false,
+  "sources": [
+   "https://www.aol.com/news/best-breweries-bars-puerto-rico-155909997.html",
+   "https://welcome.discoverpuertorico.com/article/guide-to-breweries-puerto-rico"
+  ]
+ },
+ "Furtivo Speakeasy": {
+  "address": "1501 Calle Loíza, San Juan, PR 00911 (unmarked entrance, across from Gallery Plaza)",
+  "area": "Calle Loíza",
+  "hours": "Night: Sun–Thu 5:30–11 PM, Fri–Sat 5:30 PM–1 AM, daily. Japanese brunch Sat–Sun 10 AM–2:30 PM. 'Strangers Table' every Wednesday (12 guests, 4 courses).",
+  "menu_url": "https://www.furtivobar.com/menu",
+  "book": {
+   "method": "OpenTable",
+   "url": "https://www.opentable.com/booking/restref/availability?restRef=1340698"
+  },
+  "phone": "+1 (321) 375-1085",
+  "price": "$$$ · cocktails ~$16–20; ~$40–60 pp for drinks + tapas",
+  "dress": "Smart casual (official)",
+  "groups": "Intimate capacity; reservations strongly recommended. Private events (Red Cave or full buyout) are for 14–65 guests, so 12 is just under that. Book two tables of 6 or call. Tables released 15 min after the reservation time; 18+ at night.",
+  "order": [
+   "Revelación de Sofía (gin, hibiscus, cava)",
+   "The Red Cave signature cocktail",
+   "Seasonal tapas"
+  ],
+  "good_to_know": "No sign and no password. Be on time: tables go after 15 minutes.",
+  "rating": null,
+  "verified": true,
+  "sources": [
+   "https://www.furtivobar.com/visityreservations",
+   "https://www.furtivobar.com/faqs",
+   "https://www.furtivobar.com"
+  ]
+ },
+ "El Batey": {
+  "address": "101 Calle del Cristo, San Juan, PR 00901 (across from El Convento)",
+  "area": "Old San Juan",
+  "hours": "Old (2016) listing: Wed–Sun 2 PM–midnight or later, CLOSED Mon–Tue. Current hours unconfirmed.",
+  "menu_url": "",
+  "book": {
+   "method": "walk-in",
+   "url": ""
+  },
+  "phone": "",
+  "price": "$ · cheap beer and rum",
+  "dress": "Anything",
+  "groups": "Tiny dive; 12 will spill onto the street. Fine for one round.",
+  "order": [
+   "Cold Medalla",
+   "Rum and Coke",
+   "Write on a business card and stick it on the wall"
+  ],
+  "good_to_know": "Cash-friendly, graffiti-covered dive with a jukebox. A Sunday Old San Juan stop should work, but confirm it's open.",
+  "rating": null,
+  "verified": false,
+  "sources": [
+   "https://savingplaces.org/stories/el-batey-in-san-juan-puerto-rico",
+   "https://atlasobscura.com/places/el-batey-pr"
+  ]
+ },
+ "Condado / Ashford Ave": {
+  "address": "Ashford Ave, Condado (La Concha Resort = 1077 Ashford Ave, San Juan, PR 00907)",
+  "area": "Condado",
+  "hours": "La Concha Lobby Bar: Sun–Thu 11 AM–midnight, Fri–Sat 11 AM–2 AM. Solera terrace daily 11 AM–midnight. Fifty-Eight nightclub Thu–Sat from 10 PM only. Bar Gitano (old listing): Mon–Sat 4 PM–2 AM, Sun noon–11 PM.",
+  "menu_url": "https://www.laconcharesort.com/dining",
+  "book": {
+   "method": "walk-in",
+   "url": "https://www.laconcharesort.com/dining"
+  },
+  "phone": "(787) 721-7500 (La Concha)",
+  "price": "$$–$$$ · hotel cocktails ~$16–20",
+  "dress": "Resort smart casual (no beachwear); club nights dressier",
+  "groups": "Lobby/terrace bars absorb 12 walk-ins easily early; call La Concha for a Solera lounge area or a Fifty-Eight table on Thu–Sat.",
+  "order": [
+   "Piña colada or mojito at La Concha's Lobby Bar",
+   "Sunset drinks on the Solera terrace",
+   "Tapas + sangría at Bar Gitano"
+  ],
+  "good_to_know": "The polished, earlier scene: start in La Concha's lobby bar and walk Ashford. Note La Concha's Sereno beach pool is under renovation until Dec 20, 2026.",
+  "rating": null,
+  "verified": true,
+  "sources": [
+   "https://www.laconcharesort.com/dining",
+   "https://www.tastingpuertorico.com/?p=493"
+  ]
+ },
+ "Club Brava (Fairmont El San Juan)": {
+  "address": "Fairmont El San Juan Hotel, 6063 Isla Verde Ave, Carolina, PR 00979",
+  "area": "Isla Verde",
+  "hours": "Thu 10 PM–4 AM; Fri & Sat 11 PM–4 AM. CLOSED Sun–Wed (Mar 7–10). Open Sat Mar 6 and Thu Mar 11.",
+  "menu_url": "https://www.fairmont.com/en/hotels/puerto-rico/fairmont-el-san-juan-hotel/dining/club-brava.html",
+  "book": {
+   "method": "phone",
+   "url": "https://www.fairmont.com/en/hotels/puerto-rico/fairmont-el-san-juan-hotel/dining/club-brava.html"
+  },
+  "phone": "(787) 345-0077 (VIP) · vip@bravamgmt.com",
+  "price": "$$$ · door cover on regular nights (~$20–25 in older guides); bottle-service tables extra",
+  "dress": "'Dress to impress': no shorts, flip-flops, tank tops or athletic wear (official)",
+  "groups": "For 12 together, reserve a VIP table (bottle minimum) via vip@bravamgmt.com and check in at the VIP podium with ID. Otherwise pay cover at the door. Hotel guests get in free on regular nights.",
+  "order": [
+   "Bottle service at a VIP table",
+   "Rum cocktails at the bar"
+  ],
+  "good_to_know": "Thu–Sat only and real ID required; Sat Mar 6 is the only practical night given Thursday's pre-dawn flight.",
+  "rating": null,
+  "verified": true,
+  "sources": [
+   "https://www.fairmont.com/en/hotels/puerto-rico/fairmont-el-san-juan-hotel/dining/club-brava.html"
+  ]
+ },
+ "Las Croabas": {
+  "address": "Parque Pasivo Las Croabas, Carr. 987, Las Croabas, Fajardo, PR 00738",
+  "area": "Fajardo (bio-bay launch area)",
+  "hours": "Seafood spots around the plaza/park roundabout; hours vary by restaurant and weren't confirmed. Plan an early dinner (~5 PM) before the night kayak.",
+  "menu_url": "",
+  "book": {
+   "method": "walk-in",
+   "url": ""
+  },
+  "phone": "",
+  "price": "$$ · ~$20–40 pp",
+  "dress": "Casual (wear kayak clothes)",
+  "groups": "Fishing-village restaurants (e.g. Pescaito at the park roundabout; also El Pescador, Nativo, Ocean View). Call ahead for 12 or split between two.",
+  "order": [
+   "Fried whole red snapper",
+   "Mofongo stuffed with seafood",
+   "Conch (carrucho) salad",
+   "Live lobster at Pescaito"
+  ],
+  "good_to_know": "Steps from the Laguna Grande kayak launch, so eat here instead of the Luquillo kiosks if time is tight.",
+  "rating": null,
+  "verified": false,
+  "sources": [
+   "https://www.discoverpuertorico.com/profile/pescaito-restaurant-bar",
+   "https://www.plateapr.com/en/things-to-do/a-road-trip-through-fajardo-beaches-and-the-best-food-spots-according-to-a-local",
+   "https://www.lonelyplanet.com/puerto-rico/eastern-puerto-rico/fajardo-and-around/attractions/parque-las-croabas/a/poi-sig/1419471/358121"
+  ]
+ },
+ "Cui Cui Viejo San Juan": {
+  "address": "104 C. de San Sebastián, San Juan, PR 00901 (across from Plaza San José)",
+  "area": "Old San Juan",
+  "hours": "Daily from 6 PM: Mon–Thu & Sun 6 PM–1 AM, Fri–Sat to 2 AM (OpenTable); Google shows Tue closing at midnight. Kitchen closes ~1 hr before the bar. No closed days Mar 6–12.",
+  "menu_url": "https://www.opentable.com/r/cui-cui-vsj-san-juan",
+  "book": {
+   "method": "OpenTable",
+   "url": "https://www.opentable.com/r/cui-cui-vsj-san-juan"
+  },
+  "phone": "(787) 212-0608",
+  "price": "$$–$$$ · ~$70–90 pp with cocktails (plates $16–45)",
+  "dress": "Business casual (OpenTable)",
+  "groups": "Small, intimate room; restaurant says it's best for adults; no strollers or high chairs. No posted large-party policy or private room. 12 is not realistic online; call (787) 212-0608 to ask, or split into two tables.",
+  "order": [
+   "Piquillo Relleno (short rib-stuffed peppers)",
+   "Nido de Atún",
+   "French Onion Croque",
+   "PR Highball / Negroni de campo"
+  ],
+  "good_to_know": "A La Factoría-team cocktail bar with real food: great for 4–6, a squeeze for 12; no parking.",
+  "rating": {
+   "google": 4.9,
+   "count": 86
+  },
+  "verified": true,
+  "sources": [
+   "https://www.opentable.com/r/cui-cui-vsj-san-juan",
+   "Google Business panel (seen 2026-11-30)",
+   "https://www.plateapr.com/en/where-to-eat/cui-cui-classic-cocktails-with-a-puerto-rican-accent",
+   "https://www.diffordsguide.com/bars/5BNKB5/cui-cui-viejo-san-juan"
+  ]
+ },
+ "Manzana de Java": {
+  "address": "105 Calle Pomarrosa, San Juan, PR 00911",
+  "area": "Santurce (Loíza St. side)",
+  "hours": "Dinner ~5–10 PM; weekend lunch/brunch Fri–Sat ~11 AM–3/4 PM; Sun 12–9/10 PM. CLOSED TUESDAY (Mar 9). Monday conflicts: Google shows Mon 5–10 PM, OpenTable shows dinner Wed–Sat only. Confirm Mon/Thu.",
+  "menu_url": "https://www.instagram.com/manzanadejava/",
+  "book": {
+   "method": "OpenTable",
+   "url": "https://www.opentable.com/r/manzana-de-java-san-juan"
+  },
+  "phone": "(939) 318-0337",
+  "price": "$$–$$$ · ~$50–70 pp (OpenTable lists $31–50 before drinks)",
+  "dress": "Business casual (OpenTable)",
+  "groups": "Small chef-driven room; blogger reports the early 6:30 PM seating fills weeks ahead. No posted large-party or private-room policy. Call for 12; expect a possible set menu or split tables.",
+  "order": [
+   "Breadfruit (pana) dishes served in the shell",
+   "Crudo with pitaya",
+   "Arroz y habichuelas",
+   "Cheese flan"
+  ],
+  "good_to_know": "Chef Manuel Massa's Puerto Rican + Southeast Asian cooking; very Puerto Rican, very small: book early and call for 12.",
+  "rating": {
+   "google": 4.6,
+   "count": 199
+  },
+  "verified": true,
+  "sources": [
+   "https://www.opentable.com/r/manzana-de-java-san-juan",
+   "Google Business panel (seen 2026-11-30)",
+   "https://wareontheglobe.com/2026/03/11/manzana-de-java-the-current-best-restaurant-in-san-juan/"
+  ]
+ },
+ "Vianda (Santurce)": {
+  "address": "1413 Av. Juan Ponce de León, San Juan, PR 00907",
+  "area": "Santurce",
+  "hours": "Dinner Wed, Thu, Sun 5 PM (last seating 9 PM); Fri–Sat last seating 9:30 PM. CLOSED MONDAY & TUESDAY (Mar 8–9).",
+  "menu_url": "https://www.viandapr.com/menu",
+  "book": {
+   "method": "Resy",
+   "url": "https://resy.com/cities/san-juan-puerto-rico/venues/vianda"
+  },
+  "phone": "(939) 475-1578",
+  "price": "$$$ · ~$90–110 pp with a drink (mains $37–66)",
+  "dress": "Smart casual (no posted code)",
+  "groups": "Best fit for 12 on the list: official site offers a private dining room 'for up to fourteen guests' with a chef-designed menu. Inquire via the Private Events form (viandapr.com/private-events) or admin@viandapr.com. Resy is for regular tables.",
+  "order": [
+   "Mofongo, pork broth, black garlic",
+   "Alcapurrias with chayote escabeche",
+   "Fried chicken, habanero, mango",
+   "Hot chocolate cake with cream-cheese ice cream"
+  ],
+  "good_to_know": "James Beard-recognized farm-to-table Puerto Rican; menu changes monthly. Plan the private room for 12, and avoid Mon/Tue.",
+  "rating": {
+   "google": 4.8,
+   "count": 691
+  },
+  "verified": true,
+  "sources": [
+   "https://www.viandapr.com/",
+   "https://www.viandapr.com/about",
+   "https://www.viandapr.com/menu",
+   "https://www.viandapr.com/private-events",
+   "Google Business panel (seen 2026-11-30)"
+  ]
+ },
+ "Cholo's Bistro": {
+  "address": "177 Av. Winston Churchill, San Juan, PR 00926",
+  "area": "El Señorial / Cupey (south San Juan, ~20 min drive from Condado)",
+  "hours": "Tue–Sat 5:30–10 PM. CLOSED SUNDAY & MONDAY (Mar 7–8).",
+  "menu_url": "https://www.facebook.com/p/Cholos-Bistro-100036159624175/",
+  "book": {
+   "method": "phone",
+   "url": "tel:+17877774010"
+  },
+  "phone": "(787) 777-4010",
+  "price": "$$$ · ~$60–80 pp",
+  "dress": "Casual to smart casual",
+  "groups": "No online booking or posted group policy found. Call for 12; it's a small neighborhood bistro.",
+  "order": [
+   "Grilled octopus",
+   "Short rib",
+   "Risotto",
+   "Tostones"
+  ],
+  "good_to_know": "A well-loved local 'creative Caribbean' bistro far from the tourist zones; you'll need cars or Ubers.",
+  "rating": {
+   "google": 4.7,
+   "count": 238
+  },
+  "verified": true,
+  "sources": [
+   "Google Business panel (seen 2026-11-30)",
+   "https://www.yelp.com/biz/cholos-bistro-san-juan (updated Feb 2026)",
+   "https://www.facebook.com/p/Cholos-Bistro-100036159624175/"
+  ]
+ },
+ "Mario Pagán (Condado)": {
+  "address": "1110 Av. Magdalena, San Juan, PR 00907",
+  "area": "Condado",
+  "hours": "Tue–Fri 12–10 PM; Sat 5–10:30 PM. CLOSED SUNDAY & MONDAY (Mar 7–8).",
+  "menu_url": "https://www.mariopagan.com/_files/ugd/7b88e9_428e7d21a1d94503aa3dd38e15a507dc.pdf",
+  "book": {
+   "method": "OpenTable",
+   "url": "https://www.opentable.com/r/mario-pagan-restaurant-reservations-san-juan"
+  },
+  "phone": "(787) 522-6444",
+  "price": "$$$ · ~$80–110 pp with drinks",
+  "dress": "Business casual (OpenTable)",
+  "groups": "Has a private dining room plus partial or full buyouts (OpenTable). For 12, call (787) 522-6444 to book the private room or a long table rather than booking online.",
+  "order": [
+   "Arroz/paella-style rice",
+   "Catch of the day over root-vegetable purée",
+   "Signature rum cocktails"
+  ],
+  "good_to_know": "Classic upscale modern-Puerto Rican special-occasion spot in Condado with a private room; valet ~$10.",
+  "rating": {
+   "google": 4.6,
+   "count": 606
+  },
+  "verified": true,
+  "sources": [
+   "https://www.mariopagan.com/mprestaurants",
+   "https://www.opentable.com/r/mario-pagan-restaurant-reservations-san-juan",
+   "Google Business panel (seen 2026-11-30)"
+  ]
+ },
+ "MĀRO (San Juan sushi)": {
+  "address": "1311 Av. Juan Ponce de León, Santurce, San Juan, PR 00907",
+  "area": "Santurce",
+  "hours": "Mon–Thu 4:30–10 PM; Fri–Sat 4:30–11 PM. CLOSED SUNDAY (Mar 7).",
+  "menu_url": "https://www.marosanturce.com/menu",
+  "book": {
+   "method": "OpenTable",
+   "url": "https://www.opentable.com/r/maro-reservations-san-juan"
+  },
+  "phone": "(787) 727-3050",
+  "price": "$$$$ · ~$100–130 pp with drinks (bites $15–33, rolls $23–32)",
+  "dress": "Business casual (OpenTable)",
+  "groups": "Strong for 12: glass-walled private dining room above the floor seats up to 40, with tasting, set or custom menus. Minimums vary by date; ask for a quote via marosanturce.com/private-dining, info@marosanturce.com or (787) 727-3050.",
+  "order": [
+   "Madai ceviche (guanábana leche de tigre)",
+   "Tuna Poke Pegao",
+   "Lechón rolls",
+   "Bacalaíto roll"
+  ],
+  "good_to_know": "Mario Pagán's Pacific-Latin showpiece: sushi plus Puerto Rican flavors in a dramatic room. Valet; Sundays closed.",
+  "rating": {
+   "google": 4.5,
+   "count": 136
+  },
+  "verified": true,
+  "sources": [
+   "https://www.marosanturce.com/",
+   "https://www.marosanturce.com/private-dining",
+   "https://www.marosanturce.com/menu",
+   "https://www.opentable.com/r/maro-reservations-san-juan",
+   "Google Business panel (seen 2026-11-30)"
+  ]
+ },
+ "Café Regina (Parque)": {
+  "address": "1705 Calle Loíza (corner of Calle Taft), San Juan, PR 00911",
+  "area": "Ocean Park (2 blocks from the beach)",
+  "hours": "Tue–Sun 8 AM–3:30 PM; kitchen closes 3 PM. CLOSED MONDAY (Mar 8).",
+  "menu_url": "https://www.cafereginapr.com/menus",
+  "book": {
+   "method": "walk-in",
+   "url": "https://www.cafereginapr.com/visit"
+  },
+  "phone": "(570) 498-9845",
+  "price": "$ · ~$15–25 pp",
+  "dress": "Beach casual",
+  "groups": "No reservations, no phone or online orders (official). 12 won't sit together; go early, split up, or take coffee to the beach.",
+  "order": [
+   "Cashew-milk iced latte (house best-seller)",
+   "Avocado toast",
+   "Granola/oat bowl"
+  ],
+  "good_to_know": "Specialty-coffee brunch café: great coffee stop, not a group meal. One location only (the Lote 23 kiosk is gone).",
+  "rating": {
+   "google": 4.6,
+   "count": 554
+  },
+  "verified": true,
+  "sources": [
+   "https://www.cafereginapr.com/",
+   "https://www.cafereginapr.com/visit",
+   "https://www.cafereginapr.com/about-us",
+   "Google Business panel (seen 2026-11-30)"
+  ]
+ },
+ "Spiga (Old San Juan)": {
+  "address": "258 C. de San Justo, San Juan, PR 00901",
+  "area": "Old San Juan",
+  "hours": "Mon–Fri 8:30 AM–3:30 PM. CLOSED SATURDAY & SUNDAY (Mar 6–7) per Google.",
+  "menu_url": "https://www.google.com/maps/search/Spiga+258+Calle+San+Justo+San+Juan",
+  "book": {
+   "method": "walk-in",
+   "url": "https://www.google.com/maps/search/Spiga+258+Calle+San+Justo+San+Juan"
+  },
+  "phone": "(787) 667-6159",
+  "price": "$ · ~$12–20 pp",
+  "dress": "Casual",
+  "groups": "Tiny bakery-café (a couple of outdoor tables). No reservations found. Take-away only for 12.",
+  "order": [
+   "Chocolate chip cookie",
+   "Latte",
+   "Sourdough sandwich",
+   "Fresh pasta of the day"
+  ],
+  "good_to_know": "Grab-and-go bakery stop on a weekday walk through Old San Juan; it's closed weekends.",
+  "rating": {
+   "google": 4.8,
+   "count": 707
+  },
+  "verified": false,
+  "sources": [
+   "Google Business panel (seen 2026-11-30)",
+   "https://www.gayout.com/usa-canada/puerto-rico/san-juan/restaurants/spiga",
+   "https://www.plateapr.com/en/directory/metro/san-juan/restaurantes/spiga"
+  ]
+ },
+ "Lucía Patisserie + Café (Miramar)": {
+  "address": "857 Av. Juan Ponce de León, San Juan, PR 00907",
+  "area": "Miramar",
+  "hours": "Thu–Fri 8 AM–2 PM (walk-in); Sat 8 AM–12 PM (walk-in + pre-order pickup). CLOSED SUN–WED (Mar 7–10). Open on the trip Sat Mar 6, Thu Mar 11, Fri Mar 12.",
+  "menu_url": "https://luciapatisserie.com/collections/pre-order-menu",
+  "book": {
+   "method": "walk-in",
+   "url": "https://luciapatisserie.com/"
+  },
+  "phone": "(787) 230-0808",
+  "price": "$ · ~$10–20 pp",
+  "dress": "Casual",
+  "groups": "Small shop with a line; no reservations. For 12, use the Saturday pre-order (menu posts Wednesday 9 AM on luciapatisserie.com; pickup Sat 8 AM–12 PM; unclaimed orders not refunded). No pets.",
+  "order": [
+   "Seasonal danishes",
+   "Passion-fruit tartlets",
+   "Savory scones",
+   "Madeleines"
+  ],
+  "good_to_know": "James Beard-nominated pastry chef Lucía Merino; open only three mornings a week, so pre-order the Saturday box.",
+  "rating": {
+   "google": 4.8,
+   "count": 349
+  },
+  "verified": true,
+  "sources": [
+   "https://luciapatisserie.com/",
+   "https://luciapatisserie.com/pages/faqs",
+   "https://luciapatisserie.com/pages/about-us",
+   "Google Business panel (seen 2026-11-30)"
+  ]
+ },
+ "Anita Gelato (Condado + Old San Juan)": {
+  "address": "Condado: 1351 Ashford Ave, San Juan 00907 · Old San Juan: 65 C. de la Fortaleza, San Juan 00901",
+  "area": "Condado + Old San Juan",
+  "hours": "Both shops daily: Mon–Fri 8 AM–12 AM, Sat–Sun 8 AM–1 AM. No closed days Mar 6–12.",
+  "menu_url": "https://www.anita-gelato.com/our-locations/condado-puerto-rico/",
+  "book": {
+   "method": "walk-in",
+   "url": "https://www.anita-gelato.com/our-locations/old-san-juan-puerto-rico/"
+  },
+  "phone": "Condado (787) 689-9290 · OSJ (787) 334-0404",
+  "price": "$ · ~$7–10 pp",
+  "dress": "Casual",
+  "groups": "Counter service, no reservations. 12 is fine; expect a line at night in Old San Juan.",
+  "order": [
+   "Belgian chocolate",
+   "Caramel cookies",
+   "Vegan / sugar-free flavors",
+   "Cone dipped in chocolate"
+  ],
+  "good_to_know": "An Israeli gelato chain, not a Puerto Rican one, but an easy crowd-pleasing late-night dessert open till midnight-plus. Rating shown is Old San Juan; Condado is 4.7 (736).",
+  "rating": {
+   "google": 4.8,
+   "count": 3780
+  },
+  "verified": true,
+  "sources": [
+   "https://www.anita-gelato.com/our-locations/condado-puerto-rico/ (hours, via search snippet; site behind Cloudflare)",
+   "Google Business panels (seen 2026-11-30)"
+  ]
+ },
+ "Peccas Helado Artesanal (Miramar)": {
+  "address": "1000 Av. Ponce de León, Calle Cerra (#4), Santurce, San Juan, PR 00907",
+  "area": "Santurce (Calle Cerra, by Miramar)",
+  "hours": "Tue–Wed 12–8 PM; Thu 12–9 PM; Fri–Sat 12–10 PM; Sun 12–9:30 PM. CLOSED MONDAY (Mar 8) at Calle Cerra per Google; the official site's Mon line is ambiguous. Also a cart at Distrito T-Mobile.",
+  "menu_url": "https://www.peccas.com/menu",
+  "book": {
+   "method": "walk-in",
+   "url": "https://www.peccas.com/"
+  },
+  "phone": "(787) 497-5226",
+  "price": "$ · ~$6–10 pp (single scoop ~$5.90)",
+  "dress": "Casual",
+  "groups": "Scoop shop, no reservations. 12 works as a quick walk-in.",
+  "order": [
+   "Guava cheesecake (Cheesecake Guayaba)",
+   "Mango-parcha",
+   "Tres leches",
+   "A 'naughty' rum flavor (e.g. Rum Raisin with Ron del Barrilito)"
+  ],
+  "good_to_know": "Puerto Rican-made ice cream with 'naughty' boozy flavors. It's on Calle Cerra, not strictly Miramar.",
+  "rating": {
+   "google": 4.9,
+   "count": 603
+  },
+  "verified": true,
+  "sources": [
+   "https://www.peccas.com/",
+   "https://www.peccas.com/menu",
+   "Google Business panel (seen 2026-11-30)",
+   "https://www.plateapr.com/en/where-to-eat/peccas-heladeria-artesanal-from-food-truck-to-three-locations"
+  ]
+ },
+ "173° (Bayola)": {
+  "address": "1464 Av. Wilson, San Juan, PR 00907 (Hotel Iberia building)",
+  "area": "Condado / Bayola edge",
+  "hours": "Tue–Thu & Sun 5 PM–1 AM; Fri–Sat 5 PM–2 AM. CLOSED MONDAY (Mar 8) per Google; older listings say closed Tue too.",
+  "menu_url": "https://www.doordash.com/store/173grados-san-juan-1388202/",
+  "book": {
+   "method": "phone",
+   "url": "https://www.facebook.com/173grados"
+  },
+  "phone": "(787) 598-3528",
+  "price": "$$ · ~$30–50 pp (cocktails + small plates)",
+  "dress": "Smart casual lounge",
+  "groups": "Cocktail lounge, mostly walk-in; no posted group policy. For 12, message or call ahead to hold a lounge area.",
+  "order": [
+   "Signature cocktails",
+   "Small plates / bar bites"
+  ],
+  "good_to_know": "A bartender-run mixology lounge for a drink near Condado; it's not a dinner spot.",
+  "rating": {
+   "google": 4.7,
+   "count": 284
+  },
+  "verified": false,
+  "sources": [
+   "Google Business panel (seen 2026-11-30)",
+   "https://www.facebook.com/173grados",
+   "https://www.tripadvisor.com/Restaurant_Review-g147320-d20234932-Reviews-173_Grados-San_Juan_Puerto_Rico.html"
+  ]
+ },
+ "La Disquera (Miramar)": {
+  "address": "610 Calle Cerra, Santurce, San Juan, PR 00907 (alley off Calle Cerra, old Fania Records offices)",
+  "area": "Santurce (Calle Cerra, by Miramar)",
+  "hours": "Tue–Sat 7 PM–1 AM; Sun 7 PM–12 AM. CLOSED MONDAY (Mar 8).",
+  "menu_url": "https://www.ladisquera.com/eat",
+  "book": {
+   "method": "email",
+   "url": "mailto:vip@ladisquera.com?subject=reservation%20request"
+  },
+  "phone": "none listed (email vip@ladisquera.com)",
+  "price": "$$ · ~$45–65 pp (plates $6–18 + highballs)",
+  "dress": "Casual-cool",
+  "groups": "'Priority reservations' by email to vip@ladisquera.com; otherwise walk-in. No posted large-party policy. Email ahead for 12.",
+  "order": [
+   "Ramen (tonkatsu broth, add duck)",
+   "Katsupollo",
+   "Uncle's katsuobushi pizza",
+   "Whisky highball"
+  ],
+  "good_to_know": "A Japanese vinyl pub with Fania roots; fun late night, but mixed service reviews (Google 4.3).",
+  "rating": {
+   "google": 4.3,
+   "count": 162
+  },
+  "verified": true,
+  "sources": [
+   "https://www.ladisquera.com/",
+   "https://www.ladisquera.com/eat",
+   "https://www.ladisquera.com/visit",
+   "Google Business panel (seen 2026-11-30)"
+  ]
+ },
+ "El Más Allá (Old San Juan)": {
+  "address": "351 C. de San Francisco, San Juan, PR 00901",
+  "area": "Old San Juan",
+  "hours": "Mon, Thu, Sun 7 PM–~midnight; Fri–Sat 7 PM–~2 AM. CLOSED TUESDAY & WEDNESDAY (Mar 9–10). OpenTable and Google differ on closing times.",
+  "menu_url": "https://www.opentable.com/r/el-mas-alla-san-juan",
+  "book": {
+   "method": "OpenTable",
+   "url": "https://www.opentable.com/r/el-mas-alla-san-juan"
+  },
+  "phone": "(787) 671-9475",
+  "price": "$$–$$$ · ~$85 pp (group minimum spend)",
+  "dress": "Business casual (OpenTable)",
+  "groups": "OpenTable 'experiences': First Floor (dinner + audio) and Second Floor bookable for 2–15. A '2nd-floor groups & celebrations' package for 10–12 people has an $85 pp minimum spend and drinks/Gildas only, NO dinner. Private events: equipofabulacorp@gmail.com.",
+  "order": [
+   "Signature cocktails",
+   "Gildas",
+   "Seasonal Puerto Rican-fusion plates (1st floor)"
+  ],
+  "good_to_know": "Hi-fi vinyl listening bar: book the 1st floor for dinner, or the 2nd-floor 10–12 package for drinks only.",
+  "rating": {
+   "google": 4.8,
+   "count": 77
+  },
+  "verified": true,
+  "sources": [
+   "https://www.opentable.com/r/el-mas-alla-san-juan",
+   "https://fabula-corp.com/el-mas-alla",
+   "Google Business panel (seen 2026-11-30)",
+   "https://www.diffordsguide.com/bars/7VQmpz/el-mas-alla"
+  ]
+ }
+}

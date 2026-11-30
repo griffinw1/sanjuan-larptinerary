@@ -303,8 +303,8 @@
     {
      "id": "s1-dinner",
      "time": "7:30",
-     "title": "Dinner: Raíces",
-     "text": "Big themed room, Puerto Rican classics (churrasco mofongo, pernil). Handles groups but call ahead or wait ~30 min.",
+     "title": "Dinner: El Asador",
+     "text": "Old San Juan grill that actually wants big groups. Email info@elasadorpr.com a few weeks out for a table of 12. Backup: Raíces down the street, but it takes no reservations, so expect a wait.",
      "chips": [
       "~$30–45 pp",
       "Call ahead",
@@ -340,7 +340,7 @@
   {
    "dow": "Mon",
    "dnum": "8",
-   "chip": "Rainforest",
+   "chip": "El Yunque",
    "date_short": "Mon Mar 8",
    "date_long": "Monday, March 8",
    "title": "El Yunque + Luquillo",
@@ -517,8 +517,8 @@
     {
      "id": "s3-dinner",
      "time": "5:15",
-     "title": "Early dinner: kiosks or Las Croabas",
-     "text": "A seafood place in Las Croabas, or back to the Luquillo kiosks (15 min) and try different stalls than yesterday.",
+     "title": "Early dinner: Las Croabas seafood",
+     "text": "Small seafood spots right by the bio bay launch. Eat at 5:15, paddle at 8:30. Skip the Luquillo kiosks today: most of them close Mon–Tue. Walk-in; call ahead if it is a big table.",
      "chips": [
       "~$12–25 pp",
       "Casual"
@@ -551,12 +551,12 @@
   {
    "dow": "Wed",
    "dnum": "10",
-   "chip": "Big night",
+   "chip": "Beach day",
    "date_short": "Wed Mar 10",
    "date_long": "Wednesday, March 10",
    "title": "Beach day + Santaella",
    "glance": "Sleep in. Beach, pool, maybe jet skis. Santaella, then La Placita.",
-   "intro": "The easy day. Return the cars, sleep in, beach and pool. Dinner is the one nice group meal: Santaella, then the bars outside its door.",
+   "intro": "Beach day. Return the cars, sleep in, beach and pool. Dinner is the one nice group meal: Santaella, then the bars outside its door.",
    "banner": "oceanpark",
    "stops": [
     {
@@ -636,7 +636,7 @@
   {
    "dow": "Thu",
    "dnum": "11",
-   "chip": "Last day",
+   "chip": "Condado",
    "date_short": "Thu Mar 11",
    "date_long": "Thursday, March 11",
    "title": "Condado + early night",
@@ -1368,7 +1368,7 @@
   "name": "Ocean Pacific Beach Residence",
   "booked_by": "Noah",
   "blurb": "7 bedrooms, 2 baths, private pool with a peacock mural, Ocean Park. Short walk to the beach at Parque Barbosa and to Calle Loíza.",
-  "photo": "https://a0.muscache.com/im/pictures/99a22ae7-f3a5-458b-bba9-ad8e32e6c89f.jpg",
+  "photo": "media/house/hero.webp",
   "photo_credit": "Photo: the Airbnb listing",
   "area": "Ocean Park",
   "checkin_day": "Sat Mar 6",
@@ -1430,11 +1430,11 @@
    ],
    [
     "Parking",
-    ""
+    "There's a garage. Don't park in front of the neighbours' houses."
    ],
    [
     "Quiet hours",
-    ""
+    "9 PM–8 AM inside. Outside, keep it down 8:30 PM–9 AM. Pool music off by 6:30 PM on weekdays, 9:30 PM on weekends."
    ],
    [
     "Trash",
@@ -1442,7 +1442,7 @@
    ],
    [
     "Checkout tasks",
-    ""
+    "Out by 11 AM Friday, strict: the host charges $100 for late checkout. Lock up on the way out."
    ]
   ],
   "rooms": [
@@ -1594,16 +1594,16 @@
    {
     "dow": "Sun",
     "dnum": "7",
-    "name": "Raíces",
+    "name": "El Asador",
     "area": "Old San Juan",
-    "cuisine": "Traditional Puerto Rican",
-    "price": "~$30–45 pp",
-    "text": "A big, themed room that handles groups after the Old San Juan day. Reviews mention ~30-min waits and slow service, so call ahead. Then La Factoría for Sunday salsa.",
-    "order": "Churrasco mofongo; pernil plate",
+    "cuisine": "Puerto Rican grill",
+    "price": "~$40–60 pp",
+    "text": "Handles big groups, which is the whole point on a Sunday in Old San Juan. Email first for 12. Backup: Raíces (no reservations, so expect a wait).",
+    "order": "Churrasco, mofongo, tostones.",
     "url": "",
     "book_url": "",
-    "book_label": "",
-    "phone": "(787) 289-2121"
+    "book_label": "Email for 12",
+    "phone": ""
    },
    {
     "dow": "Mon",
@@ -1622,13 +1622,13 @@
    {
     "dow": "Tue",
     "dnum": "9",
-    "name": "Kioskos de Luquillo",
-    "area": "Luquillo",
-    "cuisine": "Beach kiosks: frituras, seafood, bars",
-    "price": "~$12–25 pp",
-    "text": "An early dinner on the boat + bio bay day, 15 minutes from the lagoon. ~60 stalls, so try different ones than Monday's lunch. Some kiosks close Mon–Tue, and numbers and owners change.",
-    "order": "Bacalaítos, alcapurrias, empanadillas de jueyes, piña colada",
-    "url": "https://puertoricodaytrips.com/luquillo-kiosks",
+    "name": "Las Croabas seafood (by the bio bay)",
+    "area": "Fajardo",
+    "cuisine": "Seafood, walk-in",
+    "price": "~$20–35 pp",
+    "text": "An early dinner where the kayaks launch. The Luquillo kiosks are mostly closed Mon–Tue, so eat here instead. Unverified which spots are open that night; check Google Maps the day before.",
+    "order": "Whatever fish is fresh, fried. Mofongo on the side.",
+    "url": "",
     "book_url": "",
     "book_label": "",
     "phone": ""

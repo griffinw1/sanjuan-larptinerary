@@ -54,7 +54,7 @@ too (no fetches), but the map and fonts need internet.
 - **Who are you:** chosen on the gate or from the pill in the top bar. Stored in `localStorage.sjWho`. It drives the
   "Your trip" card, vote identity and "You" tags on booking items.
 - **Voting (Plans tab):** In / Maybe / Pass per activity, shared live with no login, using the free KV store the house-voting
-  site uses (`keyvalue.immanuel.co`, app `va3p6x28`, keys `lpv_<slug>`; the value looks like `biobay.2~atv.1`). Writes are
+  site uses (`keyvalue.immanuel.co`, app `va3p6x28`, keys `lpv_<slug>`; the value looks like `biobay2~atv1`). **The store rejects values containing a dot (404) and anything over ~214 chars (400)**, so keep values dot-free and chunk long records (lpi_/lpm_ already do). Writes are
   blind (`no-cors`), then read back to confirm. Leaderboard score = 2×in + 1×maybe.
 - **Booking ticks / packing ticks:** per device (`sjTicks`, `sjPacked`). Items with `done:true` in trip.json show as done for
   everyone. (Shared ticks would need Firebase like Aspen. Not done yet.)
@@ -122,6 +122,39 @@ for pulling exact scores is in `research/beli_shortlist.md`.
 Griffin's rule: nothing corny or earnest. Blunt, deadpan, group-chat funny ("12 gooners on an island", "Please find them or
 I'll touch you"). Facts first (time, place, cost), at most one joke per spot, nothing mean about one person, nothing a
 parent would flinch at about drinking. No "vibes / epic / paradise".
+
+## Integrating the inbox ("Tell Griffin")
+
+People send requests from the site's **Tell Griffin** panel (room + roommates, flight, own plan, food, other). They live
+in the KV store as `lpm_<slug>` (chunked; see FEATURES.md) and show on the site as **pending** until they're applied.
+When Griffin says "integrate the inbox":
+
+1. **Run the report:** `python3 -I _dev/inbox.py`. It pulls all 12 people (retries, 503s are normal), prints messages
+   grouped by type with ids (`slug:id`), flags conflicts, and writes `research/inbox_latest.json`. If someone shows as
+   unreachable, run it again.
+2. **Resolve conflicts.** The report flags two people asking for the same room, more people than beds, someone asking for
+   two rooms, and someone placed in two rooms (as a requester or a named roommate). The newest request from a person
+   wins unless their note says otherwise. **Ask Griffin when it's ambiguous** (who gets the room, who goes in the bunks).
+   Don't guess.
+3. **Apply to the data:**
+   - Rooms: set `who` on the room in `data/house.json` (`floors[].rooms[]`, by room id, e.g. `"who": "Maddie + Reyna"`).
+   - Flights: add the flight number and times to `trip.json` → `flights` (per person, e.g. a `flights.people` list of
+     `{slug, in, out}`, or a chip on the leg if it's the group flight). **Flight numbers only. Never confirmation codes.**
+   - Own plans: put them in that person's itinerary if it's just them (they can also add it on the Days tab), or into
+     `trip.json` `days[].stops` if it involves the group.
+   - Food: record allergies / won't-eat in `trip.json` (e.g. `food.restrictions`: `[{slug, allergies, avoid}]`) so dinner
+     bookings for 12 can mention them.
+   - Other: do what it says if it's a data change, otherwise tell Griffin.
+4. **Rebuild:** `python3 _dev/build.py` (and check it in the browser).
+5. **Mark each handled message done** with a short reply in Griffin's tone (blunt, no exclamation marks):
+   `python3 -I _dev/inbox.py --mark-done maddie:mx3abc12 "You're in Room 2 with Reyna." --write`
+   Use `--note slug:id "reply"` for "seen, not doing it". Without `--write` it's a dry run. It re-reads right before
+   writing, so messages sent in the meantime are kept, then verifies the read-back twice.
+6. **Ask Griffin before publishing** (commit + push). The page is public: no confirmation codes, door codes or anything
+   private in the data or the replies.
+
+Testing: only ever write to `griffin`'s key (`--reset griffin --write` clears it; resetting anyone else needs `--force`
+and Griffin's OK). The store is live and shared with the whole group.
 
 ## Texting the group (separate, private)
 

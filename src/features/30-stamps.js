@@ -31,11 +31,11 @@ function paintAll() { Object.keys(stamps).forEach(function (k) { paint(+k, false
 var timer = null;
 function check() {
   clearTimeout(timer);
-  if (SJ.cur() !== 'days') return;
+  if (SJ.cur() !== 'days' || document.body.classList.contains('gated')) return; /* the gate still covers the page */
   var i = SJ.curDay();
   if (stamps[i]) return;
   timer = setTimeout(function () {
-    if (SJ.cur() !== 'days' || SJ.curDay() !== i || stamps[i]) return;
+    if (SJ.cur() !== 'days' || SJ.curDay() !== i || stamps[i] || document.body.classList.contains('gated')) return;
     stamps[i] = Date.now(); SJ.LS.set('sjStamps', stamps);
     paint(i, true);
     SJ.buzz([14, 40, 22]); /* the thunk */
@@ -46,6 +46,9 @@ function check() {
 paintAll();
 document.addEventListener('sj:tab', function () { setTimeout(check, 30) });
 check();
+/* entering past the gate: start the 1 s timer then */
+var wasGated = document.body.classList.contains('gated');
+new MutationObserver(function () { var g = document.body.classList.contains('gated'); if (wasGated && !g) check(); wasGated = g }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
 
 window.SJStamps = {
   list: function () { return Object.keys(stamps).map(Number) },

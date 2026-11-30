@@ -60,6 +60,61 @@ main script, in filename order, each JS file wrapped in its own IIFE.
   when the tab is hidden. The choice is remembered in `sjCoquiSound`; a remembered "on" resumes on your first tap
   (autoplay rules).
 
+- **A more fun Home tab** (`src/features/90-home.*`, DOM only, no template edits). Order: hero → your-trip card → right-now
+  strip → postcards → trip readiness → squad → coquís / secrets / night sounds → facts ticker.
+  - **Hero slideshow:** a slow Ken Burns crossfade through hero / elmorro / boat / oceanpark / yunque / sunset. Swipe on
+    touch or tap the dots (above the eyebrow). The photo credit follows the current slide. The title and "12 gooners" line
+    are kept.
+  - **Right now in San Juan:** chunky press-in tiles.
+    - Local AST time (ticking).
+    - Temperature + conditions and sea temperature, from Open-Meteo forecast + marine (coords only, no key, cached 30 min in
+      `sjHomeWx`). Offline it falls back to "~79°, typical for March".
+    - Today's sunset.
+    - "Frontier leaves in" (days/hours; tapping it opens Flights).
+  - **The week as postcards:** the "At a glance" grid is hidden and replaced by a scroll-snapping row of tilted postcards
+    (banner photo, date, title, glance). Days you've opened get a "VISITED" stamp, read from `sjStamps`. They straighten and
+    lift on press; a tap opens the day.
+  - **Trip readiness dial:** the score is 40% people who voted + 25% flights booked + 35% booking checklist. The tagline
+    goes from "Barely a trip…" to "This is happening.", with a "What's left →" link to Booking.
+  - **The squad:** bigger bobbing avatars, plus Emma / Xander as dashed "maybe" ghosts. A tap wobbles the avatar and opens a
+    stats card (votes cast, "I'm in"s, own plans, stops skipped) with "View X's week →", which calls the core's crew click.
+  - **Facts ticker:** a slow marquee of true facts (bathrooms 2 / people 12, the 6:54 AM flight back, new moon Mar 8, etc.).
+    It pauses on hover or touch. With reduced motion it's a static, scrollable row.
+  - **Everyone's color** (`SJ.PBY[slug].color`):
+    - **Squad:** big colored bubbles, with each name in its color and a "= teal"-style legend underneath.
+    - **Your trip card:** tinted with your color, with a "Your color: pink" swatch.
+    - **Postcards:** a row of colored dots for who's in on each day's main stop.
+    - **Readiness dial:** 12 dots, filled once that person has voted.
+    - **Contrast:** names never sit raw on raw color. Each color gets a text version, darkened (light theme) or lightened
+      (dark theme) until it reaches 4.5:1 on the card, exposed as `--pc` / `--pt` / `--ptd`. All 12 measured ≥ 4.5:1 in
+      both themes.
+  - **"Show me around · Recommended · 1 min" tile** right under the your-trip card. It shows until you finish the tour once:
+    20-tour now sets `sjTourFinished` only on Done (Skip doesn't count) and fires `sj:tour-end`. After that it collapses
+    to a small "🧭 Take the tour again" link.
+  - Skipped from the brief: the polaroid pile.
+
+- **"Tell Griffin" inbox** (`src/features/80-inbox.*`, integrator `_dev/inbox.py`): a chat-style panel where each person
+  sends structured requests. Griffin later has Claude "integrate the inbox" (procedure in CLAUDE.md).
+  - **Entry points:** a "💬 Tell Griffin" button in the Your-trip card on Home, a "Tell Griffin" tile in the More sheet, a
+    floating pill on the House tab ("🛏️ Request a room") and on Flights ("✈️ Add my flight"), an "Add my flight" button
+    in Arrivals, and any core element with `data-open-inbox` (value `room|flight|plan|food|other` opens that form; the
+    Days/Vote "tell Griffin here" notes use it). Guests get the who-are-you picker first, then the panel opens.
+  - **Panel:** a bottom sheet on phones, a centred card on desktop. Your messages are bubbles with Pending / Done ✓ / Noted
+    and Griffin's reply under them. Pending ones can be unsent. Five chips open small forms: Room (room tiles from
+    `house_layout`, up to 3 roommates, note), Flight (airline, in/out flight #, date, time, "same as the group flight"
+    toggle), My plan (day, time, what, note; it also adds to the Days timeline if `SJ.addPlan` ever exists), Food
+    (allergies / won't eat), Other (200 chars). Text that looks like a confirmation code needs a second tap to send.
+    Griffin also sees "Everyone's requests" (all new messages) at the top.
+  - **Live on the site (pending):** House room tiles get a "Requested: names (pending)" pill, or "N requests" in amber.
+    Flights gets an **Arrivals** list (name, flight #, landing time, out time). Griffin's Home button shows "N new requests".
+  - **Storage:** the KV store rejects URL paths over ~260 chars, so a value can only be ~210 chars. Each person's record
+    (`{"m":[{id,t,k,d,x,s}],"r":{id:reply},"c":clearedAt}`, newest 15 kept) is base64url, split into 190-char chunks
+    `lpm_<slug>_<i>`, with a header `lpm_<slug>` = `"<chunks>-<fnv32>"` written last (no dots: IIS 404s them). Torn reads
+    fail the hash and retry. Writes are read-modify-write + read-back; localStorage `sjInbox` caches everyone,
+    `sjInboxSeen` / `sjInboxDel` stop cleared or unsent messages from being re-pushed. API: `window.SJInbox.{open,close,
+    all,refresh,sync}`.
+  - Screenshots: `_dev/shots/inbox/`.
+
 ## Eggs (spoilers)
 
 There are 14 for the Golden Ticket: the 5 coquís plus 9 secrets from `src/features/60-eggs2.*`, all picked by Griffin.
@@ -79,16 +134,45 @@ Medalla. There are no typed codes or key sequences.
 | 3 | Power cut | Toggle dark mode 5× within 6 s | Blackout flicker, then "Generator's on. The house has one." |
 | 4 | Cannonball | Tap the house (pool) photo on Lodging 3× | Splash ripples. "No diving. It's in the house rules." |
 | 5 | El Morro | Long-press the Sunday (Old San Juan) banner or the El Morro photo | Cannon boom (if sound is on) + a small screen shake |
-| 6 | ¡Wepa! | Shake the phone (iOS: tap "Allow shake" in the Secrets card first). Laptops: shake the cursor left-right fast, so desktop users can still get all 13 | Giant "¡WEPA!" + confetti |
-| 7 | Bio bay ring | Dark mode: draw a circle (finger or mouse) on empty page space | A glowing teal ring where you drew it |
+| 6 | ¡Wepa! | Shake the phone. iOS, and newer Android Chrome that gates motion behind the same permission API, need "Allow shake" in the Secrets card first. Laptops: shake the cursor left-right fast, so desktop users can still get all 13 | Giant "¡WEPA!" + confetti |
+| 7 | Bio bay ring | Dark mode: draw a circle with a mouse, or on touch hold your finger ~0.2 s and then draw (the page stops scrolling for that gesture). Works over cards and buttons; the stroke doesn't click them | A glowing teal ring where you drew it |
 | 8 | Headcount | Tap "12 gooners on an island." 12× | "Headcount: k of 12" while dots fill a little island, then "12 of 12. Nobody missed the flight. Yet." |
-| 9 | Water balloon fight | Tap fast (each tap < 650 ms apart) on EMPTY page background: not buttons, links, cards, chips, photos or the map. Modelled on Aspen's snowball fight | From the 3rd tap, pastel balloons arc up from the bottom and splash (droplet burst + ripple + falling drops, gone in ~1.8 s). The 10th is a giant one across most of the screen: "Water balloon fight. Nobody's dry." Splashes glow teal in dark mode; with reduced motion there's no arc, just the splash. |
+| 9 | Water balloon fight | Clean, fast taps (< 650 ms apart, no drag or scroll) on anything that isn't a control. Cards, text and the hero count. Links, buttons, inputs, `[data-*]` actions, the map, the bars, day chips, sheets, the lightbox, photos in carousels and house tiles (`.hroom`, `.house-hero`, `.hslide`) don't. Modelled on Aspen's snowball fight | Balloons start on the 4th fast tap (so normal reading taps don't throw any): pastel balloons arc up from the bottom and splash (droplet burst + ripple + falling drops, gone in ~1.8 s). The 10th is a giant one where you tapped: "Water balloon fight. Nobody's dry." Splashes glow teal in dark mode; with reduced motion there's no arc, just the splash. |
 | + | Coquís (5) | The core's hidden frogs | (core) |
 
 - **Golden Ticket (all 14):** big confetti and a gold "ADMIT ONE" ticket with your name, plus a **gold mode** toggle that
   turns the site's accent gold (`html.sj-gold`, saved per person in `sjGold`).
 - **Not verified:** the generator and "no diving" lines come from the listing / house rules as relayed in chat. Check them
   once `house_layout` lands in trip.json.
+- **Floor plan** (`src/features/70-floorplan.*`): a hand-drawn SVG plan in The House tab, right before "Who sleeps where".
+  A big Upstairs / Downstairs / Outside switch (sliding thumb, floors lift/drop in, off with reduced motion; choice in
+  `sjFloor`). Tap a room: press state + `buzz(8)`, it lights up coral, and a card shows its photo (opens the lightbox), beds,
+  sleeps N, the bathroom guess and who's in it. "Open the room →" (or a second tap) opens the existing room sheet via a
+  `data-room` / `data-space` button. A room's `who` in house.json shows on the plan (truncated) and in the card. Colours are
+  all theme variables, so it works in dark mode. Re-inserts itself if `#lodging` re-renders (MutationObserver, idempotent).
+  `window.SJFloorplan.refresh()`.
+  - **How the layout was inferred:** the front photo shows an ochre half + a stone half, white side gates on both sides and
+    no front door, so there are two side-gate entrances: A on the left = downstairs, B on the right = the separate stair up.
+    Upstairs, the stone half has an open loggia, and the upstairs living room's sliding doors open onto a balcony, so that
+    room is at the front. Downstairs, the living room has the shuttered street window, the kitchen is behind it through the
+    3-stool breakfast bar, and a hall runs back on the right (f1_living_1). Yard: backyard_2 shows the concrete patio, a
+    turf pad + pergola at the far end with hedges and planters, and the black mesh pool fence on the left. In pool_1..4, the
+    pool sits in turf, the peacock mural is on the wall at the pool's near end (it reflects in the water), a raised
+    planter/fountain block is on the far wall, and the loungers + red umbrella are at the other end, with string lights.
+  - **Guesses (marked ? or "guess"):** which room sits where along each hall, the bathroom sharing (all downstairs rooms
+    use the downstairs bath, all upstairs rooms the upstairs one), the washer/dryer, the back door, and the BBQ spot (listed,
+    never photographed). Left/right for the yard could be mirrored. The garage isn't drawn. Not to scale.
+  - Screenshots: `_dev/shots/floorplan/`.
+
+## Core hooks needed
+
+- **`SJ.addPlan({d, t, n, x})`** (from the inbox, 80-inbox): add an own plan to the current person's personal itinerary
+  (the core's `ME_DATA` + `pSave()` + `personalize()`). The inbox's "My plan" form shows an "Also add it to my Days
+  timeline" toggle only when this exists.
+- **KV value limit (bug in the core):** keyvalue.immanuel.co returns **400 for any URL path over ~260 chars**, so a value
+  can be at most ~214 chars (`lpm_griffin` measured: 214 OK, 216 → 400). The personal-itinerary writes (`pPut`, key
+  `lpi_<slug>`) send the whole record as one value, so anyone with more than one or two own plans or skips will silently
+  fail to save. Fix by chunking like the inbox does (header + `_<i>` chunks), or move to Firebase.
 
 ## Next (in order)
 

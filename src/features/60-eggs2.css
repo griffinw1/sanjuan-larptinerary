@@ -48,7 +48,9 @@ html.sj-gold .brand .dot{background:conic-gradient(from 210deg,#B8860B,#F6E27A,#
 .sje-ring{position:fixed;z-index:111;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);border:3px solid #3EE6CF;box-shadow:0 0 18px 4px rgba(62,230,207,.65),inset 0 0 18px 4px rgba(62,230,207,.45)}
 .daybanner img,.plate img{-webkit-touch-callout:none}
 .sje-gooners{cursor:pointer;-webkit-user-select:none;user-select:none}
-.sje-island{width:200px;max-width:60vw;margin:4px 0 6px;transition:opacity .4s}
+.hero-in{position:relative}
+.sje-island{position:absolute;right:16px;bottom:calc(100% - 4px);width:200px;max-width:52vw;pointer-events:none;transition:opacity .4s;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
+body.sje-drawing{touch-action:none;-webkit-user-select:none;user-select:none}
 .sje-island.out{opacity:0}
 .sje-island svg{width:100%;display:block}
 .sje-island .land{fill:rgba(255,255,255,.22);stroke:rgba(255,255,255,.7);stroke-width:1.5}

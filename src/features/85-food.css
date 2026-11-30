@@ -1,0 +1,27 @@
+/* 85-food: restaurant details + private-room badges */
+.rd{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.rd-c{margin-top:8px}
+.rd-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.rd-tag{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid var(--line);background:var(--card2);color:var(--soft)}
+.rd-private{background:color-mix(in srgb,var(--lilac) 22%,var(--card));color:var(--ink);border-color:color-mix(in srgb,var(--lilac) 55%,transparent)}
+.rd-twelve{background:color-mix(in srgb,var(--turq) 18%,var(--card));color:var(--ink);border-color:color-mix(in srgb,var(--turq) 50%,transparent)}
+.rd-norez,.rd-small{background:color-mix(in srgb,var(--warn) 16%,var(--card));color:var(--ink)}
+.rd-price{font-size:13px;color:var(--muted);margin-bottom:6px}
+.rd-unv{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--warn);margin-left:4px}
+.rd-links{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.rd-more summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--sea);min-height:40px;display:flex;align-items:center}
+[data-theme="dark"] .rd-more summary{color:var(--turq)}
+.rd-row{display:grid;grid-template-columns:22px 1fr;gap:6px;font-size:14px;color:var(--soft);padding:4px 0}
+.rd-filter{margin-bottom:12px}
+.rd-privcard{border-left:5px solid var(--lilac);margin-bottom:12px}
+.rd-privlist{display:grid;gap:8px}
+@media(min-width:720px){.rd-privlist{grid-template-columns:1fr 1fr}}
+.rd-pv{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:12px;background:var(--card2);border:1px solid var(--line);font-size:13px}
+.rd-pv b{font-size:15px}
+.rd-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.rd-chips::-webkit-scrollbar{display:none}
+.rd-chips button{flex:none;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:14px;color:var(--soft)}
+.rd-chips button.on{background:var(--ink);color:var(--bg);border-color:transparent}
+.rd-mis{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.rd-mi{flex:none;width:72px;height:96px;padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card2)}
+.rd-mi img{width:100%;height:100%;object-fit:cover}

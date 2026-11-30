@@ -1,0 +1,4 @@
+/* 87-mappics: photo on top of map popups */
+.mp-photo{margin:-4px -4px 8px;border-radius:10px;overflow:hidden;aspect-ratio:16/10;background:var(--bg2);cursor:zoom-in}
+.mp-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.mp-cred{font-size:10px;color:var(--muted);margin-top:6px}

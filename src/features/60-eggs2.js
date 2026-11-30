@@ -136,7 +136,9 @@ longPress('#day1 .daybanner, #s1-morro .plate', 650, function (el) {
 });
 
 /* ===== 6. ¡Wepa!: shake the phone (devicemotion) or shake the cursor on a laptop ===== */
+var lastWepa = 0;
 function wepa() {
+  if (Date.now() - lastWepa < 10000) return; lastWepa = Date.now(); /* one per 10 s, even if you keep shaking */
   var w = document.createElement('div'); w.className = 'sje-wepa'; w.textContent = '¡WEPA!'; document.body.appendChild(w);
   w.animate(reduce ? [{ opacity: 0 }, { opacity: 1 }, { opacity: 0 }] : [{ opacity: 0, transform: 'translate(-50%,-50%) scale(.4) rotate(-8deg)' }, { opacity: 1, transform: 'translate(-50%,-50%) scale(1.1) rotate(3deg)', offset: .3 }, { opacity: 1, transform: 'translate(-50%,-50%) scale(1) rotate(0)', offset: .75 }, { opacity: 0, transform: 'translate(-50%,-50%) scale(1.3)' }], { duration: 1600 }).onfinish = function () { w.remove() };
   SJ.confetti(50, innerWidth * .3, innerHeight * .4); SJ.confetti(50, innerWidth * .7, innerHeight * .4);
@@ -161,14 +163,20 @@ if (fine) {
   }, { passive: true });
 }
 
-/* ===== 7. Bio bay ring: in dark mode, draw a circle on empty page space ===== */
-var path = null;
-function okStart(t) { return !t.closest('button,a,input,textarea,select,label,.leaflet-container,#lb,.sheet,#sjSearch,#sjTour,.dchips,.hwalk,.ostrip,#daysTrack .days-rail.drag') }
+/* ===== 7. Bio bay ring: in dark mode, draw a circle (finger or mouse) ===== */
+/* Screen (client) coords, so the circle survives the page scrolling under the finger. On touch, hold ~200 ms before
+   moving to enter "draw mode": that gesture alone blocks scrolling (non-passive touchmove + preventDefault). A quick
+   swipe still scrolls normally (and a circle drawn while scrolling still counts, because the coords are screen-based). */
+var path = null, drawLock = false, holdT = null, swallowDraw = 0;
+function okStart(t) { return !t.closest('input,textarea,select,.leaflet-container,#map,#lb,.sheet,#sjSearch,#sjTour,.dchips,.hwalk,.ostrip,.topbar,.bottombar,.sjs-panel') }
 function dark() { return document.documentElement.getAttribute('data-theme') === 'dark' }
-function pt(x, y) { path.push([x + scrollX, y + scrollY]) }
+function pt(x, y) { path.push([x, y]) }
 function endPath() {
-  var P = path; path = null; if (!P || P.length < 12 || !dark()) return;
+  var P = path; path = null; clearTimeout(holdT); drawLock = false; document.body.classList.remove('sje-drawing');
+  if (!P || P.length < 2 || !dark()) return;
   var len = 0, cx = 0, cy = 0; P.forEach(function (p, i) { cx += p[0]; cy += p[1]; if (i) len += Math.hypot(p[0] - P[i - 1][0], p[1] - P[i - 1][1]) }); cx /= P.length; cy /= P.length;
+  if (len > 40) swallowDraw = Date.now(); /* a drawn stroke that ends on a button shouldn't also click it */
+  if (P.length < 12) return;
   var rs = P.map(function (p) { return Math.hypot(p[0] - cx, p[1] - cy) }), r = rs.reduce(function (a, b) { return a + b }, 0) / rs.length;
   if (r < 28 || len < 160) return;
   var close = Math.hypot(P[0][0] - P[P.length - 1][0], P[0][1] - P[P.length - 1][1]) < Math.max(50, r * 0.7);
@@ -176,18 +184,32 @@ function endPath() {
   var round = rs.every(function (x) { return x > r * 0.45 && x < r * 1.7 });
   if (!close || Math.abs(sweep) < Math.PI * 1.65 || !round) return;
   var ring = document.createElement('div'); ring.className = 'sje-ring';
-  ring.style.cssText = 'left:' + (cx - scrollX) + 'px;top:' + (cy - scrollY) + 'px;width:' + (r * 2) + 'px;height:' + (r * 2) + 'px';
+  ring.style.cssText = 'left:' + cx + 'px;top:' + cy + 'px;width:' + (r * 2) + 'px;height:' + (r * 2) + 'px';
   document.body.appendChild(ring);
   ring.animate(reduce ? [{ opacity: 1 }, { opacity: 0 }] : [{ opacity: 0, transform: 'translate(-50%,-50%) scale(.6)' }, { opacity: 1, transform: 'translate(-50%,-50%) scale(1)', offset: .25 }, { opacity: 0, transform: 'translate(-50%,-50%) scale(1.5)' }], { duration: 2200, easing: 'ease-out' }).onfinish = function () { ring.remove() };
-  find('ring', 'A glowing ring. The bay does this, but dimmer. Expect sparkles, not a rave.', cx - scrollX, cy - scrollY);
+  find('ring', 'A glowing ring. The bay does this, but dimmer. Expect sparkles, not a rave.', cx, cy);
 }
-document.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse' || !dark() || !okStart(e.target)) return; path = []; pt(e.clientX, e.clientY) }, true);
+document.addEventListener('click', function (e) { if (swallowDraw && Date.now() - swallowDraw < 450) { e.preventDefault(); e.stopPropagation() } swallowDraw = 0 }, true);
+/* mouse */
+document.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse' || e.button || !dark() || !okStart(e.target)) return; path = []; pt(e.clientX, e.clientY) }, true);
 document.addEventListener('pointermove', function (e) { if (path && e.pointerType === 'mouse' && e.buttons) pt(e.clientX, e.clientY) }, { passive: true });
 document.addEventListener('pointerup', function (e) { if (path && e.pointerType === 'mouse') endPath() }, true);
-/* touch events keep reporting while the page scrolls, so a finger circle still works */
-document.addEventListener('touchstart', function (e) { if (e.touches.length !== 1 || !dark() || !okStart(e.target)) { path = null; return } path = []; pt(e.touches[0].clientX, e.touches[0].clientY) }, { passive: true });
-document.addEventListener('touchmove', function (e) { if (path && e.touches.length === 1) pt(e.touches[0].clientX, e.touches[0].clientY) }, { passive: true });
+document.addEventListener('dragstart', function (e) { if (path) e.preventDefault() }, true); /* images would start a native drag */
+/* touch */
+document.addEventListener('touchstart', function (e) {
+  clearTimeout(holdT); drawLock = false;
+  if (e.touches.length !== 1 || !dark() || !okStart(e.target) || document.body.classList.contains('gated')) { path = null; return }
+  path = []; pt(e.touches[0].clientX, e.touches[0].clientY);
+  holdT = setTimeout(function () { if (path && path.length === 1) { drawLock = true; document.body.classList.add('sje-drawing'); SJ.buzz(5) } }, 200);
+}, { passive: true });
+document.addEventListener('touchmove', function (e) {
+  if (!path || e.touches.length !== 1) return;
+  if (!drawLock) clearTimeout(holdT);
+  if (drawLock && e.cancelable) e.preventDefault();
+  pt(e.touches[0].clientX, e.touches[0].clientY);
+}, { passive: false });
 document.addEventListener('touchend', function () { if (path) endPath() }, { passive: true });
+document.addEventListener('touchcancel', function () { path = null; clearTimeout(holdT); drawLock = false; document.body.classList.remove('sje-drawing') }, { passive: true });
 
 /* ===== 8. Headcount: tap "12 gooners on an island." 12 times ===== */
 var hl = $('#overview .hero-in p');
@@ -200,7 +222,7 @@ if (hl) {
     if (k === 1) {
       isl = document.createElement('div'); isl.className = 'sje-island'; isl.setAttribute('aria-hidden', 'true');
       isl.innerHTML = '<svg viewBox="0 0 200 70"><path d="M8 38c6-10 22-14 40-15 20-2 34-6 56-6 24 0 46 2 66 6 14 3 24 6 26 12 1 7-8 10-22 13-20 4-42 7-68 8-30 1-58 0-78-4-14-3-24-7-20-14z" class="land"/><g class="dots"></g></svg>';
-      hl.parentNode.insertBefore(isl, hl.nextSibling);
+      hl.parentNode.appendChild(isl); /* absolutely positioned (CSS): nothing in the hero moves */
     }
     var g = isl && $('.dots', isl);
     if (g) { var x = 30 + ((k * 37) % 140) + Math.random() * 8, y = 26 + ((k * 13) % 22); g.insertAdjacentHTML('beforeend', '<circle cx="' + x.toFixed(1) + '" cy="' + y + '" r="4"/>') }
@@ -220,8 +242,9 @@ function busy() {
     !!document.querySelector('#sjTour.on, #sjSearch.on, #lb.on, .sheet.on, .sje-splash.big');
 }
 function interactive(t) {
-  return !!(t && t.closest && t.closest('a,button,input,select,textarea,label,summary,details,[role="button"],[contenteditable],[data-lb],[data-go],[data-tick],[data-pk],' +
-    '.card,.stop .bd,.room,.hroom,.dchip,.chip,.pill,.plate,.ostrip,.hwalk,.coqui,.svgcoqui,.leaflet-container,#map,.mapwrap,.maprail,.topbar,.bottombar,.daybar,.sheet,.hero .stats,.sje-gooners,img,video,iframe,canvas'));
+  /* only real controls are off-limits; cards, photos, the hero and text all count as "empty space" (like Aspen's snow) */
+  return !!(t && t.closest && t.closest('a,button,input,select,textarea,label,summary,[role="button"],[contenteditable],[data-lb],[data-go],[data-tick],[data-pk],[data-room],[data-space],' +
+    '.coqui,.svgcoqui,.leaflet-container,#map,.maprail,.topbar,.bottombar,.dchips,.sheet,#lb,.sje-gooners,.ostrip,.hwalk,video,iframe'));
 }
 function splashSVG(size, col) {
   var n = 12, p = 'M50 8';
@@ -264,13 +287,22 @@ function throwBalloon(x, y, big) {
   ], { duration: 420, easing: 'cubic-bezier(.3,.6,.5,1)' });
   a.onfinish = function () { b.remove(); splash(x, y, big, col) };
 }
-var wb = { n: 0, t: 0 };
+var wb = { n: 0, t: 0 }, down = null;
+function houseTarget(t) { return !!(t && t.closest && t.closest('.hroom,.house-hero,.hslide,.hplan')) }
 document.addEventListener('pointerdown', function (e) {
-  if (e.button || busy() || interactive(e.target)) return;
+  down = null;
+  if (e.button || busy() || interactive(e.target) || houseTarget(e.target)) return;
+  down = { x: e.clientX, y: e.clientY, t: Date.now(), moved: false };
+}, true);
+document.addEventListener('pointermove', function (e) { if (down && Math.hypot(e.clientX - down.x, e.clientY - down.y) > 10) down.moved = true }, { passive: true });
+document.addEventListener('pointercancel', function () { down = null }, true); /* the browser took it as a scroll */
+document.addEventListener('pointerup', function (e) {
+  var d = down; down = null;
+  if (!d || d.moved || Date.now() - d.t > 450 || busy()) return; /* part of a scroll/swipe/hold, not a tap */
   var now = Date.now(); wb.n = now - wb.t < 650 ? wb.n + 1 : 1; wb.t = now;
-  if (wb.n >= 3 && wb.n < 10) { throwBalloon(e.clientX, e.clientY, false); SJ.buzz(6) }
+  if (wb.n >= 4 && wb.n < 10) { throwBalloon(e.clientX, e.clientY, false); SJ.buzz(6) }
   else if (wb.n >= 10) {
-    wb.n = 0; throwBalloon(innerWidth / 2, innerHeight / 2, true);
+    wb.n = 0; throwBalloon(e.clientX, e.clientY, true); /* like Aspen: the big one lands where you tapped */
     setTimeout(function () { SJ.buzz([30, 40, 30, 40, 80]); find('balloon', 'Water balloon fight. Nobody\'s dry.') }, reduce ? 0 : 430);
   }
 }, true);
