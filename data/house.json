@@ -317,15 +317,15 @@
   {
    "id": "together",
    "name": "Couples together",
-   "note": "Couples get the two kings. Reyna + Anna B. share a queen. Every other guy gets his own bed; one bunk spare.",
+   "note": "Couples get the two kings. Everyone else gets their own bed: Reyna, Anna B., Andrew and Tony in the queens, the other four in the bunks.",
    "who": {
     "f1r1": "Anna N. + Pablo",
     "f1r2": "Andrew",
     "f1r3": "Tony",
-    "f1r4": "Reyna + Anna B.",
+    "f1r4": "Reyna",
     "f2r1": "Marco + Maddie",
-    "f2r2": "Griffin",
-    "f2r3": "Patty, Noah, Ben (1 bunk spare)"
+    "f2r2": "Anna B.",
+    "f2r3": "Griffin, Patty, Noah, Ben"
    }
   },
   {
