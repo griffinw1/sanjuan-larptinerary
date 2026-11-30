@@ -1,0 +1,13 @@
+/* 89-optvotes: 👍/👎 per option */
+.ov{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 4px}
+.ov-b{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card2);font-size:15px;color:var(--ink);box-shadow:0 2px 0 var(--line)}
+.ov-b b{font-size:13px;color:var(--soft)}
+.ov-b:active{transform:translateY(2px) scale(.96);box-shadow:none}
+.ov-b.on.up{background:color-mix(in srgb,var(--good) 20%,var(--card));border-color:var(--good)}
+.ov-b.on.down{background:color-mix(in srgb,var(--bad) 14%,var(--card));border-color:var(--bad)}
+.ov-b.on b{color:var(--ink)}
+.ov-faces{display:inline-flex}
+.ov-faces .av{width:24px;height:24px;font-size:10px;margin-left:-6px;border:2px solid var(--card)}
+.ov-faces .av:first-child{margin-left:2px}
+.ov-pend{font-size:12px;color:var(--warn);font-weight:700}
+@media(max-width:1000px),(pointer:coarse){.ov-b{min-height:44px}}
