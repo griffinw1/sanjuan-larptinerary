@@ -88,7 +88,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;op
 .btn.ghost{background:var(--card);color:var(--ink);box-shadow:0 3px 0 var(--line),0 8px 16px -12px rgba(0,0,0,.4);border:1px solid var(--line)}
 .btn.sm{min-height:40px;padding:0 14px;font-size:14px}
 .chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;font-size:13px;font-weight:600;background:var(--card2);border:1px solid var(--line);color:var(--soft);white-space:nowrap}
-.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.pill{display:inline-flex;align-items:center;justify-content:center;line-height:1.2;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
 .pill.done{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)}
 [data-theme="dark"] .pill.done{color:#6EE0A6}
 .pill.now{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
@@ -1336,6 +1336,7 @@ function ownersPlans(dayIdx){var out=[];T.people.forEach(function(p){pRec(p.slug
 function joinedBy(owner,id){return T.people.filter(function(p){return p.slug!==owner&&pRec(p.slug).j.indexOf(owner+':'+id)>=0})}
 var STOP_RSVP=false; /* I'm in / Skip + own plans on the Days tab. Off: people tell Griffin in the group chat instead. */
 function personalize(){
+  document.dispatchEvent(new Event('sj:personal')); /* records/votes changed or loaded (95-weekgrid re-renders on it) */
   if(!STOP_RSVP){$$('#daysRail .mine,#daysRail .skipline,#daysRail .owntip,#daysRail .addown,#daysRail .ownthing,#daysRail li.own,#daysRail .viewbar').forEach(function(x){x.parentNode.removeChild(x)});$$('#daysRail li.skipped').forEach(function(x){x.classList.remove('skipped')});
     T.days.forEach(function(d,di){var art=document.getElementById('day'+di);if(!art||art.querySelector('.chatnote'))return;var n=document.createElement('p');n.className='chatnote';n.textContent='Not into something, or want to do something else? Tell Griffin in the group chat.';var it=art.querySelector('.dayintro');if(it)it.parentNode.insertBefore(n,it.nextSibling)});return}
   var subj=viewAs||who,P=subj?PBY[subj]:null,mineView=!!who&&subj===who;
@@ -1411,6 +1412,8 @@ personalize();
 window.SJ={T:T,PBY:PBY,MEDIA:MEDIA,go:go,showDay:showDay,cur:function(){return cur},curDay:function(){return curDay},who:function(){return who},
   setWho:setWho,openPicker:openPicker,toast:toast,buzz:buzz,confetti:confetti,esc:esc,avatar:avatar,reduce:reduce,
   personalize:personalize,isIn:isIn,votes:function(){return votes},LS:LS,
+  /* read-only copy of a person's personal record {s,c,j} (95-weekgrid) */
+  planOf:function(slug){return JSON.parse(JSON.stringify(pRec(slug)))},
   /* own plans for the current person (used by the inbox's "My plan"): addPlan({d:dayIndex,t:"HH:MM",n,x}) → id or null */
   addPlan:function(o){if(!who||!o||!o.n||!T.days[+o.d])return null;var r=pRec(who);ME_DATA[who]=r;var c={id:Date.now().toString(36),d:+o.d,t:/^\d{1,2}:\d{2}$/.test(o.t||'')?o.t:defTime(+o.d),n:String(o.n).trim().slice(0,60),x:String(o.x||'').trim().slice(0,120)};r.c.push(c);pSave();personalize();return c.id},
   removePlan:function(id){if(!who)return false;var r=pRec(who),k=r.c.length;r.c=r.c.filter(function(x){return x.id!==id});ME_DATA[who]=r;if(r.c.length===k)return false;pSave();personalize();return true}};

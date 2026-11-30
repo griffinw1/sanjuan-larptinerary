@@ -34,7 +34,7 @@ HOUSE_KEYS = ["name", "booked_by", "blurb", "photo", "photo_credit", "area", "ch
               "checkout_day", "checkout_time", "facts", "url", "maps_url", "notes", "rooms", "money", "splitwise"]
 PLACE_KEYS = ["id", "name", "short", "lat", "lng", "cat", "letter", "note", "day", "zoom"]
 BOOK_KEYS = ["id", "title", "text", "urgency", "when", "done", "who", "owner", "url", "url_label"]
-ACT_IDS = {"yunque", "oldsj", "boat", "jetski", "atv"}
+ACT_IDS = {"oldsj", "boat", "jetski", "atv"}
 # things that must never appear on the public page
 FORBIDDEN = [r"sevn\.ly", r"splitwise\.com/join", r"confirmation code", r"door code:\s*\d", r"wi-?fi password"]
 

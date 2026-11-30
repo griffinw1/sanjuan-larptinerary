@@ -101,6 +101,32 @@
 @media (hover:none),(pointer:coarse){.wg-hint-f{display:none}.wg-hint-c{display:inline}}
 .wg-hit{outline:3px solid color-mix(in srgb,var(--accent) 70%,transparent);outline-offset:4px;border-radius:14px}
 
+/* v2: whose week (My week / Group plan / someone else) + the phone orientation toggle */
+.wg-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px}
+.wg-seg{display:inline-flex;padding:2px;border-radius:999px;background:var(--card2);border:1px solid var(--line)}
+.wg-seg button{border:0;background:none;font:600 14px var(--sans);color:var(--soft);padding:0 14px;min-height:42px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.wg-seg button.on{background:var(--ink);color:var(--bg)}
+.wg-seg button:focus-visible,.wg-as select:focus-visible,.wg-ori:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 60%,transparent);outline-offset:2px}
+.wg-as{display:inline-flex}
+.wg-as select{min-height:44px;max-width:180px;border-radius:999px;border:1px solid var(--line);background:var(--card2);color:var(--soft);font:500 14px var(--sans);padding:0 12px;cursor:pointer}
+.wg-as.on select{border-color:var(--mango);color:var(--ink);background:color-mix(in srgb,var(--mango) 14%,var(--card2));font-weight:600}
+.wg-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wg-ori{display:none;align-items:center;gap:4px;margin-left:auto;min-height:44px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card2);color:var(--soft);font:600 13.5px var(--sans);cursor:pointer;white-space:nowrap}
+.wg-ori[aria-pressed="true"]{color:var(--ink);border-color:color-mix(in srgb,var(--accent) 50%,var(--line))}
+
+/* own plans (mango, hatched) + skipped group stops (grey, struck through) */
+.c-own{--wc:var(--mango)}
+.wg-sw.c-own,.wg-b.c-own{background-color:color-mix(in srgb,var(--wc) 30%,var(--card));
+  background-image:repeating-linear-gradient(135deg,color-mix(in srgb,var(--wc) 30%,transparent) 0 4px,transparent 4px 9px);box-shadow:none;border:1.5px solid var(--wc)}
+.wg-b.c-own{color:color-mix(in srgb,var(--wc) 30%,var(--ink));z-index:1}
+.wg-b.c-own:hover,.wg-b.c-own.sel{box-shadow:0 0 0 2px var(--wc)}
+.wg-sw.c-skip,.wg-b.skip{background:color-mix(in srgb,var(--muted) 10%,var(--card2));box-shadow:none;border:1px dashed color-mix(in srgb,var(--muted) 60%,transparent);color:var(--muted)}
+.wg-b.skip{filter:grayscale(1)}
+.wg-b.skip .wg-lab b{text-decoration:line-through;text-decoration-thickness:1.5px;font-weight:500}
+.wg-b.skip .wg-lab i{opacity:.45}
+.wg-b.skip:hover,.wg-b.skip.sel{filter:grayscale(1);box-shadow:0 0 0 2px var(--muted)}
+.wg-sk{color:var(--bad)}
+
 /* phones: days become columns, time runs down. No sideways scroll. */
 @media (max-width:600px){
   .wg-wrap{padding:0 10px}
@@ -109,36 +135,57 @@
   .wg-tot{font-size:12px;padding:4px 9px}
   .wg-in{padding:0 8px 12px}
   .wg-legend{gap:5px 10px;font-size:12px}
-  .wg-grid{display:grid;grid-template-columns:26px repeat(7,minmax(0,1fr));gap:3px}
-  .wg-axis,.wg-row{display:flex;flex-direction:column;gap:4px;height:auto;min-width:0}
-  .wg-dl{flex-direction:column;justify-content:center;gap:1px;padding:4px 0;height:48px;min-height:48px}
-  .wg-dl b{font-size:10.5px;letter-spacing:.04em}
-  .wg-dl span{font-size:16px}
-  .wg-axis .wg-dl{height:48px}
-  .wg-ticks{height:532px}
-  .wg-tk{left:0;right:0;top:calc(var(--s)*100%);bottom:auto;height:0;width:auto}
-  .wg-tk em{left:auto;right:2px;transform:translateY(-50%);font-size:9.5px;line-height:1}
-  .wg-fh{font-size:9px;letter-spacing:.02em;height:28px;line-height:28px}
-  .wg-track{height:532px;border-radius:9px;background-image:repeating-linear-gradient(to bottom,var(--line) 0 1px,transparent 1px calc(100% / 19))}
-  .wg-win{left:0;width:auto;right:0;top:calc(var(--s)*100%);bottom:auto;height:calc((var(--e) - var(--s))*100%)}
-  .wg-away{left:0;right:0;width:auto;top:calc(var(--s)*100%);bottom:auto;height:calc((var(--e) - var(--s))*100%)}
-  .wg-away em{writing-mode:vertical-rl;padding:6px 0;font-size:10px}
-  .wg-wide{display:none}
-  .wg-b{padding:2px 1px;border-radius:6px;
+  :where(.wg:not(.flip)) .wg-grid{display:grid;grid-template-columns:26px repeat(7,minmax(0,1fr));gap:3px}
+  :where(.wg:not(.flip)) .wg-axis,:where(.wg:not(.flip)) .wg-row{display:flex;flex-direction:column;gap:4px;height:auto;min-width:0}
+  :where(.wg:not(.flip)) .wg-dl{flex-direction:column;justify-content:center;gap:1px;padding:4px 0;height:48px;min-height:48px}
+  :where(.wg:not(.flip)) .wg-dl b{font-size:10.5px;letter-spacing:.04em}
+  :where(.wg:not(.flip)) .wg-dl span{font-size:16px}
+  :where(.wg:not(.flip)) .wg-axis .wg-dl{height:48px}
+  :where(.wg:not(.flip)) .wg-ticks{height:532px}
+  :where(.wg:not(.flip)) .wg-tk{left:0;right:0;top:calc(var(--s)*100%);bottom:auto;height:0;width:auto}
+  :where(.wg:not(.flip)) .wg-tk em{left:auto;right:2px;transform:translateY(-50%);font-size:9.5px;line-height:1}
+  :where(.wg:not(.flip)) .wg-fh{font-size:9px;letter-spacing:.02em;height:28px;line-height:28px}
+  :where(.wg:not(.flip)) .wg-track{height:532px;border-radius:9px;background-image:repeating-linear-gradient(to bottom,var(--line) 0 1px,transparent 1px calc(100% / 19))}
+  :where(.wg:not(.flip)) .wg-win{left:0;width:auto;right:0;top:calc(var(--s)*100%);bottom:auto;height:calc((var(--e) - var(--s))*100%)}
+  :where(.wg:not(.flip)) .wg-away{left:0;right:0;width:auto;top:calc(var(--s)*100%);bottom:auto;height:calc((var(--e) - var(--s))*100%)}
+  :where(.wg:not(.flip)) .wg-away em{writing-mode:vertical-rl;padding:6px 0;font-size:10px}
+  :where(.wg:not(.flip)) .wg-wide{display:none}
+  :where(.wg:not(.flip)) .wg-b{padding:2px 1px;border-radius:6px;
     top:calc(var(--s)*100% + 1px);height:calc((var(--e) - var(--s))*100% - 2px);
     left:calc(var(--l) / var(--n) * (100% - 4px) + 2px);width:calc((100% - 4px) / var(--n) - (var(--n) - 1) * 1px);
     box-shadow:inset 0 3px 0 var(--wc)}
-  .wg-b:hover,.wg-b.sel{box-shadow:inset 0 3px 0 var(--wc),0 0 0 2px var(--wc)}
-  .wg-b.cut{border-radius:0 0 6px 6px}
-  .wg-lab{flex-direction:column;gap:2px;white-space:normal;text-align:center}
-  .wg-lab i{font-size:12px}
-  .wg-lab b{font-size:9.5px;line-height:1.1;font-weight:600;overflow-wrap:normal;word-break:normal;hyphens:none}
-  .wg-b.star .wg-lab b::after{content:none}
-  .wg-pre{left:3px;right:3px;top:0;bottom:auto;width:auto;height:18px;border-radius:0 0 6px 6px}
-  .wg-pre::before{content:"▴"}
-  .wg-now{left:-1px;right:-1px;width:auto;top:calc(var(--s)*100%);bottom:auto;height:2px;margin:-1px 0 0}
-  .wg-now em{top:3px;left:1px;font-size:8px;padding:1px 3px}
-  .wg-free{height:28px;font-size:12px}
+  :where(.wg:not(.flip)) .wg-b:hover,:where(.wg:not(.flip)) .wg-b.sel{box-shadow:inset 0 3px 0 var(--wc),0 0 0 2px var(--wc)}
+  :where(.wg:not(.flip)) .wg-b.cut{border-radius:0 0 6px 6px}
+  :where(.wg:not(.flip)) .wg-lab{flex-direction:column;gap:2px;white-space:normal;text-align:center}
+  :where(.wg:not(.flip)) .wg-lab i{font-size:12px}
+  :where(.wg:not(.flip)) .wg-lab b{font-size:9.5px;line-height:1.1;font-weight:600;overflow-wrap:normal;word-break:normal;hyphens:none}
+  :where(.wg:not(.flip)) .wg-b.star .wg-lab b::after{content:none}
+  :where(.wg:not(.flip)) .wg-pre{left:3px;right:3px;top:0;bottom:auto;width:auto;height:18px;border-radius:0 0 6px 6px}
+  :where(.wg:not(.flip)) .wg-pre::before{content:"▴"}
+  :where(.wg:not(.flip)) .wg-now{left:-1px;right:-1px;width:auto;top:calc(var(--s)*100%);bottom:auto;height:2px;margin:-1px 0 0}
+  :where(.wg:not(.flip)) .wg-now em{top:3px;left:1px;font-size:8px;padding:1px 3px}
+  :where(.wg:not(.flip)) .wg-free{height:28px;font-size:12px}
+}
+
+/* phones, flipped ("⇄ Timeline"): desktop-style rows that scroll sideways INSIDE .wg-scroll; day labels stick left, the axis
+   sticks to the top, the Free column sticks right. The page itself never scrolls sideways. */
+@media (max-width:600px){
+  .wg-ori{display:inline-flex}
+  .wg-seg button{padding:0 12px;font-size:13.5px}
+  .wg-as select{max-width:150px;font-size:13.5px}
+  .wg.flip .wg-scroll{overflow:auto;max-height:min(70vh,560px);overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;border-radius:10px}
+  .wg.flip .wg-grid{min-width:780px}
+  .wg.flip .wg-axis,.wg.flip .wg-row{grid-template-columns:44px minmax(0,1fr) 40px;gap:6px}
+  .wg.flip .wg-axis{position:sticky;top:0;z-index:8;background:var(--card);height:22px;box-shadow:0 4px 6px -4px color-mix(in srgb,var(--ink) 25%,transparent)}
+  .wg.flip .wg-tk em{line-height:22px}
+  .wg.flip .wg-dl{position:sticky;left:0;z-index:7;background:var(--card);box-shadow:6px 0 0 var(--card);flex-direction:column;justify-content:center;gap:0;padding:0 2px;min-height:46px}
+  .wg.flip .wg-axis .wg-dl{min-height:0}
+  .wg.flip .wg-row.on .wg-dl{background:var(--ink)}
+  .wg.flip .wg-dl b{font-size:10.5px;letter-spacing:.04em}
+  .wg.flip .wg-dl span{font-size:15px}
+  .wg.flip .wg-free,.wg.flip .wg-fh{position:sticky;right:0;z-index:7;background:var(--card);box-shadow:-6px 0 0 var(--card);font-size:12px}
+  .wg.flip .wg-fh{font-size:9.5px;letter-spacing:.03em;line-height:22px}
+  .wg.flip .wg-track{height:46px}
 }
 
 @media (prefers-reduced-motion:reduce){

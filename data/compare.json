@@ -183,12 +183,12 @@
           "verified": true
         },
         {
-          "name": "Skip it: hike or beach",
+          "name": "Skip it: beach",
           "tag": "Skip it",
           "skip": true,
           "pp": 0,
           "time": "Your call",
-          "line": "Do a guided El Yunque hike instead, or the beach.",
+          "line": "Sleep in, beach and pool.",
           "pros": [
             "The beach is free",
             "Clean clothes"
@@ -196,7 +196,7 @@
           "cons": [],
           "flex": true,
           "details": [
-            "A guided El Yunque river hike with pickup runs ~$55–95 (unverified). Ocean Park beach and the pool cost nothing."
+            "Ocean Park beach and the pool cost nothing."
           ],
           "url": "",
           "verified": true

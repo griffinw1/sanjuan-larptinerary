@@ -378,9 +378,9 @@
    "chip": "Rainforest",
    "date_short": "Mon Mar 8",
    "date_long": "Monday, March 8",
-   "title": "Rainforest day: ATV or hike",
-   "glance": "Tour van from the house. ATV through the rainforest OR a guided El Yunque hike. Not both.",
-   "intro": "One rainforest day, pick one: <b>ATV through it</b> or <b>hike it with a guide</b>. Doing both is the same trees twice. Either way a tour van picks us up at the house, so nobody drives. It's a vote. New moon tonight.",
+   "title": "Rainforest ATV",
+   "glance": "Tour van from the house. ATV in the El Yunque foothills, river swim, Luquillo beach.",
+   "intro": "ATV day. A tour van picks us up at the house, so nobody drives. New moon tonight.",
    "banner": "luquillo",
    "stops": [
     {
@@ -389,7 +389,7 @@
      "end": "08:30",
      "cat": "travel",
      "title": "Tour van picks us up at the house",
-     "text": "Book whichever tour wins <b>with San Juan pickup</b> (most offer it; a private van for 12 is simplest). Uber can't pick up inside El Yunque, so don't plan on it out there. Grab Kasalta to go.",
+     "text": "Book the ATV tour <b>with San Juan pickup</b> (most offer it; a private van for 12 is simplest). Uber can't pick up inside El Yunque, so don't plan on it out there. Grab Kasalta to go.",
      "chips": [
       "No driving",
       "Book pickup"
@@ -400,50 +400,20 @@
      "time": "8:30",
      "end": "12:30",
      "cat": "activity",
-     "title": "Option A: ATV through the rainforest",
-     "text": "Mud, river crossings and views, with the rainforest included, so no hike after. See the ATV options on the Vote tab; most include pickup. Drivers need a <b>physical license</b>.<br><b>Not paying for ATV?</b> Take the same van and do the free stuff at the ranch's beach end, or stay back: Ocean Park beach, pool, Kasalta. Meet up for dinner.",
+     "title": "ATV through the rainforest",
+     "text": "Mud, river crossings and views, with the rainforest included. See the ATV options on the Vote tab; most include pickup. Drivers need a <b>physical license</b>.<br><b>Not paying for ATV?</b> Take the same van and do the free stuff at the ranch's beach end, or stay back: Ocean Park beach, pool, Kasalta. Meet up for dinner.",
      "chips": [
       "From $80 (1 hr)",
       "16+ to drive"
      ],
-     "vote": "atv",
      "links": [
       {
        "url": "https://carabalirainforestpark.com/adventures/fourtrack/",
        "label": "Carabalí ATV",
        "icon": "🏍️"
       }
-     ]
-    },
-    {
-     "id": "s2-yunque",
-     "time": "8:30",
-     "end": "12:30",
-     "cat": "activity",
-     "title": "Option B: guided El Yunque hike",
-     "text": "A guide, a van and the open trails: La Coca Falls, Yokahú Tower, lower Juan Diego Falls, the Angelito swimming hole. La Mina Falls is closed. Skip this if ATV wins.",
-     "chips": [
-      "If the hike wins",
-      "Guide + transport",
-      "Water shoes"
      ],
-     "definite": false,
-     "star": true,
-     "photo": "yunque",
-     "photo_caption": "El Yunque",
-     "links": [
-      {
-       "url": "https://www.fs.usda.gov/r08/elyunque/alerts",
-       "label": "Forest alerts",
-       "icon": "🌿"
-      },
-      {
-       "url": "https://www.fs.usda.gov/r08/elyunque/about-area/faqs",
-       "label": "FAQ",
-       "icon": "↗"
-      }
-     ],
-     "vote": "yunque"
+     "definite": true
     },
     {
      "id": "s2-kiosks",
@@ -812,14 +782,14 @@
    ]
   }
  ],
- "plans_lead": "Tap In, Maybe or Pass on each one. Votes are live for everyone, no login, just pick your name. El Yunque and Old San Juan happen regardless. This is a democracy, unlike the house vote.",
+ "plans_lead": "Tap In, Maybe or Pass on each one. Votes are live for everyone, no login, just pick your name. Old San Juan and the ATV day are set. This is a democracy, unlike the house vote.",
  "activities": [
   {
    "id": "atv",
    "title": "ATV in the rainforest foothills",
    "emoji": "🏍️",
-   "status": "vote",
-   "summary": "ATV is the rainforest for that day, so no El Yunque hike too. Top pick: a pickup-included day with ATV in the El Yunque foothills, a swimming hole and Luquillo Beach. Beach-only UTVs leave from Ocean Park; Isabela has the best coast but no ride there.",
+   "status": "definite",
+   "summary": "Top pick: a pickup-included day with ATV in the El Yunque foothills, a swimming hole and Luquillo Beach. Beach-only UTVs leave from Ocean Park; Isabela has the best coast but no ride there.",
    "facts": [
     "Rainforest, river, beach",
     "Half or full day",
@@ -1258,68 +1228,6 @@
      "price": "From ~$169 per ski (unverified)",
      "duration": "45–60 min",
      "note": "Calmer water, and you see El Morro from the sea. Pricier.",
-     "url": "",
-     "url_label": ""
-    }
-   ]
-  },
-  {
-   "id": "yunque",
-   "title": "El Yunque rainforest",
-   "emoji": "🌿",
-   "status": "vote",
-   "summary": "Guided hike with transport: waterfalls, Yokahú Tower, a swimming hole. Pick this OR the ATV, not both.",
-   "facts": [
-    "Free",
-    "3–5 hrs",
-    "~50 min drive",
-    "No Uber pickup",
-    "Before 9 AM"
-   ],
-   "caveat": "La Mina Falls is closed with no reopening date, and the Mt. Britton Spur / Upper El Yunque trail is closed to ~April 2027. Open: Yokahú Tower, lower Juan Diego Falls, La Coca Falls, the Mt. Britton lower trail, and Angelito (outside the gate).",
-   "photo": "yunque",
-   "options": [
-    {
-     "name": "Self-drive the PR-191 corridor",
-     "price": "Free (El Portal center $8, 16+)",
-     "duration": "3–5 hrs",
-     "note": "La Coca Falls → Yokahú Tower → lower Juan Diego → Mt. Britton lower trail. Lots fill by mid-morning and police hold the gate. Gates close at 5 PM.",
-     "url": "https://www.fs.usda.gov/r08/elyunque",
-     "url_label": "USDA Forest Service",
-     "photos": [
-      {
-       "file": "media/opt/yunque_pr191_1.webp",
-       "credit": "Gordon Tarpley · CC BY 2.0",
-       "source_url": "https://commons.wikimedia.org/wiki/File:Yokah%C3%BA_Tower_in_the_El_Yunque_Rainforest,_Puerto_Rico.jpg",
-       "alt": "Yokahú Tower rising above the rainforest canopy"
-      },
-      {
-       "file": "media/opt/yunque_pr191_2.webp",
-       "credit": "Jami430 · CC BY-SA 4.0",
-       "source_url": "https://commons.wikimedia.org/wiki/File:La_Coca_Falls,_El_Yunque_National_Forest.jpg",
-       "alt": "La Coca Falls sliding down a rock face beside PR-191"
-      },
-      {
-       "file": "media/opt/yunque_pr191_3.webp",
-       "credit": "Clembore Memotech · CC BY-SA 2.0",
-       "source_url": "https://commons.wikimedia.org/wiki/File:Juan_Diego_Falls_at_El_Yunque,_Puerto_Rico.jpg",
-       "alt": "Visitors on the boulders below Juan Diego Falls"
-      }
-     ]
-    },
-    {
-     "name": "Angelito Trail swimming hole (PR-988)",
-     "price": "Free",
-     "duration": "~1 hr",
-     "note": "An easy ~0.5 mi walk to a river pool, outside the gated corridor. It's the fallback if the gate is full.",
-     "url": "https://www.fs.usda.gov/r08/elyunque/about-area/faqs",
-     "url_label": "El Yunque FAQ"
-    },
-    {
-     "name": "Guided river hike + natural waterslide (east side)",
-     "price": "~$55–95 with San Juan pickup (unverified)",
-     "duration": "4–7 hrs",
-     "note": "Small local outfits sold on Viator/Expedia, with no strong official site. Read recent reviews. Rivers close after heavy rain.",
      "url": "",
      "url_label": ""
     }
@@ -1896,7 +1804,7 @@
   {
    "id": "cars",
    "title": "Book tour transport for Mon + Tue",
-   "text": "No rental cars. Book the winning rainforest tour (ATV or hike) and the catamaran <b>with San Juan pickup</b>.",
+   "text": "No rental cars. Book the ATV tour and the catamaran <b>with San Juan pickup</b>.",
    "urgency": "soon",
    "when": "By mid-January",
    "done": false,
@@ -2028,7 +1936,7 @@
     "title": "Adventure days",
     "items": [
      "Closed-toe sneakers you can ruin (ATV)",
-     "Water shoes (El Yunque)",
+     "Water shoes (river swim)",
      "Quick-dry shorts / leggings",
      "Light rain jacket",
      "Bug spray",
@@ -2203,18 +2111,6 @@
    "note": "Sunday live salsa in the back room.",
    "day": "d1",
    "zoom": 17
-  },
-  {
-   "id": "yunque",
-   "name": "El Yunque (El Portal, PR-191)",
-   "short": "El Yunque",
-   "lat": 18.33959,
-   "lng": -65.76191,
-   "cat": "activity",
-   "letter": "Y",
-   "note": "Free, no reservation; be there before 9 AM. No Uber pickups inside.",
-   "day": "d2",
-   "zoom": 13
   },
   {
    "id": "yokahu",

@@ -54,7 +54,7 @@ function steps(fromGate) {
   S.push({
     tab: 'overview', el: ['#crew'],
     title: 'Everyone\'s week',
-    text: 'Tap anyone to see their version of the trip. Yes, you can see who\'s skipping El Yunque.'
+    text: 'Tap anyone to see their version of the trip. Yes, you can see who\'s skipping the forts.'
   });
   S.push({
     tab: 'days', el: ['#dchips'],
