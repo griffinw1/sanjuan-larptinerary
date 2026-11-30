@@ -331,13 +331,13 @@
   {
    "id": "apart",
    "name": "Couples apart",
-   "note": "Girls get both kings: Maddie + Anna N. downstairs, Reyna + Anna B. upstairs. All 8 guys get their own bed, which uses every bed exactly.",
+   "note": "Girls get both kings: Maddie + Reyna downstairs, the two Annas upstairs. All 8 guys get their own bed, which uses every bed exactly.",
    "who": {
-    "f1r1": "Maddie + Anna N.",
+    "f1r1": "Maddie + Reyna",
     "f1r2": "Marco",
     "f1r3": "Patty",
     "f1r4": "Noah",
-    "f2r1": "Reyna + Anna B.",
+    "f2r1": "Anna N. + Anna B.",
     "f2r2": "Tony",
     "f2r3": "Griffin, Pablo, Andrew, Ben"
    }
