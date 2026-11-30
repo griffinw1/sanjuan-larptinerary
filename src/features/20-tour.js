@@ -77,7 +77,7 @@ function steps(fromGate) {
     text: function () {
       var q = me(), left = 0;
       if (q) { var v = (SJ.votes() || {})[q.slug] || {}; left = T.activities.filter(function (a) { return a.status === 'vote' && v[a.id] == null }).length }
-      return 'Bio bay, boat, horses, jet skis, ATVs. Vote In / Maybe / Pass and the leaderboard decides what gets booked.' + (left ? ' You still owe <b>' + left + '</b> vote' + (left > 1 ? 's' : '') + '.' : '');
+      return 'Boat, horses, jet skis, ATVs. Vote In / Maybe / Pass and the leaderboard decides what gets booked.' + (left ? ' You still owe <b>' + left + '</b> vote' + (left > 1 ? 's' : '') + '.' : '');
     }
   });
   S.push({

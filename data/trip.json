@@ -476,9 +476,9 @@
    "chip": "Fajardo",
    "date_short": "Tue Mar 9",
    "date_long": "Tuesday, March 9",
-   "title": "Fajardo: boat + bio bay",
-   "glance": "Catamaran to Icacos, early dinner, glowing water at 8:30 PM.",
-   "intro": "One long day on the east end, no driving: boat in the morning, bio bay at night, tour transport both ways. Day after the new moon, so it's as dark as it gets. <b>Both are a vote.</b> Boats cancel about one winter day in several; Thursday is the rain date.",
+   "title": "Catamaran + house night",
+   "glance": "Catamaran to Icacos, back by late afternoon, then beer pong at the house.",
+   "intro": "Boat in the morning with pickup from the house, back by late afternoon. Then nothing: food at the house, beer pong, pool. <b>The boat is a vote.</b> Boats cancel about one winter day in several; Thursday is the rain date.",
    "banner": "boat",
    "stops": [
     {
@@ -516,45 +516,34 @@
      ]
     },
     {
-     "id": "s3-beach",
+     "id": "s3-home",
      "time": "3:30",
-     "title": "Seven Seas beach, rinse off",
-     "text": "Calm public beach in Las Croabas, near the lagoon. Rinse off, kill time.",
+     "title": "Back to the house",
+     "text": "Shuttle drops us home. Shower, pool, nap.",
      "chips": [
       "Downtime"
      ]
     },
     {
      "id": "s3-dinner",
-     "time": "5:15",
-     "title": "Early dinner: Las Croabas seafood",
-     "text": "Small seafood spots right by the bio bay launch. Eat at 5:15, paddle at 8:30. Skip the Luquillo kiosks today: most of them close Mon–Tue. Walk-in; call ahead if it is a big table. Non-fish options too: chicken, pinchos.",
+     "time": "7:00",
+     "title": "Dinner at the house",
+     "text": "Grill, or order in (Uber Eats reaches Ocean Park). Cheapest night of the trip.",
      "chips": [
-      "~$12–25 pp",
-      "Casual"
+      "~$10–20 pp",
+      "At the house"
      ]
     },
     {
-     "id": "s3-biobay",
+     "id": "s3-chill",
      "time": "8:30",
-     "title": "Bio bay night kayak, Laguna Grande",
-     "text": "Mangrove channel, water sparkles blue-green when you move it. Book the <b>8:30 PM</b> slot, arrive 20 min early. It's sparkles, not a glowing lake. No swimming, no valuables, bring dry clothes. Home ~11:30 PM. <b>Getting home:</b> book a bio bay tour with round-trip transport from San Juan, or pre-book a van for 12. Uber at 10:30 PM in Fajardo is a gamble.<br><b>Skipping the bio bay?</b> Free night: pool and grill at the house, or Calle Loíza bars (10-minute walk).",
+     "title": "House night: beer pong",
+     "text": "Nobody goes anywhere. Beer pong, cards, pool. Grab cups and balls on the first grocery run.",
      "chips": [
-      "$70 pp",
-      "2 hrs",
-      "Tandem kayaks"
+      "Free",
+      "At the house"
      ],
-     "vote": "biobay",
-     "star": true,
-     "photo": "biobay_2",
-     "photo_caption": "Laguna Grande, no moon",
-     "links": [
-      {
-       "url": "https://www.kayakingpuertorico.com/home/tours/bio-bay-kayak-tour/",
-       "label": "Kayaking Puerto Rico",
-       "icon": "🛶"
-      }
-     ]
+     "star": true
     }
    ]
   },
@@ -1016,86 +1005,11 @@
    ]
   },
   {
-   "id": "biobay",
-   "title": "Bio bay night kayak",
-   "emoji": "🛶",
-   "status": "vote",
-   "summary": "Night kayak through mangroves; the water lights up when you paddle. We're there on the new moon, which is the best timing you can get.",
-   "facts": [
-    "$70 pp",
-    "2 hrs",
-    "8:30 PM slot",
-    "~1 hr from the house"
-   ],
-   "caveat": "Laguna Grande is the dimmest of PR's three bays, and the channel gets crowded, so expect sparkles, not a glowing lake. Kayaking Puerto Rico doesn't run on Sundays. The best nights are Mar 8–10.",
-   "photo": "biobay_2",
-   "options": [
-    {
-     "name": "Laguna Grande, Fajardo (Kayaking Puerto Rico)",
-     "price": "$70 pp + tax/fees",
-     "duration": "2 hrs",
-     "note": "Mon–Sat. Spring check-ins at 6:15 and 8:30 PM. Tandem kayaks, 6+ only. Pair it with the Fajardo boat day. No ride included: pre-book the round trip from Fajardo.",
-     "url": "https://www.kayakingpuertorico.com/home/tours/bio-bay-kayak-tour/",
-     "url_label": "Kayaking Puerto Rico",
-     "photos": [
-      {
-       "file": "media/opt/biobay_lagunagrande_1.webp",
-       "credit": "Kayaking Puerto Rico (official site)",
-       "source_url": "https://www.kayakingpuertorico.com/home/tours/bio-bay-kayak-tour/",
-       "alt": "Guide and tandem kayaks on Laguna Grande at night"
-      },
-      {
-       "file": "media/opt/biobay_lagunagrande_2.webp",
-       "credit": "Kayaking Puerto Rico (official site)",
-       "source_url": "https://www.kayakingpuertorico.com/home/tours/bio-bay-kayak-tour/",
-       "alt": "Aerial view of kayaks in single file through the mangrove channel"
-      },
-      {
-       "file": "media/opt/biobay_lagunagrande_3.webp",
-       "credit": "Kayaking Puerto Rico (official site)",
-       "source_url": "https://www.kayakingpuertorico.com/home/tours/bio-bay-kayak-tour/",
-       "alt": "Tandem kayaks paddling under the mangroves at dusk"
-      }
-     ]
-    },
-    {
-     "name": "Laguna Grande with San Juan transport",
-     "price": "~$65–125 pp (unverified)",
-     "duration": "4–5 hrs",
-     "note": "The same bay, but nobody drives home at 10 PM. Sold through aggregators.",
-     "url": "",
-     "url_label": ""
-    },
-    {
-     "name": "Mosquito Bay, Vieques (the brightest)",
-     "price": "~$60–95 pp + ferry (unverified)",
-     "duration": "~2 hrs + overnight",
-     "note": "Skip it: El Nuevo Día reported in Oct 2026 that the glow has blacked out, no recovery date. Spectacular, but it needs an overnight on Vieques and rental cars can't take the ferry. It eats ~1.5 days.",
-     "url": "https://jakwatersports.com/biobay-tour/",
-     "url_label": "JAK Water Sports",
-     "photos": [
-      {
-       "file": "media/opt/biobay_mosquito_1.webp",
-       "credit": "JAK Water Sports (official site)",
-       "source_url": "https://jakwatersports.com/biobay-tour/",
-       "alt": "Blue bioluminescent glow beside a clear-bottom kayak in Mosquito Bay"
-      },
-      {
-       "file": "media/opt/biobay_mosquito_2.webp",
-       "credit": "Edgar Torres · CC BY 3.0",
-       "source_url": "https://commons.wikimedia.org/wiki/File:Mosquito_bay,_Bioluminescent_bay,_Vieques_-_panoramio_(2).jpg",
-       "alt": "Mosquito Bay, Vieques, at night"
-      }
-     ]
-    }
-   ]
-  },
-  {
    "id": "boat",
    "title": "Boat day to Icacos",
    "emoji": "⛵",
    "status": "vote",
-   "summary": "Catamaran from Fajardo to the Icacos cays. Snorkel, lunch, piña coladas. Same town as the bio bay, so same day.",
+   "summary": "Catamaran from Fajardo to the Icacos cays. Snorkel, lunch, piña coladas.",
    "facts": [
     "~$80–190 pp",
     "~6 hrs",
@@ -1707,12 +1621,12 @@
    {
     "dow": "Tue",
     "dnum": "9",
-    "name": "Las Croabas seafood (by the bio bay)",
-    "area": "Fajardo",
-    "cuisine": "Seafood, walk-in",
-    "price": "~$20–35 pp",
-    "text": "An early dinner where the kayaks launch. The Luquillo kiosks are mostly closed Mon–Tue, so eat here instead. Unverified which spots are open that night; check Google Maps the day before. Non-fish: chicken, pinchos, tostones. Heads-up: La Estación, the obvious pick, is reportedly closed Tue–Wed.",
-    "order": "Whatever fish is fresh, fried. Mofongo on the side.",
+    "name": "House night: grill or order in",
+    "area": "Ocean Park",
+    "cuisine": "Whatever we make",
+    "price": "~$10–20 pp",
+    "text": "After the boat. Eat at the house, then beer pong.",
+    "order": "Burgers on the grill or Uber Eats.",
     "url": "",
     "book_url": "",
     "book_label": "",
@@ -1996,7 +1910,7 @@
   {
    "id": "vote",
    "title": "Vote on the plans",
-   "text": "In / Maybe / Pass on the bio bay, boat, horses, jet skis and ATV, so we know what to book.",
+   "text": "In / Maybe / Pass on the boat, horses, jet skis and ATV, so we know what to book.",
    "urgency": "now",
    "when": "This week",
    "done": false,
@@ -2008,7 +1922,7 @@
   {
    "id": "cars",
    "title": "Book tour transport for Mon + Tue",
-   "text": "No rental cars. Book the winning rainforest tour (ATV or hike) and the catamaran <b>with San Juan pickup</b>, plus a ride home from the Fajardo bio bay (~10:30 PM): a tour with transport or a pre-booked van for 12.",
+   "text": "No rental cars. Book the winning rainforest tour (ATV or hike) and the catamaran <b>with San Juan pickup</b>.",
    "urgency": "soon",
    "when": "By mid-January",
    "done": false,
@@ -2019,15 +1933,15 @@
   },
   {
    "id": "fajardo",
-   "title": "Book the boat + bio bay (Tue Mar 9)",
-   "text": "If they win the vote: the catamaran from Fajardo in the morning, and the Kayaking Puerto Rico <b>8:30 PM</b> slot for 12. Dark-moon dates sell out first. Kayaking Puerto Rico doesn't run Sundays.",
+   "title": "Book the catamaran (Tue Mar 9)",
+   "text": "If it wins the vote: the catamaran from Fajardo with San Juan pickup (East Island runs a ~$25 pp shuttle).",
    "urgency": "soon",
    "when": "2–4 weeks ahead (by early Feb)",
    "done": false,
    "who": "all",
    "owner": "",
-   "url": "https://www.kayakingpuertorico.com/home/tours/bio-bay-kayak-tour/",
-   "url_label": "Kayaking Puerto Rico"
+   "url": "",
+   "url_label": ""
   },
   {
    "id": "carabali",
@@ -2157,7 +2071,7 @@
      "Light rain jacket",
      "Bug spray",
      "Dry bag",
-     "Change of clothes for the bio bay"
+     "Cups + ping pong balls (beer pong)"
     ]
    },
    {
@@ -2397,30 +2311,6 @@
    "cat": "activity",
    "letter": "⛵",
    "note": "Where the Icacos catamarans leave (up for a vote).",
-   "day": "d3",
-   "zoom": 14
-  },
-  {
-   "id": "sevenseas",
-   "name": "Balneario Seven Seas",
-   "short": "Seven Seas",
-   "lat": 18.36955,
-   "lng": -65.63481,
-   "cat": "activity",
-   "letter": "S",
-   "note": "Calm beach near the bio bay.",
-   "day": "d3",
-   "zoom": 15
-  },
-  {
-   "id": "biobay",
-   "name": "Laguna Grande bio bay, Fajardo",
-   "short": "Bio bay",
-   "lat": 18.37667,
-   "lng": -65.62372,
-   "cat": "activity",
-   "letter": "✦",
-   "note": "Night kayak from Las Croabas, 8:30 PM slot (up for a vote).",
    "day": "d3",
    "zoom": 14
   },

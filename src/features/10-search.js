@@ -217,7 +217,7 @@ ov.innerHTML = '<div class="sjs-panel"><div class="sjs-bar">' + ICON +
 document.body.appendChild(ov);
 var q = $('#sjsQ'), list = $('#sjsList'), res = [], act = 0, lastFocus = null;
 
-var SUGG = ['show me around', 'bio bay', 'Santaella', 'flights', 'sunscreen', 'bunk', 'Uber', 'La Placita'];
+var SUGG = ['show me around', 'beer pong', 'Santaella', 'flights', 'sunscreen', 'bunk', 'Uber', 'La Placita'];
 function empty() {
   list.innerHTML = '<div class="sjs-empty"><div class="sjs-h">Try</div><div class="sjs-chips">' +
     SUGG.map(function (s) { return '<button class="chip tap" type="button" data-sq="' + esc(s) + '">' + esc(s) + '</button>' }).join('') +

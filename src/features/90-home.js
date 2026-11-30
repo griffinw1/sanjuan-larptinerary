@@ -224,7 +224,7 @@ setTimeout(function () { paintHype() }, 4000); /* votes load from the network af
 /* ================= 6. Facts ticker (true things only) ================= */
 var FACTS = [
   'Beach: a short walk.', 'Bathrooms: 2. People: 12. Ratio: concerning.', 'Bedrooms: 7. Beds: 11.', 'Bunk beds: 2. Volunteers: 0.',
-  'Flight back: 6:54 AM. Yes, AM.', 'Frontier: charges for bags. Pack light.', 'New moon: Mar 8. Bio bay: as dark as it gets.',
+  'Flight back: 6:54 AM. Yes, AM.', 'Frontier: charges for bags. Pack light.', 'Tuesday night: beer pong at the house.',
   'Coquís: loud.', 'Sea: ~79°F.', 'Sunset: ~6:35 PM.', 'El Morro: $10. Card only.', 'UberXL seats 6. We are 12. Do the math.',
   'Pool: private. Mural: peacock.', 'Time zone: AST. No daylight saving.', 'Free cancellation: until Feb 20.', 'House rating: 4.77★.'
 ];
