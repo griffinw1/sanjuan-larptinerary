@@ -1,6 +1,6 @@
 /* 88-distances: "🚗 6 min · 🚶 24 min from the house" on Food cards, day stops and map popups.
    Data: SJ.T.distances (data/distances.json, built by _dev/distances.py: real OSRM car + foot routes from the house).
-   The house point is approximate (listing area), so times are ± a couple of minutes. */
+   Routed from the house itself (2157 Calle Loíza). */
 var SJ = window.SJ; if (!SJ || !SJ.T.distances) return;
 var X = SJ.T.distances, esc = SJ.esc;
 var norm = function (s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]/g, '') };
@@ -40,7 +40,7 @@ function fmt(m) { return m >= 60 ? Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + (
 function line(d, name) {
   var area = areaOf(name || '', d);
   var walk =d.walk_min <= 40 ? '🚶 ' + fmt(d.walk_min) : (d.walk_min <= 75 ? '🚶 ' + fmt(d.walk_min) + ' (long)' : '🚶 not walkable');
-  return '<div class="dx" title="From the house. Real routes, approximate start point.">' + (area ? '<span class="dx-a">📍 ' + esc(area) + '</span>' : '') + '<span class="dx-c">🚗 ' + fmt(d.car_min) + ' · ' + d.car_km + ' km</span><span class="dx-w' + (d.walk_min <= 20 ? ' near' : '') + '">' + walk + '</span><span class="dx-f">from the house</span></div>';
+  return '<div class="dx" title="From the house. Real walking and driving routes.">' + (area ? '<span class="dx-a">📍 ' + esc(area) + '</span>' : '') + '<span class="dx-c">🚗 ' + fmt(d.car_min) + ' · ' + d.car_km + ' km</span><span class="dx-w' + (d.walk_min <= 20 ? ' near' : '') + '">' + walk + '</span><span class="dx-f">from the house</span></div>';
 }
 function decorate() {
   document.querySelectorAll('#food .fitem').forEach(function (c) {

@@ -1,5 +1,5 @@
 /* 70-floorplan: a hand-drawn SVG floor plan of the house (Upstairs / Downstairs / Outside), inserted in the House tab
-   right before the "Who sleeps where" block. Best guess from the 28 listing photos; not to scale.
+   right before the "Who sleeps where" block. Best guess from the 28 listing photos + 2024 satellite (yard order); not to scale.
 
    How the layout was inferred (see FEATURES.md for the full note):
    - Front (exterior_1): two-storey, ochre left half + stone right half, white side gates on BOTH sides, no front door on
@@ -197,49 +197,51 @@ function outsideSVG() {
     text(180, 146, 'The house', 'fp-name', ' text-anchor="middle"') + text(180, 162, '2 floors · 7 bedrooms', 'fp-sleeps', ' text-anchor="middle"') + '</g>';
   s += '<g class="fp-entry"><circle cx="16" cy="100" r="10"/><text x="16" y="104" text-anchor="middle">A</text></g>';
   s += '<g class="fp-entry"><circle cx="344" cy="100" r="10"/><text x="344" y="104" text-anchor="middle">B</text></g>';
-  /* patio (whole yard base) */
+  /* Yard layout from satellite (2024) + the listing photos: house → patio with the gazebo just behind the house →
+     fenced pool enclosure across the back of the lot, pool on the right-hand side (seen from the street), long axis
+     front-to-back. Mural on the right boundary wall beside the pool (best guess: it's on a wall, so not visible from above). */
   s += rect(10, 232, 340, 318, 'fp-concrete');
-  s += text(120, 384, 'Patio', 'fp-name sm', ' text-anchor="middle"') + text(120, 398, 'concrete', 'fp-sleeps', ' text-anchor="middle"');
   /* back door */
   s += line(192, 232, 222, 232, 'fp-gap ext') + '<path class="fp-arrow" d="M207 236 L207 252 M201 246 L207 253 L213 246"/>';
-  s += text(186, 268, 'back door?', 'fp-minor', ' text-anchor="middle"');
-  /* hedges: left boundary + far boundary */
-  s += rect(10, 240, 14, 310, 'fp-hedge', ' rx="7"') + rect(10, 536, 216, 14, 'fp-hedge', ' rx="7"');
-  /* BBQ (listed; spot unknown) */
-  s += '<g class="fp-item k-bbq fp-tap" data-fp="obbq" tabindex="0" role="button" aria-label="BBQ grill (spot unknown)">' + rect(32, 250, 80, 46, 'fp-room dashed', ' rx="8"') +
-    text(72, 270, 'BBQ', 'fp-name sm', ' text-anchor="middle"') + text(72, 285, 'spot unknown', 'fp-sleeps', ' text-anchor="middle"') + '</g>';
-  /* turf + pergola (backyard) */
+  s += text(250, 246, 'back door?', 'fp-minor', ' text-anchor="middle"');
+  /* hedges: left boundary + far boundary (left of the pool) */
+  s += rect(10, 240, 14, 310, 'fp-hedge', ' rx="7"') + rect(10, 536, 130, 14, 'fp-hedge', ' rx="7"');
+  /* turf + pergola, right behind the house */
   s += '<g class="fp-item k-yard fp-tap" data-fp="oyard" tabindex="0" role="button" aria-label="Gazebo and turf">' +
-    rect(36, 410, 140, 120, 'fp-turf', ' rx="3"') +
-    rect(60, 424, 92, 92, 'fp-pergola') + [0, 1, 2, 3, 4, 5, 6].map(function (i) { return line(60, 430 + i * 13, 152, 430 + i * 13, 'fp-slat') }).join('') +
-    [[60, 424], [152, 424], [60, 516], [152, 516]].map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="3" class="fp-post"/>' }).join('') +
-    text(106, 466, 'Gazebo', 'fp-name sm', ' text-anchor="middle"') + text(106, 480, 'on turf', 'fp-sleeps', ' text-anchor="middle"') + '</g>';
-  s += '<circle cx="46" cy="420" r="9" class="fp-pot"/><circle cx="166" cy="420" r="9" class="fp-pot"/>';
-  /* pool enclosure (turf), mural wall, fountain, loungers, umbrella, fence */
+    rect(92, 262, 128, 96, 'fp-turf', ' rx="3"') +
+    rect(110, 270, 92, 80, 'fp-pergola') + [0, 1, 2, 3, 4, 5, 6].map(function (i) { return line(110, 276 + i * 11, 202, 276 + i * 11, 'fp-slat') }).join('') +
+    [[110, 270], [202, 270], [110, 350], [202, 350]].map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="3" class="fp-post"/>' }).join('') +
+    text(156, 306, 'Gazebo', 'fp-name sm', ' text-anchor="middle"') + text(156, 320, 'on turf', 'fp-sleeps', ' text-anchor="middle"') + '</g>';
+  s += '<circle cx="100" cy="350" r="9" class="fp-pot"/><circle cx="212" cy="350" r="9" class="fp-pot"/>';
+  /* BBQ (listed; spot unknown) */
+  s += '<g class="fp-item k-bbq fp-tap" data-fp="obbq" tabindex="0" role="button" aria-label="BBQ grill (spot unknown)">' + rect(250, 262, 80, 46, 'fp-room dashed', ' rx="8"') +
+    text(290, 282, 'BBQ', 'fp-name sm', ' text-anchor="middle"') + text(290, 297, 'spot unknown', 'fp-sleeps', ' text-anchor="middle"') + '</g>';
+  /* patio label (left of the pool enclosure) */
+  s += text(82, 444, 'Patio', 'fp-name sm', ' text-anchor="middle"') + text(82, 458, 'concrete', 'fp-sleeps', ' text-anchor="middle"');
+  /* pool enclosure across the back: turf, pool, fountain block, loungers, umbrella */
   s += '<g class="fp-item k-pool fp-tap" data-fp="opool" tabindex="0" role="button" aria-label="Private pool">' +
-    rect(232, 262, 118, 278, 'fp-turf') +
-    rect(252, 274, 70, 166, 'fp-coping', ' rx="4"') + rect(257, 279, 60, 156, 'fp-water', ' rx="3"') +
-    '<path class="fp-ripple" d="M263 320 q8 -5 16 0 t16 0 t16 0 M263 395 q8 -5 16 0 t16 0 t16 0 M263 420 q8 -5 16 0 t16 0 t16 0"/>' +
-    text(287, 352, 'Pool', 'fp-name inv', ' text-anchor="middle"') + text(287, 366, 'no diving', 'fp-sleeps inv', ' text-anchor="middle"') +
-    rect(322, 330, 22, 56, 'fp-fountain', ' rx="3"') + '<circle cx="333" cy="342" r="4" class="fp-plant"/><circle cx="333" cy="358" r="4" class="fp-plant"/><circle cx="333" cy="374" r="4" class="fp-plant"/>' +
-    [240, 266, 292].map(function (lx) { return rect(lx, 470, 22, 52, 'fp-lounger', ' rx="4"') + rect(lx + 3, 473, 16, 12, 'fp-pil', ' rx="2"') }).join('') +
-    '<circle cx="334" cy="492" r="14" class="fp-umbrella"/><circle cx="334" cy="492" r="2.5" class="fp-post"/>' +
-    '<circle cx="242" cy="280" r="7" class="fp-pot"/>' +
+    rect(140, 372, 198, 168, 'fp-turf') +
+    rect(204, 384, 76, 146, 'fp-coping', ' rx="4"') + rect(209, 389, 66, 136, 'fp-water', ' rx="3"') +
+    '<path class="fp-ripple" d="M215 420 q8 -5 16 0 t16 0 t16 0 M215 490 q8 -5 16 0 t16 0 t16 0 M215 510 q8 -5 16 0 t16 0 t16 0"/>' +
+    text(242, 450, 'Pool', 'fp-name inv', ' text-anchor="middle"') + text(242, 464, 'no diving', 'fp-sleeps inv', ' text-anchor="middle"') +
+    rect(296, 428, 22, 56, 'fp-fountain', ' rx="3"') + '<circle cx="307" cy="440" r="4" class="fp-plant"/><circle cx="307" cy="456" r="4" class="fp-plant"/><circle cx="307" cy="472" r="4" class="fp-plant"/>' +
+    [392, 420, 448].map(function (ly) { return rect(148, ly, 46, 22, 'fp-lounger', ' rx="4"') + rect(151, ly + 3, 12, 16, 'fp-pil', ' rx="2"') }).join('') +
+    '<circle cx="172" cy="500" r="14" class="fp-umbrella"/><circle cx="172" cy="500" r="2.5" class="fp-post"/>' +
+    '<circle cx="326" cy="384" r="7" class="fp-pot"/>' +
     '</g>';
-  /* mural wall along the enclosure's near side (it reflects in the pool) */
-  s += '<g class="fp-item k-mural fp-tap" data-fp="omural" tabindex="0" role="button" aria-label="Peacock mural wall">' + rect(232, 252, 118, 12, 'fp-mural') +
-    [244, 265, 286, 307, 328].map(function (mx, i) { return '<circle cx="' + mx + '" cy="258" r="3.6" class="fp-eye e' + (i % 3) + '"/>' }).join('') + '</g>';
-  /* far wall + right boundary wall */
-  s += line(232, 540, 350, 540, 'fp-bwall') + line(350, 252, 350, 540, 'fp-bwall');
-  /* black mesh pool fence along the enclosure's patio side, with a gate */
-  s += line(232, 264, 232, 300, 'fp-fence') + line(232, 326, 232, 540, 'fp-fence') + '<path class="fp-gatearc" d="M232 300 A26 26 0 0 0 206 326"/>';
+  /* mural on the right boundary wall beside the pool (it reflects in the water) */
+  s += '<g class="fp-item k-mural fp-tap" data-fp="omural" tabindex="0" role="button" aria-label="Peacock mural wall">' + rect(338, 372, 12, 168, 'fp-mural') +
+    [392, 422, 452, 482, 512].map(function (my, i) { return '<circle cx="344" cy="' + my + '" r="3.6" class="fp-eye e' + (i % 3) + '"/>' }).join('') + '</g>';
+  /* far wall */
+  s += line(140, 540, 350, 540, 'fp-bwall');
+  /* black mesh pool fence on the enclosure's patio sides, with a gate */
+  s += line(140, 372, 230, 372, 'fp-fence') + line(256, 372, 338, 372, 'fp-fence') + line(140, 372, 140, 540, 'fp-fence') + '<path class="fp-gatearc" d="M230 372 A26 26 0 0 0 256 372"/>';
   /* string lights over the patio */
-  s += '<path class="fp-lights" d="M24 310 Q126 362 228 300"/>';
-  [[50, 323], [80, 331], [110, 335], [140, 335], [170, 330], [200, 319]].forEach(function (p) { s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="2.2" class="fp-bulb"/>' });
+  s += '<path class="fp-lights" d="M24 360 Q80 300 136 360"/>';
+  [[46, 341], [69, 331], [91, 331], [114, 341]].forEach(function (p) { s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="2.2" class="fp-bulb"/>' });
   /* labels outside the tappables */
-  s += text(291, 247, 'Peacock mural', 'fp-minor', ' text-anchor="middle"');
-  s += text(291, 532, 'Loungers + umbrella', 'fp-minor', ' text-anchor="middle"');
-  s += text(208, 346, 'gate', 'fp-minor', ' text-anchor="middle"');
+  s += text(362, 456, 'Peacock mural', 'fp-minor', ' transform="rotate(90 362 456)" text-anchor="middle"');
+  s += text(243, 366, 'gate', 'fp-minor', ' text-anchor="middle"');
   s += text(-8, 400, 'hedge', 'fp-minor', ' transform="rotate(-90 -8 400)" text-anchor="middle"');
   s += text(180, 556, 'Neighbours on all sides · string lights everywhere', 'fp-edge sm', ' text-anchor="middle"');
   return s + '</svg>';
@@ -266,8 +268,8 @@ function info(id) {
   var O = {
     ohouse: { title: 'The house', photo: SPACE.exterior && SPACE.exterior.photos[0], lines: ['Ochre + stone front. No front door on the façade: you go in through a side gate. Left gate (A) = downstairs, right gate (B) = stairs up.', 'Garage with 6 spaces is listed but not photographed.'], open: { space: 'exterior' } },
     opool: { title: 'Private pool', photo: SPACE.pool && SPACE.pool.photos[1], lines: ['Pool set in turf, fenced, raised planter/fountain block on the far wall, 3 loungers + a red umbrella.', 'No diving. Quiet after 6:30 PM weekdays / 9:30 PM weekends.'], open: { space: 'pool' } },
-    omural: { title: 'Peacock mural', photo: SPACE.pool && SPACE.pool.photos[0], lines: ['Big peacock on the wall at the pool\'s near end. It reflects in the water, so it\'s right at the edge.'], open: { space: 'pool' } },
-    oyard: { title: 'Gazebo + turf', photo: SPACE.backyard && SPACE.backyard.photos[1], lines: ['Pergola on a turf pad at the far end of the patio, hedges behind it, two big planters.'], open: { space: 'backyard' } },
+    omural: { title: 'Peacock mural', photo: SPACE.pool && SPACE.pool.photos[0], lines: ['Big peacock on the wall along the pool. It reflects in the water, so it\'s right at the edge.'], open: { space: 'pool' } },
+    oyard: { title: 'Gazebo + turf', photo: SPACE.backyard && SPACE.backyard.photos[1], lines: ['Pergola on a turf pad just behind the house, with two big planters. The pool is past it at the back.'], open: { space: 'backyard' } },
     obbq: { title: 'BBQ grill', lines: ['Listed as an amenity, never photographed. Its spot on this plan is made up.'], guess: 1 }
   };
   return O[id] || null;
@@ -292,7 +294,7 @@ function build() {
     '<div class="fp-panel" data-fpp="f1">' + floorSVG('f1') + '</div>' +
     '<div class="fp-panel" data-fpp="out">' + outsideSVG() + '</div>' +
     '</div><div class="fp-info" aria-live="polite"></div></div>' +
-    '<p class="fp-note">Best guess from the listing photos. Not to scale. Room order along the halls, the bathroom sharing, the washer/dryer, the back door and the BBQ spot are guesses. The listing only says 2 full baths, one per floor.</p></div>';
+    '<p class="fp-note">Best guess from the listing photos; yard layout checked against satellite. Not to scale. Room order along the halls, the bathroom sharing, the washer/dryer, the back door and the BBQ spot are guesses. The listing only says 2 full baths, one per floor.</p></div>';
   return wrap;
 }
 

@@ -133,7 +133,7 @@
      "end": "20:00",
      "cat": "loose",
      "title": "Check in + food at the house",
-     "text": "Check-in after 4:00 PM. Noah has the address and door code in the Airbnb app. Pick beds, pool, sunset ~6:35. Someone does the grocery + drinks run (breakfast stuff, Mon–Tue dinners, beer pong cups).<br><b>Dinner, pick up or deliver:</b> Kasalta (5-min walk, sandwiches and pastries, open till ~9), La Cueva del Mar takeout (mofongo to go, Calle Loíza, call (787) 726-8700), Si No Corro pizza (Calle Loíza 1917, check hours), Acapulco Taquería (Calle Loíza, to-go), or Uber Eats to the house.",
+     "text": "Check-in after 4:00 PM. The house is 2157 Calle Loíza. Noah has the door code in the Airbnb app. Pick beds, pool, sunset ~6:35. Someone does the grocery + drinks run (breakfast stuff, Mon–Tue dinners, beer pong cups).<br><b>Dinner, pick up or deliver:</b> Kasalta (14-min walk, sandwiches and pastries, open till ~9), La Cueva del Mar takeout (mofongo to go, Calle Loíza, call (787) 726-8700), Si No Corro pizza (Calle Loíza 1917, check hours), Acapulco Taquería (Calle Loíza, to-go), or Uber Eats to the house.",
      "chips": [
       "~$10–20 pp",
       "At the house"
@@ -630,7 +630,7 @@
      "end": "18:30",
      "cat": "loose",
      "title": "Ocean Park beach + pool",
-     "text": "Parque Barbosa beach is a short walk. Ocean Park has almost no beach bars, so bring food and drinks from Kasalta or Pinky's. <b>Beach drinks:</b> people do it, keep it low-key: cans, no glass, and a hard cooler (foam coolers are banned on San Juan beaches). Then pool.",
+     "text": "The beach at Parque Barbosa is a 9-minute walk up Av. Las Américas. Ocean Park has almost no beach bars, so bring food and drinks from Kasalta or Pinky's. <b>Beach drinks:</b> people do it, keep it low-key: cans, no glass, and a hard cooler (foam coolers are banned on San Juan beaches). Then pool.",
      "chips": [
       "Free",
       "Reef-safe SPF"
@@ -643,7 +643,7 @@
      "end": "21:00",
      "cat": "meal",
      "title": "Dinner: cheap, near the house",
-     "text": "Free night. Walk Calle Loíza and split up, or eat at La Placita before the bars get going. La Cueva del Mar is 12 minutes on foot if people want mofongo again.",
+     "text": "Free night. Walk Calle Loíza and split up, or eat at La Placita before the bars get going. La Cueva del Mar is 14 minutes on foot if people want mofongo again.",
      "chips": [
       "~$15–30 pp",
       "Walk-in"
@@ -1281,7 +1281,7 @@
  "house": {
   "name": "Ocean Pacific Beach Residence",
   "booked_by": "Noah",
-  "blurb": "7 bedrooms, 2 baths, private pool with a peacock mural, Ocean Park. Short walk to the beach at Parque Barbosa and to Calle Loíza.",
+  "blurb": "7 bedrooms, 2 baths, private pool with a peacock mural, On Calle Loíza in Ocean Park: 9-min walk to the beach, 13–15 min to the Calle Loíza bars.",
   "photo": "media/house/hero.webp",
   "photo_credit": "Photo: the Airbnb listing",
   "area": "Ocean Park",
@@ -1316,11 +1316,11 @@
    ],
    [
     "Beach",
-    "Short walk to Parque Barbosa beach"
+    "9-min walk to Ocean Park beach (Parque Barbosa)"
    ],
    [
     "Calle Loíza",
-    "10–15 min walk"
+    "The house is on it. The bars and food (El Tap, Pinky's, La Cueva del Mar) are 13–15 min west."
    ],
    [
     "Host",
@@ -1328,11 +1328,11 @@
    ]
   ],
   "url": "https://www.airbnb.com/rooms/802338516522279234",
-  "maps_url": "https://www.google.com/maps/search/?api=1&query=Parque+Barbosa+Ocean+Park+San+Juan",
+  "maps_url": "https://www.google.com/maps/search/?api=1&query=2157+Calle+Lo%C3%ADza+San+Juan+PR+00913",
   "notes": [
    [
     "Address",
-    "In the Airbnb app"
+    "2157 Calle Loíza, San Juan, PR 00913 (Ocean Park)"
    ],
    [
     "Door code",
@@ -1485,7 +1485,7 @@
   },
   {
    "title": "Walking",
-   "text": "The beach, Kasalta and the Calle Loíza spots (La Cueva del Mar, Pinky's, El Tap) are a 10–15 min walk. Parts of Calle Loíza are sketchy after dark, so take a car late at night and stick together."
+   "text": "The beach is a 9-min walk. Kasalta and the Calle Loíza spots (La Cueva del Mar, Pinky's, El Tap) are 13–15 min west along Calle Loíza, the street the house is on. Parts of Calle Loíza are sketchy after dark, so take a car late at night and stick together."
   }
  ],
  "food": {
@@ -1498,7 +1498,7 @@
     "area": "Ocean Park",
     "cuisine": "Order in or cook",
     "price": "~$10–20 pp",
-    "text": "Arrival night. Pick up or deliver, eat at the house, then pool, drinks and out. Nearby: Kasalta (sandwiches, 5-min walk, till ~9), La Cueva del Mar takeout, Si No Corro pizza and Acapulco Taquería on Calle Loíza, or Uber Eats.",
+    "text": "Arrival night. Pick up or deliver, eat at the house, then pool, drinks and out. Nearby: Kasalta (sandwiches, 14-min walk, till ~9), La Cueva del Mar takeout, Si No Corro pizza and Acapulco Taquería on Calle Loíza, or Uber Eats.",
     "order": "",
     "url": "",
     "book_url": "",
@@ -2021,13 +2021,13 @@
  "places": [
   {
    "id": "house",
-   "name": "The house (approximate)",
+   "name": "The house",
    "short": "The house",
-   "lat": 18.44986,
-   "lng": -66.04771,
+   "lat": 18.44955,
+   "lng": -66.04692,
    "cat": "home",
    "letter": "🏠",
-   "note": "Ocean Park, near Parque Barbosa. Pin is approximate; the exact address is in the Airbnb app.",
+   "note": "2157 Calle Loíza, Ocean Park. The pool is at the back.",
    "day": "d0",
    "zoom": 15
   },
@@ -2047,23 +2047,23 @@
    "id": "barbosa",
    "name": "Parque Barbosa beach",
    "short": "Our beach",
-   "lat": 18.45118,
-   "lng": -66.04878,
+   "lat": 18.4533,
+   "lng": -66.0482,
    "cat": "activity",
    "letter": "B",
-   "note": "The Ocean Park beach, a short walk from the house.",
+   "note": "The Ocean Park beach: walk up Av. Las Américas past Parque Barbosa, ~7 min from the house.",
    "day": "d4",
    "zoom": 16
   },
   {
    "id": "loiza",
-   "name": "Calle Loíza",
-   "short": "Calle Loíza",
-   "lat": 18.44926,
-   "lng": -66.0459,
+   "name": "Calle Loíza bars",
+   "short": "Loíza bars",
+   "lat": 18.4487,
+   "lng": -66.0548,
    "cat": "night",
    "letter": "L",
-   "note": "Bars, coffee and food, a 10–15 min walk. Take a car late at night.",
+   "note": "The house is on Calle Loíza; the bar and food strip is ~1 km west along it. Take a car late at night.",
    "day": "d0",
    "zoom": 16
   },

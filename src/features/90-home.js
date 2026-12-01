@@ -50,7 +50,7 @@ function sec(eyebrow, title, sub) {
 })();
 
 /* ================= 2. Right now in San Juan ================= */
-var LAT = 18.4499, LNG = -66.0477; /* Ocean Park (approximate, same as the map pin) */
+var LAT = 18.44955, LNG = -66.04692; /* the house, 2157 Calle Loíza (same as the map pin) */
 var START = new Date(T.countdown.start).getTime();
 var strip = document.createElement('section'); strip.className = 'hm-now'; strip.setAttribute('aria-label', 'Right now in San Juan');
 strip.innerHTML = '<div class="hm-now-h"><span class="eyebrow">Right now in San Juan</span><span class="hm-live"><i></i>live</span></div><div class="hm-tiles">' +
@@ -223,7 +223,7 @@ setTimeout(function () { paintHype() }, 4000); /* votes load from the network af
 
 /* ================= 6. Facts ticker (true things only) ================= */
 var FACTS = [
-  'Beach: a short walk.', 'Bathrooms: 2. People: 12. Ratio: concerning.', 'Bedrooms: 7. Beds: 11.', 'Bunk beds: 2. Volunteers: 0.',
+  'Beach: 9 minutes on foot.', 'Bathrooms: 2. People: 12. Ratio: concerning.', 'Bedrooms: 7. Beds: 11.', 'Bunk beds: 2. Volunteers: 0.',
   'Flight back: 6:54 AM. Yes, AM.', 'Frontier: charges for bags. Pack light.', 'Tuesday night: beer pong at the house.',
   'Coquís: loud.', 'Sea: ~79°F.', 'Sunset: ~6:35 PM.', 'El Morro: $10. Card only.', 'UberXL seats 6. We are 12. Do the math.',
   'Pool: private. Mural: peacock.', 'Time zone: AST. No daylight saving.', 'Free cancellation: until Feb 20.', 'House rating: 4.77★.'

@@ -2,47 +2,62 @@
  "La Cueva del Mar (Calle Loíza)": {
   "lat": 18.4486,
   "lng": -66.0555,
-  "car_km": 1.1,
+  "car_km": 1.2,
   "car_min": 2,
-  "walk_km": 1.0,
+  "walk_km": 1.1,
   "walk_min": 14,
-  "approx": true
+  "from": [
+   18.44955,
+   -66.04692
+  ]
  },
  "Raíces": {
   "lat": 18.4636,
   "lng": -66.1143,
   "car_km": 8.2,
   "car_min": 12,
-  "walk_km": 8.0,
-  "walk_min": 107,
-  "approx": true
+  "walk_km": 8.1,
+  "walk_min": 108,
+  "from": [
+   18.44955,
+   -66.04692
+  ]
  },
  "El Jibarito": {
   "lat": 18.4671,
   "lng": -66.1133,
   "car_km": 8.8,
   "car_min": 13,
-  "walk_km": 7.8,
+  "walk_km": 7.9,
   "walk_min": 105,
-  "approx": true
+  "from": [
+   18.44955,
+   -66.04692
+  ]
  },
  "El Asador": {
   "lat": 18.4656,
   "lng": -66.1112,
-  "car_km": 7.9,
+  "car_km": 8.0,
   "car_min": 11,
   "walk_km": 7.6,
-  "walk_min": 101,
-  "approx": true
+  "walk_min": 102,
+  "from": [
+   18.44955,
+   -66.04692
+  ]
  },
  "Casita Miramar": {
   "lat": 18.4556,
   "lng": -66.0778,
-  "car_km": 3.5,
+  "car_km": 3.6,
   "car_min": 4,
   "walk_km": 3.5,
-  "walk_min": 46,
-  "approx": true
+  "walk_min": 47,
+  "from": [
+   18.44955,
+   -66.04692
+  ]
  },
  "Santaella": {
   "lat": 18.4495,
@@ -50,26 +65,35 @@
   "car_km": 2.3,
   "car_min": 3,
   "walk_km": 2.2,
-  "walk_min": 29,
-  "approx": true
+  "walk_min": 30,
+  "from": [
+   18.44955,
+   -66.04692
+  ]
  },
  "Cocina al Fondo": {
   "lat": 18.4566,
   "lng": -66.0742,
-  "car_km": 3.3,
+  "car_km": 3.4,
   "car_min": 5,
   "walk_km": 3.3,
-  "walk_min": 43,
-  "approx": true
+  "walk_min": 44,
+  "from": [
+   18.44955,
+   -66.04692
+  ]
  },
  "Marmalade": {
   "lat": 18.465,
   "lng": -66.1157,
   "car_km": 8.3,
   "car_min": 12,
-  "walk_km": 8.0,
+  "walk_km": 8.1,
   "walk_min": 107,
-  "approx": true
+  "from": [
+   18.44955,
+   -66.04692
+  ]
  },
  "Kasalta": {
   "lat": 18.4508,
@@ -78,25 +102,34 @@
   "car_min": 1,
   "walk_km": 1.0,
   "walk_min": 14,
-  "approx": true
+  "from": [
+   18.44955,
+   -66.04692
+  ]
  },
  "Pinky's": {
   "lat": 18.4486,
   "lng": -66.0553,
-  "car_km": 1.1,
+  "car_km": 1.2,
   "car_min": 2,
-  "walk_km": 1.0,
+  "walk_km": 1.1,
   "walk_min": 14,
-  "approx": true
+  "from": [
+   18.44955,
+   -66.04692
+  ]
  },
  "A Pie Cafe": {
   "lat": 18.4484,
   "lng": -66.054,
-  "car_km": 1.1,
+  "car_km": 1.2,
   "car_min": 2,
   "walk_km": 0.9,
-  "walk_min": 12,
-  "approx": true
+  "walk_min": 13,
+  "from": [
+   18.44955,
+   -66.04692
+  ]
  },
  "Café con Cé": {
   "lat": 18.4488,
@@ -105,7 +138,10 @@
   "car_min": 2,
   "walk_km": 1.4,
   "walk_min": 19,
-  "approx": true
+  "from": [
+   18.44955,
+   -66.04692
+  ]
  },
  "La Alcapurria Quemá": {
   "lat": 18.4497,
@@ -114,16 +150,22 @@
   "car_min": 5,
   "walk_km": 2.3,
   "walk_min": 31,
-  "approx": true
+  "from": [
+   18.44955,
+   -66.04692
+  ]
  },
  "Kioskos de Luquillo": {
   "lat": 18.385,
   "lng": -65.726,
-  "car_km": 42.3,
+  "car_km": 42.4,
   "car_min": 39,
   "walk_km": 59.6,
   "walk_min": 796,
-  "approx": true
+  "from": [
+   18.44955,
+   -66.04692
+  ]
  },
  "Numero Uno Beach House bar": {
   "lat": 18.4545,
@@ -132,7 +174,10 @@
   "car_min": 2,
   "walk_km": 1.5,
   "walk_min": 20,
-  "approx": true
+  "from": [
+   18.44955,
+   -66.04692
+  ]
  },
  "La Placita de Santurce": {
   "lat": 18.4495,
@@ -141,16 +186,22 @@
   "car_min": 2,
   "walk_km": 2.4,
   "walk_min": 32,
-  "approx": true
+  "from": [
+   18.44955,
+   -66.04692
+  ]
  },
  "JungleBird": {
   "lat": 18.4494,
   "lng": -66.0655,
-  "car_km": 5.8,
+  "car_km": 5.9,
   "car_min": 6,
   "walk_km": 2.4,
   "walk_min": 32,
-  "approx": true
+  "from": [
+   18.44955,
+   -66.04692
+  ]
  },
  "La Factoría": {
   "lat": 18.4677,
@@ -158,26 +209,35 @@
   "car_km": 8.5,
   "car_min": 13,
   "walk_km": 8.3,
-  "walk_min": 110,
-  "approx": true
+  "walk_min": 111,
+  "from": [
+   18.44955,
+   -66.04692
+  ]
  },
  "El Batey": {
   "lat": 18.4675,
   "lng": -66.117,
   "car_km": 8.6,
   "car_min": 13,
-  "walk_km": 8.3,
+  "walk_km": 8.4,
   "walk_min": 111,
-  "approx": true
+  "from": [
+   18.44955,
+   -66.04692
+  ]
  },
  "El Tap": {
   "lat": 18.4485,
   "lng": -66.056,
-  "car_km": 1.3,
+  "car_km": 1.4,
   "car_min": 2,
   "walk_km": 1.1,
   "walk_min": 15,
-  "approx": true
+  "from": [
+   18.44955,
+   -66.04692
+  ]
  },
  "Furtivo Speakeasy": {
   "lat": 18.4483,
@@ -185,8 +245,11 @@
   "car_km": 1.1,
   "car_min": 2,
   "walk_km": 1.0,
-  "walk_min": 13,
-  "approx": true
+  "walk_min": 14,
+  "from": [
+   18.44955,
+   -66.04692
+  ]
  },
  "Condado / Ashford Ave strip (La Concha lobby bar, Bar Gitano, AC/Eter rooftops)": {
   "lat": 18.4588,
@@ -194,62 +257,83 @@
   "car_km": 3.8,
   "car_min": 6,
   "walk_km": 3.8,
-  "walk_min": 50,
-  "approx": true
+  "walk_min": 51,
+  "from": [
+   18.44955,
+   -66.04692
+  ]
  },
  "Club Brava (Fairmont El San Juan Hotel)": {
   "lat": 18.4446,
   "lng": -66.0188,
-  "car_km": 3.6,
+  "car_km": 3.5,
   "car_min": 4,
-  "walk_km": 3.6,
-  "walk_min": 48,
-  "approx": true
+  "walk_km": 3.4,
+  "walk_min": 46,
+  "from": [
+   18.44955,
+   -66.04692
+  ]
  },
  "SJU airport": {
   "lat": 18.4432,
   "lng": -65.99743,
-  "car_km": 10.1,
+  "car_km": 10.2,
   "car_min": 15,
   "walk_km": 15.1,
   "walk_min": 202,
-  "approx": true
+  "from": [
+   18.44955,
+   -66.04692
+  ]
  },
  "Parque Barbosa beach": {
-  "lat": 18.45118,
-  "lng": -66.04878,
-  "car_km": 0.3,
+  "lat": 18.4533,
+  "lng": -66.0482,
+  "car_km": 0.5,
   "car_min": 1,
-  "walk_km": 0.3,
-  "walk_min": 4,
-  "approx": true
+  "walk_km": 0.6,
+  "walk_min": 9,
+  "from": [
+   18.44955,
+   -66.04692
+  ]
  },
- "Calle Loíza": {
-  "lat": 18.44926,
-  "lng": -66.0459,
-  "car_km": 0.2,
-  "car_min": 1,
-  "walk_km": 0.3,
-  "walk_min": 4,
-  "approx": true
+ "Calle Loíza bars": {
+  "lat": 18.4487,
+  "lng": -66.0548,
+  "car_km": 1.1,
+  "car_min": 2,
+  "walk_km": 1.0,
+  "walk_min": 13,
+  "from": [
+   18.44955,
+   -66.04692
+  ]
  },
  "La Cueva del Mar": {
   "lat": 18.45116,
   "lng": -66.05754,
   "car_km": 1.1,
   "car_min": 1,
-  "walk_km": 1.1,
-  "walk_min": 15,
-  "approx": true
+  "walk_km": 1.2,
+  "walk_min": 16,
+  "from": [
+   18.44955,
+   -66.04692
+  ]
  },
  "Castillo San Felipe del Morro": {
   "lat": 18.47084,
   "lng": -66.12423,
-  "car_km": 9.4,
-  "car_min": 16,
-  "walk_km": 9.3,
-  "walk_min": 124,
-  "approx": true
+  "car_km": 9.5,
+  "car_min": 15,
+  "walk_km": 9.4,
+  "walk_min": 125,
+  "from": [
+   18.44955,
+   -66.04692
+  ]
  },
  "Castillo San Cristóbal": {
   "lat": 18.46737,
@@ -258,196 +342,226 @@
   "car_min": 11,
   "walk_km": 7.7,
   "walk_min": 103,
-  "approx": true
- },
- "El Yunque (El Portal, PR-191)": {
-  "lat": 18.33959,
-  "lng": -65.76191,
-  "car_km": 41.3,
-  "car_min": 40,
-  "walk_km": 44.8,
-  "walk_min": 599,
-  "approx": true
+  "from": [
+   18.44955,
+   -66.04692
+  ]
  },
  "Yokahú Tower": {
   "lat": 18.3124,
   "lng": -65.77024,
-  "car_km": 42.7,
+  "car_km": 42.8,
   "car_min": 44,
   "walk_km": 44.5,
   "walk_min": 595,
-  "approx": true
+  "from": [
+   18.44955,
+   -66.04692
+  ]
  },
  "Carabalí Rainforest Adventure Park": {
   "lat": 18.36468,
   "lng": -65.76356,
-  "car_km": 39.2,
+  "car_km": 39.3,
   "car_min": 36,
-  "walk_km": 59.8,
-  "walk_min": 799,
-  "approx": true
+  "walk_km": 59.9,
+  "walk_min": 800,
+  "from": [
+   18.44955,
+   -66.04692
+  ]
  },
  "Puerto del Rey Marina, Fajardo": {
   "lat": 18.29235,
   "lng": -65.63787,
-  "car_km": 56.7,
+  "car_km": 56.8,
   "car_min": 52,
-  "walk_km": 68.2,
-  "walk_min": 911,
-  "approx": true
- },
- "Balneario Seven Seas": {
-  "lat": 18.36955,
-  "lng": -65.63481,
-  "car_km": 56.6,
-  "car_min": 55,
-  "walk_km": 68.0,
-  "walk_min": 908,
-  "approx": true
- },
- "Laguna Grande bio bay, Fajardo": {
-  "lat": 18.37667,
-  "lng": -65.62372,
-  "car_km": 57.9,
-  "car_min": 58,
-  "walk_km": 71.0,
-  "walk_min": 948,
-  "approx": true
+  "walk_km": 68.3,
+  "walk_min": 912,
+  "from": [
+   18.44955,
+   -66.04692
+  ]
  },
  "Isla Verde beach (jet skis)": {
   "lat": 18.44502,
   "lng": -66.0281,
-  "car_km": 2.5,
+  "car_km": 2.4,
   "car_min": 3,
-  "walk_km": 2.5,
-  "walk_min": 33,
-  "approx": true
+  "walk_km": 2.4,
+  "walk_min": 31,
+  "from": [
+   18.44955,
+   -66.04692
+  ]
+ },
+ "Vianda": {
+  "lat": 18.4481651,
+  "lng": -66.070368,
+  "car_km": 3.0,
+  "car_min": 3,
+  "walk_km": 3.0,
+  "walk_min": 41,
+  "from": [
+   18.44955,
+   -66.04692
+  ]
  },
  "Condado (La Concha)": {
   "lat": 18.45729,
   "lng": -66.07394,
-  "car_km": 3.2,
+  "car_km": 3.3,
   "car_min": 4,
-  "walk_km": 3.2,
+  "walk_km": 3.3,
   "walk_min": 43,
-  "approx": true
+  "from": [
+   18.44955,
+   -66.04692
+  ]
+ },
+ "Mario Pagán": {
+  "lat": 18.4544936,
+  "lng": -66.0696204,
+  "car_km": 2.8,
+  "car_min": 4,
+  "walk_km": 2.7,
+  "walk_min": 37,
+  "from": [
+   18.44955,
+   -66.04692
+  ]
  },
  "Numero Uno Beach House": {
   "lat": 18.4544347,
   "lng": -66.0551751,
-  "car_km": 1.3,
+  "car_km": 1.4,
   "car_min": 2,
   "walk_km": 1.4,
   "walk_min": 19,
-  "approx": true
+  "from": [
+   18.44955,
+   -66.04692
+  ]
  },
  "Condado / Ashford Ave": {
   "lat": 18.4608861,
   "lng": -66.0811314,
   "car_km": 5.2,
-  "car_min": 7,
-  "walk_km": 4.1,
+  "car_min": 6,
+  "walk_km": 4.2,
   "walk_min": 55,
-  "approx": true
+  "from": [
+   18.44955,
+   -66.04692
+  ]
  },
  "Las Croabas": {
   "lat": 18.3624595,
   "lng": -65.625037,
-  "car_km": 57.6,
+  "car_km": 57.7,
   "car_min": 57,
   "walk_km": 68.7,
   "walk_min": 917,
-  "approx": true
+  "from": [
+   18.44955,
+   -66.04692
+  ]
  },
  "Cui Cui Viejo San Juan": {
   "lat": 18.4670372,
   "lng": -66.1180883,
   "car_km": 8.7,
   "car_min": 13,
-  "walk_km": 8.4,
+  "walk_km": 8.5,
   "walk_min": 113,
-  "approx": true
+  "from": [
+   18.44955,
+   -66.04692
+  ]
  },
  "Manzana de Java": {
   "lat": 18.4510852,
   "lng": -66.058159,
   "car_km": 1.5,
   "car_min": 2,
-  "walk_km": 1.2,
+  "walk_km": 1.3,
   "walk_min": 17,
-  "approx": true
- },
- "Vianda (Santurce)": {
-  "lat": 18.4481651,
-  "lng": -66.070368,
-  "car_km": 3.0,
-  "car_min": 3,
-  "walk_km": 3.0,
-  "walk_min": 40,
-  "approx": true
+  "from": [
+   18.44955,
+   -66.04692
+  ]
  },
  "Cholo's Bistro": {
   "lat": 18.3642613,
   "lng": -66.0585685,
   "car_km": 13.7,
   "car_min": 15,
-  "walk_km": 12.7,
-  "walk_min": 170,
-  "approx": true
- },
- "Mario Pagán (Condado)": {
-  "lat": 18.4544936,
-  "lng": -66.0696204,
-  "car_km": 2.8,
-  "car_min": 4,
-  "walk_km": 2.7,
-  "walk_min": 36,
-  "approx": true
+  "walk_km": 12.4,
+  "walk_min": 166,
+  "from": [
+   18.44955,
+   -66.04692
+  ]
  },
  "MĀRO (San Juan sushi)": {
   "lat": 18.4497352,
   "lng": -66.0723956,
-  "car_km": 3.2,
+  "car_km": 3.3,
   "car_min": 4,
   "walk_km": 3.1,
   "walk_min": 42,
-  "approx": true
+  "from": [
+   18.44955,
+   -66.04692
+  ]
  },
  "Café Regina (Parque)": {
   "lat": 18.4520673,
   "lng": -66.0632085,
-  "car_km": 1.7,
+  "car_km": 1.8,
   "car_min": 2,
   "walk_km": 1.8,
   "walk_min": 24,
-  "approx": true
+  "from": [
+   18.44955,
+   -66.04692
+  ]
  },
  "Spiga (Old San Juan)": {
   "lat": 18.4645515,
   "lng": -66.1151975,
-  "car_km": 8.4,
+  "car_km": 8.5,
   "car_min": 12,
-  "walk_km": 8.0,
+  "walk_km": 8.1,
   "walk_min": 107,
-  "approx": true
+  "from": [
+   18.44955,
+   -66.04692
+  ]
  },
  "Lucía Patisserie + Café (Miramar)": {
   "lat": 18.4549281,
   "lng": -66.0809396,
   "car_km": 4.3,
-  "car_min": 5,
+  "car_min": 4,
   "walk_km": 3.9,
-  "walk_min": 52,
-  "approx": true
+  "walk_min": 53,
+  "from": [
+   18.44955,
+   -66.04692
+  ]
  },
  "Anita Gelato (Condado + Old San Juan)": {
   "lat": 18.4552761,
   "lng": -66.0690231,
   "car_km": 2.7,
   "car_min": 3,
-  "walk_km": 2.6,
-  "walk_min": 35,
-  "approx": true
+  "walk_km": 2.7,
+  "walk_min": 36,
+  "from": [
+   18.44955,
+   -66.04692
+  ]
  },
  "Peccas Helado Artesanal (Miramar)": {
   "lat": 18.4533077,
@@ -456,7 +570,10 @@
   "car_min": 4,
   "walk_km": 3.7,
   "walk_min": 49,
-  "approx": true
+  "from": [
+   18.44955,
+   -66.04692
+  ]
  },
  "173° (Bayola)": {
   "lat": 18.4522194,
@@ -465,7 +582,10 @@
   "car_min": 2,
   "walk_km": 2.0,
   "walk_min": 27,
-  "approx": true
+  "from": [
+   18.44955,
+   -66.04692
+  ]
  },
  "La Disquera (Miramar)": {
   "lat": 18.4526149,
@@ -473,16 +593,22 @@
   "car_km": 4.1,
   "car_min": 4,
   "walk_km": 3.8,
-  "walk_min": 50,
-  "approx": true
+  "walk_min": 51,
+  "from": [
+   18.44955,
+   -66.04692
+  ]
  },
  "El Más Allá (Old San Juan)": {
   "lat": 18.4664912,
   "lng": -66.1130653,
-  "car_km": 7.9,
-  "car_min": 12,
+  "car_km": 8.0,
+  "car_min": 11,
   "walk_km": 7.8,
   "walk_min": 104,
-  "approx": true
+  "from": [
+   18.44955,
+   -66.04692
+  ]
  }
 }

@@ -5,7 +5,7 @@ Writes data/distances.json: {"<name>": {"lat","lng","car_min","car_km","walk_min
 - Coordinates: research/food_nightlife.json, data/trip.json places, else geocoded from
   data/restaurant_details.json addresses via OpenStreetMap Nominatim (1 req/s, generic UA).
 - Routing: FOSSGIS OSRM (routing.openstreetmap.de) car + foot profiles. Real road/sidewalk routes, not straight lines.
-- The house point is approximate (the listing's area), so times are ± a couple of minutes.
+- From the house's real address (2157 Calle Loíza). Cached per place + house point; moving the house re-routes everything.
 Run: python3 -I _dev/distances.py   (re-run after adding places; cached results are reused)
 """
 import json, os, time, urllib.parse, urllib.request
@@ -94,7 +94,7 @@ def route(profile, a, b):
 out = {}
 for name, p in pts.items():
     c = cache.get(name)
-    if c and c.get("lat") == p[0] and c.get("lng") == p[1] and c.get("car_min"):
+    if c and c.get("lat") == p[0] and c.get("lng") == p[1] and c.get("car_min") and c.get("from") == [H[0], H[1]]:
         out[name] = c
         continue
     try:
@@ -102,7 +102,7 @@ for name, p in pts.items():
         time.sleep(0.6)
         wk, wm = route("foot", H, p)
         time.sleep(0.6)
-        out[name] = {"lat": p[0], "lng": p[1], "car_km": ck, "car_min": cm, "walk_km": wk, "walk_min": wm, "approx": True}
+        out[name] = {"lat": p[0], "lng": p[1], "car_km": ck, "car_min": cm, "walk_km": wk, "walk_min": wm, "from": [H[0], H[1]]}
         print("%-40s car %4.1f km %3d min | walk %4.1f km %3d min" % (name[:40], ck, cm, wk, wm))
     except Exception as e:
         print("route error", name, e)
