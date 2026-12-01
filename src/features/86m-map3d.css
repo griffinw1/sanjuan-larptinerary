@@ -1,0 +1,73 @@
+/* 86m-map3d: the big 3D map (MapLibre). Only applies once the module takes over (.mapwrap.ml); the Leaflet fallback keeps the old look. */
+.mapdays{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.mapdays::-webkit-scrollbar{display:none}
+.mapdays[hidden]{display:none}
+.mapdays button{flex:none;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.mapdays button b{font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.mapdays button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mapdays button.on b{color:inherit;opacity:.7}
+.mapwrap.ml{height:calc(100dvh - var(--toph) - var(--tabh) - 84px - var(--safe-b));min-height:440px;border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:var(--bg2);isolation:isolate}
+@media(min-width:1000px){.mapwrap.ml{height:min(78vh,880px)}}
+.mapwrap.ml #map{height:100%;border:0;border-radius:0;box-shadow:none}
+.mapwrap.ml .layerswitch{left:10px;right:auto;top:10px;z-index:4}
+.mapwrap .maproute[hidden],.mapwrap .mcard[hidden]{display:none}
+#map-tab .maprail button[hidden]{display:none}
+
+/* controls: bigger tap targets, theme-aware */
+.mapwrap.ml .maplibregl-ctrl-top-right{top:4px;right:4px}
+.mapwrap.ml .maplibregl-ctrl-group{border-radius:14px;overflow:hidden;box-shadow:var(--shadow);background:var(--card);border:1px solid var(--line)}
+.mapwrap.ml .maplibregl-ctrl-group button{width:44px;height:44px;color:var(--ink)}
+.mapwrap.ml .maplibregl-ctrl-group button+button{border-top:1px solid var(--line)}
+.mapwrap.ml .sj-ctl button{font:800 14px var(--sans)}
+.mapwrap.ml .sj-ctl button.on{background:color-mix(in srgb,var(--mango) 40%,var(--card))}
+[data-theme="dark"] .mapwrap.ml .maplibregl-ctrl-icon{filter:invert(1) hue-rotate(180deg)}
+[data-theme="dark"] .mapwrap.ml .maplibregl-ctrl-attrib{background:rgba(6,22,31,.7);color:var(--soft)}
+[data-theme="dark"] .mapwrap.ml .maplibregl-ctrl-attrib a{color:var(--soft)}
+.mapwrap.ml .maplibregl-cooperative-gesture-screen{font:600 16px var(--sans)}
+
+/* pins (reuse .pinx / .pinhome from the template) */
+.sjpin{background:none;border:0;padding:0;cursor:pointer;width:34px;height:40px;display:flex;align-items:flex-start;justify-content:center}
+.sjpin.home{width:56px;height:56px;z-index:3}
+.sjpin.off{display:none}
+.sjpin .pinx{transition:transform .18s var(--spring)}
+.sjpin:not(.home).on .pinx{transform:rotate(-45deg) scale(1.22)}
+.sjpin:not(.home).on{z-index:2}
+.sjme{width:18px;height:18px;border-radius:50%;background:#2F7CF6;border:3px solid #fff;box-shadow:0 0 0 7px rgba(47,124,246,.25),0 2px 6px rgba(0,0,0,.3)}
+.sjring{font:800 12px var(--sans);color:#3a2600;background:#FFD27A;border:2px solid #fff;padding:2px 8px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.25);white-space:nowrap;pointer-events:none}
+
+/* route pill (top left, under Map / Satellite) */
+.maproute{position:absolute;top:66px;left:10px;right:64px;z-index:4;display:flex;width:max-content;max-width:calc(100% - 74px);align-items:center;gap:6px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:4px 4px 4px 12px;font-weight:700;font-size:14px}
+.maproute span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.maproute button{flex:none;width:36px;height:36px;border:0;border-radius:10px;background:var(--card2);color:var(--ink);font-size:20px;line-height:1}
+
+/* bottom card */
+.mcard{position:absolute;left:8px;right:8px;bottom:8px;z-index:5;max-height:62%;overflow:auto;overscroll-behavior:contain;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 16px 40px -12px rgba(0,0,0,.5);padding:14px 14px 12px;font:500 14px/1.4 var(--sans)}
+@media(min-width:700px){.mcard{right:auto;width:360px;left:12px;bottom:12px}}
+.mcard .mc-x{position:sticky;top:0;float:right;margin:-6px -6px 0 6px;width:40px;height:40px;border-radius:50%;border:0;background:var(--card2);color:var(--ink);font-size:24px;line-height:1;z-index:2}
+.mcard .mc-body>b:first-of-type,.mcard .mc-body>.mp-photo+b{display:block;font:700 18px/1.2 var(--serif);margin:2px 0 2px}
+.mcard .mp-photo{margin:0 0 10px;aspect-ratio:16/8;border-radius:12px}
+.mcard .mc-note{margin:6px 0 8px;color:var(--soft)}
+.mcard .mc-links{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}
+.mcard .dx{margin:6px 0 2px}
+.mc-route{position:sticky;bottom:-12px;margin:12px -14px -12px;padding:10px 14px 12px;border-top:1px dashed var(--line);background:var(--card);z-index:1}
+@media(max-width:699px){.mcard{max-height:56%}.mcard .mp-photo{aspect-ratio:16/6}.mapwrap.ml .maplibregl-ctrl-group button{width:40px;height:40px}}
+.mc-btns{display:flex;gap:8px}
+.mbtn{flex:1;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font:700 14px var(--sans);padding:0 10px}
+.mbtn.walk{background:color-mix(in srgb,var(--turq) 16%,var(--card));border-color:color-mix(in srgb,var(--turq) 45%,transparent)}
+.mbtn.drive{flex:.7}
+.mbtn.on{outline:3px solid color-mix(in srgb,var(--turq) 55%,transparent);outline-offset:1px}
+.mbtn.drive.on{outline-color:color-mix(in srgb,var(--coral) 60%,transparent)}
+.mc-route>.mbtn{width:100%}
+.mc-res{min-height:0;margin:8px 2px 0;font-weight:700;font-size:15px}
+.mc-res:empty{display:none}
+.mc-from{display:block;margin:8px 0 0;min-height:40px;border:0;background:none;color:var(--sea);font:600 14px var(--sans);padding:0 2px;text-decoration:underline;text-underline-offset:3px}
+[data-theme="dark"] .mc-from{color:var(--turq)}
+
+/* full screen (CSS, works on iPhone too). main gets lifted above the top/bottom bars while it's on. */
+html.sj-mapfs,html.sj-mapfs body{overflow:hidden}
+html.sj-mapfs main{z-index:57}
+.mapstage.fs{position:fixed;inset:0;z-index:58;background:var(--bg);display:flex;flex-direction:column;padding:calc(8px + env(safe-area-inset-top,0px)) 8px calc(8px + var(--safe-b))}
+.mapstage.fs .mapdays{flex:none;padding:0 0 8px}
+.mapstage.fs .mapwrap.ml{flex:1;height:auto;min-height:0;border-radius:16px}
+.mapstage.fs .maprail{flex:none;padding:8px 0 0}
+@media (prefers-reduced-motion:reduce){.sjpin .pinx{transition:none}}

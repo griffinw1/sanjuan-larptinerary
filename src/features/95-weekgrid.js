@@ -37,7 +37,7 @@ var LAB = {
   's1-sancris': [['San Cristóbal', 'San Cris'], '🏰'], 's1-pool': [['Pool, nap, pregame', 'Pool + pre'], '🏊'], 's1-dinner': ['Vianda', '🍽️'], 's1-factoria': [['La Factoría', 'Factoría'], '💃'],
   's2-leave': ['Van', '🚐'], 's2-atv': ['ATV', '🏍️'], 's2-yunque': [['El Yunque hike', 'Hike'], '🥾'], 's2-kiosks': [['Luquillo kiosks', 'Kiosks'], '🌮'],
   's2-home': ['Van back', '🚐'], 's2-dinner': ['Dinner in', '🍝'],
-  's3-leave': ['Pickup', '🚐'], 's3-boat': [['Catamaran to Icacos', 'Catamaran', 'Boat'], '⛵'], 's3-home': [['Pool, nap, dinner', 'Pool + dinner'], '🏊'], 's3-dinner': ['Dinner in', '🍔'],
+  's3-leave': [['Van to the marina', 'Van'], '🚐'], 's3-back': [['Van back', 'Van'], '🚐'], 's3-boat': [['Catamaran to Icacos', 'Catamaran', 'Boat'], '⛵'], 's3-home': [['Pool, nap, dinner', 'Pool + dinner'], '🏊'], 's3-dinner': ['Dinner in', '🍔'],
   's3-chill': [['Pool + games', 'Games'], '🍻'], 's2-games': [['Pool + games', 'Games'], '🍻'], 's1-pre': [['Pool + games', 'Games'], '🍻'],
   's4-cars': ['Coffee', '☕'], 's4-jetski': ['Jet skis', '🌊'], 's4-beach': [['Beach + pool', 'Beach'], '🏖️'], 's4-dinner': ['Dinner', '🌮'],
   's4-bars': [['Going out', 'Out'], '🍹'],

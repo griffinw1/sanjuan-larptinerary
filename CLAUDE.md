@@ -107,7 +107,7 @@ too (no fetches), but the map and fonts need internet.
 - `.tilt` cards follow the cursor on desktop and lean toward your thumb on press, with a sheen. `.wave` edges sit on the hero
   and day banners and surge on tab/day change (`sj:tab` event).
 - Cursor follower (fine pointer only): small petals, or glow specks in dark mode, on the `#fx` canvas.
-- Map: Map / Satellite switch (Esri World Imagery + the reference labels layer), remembered in `sjMapSat`.
+- Map: see "The Map tab (3D)" below.
 - Ideas not built yet: passport stamps on visited days, gate sky that matches real San Juan time, a night coquí chirp
   (with a sound toggle).
 
@@ -205,3 +205,23 @@ filtered.
 - Profile → device: on load, bits saved under your name are written into localStorage, then the page reloads once. Device → profile: OR-merged, never wiped.
 - One-time reset `EPOCH = 'r1-2026-11-30'`: everyone except `KEEP` (griffin, anna-b, patty) is wiped to 0 on each device, once per person.
 - Leaderboard sits inside the secrets dropdown (`.ss-board`). KV writes from curl need `-H "Content-Length: 0"` (else 411).
+
+## The Map tab (3D, Dec 1 2026)
+- `src/features/86m-map3d.{js,css}`. MapLibre GL **4.7.1** (unpkg, exact pin) + OpenFreeMap vector tiles: `liberty` in light, `dark`
+  (repainted navy) in bio-bay mode. It loads lazily on the first Map tab open: core `initMap()` → `SJMap3D.open()`. Griffin picked
+  "3D buildings + walks", NOT Google photoreal.
+- **3D buildings** are our own `sj-3d` fill-extrusion (the style's own extrusion layer is removed). Pitch is 50° when zoomed to ≥14, flat
+  when zoomed out. The 2D button locks pitch to 0 (`sjMap3d`). Satellite = Esri raster under the labels; buildings are hidden on it (`sjMapSat`).
+- **Pins** are DOM markers with the same `.pinx` / `.pinhome` look. A tap opens the bottom card `#mapCard`. 87-mappics and 88-distances are
+  unchanged: `SJ.markers[id]` is a shim whose `getPopup().getContent/setContent` feeds the card.
+- **Day chips** (`#mapDays`): Trip + one per day. They filter pins by `places[].day` and fit bounds; the house always shows. A day with
+  no places (Fri) shows the airport. The place chips (`#mapRail [data-fly]`) stay below the map; search clicks them.
+- **Walks:** the card's Walk / Drive buttons fetch live routes from `routing.openstreetmap.de` (routed-foot / routed-car), cached in memory.
+  The line is dotted for walks and solid for drives. If the server fails, the card shows the saved distances.json numbers (`SJ.distFor`,
+  exposed by 88) with no line. "Route from where I am" reads geolocation only on that tap; more than 60 km from the house falls back to
+  the house. The 🚶 control (or the house card) toggles 5/10/15-min rings at 80 m/min, which are straight-line.
+- **Full screen** is CSS (`.mapstage.fs` + `html.sj-mapfs`, lifts `main` above the bars), so it works on iPhone. Esc or ✕ exits. The map uses
+  cooperative gestures in the page (two fingers / ctrl+scroll) and normal gestures in full screen.
+- Theme changes call `setStyle`; `decorate()` re-adds every sj-* layer on `style.load`. Reduced motion → `jumpTo` instead of `flyTo`.
+- **Fallback:** if WebGL, the library or the style fails (15 s timeout), the module tears down and calls `SJ.mapFallback()`, the old
+  Leaflet map (still in the template). Force-test: stub `getContext('webgl')` to null before opening the tab.

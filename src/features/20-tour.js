@@ -81,9 +81,9 @@ function steps(fromGate) {
     text: 'Same Frontier nonstop for everyone, Boston to San Juan. <b>Not booked.</b> Buy your own seat.'
   });
   S.push({
-    tab: 'map-tab', el: ['#mapRail', '.layerswitch'],
+    tab: 'map-tab', el: ['#mapWrap', '#mapRail', '.layerswitch'],
     title: 'The map',
-    text: 'Tap a place to fly there. The house is the coral pin. Satellite is top right of the map.'
+    text: 'Now in 3D. Tap a pin, then 🚶 for the walk from the house. The days up top filter the pins. The house is the big gold pin.'
   });
   S.push({
     tab: 'food', el: ['#foodWrap .nights'],

@@ -169,7 +169,7 @@ if (fine) {
    moving to enter "draw mode": that gesture alone blocks scrolling (non-passive touchmove + preventDefault). A quick
    swipe still scrolls normally (and a circle drawn while scrolling still counts, because the coords are screen-based). */
 var path = null, drawLock = false, holdT = null, swallowDraw = 0;
-function okStart(t) { return !t.closest('input,textarea,select,.leaflet-container,#map,#lb,.sheet,#sjSearch,#sjTour,.dchips,.hwalk,.ostrip,.topbar,.bottombar,.sjs-panel') }
+function okStart(t) { return !t.closest('input,textarea,select,.leaflet-container,#map,.mapstage,#lb,.sheet,#sjSearch,#sjTour,.dchips,.hwalk,.ostrip,.topbar,.bottombar,.sjs-panel') }
 function dark() { return document.documentElement.getAttribute('data-theme') === 'dark' }
 function pt(x, y) { path.push([x, y]) }
 function endPath() {
@@ -245,7 +245,7 @@ function busy() {
 function interactive(t) {
   /* only real controls are off-limits; cards, photos, the hero and text all count as "empty space" (like Aspen's snow) */
   return !!(t && t.closest && t.closest('a,button,input,select,textarea,label,summary,[role="button"],[contenteditable],[data-lb],[data-go],[data-tick],[data-pk],[data-room],[data-space],' +
-    '.coqui,.svgcoqui,.leaflet-container,#map,.maprail,.topbar,.bottombar,.dchips,.sheet,#lb,.sje-gooners,.ostrip,.hwalk,video,iframe'));
+    '.coqui,.svgcoqui,.leaflet-container,#map,.mapstage,.maprail,.topbar,.bottombar,.dchips,.sheet,#lb,.sje-gooners,.ostrip,.hwalk,video,iframe'));
 }
 function splashSVG(size, col) {
   var n = 12, p = 'M50 8';

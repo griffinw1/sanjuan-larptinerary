@@ -12,6 +12,7 @@ function find(name) {
   for (var j = 0; j < KEYS.length; j++) { var kb = KEYS[j].b; if (kb.length > 5 && (b.indexOf(kb) >= 0 || kb.indexOf(b) >= 0)) return X[KEYS[j].k] }
   return null;
 }
+SJ.distFor = find; /* 86m-map3d uses this when the live route server fails */
 /* neighbourhood for every place: the restaurant's listed area if we have one, else worked out from its coordinates */
 var DET = SJ.T.restaurant_details || {}, FOOD = [];
 ['nights', 'casual', 'nightlife'].forEach(function (g) { ((SJ.T.food || {})[g] || []).forEach(function (it) { FOOD.push(it) }) });

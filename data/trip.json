@@ -553,12 +553,25 @@
      "key": true
     },
     {
+     "id": "s3-back",
+     "time": "3:30",
+     "end": "16:30",
+     "start": "15:30",
+     "cat": "travel",
+     "title": "Van back to the house",
+     "text": "East Island's van brings everyone back from Puerto del Rey (~1 hr). Same van as the morning, included in the $525 + fees.",
+     "chips": [
+      "~1 hr",
+      "Included"
+     ]
+    },
+    {
      "id": "s3-home",
      "time": "4:30",
      "end": "20:30",
      "cat": "loose",
      "title": "Back to the house: pool, nap, dinner",
-     "text": "Van back to the house (~1 hr). Shower, pool, nap. Dinner at the house: grill or order in (Uber Eats reaches Ocean Park).",
+     "text": "Shower, pool, nap. Dinner at the house: grill or order in (Uber Eats reaches Ocean Park).",
      "chips": [
       "Downtime",
       "~$10–20 pp",

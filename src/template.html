@@ -691,11 +691,16 @@ body.gated #prog{display:none}
   <!-- MAP -->
   <section class="panel" id="map-tab" data-title="Map">
     <div class="wrap">
-      <div class="sec-head"><div class="eyebrow">The island</div><h2>Map</h2><p>Tap a place to fly there. The house is the big gold pin.</p></div>
-      <div class="maprail" id="mapRail"></div>
-      <div class="mapwrap"><div id="map" role="application" aria-label="Map of the trip"></div>
-        <div class="layerswitch" role="group" aria-label="Map style"><button class="tap on" data-layer="map">Map</button><button class="tap" data-layer="sat">Satellite</button></div></div>
-      <p class="muted" style="font-size:13px">Map data © OpenStreetMap contributors. <span class="coqui" data-egg="c3" aria-label="a hidden coquí"></span></p>
+      <div class="sec-head"><div class="eyebrow">The island</div><h2>Map</h2><p>Tap a pin. Tap 🚶 on any place for the walk from the house. The house is the big gold pin.</p></div>
+      <div class="mapstage" id="mapStage">
+        <div class="mapdays" id="mapDays" role="tablist" aria-label="Show one day" hidden></div>
+        <div class="mapwrap" id="mapWrap"><div id="map" role="application" aria-label="Map of the trip"></div>
+          <div class="layerswitch" role="group" aria-label="Map style"><button class="tap on" data-layer="map">Map</button><button class="tap" data-layer="sat">Satellite</button></div>
+          <div class="maproute" id="mapRoute" hidden></div>
+          <div class="mcard" id="mapCard" role="dialog" aria-label="Place" hidden></div></div>
+        <div class="maprail" id="mapRail"></div>
+      </div>
+      <p class="muted" style="font-size:13px">Map data © OpenStreetMap contributors · tiles by OpenFreeMap · routes by FOSSGIS (routing.openstreetmap.de). <span class="coqui" data-egg="c3" aria-label="a hidden coquí"></span></p>
     </div>
   </section>
 
@@ -1120,7 +1125,13 @@ function mapRail(){var r=$('#mapRail');if(!r||r.dataset.built)return;r.dataset.b
   r.innerHTML='<button class="tap" data-fly="__metro"><i style="background:var(--coral)"></i>San Juan</button><button class="tap" data-fly="__all"><i style="background:var(--ink)"></i>Whole island</button>'+T.places.map(function(p){return '<button class="tap" data-fly="'+p.id+'"><i style="background:'+(CAT[p.cat]||'#555')+'"></i>'+esc(p.short||p.name)+'</button>'}).join('');
   r.addEventListener('click',function(e){var b=e.target.closest('[data-fly]');if(!b)return;buzz(6);if(map)flyTo(b.dataset.fly);else pendingFly=b.dataset.fly})}
 var flyTo=function(){};
-function initMap(){mapRail();if(map){setTimeout(function(){map.invalidateSize()},60);return Promise.resolve(map)}
+/* the Map tab is src/features/86m-map3d.js (MapLibre 3D). This Leaflet map is only the fallback when WebGL / MapLibre / the style fails.
+   initMap waits for DOMContentLoaded so a #map-tab deep link still finds the feature module (it's inlined after this script). */
+function initMap(){
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',function(){initMap()},{once:true});return Promise.resolve(null)}
+  if(window.SJMap3D&&!SJMap3D.failed)return SJMap3D.open();
+  return initLeaflet()}
+function initLeaflet(){mapRail();if(map){setTimeout(function(){map.invalidateSize()},60);return Promise.resolve(map)}
   if(mapP)return mapP;
   mapP=loadLeaflet().then(buildMap,function(){mapP=null;$('#map').innerHTML='<p style="padding:20px">The map needs an internet connection.</p>'});
   return mapP}
@@ -1418,7 +1429,7 @@ tickCount();setInterval(tickCount,1000);
 personalize();
 /* API for feature modules in src/features/*.js (inlined by the build after this script) */
 window.SJ={T:T,PBY:PBY,MEDIA:MEDIA,go:go,showDay:showDay,cur:function(){return cur},curDay:function(){return curDay},who:function(){return who},
-  setWho:setWho,openPicker:openPicker,toast:toast,buzz:buzz,confetti:confetti,esc:esc,avatar:avatar,reduce:reduce,
+  setWho:setWho,openPicker:openPicker,mapFallback:function(){return initLeaflet()},toast:toast,buzz:buzz,confetti:confetti,esc:esc,avatar:avatar,reduce:reduce,
   personalize:personalize,isIn:isIn,votes:function(){return votes},LS:LS,
   /* read-only copy of a person's personal record {s,c,j} (95-weekgrid) */
   planOf:function(slug){return JSON.parse(JSON.stringify(pRec(slug)))},
