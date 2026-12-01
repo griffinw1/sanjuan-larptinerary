@@ -61,16 +61,21 @@ function push() {
 function loadAll() {
   var q = SJ.T.people.map(function (p) { return p.slug });
   function w() { if (!q.length) return Promise.resolve(); var s = q.shift(); return get(s).then(function (m) { all[s] = (s === SJ.who() && dirty) ? ((all[s] || 0) | m) : m }).catch(function () { }).then(w) }
-  return Promise.all([w(), w(), w()]).then(function () { LS.set('sjSecretsAll', all); paint() });
+  return Promise.all([w(), w(), w()]).then(function () { LS.set('sjSecretsAll', all); paint(); var D = window.SJDiamond; if (D && D.loadBoard) return D.loadBoard(all).then(paint) });
 }
 function board() {
-  var me = SJ.who();
-  var rows = SJ.T.people.map(function (p) { var m = p.slug === me ? ((all[p.slug] || 0) | localMask()) : (all[p.slug] || 0); return { p: p, m: m, n: bits(m), c: bits(m & 31) } })
-    .filter(function (r) { return r.n > 0 }).sort(function (a, b) { return b.n - a.n || a.p.name.localeCompare(b.p.name) });
+  var me = SJ.who(), D = window.SJDiamond, FULL14 = (1 << IDS.length) - 1;
+  var rows = SJ.T.people.map(function (p) {
+    var m = p.slug === me ? ((all[p.slug] || 0) | localMask()) : (all[p.slug] || 0), dm = D ? D.boardMask(p.slug) : 0, d = 0;
+    for (var i = 0; i < 30; i++) if (dm & (1 << i)) d++;
+    return { p: p, m: m, n: bits(m), c: bits(m & 31), d: d, tk: (m & FULL14) === FULL14 };
+  }).filter(function (r) { return r.n > 0 || r.d > 0 }).sort(function (a, b) { return (b.n + b.d) - (a.n + a.d) || a.p.name.localeCompare(b.p.name) });
+  var anyD = rows.some(function (r) { return r.d > 0 }), first = D && D.first();
   if (!rows.length) return '<div class="ss-board"><small>Leaderboard</small><p class="ss-none">Nobody has found anything yet.</p></div>';
   return '<div class="ss-board"><small>Leaderboard</small>' + rows.map(function (r, i) {
-    return '<div class="ss-row' + (r.p.slug === me ? ' me' : '') + '"><span class="ss-rank">' + (i + 1) + '</span>' + SJ.avatar(r.p) + '<span class="ss-name">' + esc(r.p.name) + '</span>' +
-      '<span class="ss-n"><b>' + r.n + '</b>/' + IDS.length + '</span><span class="ss-c" title="Coquís">🐸 ' + r.c + '</span></div>';
+    var badge = r.d >= 30 ? (first === r.p.slug ? '<span class="ss-bd dia" title="First to all 44">💎 First</span>' : '<span class="ss-bd dia" title="All 44">💎</span>') : r.tk ? '<span class="ss-bd" title="Golden Ticket">🎟️</span>' : '';
+    return '<div class="ss-row' + (r.p.slug === me ? ' me' : '') + (r.d ? ' dia' : '') + '"><span class="ss-rank">' + (i + 1) + '</span>' + SJ.avatar(r.p) + '<span class="ss-name">' + esc(r.p.name) + badge + '</span>' +
+      '<span class="ss-n"><b>' + (r.n + r.d) + '</b>/' + (anyD ? IDS.length + 30 : IDS.length) + '</span><span class="ss-c" title="Coquís">🐸 ' + r.c + '</span>' + (anyD ? '<span class="ss-c ss-d" title="Modo Diamante">💎 ' + r.d + '</span>' : '') + '</div>';
   }).join('') + (me && dirty ? '<p class="ss-none">Saving your finds…</p>' : '') + '</div>';
 }
 function paint() {
@@ -92,4 +97,5 @@ window.addEventListener('online', push);
 setTimeout(function () { push().then(loadAll) }, 3000);
 [12000, 30000].forEach(function (ms) { setTimeout(function () { if (dirty) push() }, ms) });
 setInterval(function () { if (dirty || localMask().toString(36) !== lastPut) push() }, 60000);
-window.SJSecretSync = { push: push, loadAll: loadAll, all: function () { return all }, ids: IDS };
+document.addEventListener('sj:diamond', function () { setTimeout(paint, 50) });
+window.SJSecretSync = { push: push, loadAll: loadAll, all: function () { return all }, ids: IDS, paint: paint };

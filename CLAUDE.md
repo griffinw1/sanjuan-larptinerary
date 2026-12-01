@@ -214,8 +214,30 @@ filtered.
   when zoomed out. The 2D button locks pitch to 0 (`sjMap3d`). Satellite = Esri raster under the labels; buildings are hidden on it (`sjMapSat`).
 - **Pins** are DOM markers with the same `.pinx` / `.pinhome` look. A tap opens the bottom card `#mapCard`. 87-mappics and 88-distances are
   unchanged: `SJ.markers[id]` is a shim whose `getPopup().getContent/setContent` feeds the card.
-- **Day chips** (`#mapDays`): Trip + one per day. They filter pins by `places[].day` and fit bounds; the house always shows. A day with
-  no places (Fri) shows the airport. The place chips (`#mapRail [data-fly]`) stay below the map; search clicks them.
+- **Day chips** (`#mapDays`): Trip + one per day. **Trip** = the all-pins overview. A day chip draws that day's **route in order**
+  (below). The place chips (`#mapRail [data-fly]`) still filter by `places[].day` and stay below the map; search clicks them.
+- **Day routes (Dec 1):** house → each stop in time order → house (Sat starts at SJU, Fri ends there).
+  - Data: `data/dayroutes.json`, PRECOMPUTED by `python3 -I _dev/dayroutes.py` (routing.openstreetmap.de routed-foot / routed-car,
+    geometries=geojson, RDP-simplified, cached by endpoints inside the file's `_cache`; `--fresh` re-routes everything). build.py inlines
+    it as `T.dayroutes` and drops `_cache`. **Itinerary edits don't flow in: re-run dayroutes.py after changing stops, then build.**
+  - Stop → coords lives in `STOP_MAP` at the top of the script (place id from trip.json places, a distances.json name, or a `SPOTS`
+    entry). Unmapped stops fall back to auto rules ("At the house" chip → house row; travel stop saying Uber/van → leg mode; title
+    naming a known place → pin; else skipped and printed). Approximate spots: `atvranch` (PR As A Local doesn't publish its ranch; uses
+    Carabalí's coords), `cangrejos` (Cangrejos Yacht Club, Boca de Cangrejos), `cristo` (Capilla del Cristo).
+  - Leg mode: travel-stop text / STOP_MAP wins (🚐 tour van Mon, East Island van Tue; 🚗 Uber XL airport, as trip.json says), else walk
+    under 1.2 km, otherwise 🚗 Uber.
+  - Map: numbered DOM pins `.sjn` (time + name label), mode-colored lines (`sj-day-*` layers: walk teal dotted, Uber coral, van violet),
+    leg chips `.sjleg` at each leg's midpoint. Pins on the route replace the place pins; the day's other places stay as `.dim` pins.
+    `collide()` hides labels / chips that overlap (tries the label on the left first, `.lf`), re-run after every move.
+  - Day card `#mapDayCard` (bottom sheet on phones, left panel ≥700px, collapsible, `sjMapDayMin`): stops + legs; tapping a row or a
+    numbered pin flies there and opens the place card, or a small stop card if the stop isn't in `T.places`. The day card hides while
+    any card is open. 3D photo mirrors it: clamped polylines + numbered DOM pins (`prDay()`), framed on open.
+  - API: `SJMap3D.day('d3')`, `SJMap3D.stop(i)`, `SJMap3D.dayRoutes`.
+- **Events for other modules** (dispatched on `document`, e.g. for 67-diamond):
+  - `sj:map-heading` `{bearing}` on rotate, MapLibre or 3D photo, throttled ~150 ms.
+  - `sj:map-route` `{mode, to, name, min, km, from}` when a card's Walk/Drive route is drawn (`to` = place id, `from` = house|me).
+  - `sj:map-day` `{day}` when a day chip is chosen (`'all'` or `'d0'`…`'d6'`).
+  - `sj:map-photo` `{on}` when 3D photo opens / closes.
 - **Walks:** the card's Walk / Drive buttons fetch live routes from `routing.openstreetmap.de` (routed-foot / routed-car), cached in memory.
   The line is dotted for walks and solid for drives. If the server fails, the card shows the saved distances.json numbers (`SJ.distFor`,
   exposed by 88) with no line. "Route from where I am" reads geolocation only on that tap; more than 60 km from the house falls back to
@@ -238,3 +260,24 @@ filtered.
 - Fail-safe: no WebGL, Cesium/script failure, token rejected (any origin but the two above, e.g. `localhost`), 25 s timeout, or >25
   tile failures before the first load → toast "3D photo couldn't load here", the button is removed, and it stays on MapLibre. Leaving the
   Map tab destroys the viewer. API: `SJMap3D.photo()` / `photo(false)`, state `SJMap3D._pr`. Walking rings don't draw in 3D photo.
+
+## Modo Diamante (Dec 1, 2026): the post-Golden-Ticket hunt
+- Files: `src/features/67-diamond.{js,css}` (core: state, unlock, theme, Home card + clues, endgame, `lpd_` sync, boat bridge
+  inbox, frog factory, sprite FX engine) and `src/features/99-diamond-hunt.{js,css}` (the 30 triggers + one payoff animation
+  each; runs last so every host module's DOM exists). Small hooks: 65-secretchip (💎 chip + diamond dropdown), 66-secretsync
+  (leaderboard 💎 column/badges, calls `SJDiamond.loadBoard`), boat.html (inline bridge script). 86m-map3d is NOT touched:
+  map items use `window.SJMap3D.map` read-only + our own MapLibre DOM markers, and listen for `sj:map-heading` / `sj:map-route`.
+- **Unlock:** only with the Golden Ticket (all 14). The ticket on Home gets a crack → tap → it shatters → "Modo Diamante"
+  card with Turn it on / Not now. On = `html.sj-diamond` (ice-blue accent) + frogs appear. Gold mode and Diamond mode are
+  exclusive (the gold button switches Diamond off; finds are kept).
+- **Builder override:** `?diamond=1` unlocks on this device without the ticket; finds go to a separate `dev:<slug>` bucket and
+  NEVER sync. "Reset dev finds" is on the card. `?diamond=0` leaves. `SJDiamond.force(id)` plays + records any item.
+  `?skyt=HH:MM` fakes San Juan time (sunset items).
+- **Storage:** `sjDiamond {bucket:{id:ts}}`, `sjDiamondOn`, `sjDiamondRev`, `sjDiamondOnAt`, `sjDiamondSeen`, `sjDiamondDone`,
+  `sjDiamondProg`, `sjDiamondInbox` (boat.html finds, merged on load/focus), `sjDiamondAll` (board cache), `sjDiamondDev`.
+- **KV:** `lpd_<slug>` = base36 of a 30-bit mask, bits 0–14 = d1..d15, 15–29 = s1..s15 (`ITEMS` order in 67 is PERMANENT,
+  append-only; full = `hra0hr`). OR-merged, read-back verified, no epoch wipe. `lpd_` is only read for people whose `lps_` is
+  the full ticket (`cn3`). `lpd_first` = `<slug>~<ts>`, written once by the first real (non-dev) finisher.
+- **Clues:** tier 1 riddle always; tier 2 "where" after 5 more finds since first shown, or someone else found it, or 72 h on;
+  tier 3 "exactly" when 6+ people have it or from Mar 6. The last 3 unfound are blind until someone else finds them.
+- **Where everything is (spoilers):** see `research/diamond_mode.md` → "As built".

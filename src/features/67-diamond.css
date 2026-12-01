@@ -1,0 +1,129 @@
+/* ---------- 67-diamond: Modo Diamante core ---------- */
+/* theme: ice blue accent, only while Diamond mode is on (beats gold: this file loads after 60) */
+html.sj-diamond{--accent:#3A7BD5;--coral:#3A7BD5;--dia:#7FD8F0;--dia2:#3A7BD5}
+html.sj-diamond[data-theme="dark"]{--accent:#9FE4F7;--turq:#9FE4F7;--coral:#9FE4F7;--dia:#BDF0FF;--dia2:#6FB8F0}
+html.sj-diamond .brand .dot{background:conic-gradient(from 200deg,#2A56B0,#BDF0FF,#4C9BE6,#F2FCFF,#7FD8F0,#2A56B0)}
+html.sj-diamond .card{border-color:color-mix(in srgb,#7FD8F0 38%,var(--line))}
+html.sj-diamond[data-theme="light"] .eyebrow{color:#2F69B8}
+html.sj-diamond[data-theme="dark"] .eyebrow{color:#9FE4F7}
+
+/* FX canvas + overlay layers */
+.dm-fx{position:fixed;inset:0;pointer-events:none;z-index:142}
+.dm-layer{position:fixed;inset:0;pointer-events:none;z-index:141}
+.dm-still{display:grid;place-items:center;background:rgba(6,22,31,.18)}
+.dm-still-in{display:flex;flex-direction:column;align-items:center;gap:4px;padding:18px 26px;border-radius:20px;background:linear-gradient(150deg,#F2FCFF,#BDEBFA 55%,#8CCBEF);color:#0E2F57;border:2px solid #fff;box-shadow:0 20px 50px -20px rgba(20,60,120,.7)}
+.dm-still-i{font-size:40px;line-height:1}
+.dm-still-in b{font:800 22px var(--serif)}
+.dm-still-in span:last-child:not(.dm-still-i){font-size:14px}
+
+/* the frog: small blue glass coquí, 44px tap area, ~20px visual */
+.dfrog{position:relative;display:inline-grid;place-items:center;width:44px;height:44px;padding:0;margin:0;border:0;background:transparent;cursor:pointer;vertical-align:middle;-webkit-touch-callout:none;flex:none}
+.dfrog svg{width:22px;height:22px;filter:drop-shadow(0 1px 2px rgba(20,60,120,.45)) drop-shadow(0 0 4px rgba(127,216,240,.55));transition:transform .2s var(--spring)}
+.dfrog:hover svg,.dfrog:focus-visible svg{transform:scale(1.25) rotate(-6deg)}
+.dfrog:active svg{transform:scale(1.4)}
+.dfrog.dm-gone,.dfrog-g.dm-gone{display:none}
+.dm-glint{animation:dmGlint 3.6s ease-in-out infinite}
+@keyframes dmGlint{0%,55%{transform:translateX(0) skewX(-20deg)}85%,100%{transform:translateX(52px) skewX(-20deg)}}
+.dfrog-g{cursor:pointer}
+.dfrog-g:focus{outline:none}
+.dfrog-g:focus-visible circle:first-child{stroke:#7FD8F0;stroke-width:2}
+/* frogs only exist while Diamond mode is on (hunt code also removes them; this is the belt to that braces) */
+body:not(.dm-on) .dfrog,body:not(.dm-on) .dfrog-g{display:none}
+
+/* found badge */
+.dm-badge{position:fixed;right:12px;top:calc(var(--toph) + 12px);z-index:143;display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:14px;
+  background:linear-gradient(135deg,#0E2F57,#2A56B0);color:#EAF9FF;font:600 14px var(--sans);border:1px solid rgba(191,240,255,.5);box-shadow:0 14px 30px -12px rgba(20,60,140,.8);
+  opacity:0;transform:translateY(-10px) scale(.96);pointer-events:none;transition:opacity .25s,transform .35s var(--spring)}
+.dm-badge.on{opacity:1;transform:none}
+.dm-badge b{font-weight:800}
+.dm-bd-i{font-size:18px}
+
+/* the cracked ticket */
+.sje-ticket.dm-cracked{cursor:pointer;position:relative}
+.dm-crack{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.dm-crack path{fill:none;stroke:rgba(255,255,255,.95);stroke-width:2;stroke-linecap:round;filter:drop-shadow(0 0 2px rgba(60,40,0,.6));stroke-dasharray:420;stroke-dashoffset:420;animation:dmCrack 1.4s .5s cubic-bezier(.3,.7,.3,1) forwards}
+@keyframes dmCrack{to{stroke-dashoffset:0}}
+.dm-crack-hint{position:relative;z-index:3;display:inline-block;margin-top:8px;padding:3px 10px;border-radius:99px;background:rgba(14,47,87,.85);color:#DDF6FF;font:700 12px var(--sans);letter-spacing:.02em;animation:dmHint 2.4s ease-in-out infinite}
+@keyframes dmHint{0%,100%{box-shadow:0 0 0 0 rgba(127,216,240,.0)}50%{box-shadow:0 0 0 6px rgba(127,216,240,.35)}}
+.dm-shards{position:fixed;inset:auto;z-index:134}
+.dm-shard{position:absolute;inset:0}
+.dm-shard>.sje-ticket{margin:0;height:100%}
+
+/* the Home card */
+.dm-card{margin-top:12px;position:relative;overflow:hidden}
+.dm-card.off{background:linear-gradient(150deg,color-mix(in srgb,#BDEBFA 40%,var(--card)),var(--card) 55%,color-mix(in srgb,#8CCBEF 30%,var(--card)));border-color:color-mix(in srgb,#7FD8F0 55%,transparent)}
+.dm-card.off.later{padding-block:12px}
+.dm-card.off.later .dm-lead,.dm-card.off.later .dm-later{display:none}
+.dm-card h3{margin:2px 0 4px;font-size:26px}
+.dm-gem{position:absolute;right:-16px;top:-18px;width:120px;height:120px;opacity:.5;pointer-events:none;
+  background:conic-gradient(from 30deg,#E8FBFF,#8FE0F7,#4C9BE6,#BDF0FF,#2A56B0,#E8FBFF);clip-path:polygon(20% 30%,35% 12%,65% 12%,80% 30%,50% 92%)}
+.dm-lead{font-size:14px;color:var(--soft);margin:6px 0 12px}
+.dm-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.dm-row .btn{min-height:46px}
+.dm-card .btn.dm-on{background:linear-gradient(135deg,#2A56B0,#4C9BE6 55%,#7FD8F0);color:#fff;box-shadow:0 4px 0 #1C3F86}
+[data-theme="dark"] .dm-card .btn.dm-on{color:#04162B}
+.dm-devnote{margin:10px 0 0;font-size:12px;color:var(--muted)}
+.dm-head{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.dm-head h3{margin:0}
+.dm-meter{flex:1;max-width:220px;height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.dm-meter i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#2A56B0,#7FD8F0,#E8FBFF);transition:width .6s var(--ease)}
+.dm-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0 4px}
+.dm-stats div{display:flex;flex-direction:column;align-items:center;padding:8px 4px;border-radius:12px;background:var(--card2);border:1px solid var(--line);min-width:0}
+.dm-stats div.dia{background:linear-gradient(160deg,#F2FCFF,#9FDDF5);color:#0E2F57;border-color:#7FD8F0}
+.dm-stats b{font:800 24px/1 var(--serif)}
+.dm-stats b i{font-style:normal;font-size:13px;color:var(--muted)}
+.dm-stats span{font:700 9.5px/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin-top:5px;text-align:center}
+.dm-stats div.dia span{color:#0E2F57}
+.dm-list summary{cursor:pointer;font-weight:700;min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 14px 0 10px;border-radius:12px;border:1px solid var(--line);background:var(--card2);list-style:none;margin-bottom:10px}
+.dm-list summary::-webkit-details-marker{display:none}
+.dm-hide,.dm-list[open] .dm-show{display:none}
+.dm-list[open] .dm-hide{display:inline}
+.dm-list[open] .sje-chev{transform:rotate(90deg)}
+.dm-list ul{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px}
+@media(min-width:720px){.dm-list ul{grid-template-columns:1fr 1fr}}
+.dm-list li{display:flex;align-items:flex-start;gap:10px;padding:8px 10px;border-radius:14px;border:1px dashed var(--line);background:var(--card2);min-height:52px}
+.dm-list li.got{border-style:solid;border-color:color-mix(in srgb,#7FD8F0 60%,transparent);background:color-mix(in srgb,#7FD8F0 10%,var(--card))}
+.dm-list li.blind{opacity:.7}
+.dm-ci{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);font-size:16px;font-weight:800;color:var(--muted)}
+.dm-ct{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.dm-ct b{font-size:15px}
+.dm-ct small{font-size:13px;color:var(--soft);line-height:1.35}
+.dm-ct small i{font-style:normal;font-weight:700;color:var(--ink)}
+.dm-ct .dm-soc{color:#2F69B8;font-weight:600}
+[data-theme="dark"] .dm-ct .dm-soc{color:#9FE4F7}
+.dm-tick{color:#2F69B8;font-weight:800}
+[data-theme="dark"] .dm-tick{color:#9FE4F7}
+.dm-tier{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:700 11px var(--sans);color:var(--muted);border:1px solid var(--line)}
+
+/* the Diamond card (endgame) */
+.dm-dcard{margin:0 0 14px;border-radius:20px;padding:3px;background:conic-gradient(from 120deg,#2A56B0,#BDF0FF,#4C9BE6,#F2FCFF,#7FD8F0,#2A56B0);box-shadow:0 18px 40px -16px rgba(30,80,170,.75)}
+.dm-dcard-in{position:relative;border-radius:17px;padding:18px 18px 16px;overflow:hidden;color:#0E2F57;
+  background:linear-gradient(115deg,rgba(255,255,255,.5) 0 12%,transparent 12% 30%,rgba(255,255,255,.35) 30% 34%,transparent 34% 62%,rgba(255,255,255,.4) 62% 66%,transparent 66%),
+    linear-gradient(160deg,#F2FCFF,#BDEBFA 50%,#8CCBEF)}
+.dm-dcard-in::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.7) 45%,transparent 60%);transform:translateX(-100%);animation:sjeShine 3.6s ease-in-out infinite}
+.dm-dc-top{display:flex;justify-content:space-between;font:700 11px var(--sans);letter-spacing:.18em}
+.dm-dc-title{font:800 36px/1.05 var(--serif);margin:8px 0 4px;background:linear-gradient(90deg,#1C3F86,#3A7BD5,#1C3F86);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dm-dc-name{font-weight:700}
+.dm-dc-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.dm-dc-meta span{font:700 11px var(--sans);padding:2px 8px;border-radius:99px;background:rgba(14,47,87,.12)}
+.dm-dc-fine{font-size:12px;opacity:.8;margin-top:8px}
+
+/* chip + dropdown, diamond flavour */
+.sc-chip.dia{color:#2F69B8;border-color:color-mix(in srgb,#7FD8F0 70%,transparent);opacity:.9}
+[data-theme="dark"] .sc-chip.dia{color:#BDF0FF}
+.sc-chip.dia .sc-f{filter:none}
+.sc-chip.dev::after{content:"dev";position:absolute;right:-4px;top:-7px;font:800 8px var(--sans);letter-spacing:.06em;padding:1px 4px;border-radius:6px;background:#2A56B0;color:#fff}
+.sc-pips.dia i{border-color:color-mix(in srgb,#3A7BD5 55%,transparent)}
+.sc-pips.dia i.on{background:#3A7BD5;border-color:#3A7BD5}
+.sc-pips.dia i.d{border-radius:3px;transform:rotate(45deg) scale(.85)}
+[data-theme="dark"] .sc-pips.dia i.on{background:#9FE4F7;border-color:#9FE4F7}
+.sc-stats.dia div.dia{background:linear-gradient(160deg,#F2FCFF,#9FDDF5);border-color:#7FD8F0;color:#0E2F57}
+.sc-stats.dia div.dia span{color:#0E2F57}
+html.sj-diamond .sc-k,html.sj-diamond .sc-clue small{color:#2F69B8}
+html.sj-diamond[data-theme="dark"] .sc-k,html.sj-diamond[data-theme="dark"] .sc-clue small{color:#9FE4F7}
+
+@media(prefers-reduced-motion:reduce){
+  .dm-glint,.dm-crack-hint,.dm-dcard-in::after{animation:none}
+  .dm-crack path{animation:none;stroke-dashoffset:0}
+  .dm-badge{transition:none}
+}

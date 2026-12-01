@@ -1840,6 +1840,142 @@ body.gated .sc-chip{display:none}
 .ss-n{color:var(--soft);font-size:13px}.ss-n b{color:var(--ink);font-size:15px}
 .ss-c{color:var(--soft);font-size:12px;min-width:34px;text-align:right}
 .ss-none{margin:4px 0 0;font-size:13px;color:var(--muted)}
+.ss-bd{margin-left:5px;font-size:11px;font-weight:700}
+.ss-bd.dia{padding:1px 6px;border-radius:99px;background:linear-gradient(120deg,#DDF6FF,#9FDDF5);color:#123A6B}
+.ss-row.dia{box-shadow:inset 3px 0 0 #7FD8F0}
+.ss-d{min-width:40px;color:#2F69B8}
+[data-theme="dark"] .ss-d{color:#9FE4F7}
+
+/* 67-diamond.css */
+/* ---------- 67-diamond: Modo Diamante core ---------- */
+/* theme: ice blue accent, only while Diamond mode is on (beats gold: this file loads after 60) */
+html.sj-diamond{--accent:#3A7BD5;--coral:#3A7BD5;--dia:#7FD8F0;--dia2:#3A7BD5}
+html.sj-diamond[data-theme="dark"]{--accent:#9FE4F7;--turq:#9FE4F7;--coral:#9FE4F7;--dia:#BDF0FF;--dia2:#6FB8F0}
+html.sj-diamond .brand .dot{background:conic-gradient(from 200deg,#2A56B0,#BDF0FF,#4C9BE6,#F2FCFF,#7FD8F0,#2A56B0)}
+html.sj-diamond .card{border-color:color-mix(in srgb,#7FD8F0 38%,var(--line))}
+html.sj-diamond[data-theme="light"] .eyebrow{color:#2F69B8}
+html.sj-diamond[data-theme="dark"] .eyebrow{color:#9FE4F7}
+
+/* FX canvas + overlay layers */
+.dm-fx{position:fixed;inset:0;pointer-events:none;z-index:142}
+.dm-layer{position:fixed;inset:0;pointer-events:none;z-index:141}
+.dm-still{display:grid;place-items:center;background:rgba(6,22,31,.18)}
+.dm-still-in{display:flex;flex-direction:column;align-items:center;gap:4px;padding:18px 26px;border-radius:20px;background:linear-gradient(150deg,#F2FCFF,#BDEBFA 55%,#8CCBEF);color:#0E2F57;border:2px solid #fff;box-shadow:0 20px 50px -20px rgba(20,60,120,.7)}
+.dm-still-i{font-size:40px;line-height:1}
+.dm-still-in b{font:800 22px var(--serif)}
+.dm-still-in span:last-child:not(.dm-still-i){font-size:14px}
+
+/* the frog: small blue glass coquí, 44px tap area, ~20px visual */
+.dfrog{position:relative;display:inline-grid;place-items:center;width:44px;height:44px;padding:0;margin:0;border:0;background:transparent;cursor:pointer;vertical-align:middle;-webkit-touch-callout:none;flex:none}
+.dfrog svg{width:22px;height:22px;filter:drop-shadow(0 1px 2px rgba(20,60,120,.45)) drop-shadow(0 0 4px rgba(127,216,240,.55));transition:transform .2s var(--spring)}
+.dfrog:hover svg,.dfrog:focus-visible svg{transform:scale(1.25) rotate(-6deg)}
+.dfrog:active svg{transform:scale(1.4)}
+.dfrog.dm-gone,.dfrog-g.dm-gone{display:none}
+.dm-glint{animation:dmGlint 3.6s ease-in-out infinite}
+@keyframes dmGlint{0%,55%{transform:translateX(0) skewX(-20deg)}85%,100%{transform:translateX(52px) skewX(-20deg)}}
+.dfrog-g{cursor:pointer}
+.dfrog-g:focus{outline:none}
+.dfrog-g:focus-visible circle:first-child{stroke:#7FD8F0;stroke-width:2}
+/* frogs only exist while Diamond mode is on (hunt code also removes them; this is the belt to that braces) */
+body:not(.dm-on) .dfrog,body:not(.dm-on) .dfrog-g{display:none}
+
+/* found badge */
+.dm-badge{position:fixed;right:12px;top:calc(var(--toph) + 12px);z-index:143;display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:14px;
+  background:linear-gradient(135deg,#0E2F57,#2A56B0);color:#EAF9FF;font:600 14px var(--sans);border:1px solid rgba(191,240,255,.5);box-shadow:0 14px 30px -12px rgba(20,60,140,.8);
+  opacity:0;transform:translateY(-10px) scale(.96);pointer-events:none;transition:opacity .25s,transform .35s var(--spring)}
+.dm-badge.on{opacity:1;transform:none}
+.dm-badge b{font-weight:800}
+.dm-bd-i{font-size:18px}
+
+/* the cracked ticket */
+.sje-ticket.dm-cracked{cursor:pointer;position:relative}
+.dm-crack{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.dm-crack path{fill:none;stroke:rgba(255,255,255,.95);stroke-width:2;stroke-linecap:round;filter:drop-shadow(0 0 2px rgba(60,40,0,.6));stroke-dasharray:420;stroke-dashoffset:420;animation:dmCrack 1.4s .5s cubic-bezier(.3,.7,.3,1) forwards}
+@keyframes dmCrack{to{stroke-dashoffset:0}}
+.dm-crack-hint{position:relative;z-index:3;display:inline-block;margin-top:8px;padding:3px 10px;border-radius:99px;background:rgba(14,47,87,.85);color:#DDF6FF;font:700 12px var(--sans);letter-spacing:.02em;animation:dmHint 2.4s ease-in-out infinite}
+@keyframes dmHint{0%,100%{box-shadow:0 0 0 0 rgba(127,216,240,.0)}50%{box-shadow:0 0 0 6px rgba(127,216,240,.35)}}
+.dm-shards{position:fixed;inset:auto;z-index:134}
+.dm-shard{position:absolute;inset:0}
+.dm-shard>.sje-ticket{margin:0;height:100%}
+
+/* the Home card */
+.dm-card{margin-top:12px;position:relative;overflow:hidden}
+.dm-card.off{background:linear-gradient(150deg,color-mix(in srgb,#BDEBFA 40%,var(--card)),var(--card) 55%,color-mix(in srgb,#8CCBEF 30%,var(--card)));border-color:color-mix(in srgb,#7FD8F0 55%,transparent)}
+.dm-card.off.later{padding-block:12px}
+.dm-card.off.later .dm-lead,.dm-card.off.later .dm-later{display:none}
+.dm-card h3{margin:2px 0 4px;font-size:26px}
+.dm-gem{position:absolute;right:-16px;top:-18px;width:120px;height:120px;opacity:.5;pointer-events:none;
+  background:conic-gradient(from 30deg,#E8FBFF,#8FE0F7,#4C9BE6,#BDF0FF,#2A56B0,#E8FBFF);clip-path:polygon(20% 30%,35% 12%,65% 12%,80% 30%,50% 92%)}
+.dm-lead{font-size:14px;color:var(--soft);margin:6px 0 12px}
+.dm-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.dm-row .btn{min-height:46px}
+.dm-card .btn.dm-on{background:linear-gradient(135deg,#2A56B0,#4C9BE6 55%,#7FD8F0);color:#fff;box-shadow:0 4px 0 #1C3F86}
+[data-theme="dark"] .dm-card .btn.dm-on{color:#04162B}
+.dm-devnote{margin:10px 0 0;font-size:12px;color:var(--muted)}
+.dm-head{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.dm-head h3{margin:0}
+.dm-meter{flex:1;max-width:220px;height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.dm-meter i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#2A56B0,#7FD8F0,#E8FBFF);transition:width .6s var(--ease)}
+.dm-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0 4px}
+.dm-stats div{display:flex;flex-direction:column;align-items:center;padding:8px 4px;border-radius:12px;background:var(--card2);border:1px solid var(--line);min-width:0}
+.dm-stats div.dia{background:linear-gradient(160deg,#F2FCFF,#9FDDF5);color:#0E2F57;border-color:#7FD8F0}
+.dm-stats b{font:800 24px/1 var(--serif)}
+.dm-stats b i{font-style:normal;font-size:13px;color:var(--muted)}
+.dm-stats span{font:700 9.5px/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin-top:5px;text-align:center}
+.dm-stats div.dia span{color:#0E2F57}
+.dm-list summary{cursor:pointer;font-weight:700;min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 14px 0 10px;border-radius:12px;border:1px solid var(--line);background:var(--card2);list-style:none;margin-bottom:10px}
+.dm-list summary::-webkit-details-marker{display:none}
+.dm-hide,.dm-list[open] .dm-show{display:none}
+.dm-list[open] .dm-hide{display:inline}
+.dm-list[open] .sje-chev{transform:rotate(90deg)}
+.dm-list ul{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px}
+@media(min-width:720px){.dm-list ul{grid-template-columns:1fr 1fr}}
+.dm-list li{display:flex;align-items:flex-start;gap:10px;padding:8px 10px;border-radius:14px;border:1px dashed var(--line);background:var(--card2);min-height:52px}
+.dm-list li.got{border-style:solid;border-color:color-mix(in srgb,#7FD8F0 60%,transparent);background:color-mix(in srgb,#7FD8F0 10%,var(--card))}
+.dm-list li.blind{opacity:.7}
+.dm-ci{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);font-size:16px;font-weight:800;color:var(--muted)}
+.dm-ct{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.dm-ct b{font-size:15px}
+.dm-ct small{font-size:13px;color:var(--soft);line-height:1.35}
+.dm-ct small i{font-style:normal;font-weight:700;color:var(--ink)}
+.dm-ct .dm-soc{color:#2F69B8;font-weight:600}
+[data-theme="dark"] .dm-ct .dm-soc{color:#9FE4F7}
+.dm-tick{color:#2F69B8;font-weight:800}
+[data-theme="dark"] .dm-tick{color:#9FE4F7}
+.dm-tier{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:700 11px var(--sans);color:var(--muted);border:1px solid var(--line)}
+
+/* the Diamond card (endgame) */
+.dm-dcard{margin:0 0 14px;border-radius:20px;padding:3px;background:conic-gradient(from 120deg,#2A56B0,#BDF0FF,#4C9BE6,#F2FCFF,#7FD8F0,#2A56B0);box-shadow:0 18px 40px -16px rgba(30,80,170,.75)}
+.dm-dcard-in{position:relative;border-radius:17px;padding:18px 18px 16px;overflow:hidden;color:#0E2F57;
+  background:linear-gradient(115deg,rgba(255,255,255,.5) 0 12%,transparent 12% 30%,rgba(255,255,255,.35) 30% 34%,transparent 34% 62%,rgba(255,255,255,.4) 62% 66%,transparent 66%),
+    linear-gradient(160deg,#F2FCFF,#BDEBFA 50%,#8CCBEF)}
+.dm-dcard-in::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.7) 45%,transparent 60%);transform:translateX(-100%);animation:sjeShine 3.6s ease-in-out infinite}
+.dm-dc-top{display:flex;justify-content:space-between;font:700 11px var(--sans);letter-spacing:.18em}
+.dm-dc-title{font:800 36px/1.05 var(--serif);margin:8px 0 4px;background:linear-gradient(90deg,#1C3F86,#3A7BD5,#1C3F86);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dm-dc-name{font-weight:700}
+.dm-dc-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.dm-dc-meta span{font:700 11px var(--sans);padding:2px 8px;border-radius:99px;background:rgba(14,47,87,.12)}
+.dm-dc-fine{font-size:12px;opacity:.8;margin-top:8px}
+
+/* chip + dropdown, diamond flavour */
+.sc-chip.dia{color:#2F69B8;border-color:color-mix(in srgb,#7FD8F0 70%,transparent);opacity:.9}
+[data-theme="dark"] .sc-chip.dia{color:#BDF0FF}
+.sc-chip.dia .sc-f{filter:none}
+.sc-chip.dev::after{content:"dev";position:absolute;right:-4px;top:-7px;font:800 8px var(--sans);letter-spacing:.06em;padding:1px 4px;border-radius:6px;background:#2A56B0;color:#fff}
+.sc-pips.dia i{border-color:color-mix(in srgb,#3A7BD5 55%,transparent)}
+.sc-pips.dia i.on{background:#3A7BD5;border-color:#3A7BD5}
+.sc-pips.dia i.d{border-radius:3px;transform:rotate(45deg) scale(.85)}
+[data-theme="dark"] .sc-pips.dia i.on{background:#9FE4F7;border-color:#9FE4F7}
+.sc-stats.dia div.dia{background:linear-gradient(160deg,#F2FCFF,#9FDDF5);border-color:#7FD8F0;color:#0E2F57}
+.sc-stats.dia div.dia span{color:#0E2F57}
+html.sj-diamond .sc-k,html.sj-diamond .sc-clue small{color:#2F69B8}
+html.sj-diamond[data-theme="dark"] .sc-k,html.sj-diamond[data-theme="dark"] .sc-clue small{color:#9FE4F7}
+
+@media(prefers-reduced-motion:reduce){
+  .dm-glint,.dm-crack-hint,.dm-dcard-in::after{animation:none}
+  .dm-crack path{animation:none;stroke-dashoffset:0}
+  .dm-badge{transition:none}
+}
 
 /* 70-floorplan.css */
 /* 70-floorplan: hand-drawn SVG floor plan in the House tab */
@@ -3084,6 +3220,180 @@ body.key-only .wg-b:not(.ko-key) .wg-lab{visibility:hidden}
 .mn-foot{font-size:13px;color:var(--muted);margin:10px 4px 0}
 .mn-more{margin:8px 2px 0;font-size:14px;color:var(--muted)}
 .mn-all{margin-top:10px;min-height:40px;padding:0 14px}
+
+/* 99-diamond-hunt.css */
+/* ---------- 99-diamond-hunt: frog spots + payoff styling ---------- */
+/* d4 Money: inside the opened settle-up section */
+.dfrog.dm-d4{float:right;margin:-6px -6px 0 0}
+/* d5 week chart: Saturday row, the 2 AM end */
+.dfrog.dm-d5{position:absolute;right:-8px;top:50%;transform:translateY(-50%);z-index:3;width:34px;height:40px}
+.dfrog.dm-d5 svg{width:17px;height:17px}
+@media(max-width:600px){:where(.wg:not(.flip)) .dfrog.dm-d5{display:none}}
+/* d6 compare: end of "See everything I looked at" */
+.dfrog.dm-d6{display:grid;margin:4px 0 0 auto}
+/* d8 sunset tile */
+.hm-tile{position:relative;overflow:hidden}
+.dfrog.dm-d8{position:absolute;right:0;top:0}
+/* d10 tour card, next to the step counter */
+.dfrog.dm-d10{margin:-10px 0 -10px 4px}
+/* d11 ticker runner */
+.dfrog.dm-d11{width:40px;height:40px;margin:-10px 0}
+.dfrog.dm-d11 svg{animation:dmHop .7s ease-in-out infinite alternate}
+@keyframes dmHop{from{transform:translateY(2px)}to{transform:translateY(-4px) rotate(-6deg)}}
+/* d12 postcard back */
+.hm-pc{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.dm-pc-back{position:absolute;inset:0;display:none;border-radius:6px;padding:12px;background:repeating-linear-gradient(0deg,transparent 0 22px,rgba(30,43,51,.07) 22px 23px),#FBF6EA;color:#1E2B33;text-align:left;z-index:4}
+.hm-pc.dm-flipped .dm-pc-back{display:block}
+.dm-pc-back::after{content:"";position:absolute;left:55%;top:14px;bottom:14px;border-left:1px solid rgba(30,43,51,.2)}
+.dm-pc-stamp{position:absolute;right:12px;top:12px;width:42px;transform:rotate(4deg)}
+.dm-pc-stamp svg{width:100%;display:block}
+.dm-pc-msg{display:block;width:52%;font:italic 600 17px/1.3 var(--serif);margin-top:18px}
+.dm-pc-lines{position:absolute;left:58%;right:12px;top:84px;display:flex;flex-direction:column;gap:14px}
+.dm-pc-lines i{display:block;height:1px;background:rgba(30,43,51,.3)}
+.dm-pc-to{position:absolute;left:58%;right:8px;top:92px;font:600 11px/1.6 var(--sans);color:#4C5A61}
+.dfrog.dm-d12{position:absolute;left:10px;bottom:10px}
+/* d13 packing heading */
+.dfrog.dm-d13{margin:-12px 0 -12px 2px}
+/* d14 ghost */
+.hm-ghost.dm-hit{cursor:pointer}
+.hm-ghost.dm-faded>.av,.hm-ghost.dm-faded>span,.hm-ghost.dm-faded>i{opacity:0;transition:opacity .6s}
+.dfrog.dm-d14{position:absolute;left:50%;top:6px;transform:translateX(-50%)}
+/* d15 scrub end */
+.dfrog.dm-d15{position:absolute;right:-6px;top:-34px;z-index:2}
+.dfrog.dm-d15 .dm-plane{position:absolute;right:-2px;top:4px;font-size:11px;color:#2F69B8;transform:rotate(-20deg)}
+/* map markers */
+.dfrog.dm-map{background:radial-gradient(circle,rgba(255,255,255,.55),transparent 65%)}
+.dfrog.dm-map[hidden]{display:none}
+/* d9 the lit window on the gate */
+#facadeSvg .dm-win{filter:drop-shadow(0 0 6px #7FD8F0);animation:dmWin 2.6s ease-in-out infinite}
+@keyframes dmWin{0%,100%{opacity:.85}50%{opacity:1}}
+#facadeSvg .dfrog-g{pointer-events:all}
+.facades{pointer-events:auto}
+
+/* tap targets for secrets (bigger hit areas, only while Diamond is on) */
+.hm-voters i.dm-hit{position:relative;cursor:pointer}
+.hm-voters i.dm-hit::before{content:"";position:absolute;inset:-9px -3px}
+.hm-voters i.dm-tapped{background:var(--pc);box-shadow:0 0 0 3px color-mix(in srgb,#7FD8F0 50%,transparent)}
+.wg-free.dm-hit{cursor:pointer;border-radius:8px;transition:background .2s,box-shadow .2s}
+.wg-free.dm-lit{background:color-mix(in srgb,#7FD8F0 28%,transparent);box-shadow:inset 0 0 0 1.5px #7FD8F0}
+.wg-free.dm-fill{background:linear-gradient(0deg,#7FD8F0,#BDF0FF);color:#0E2F57;transition:background .3s}
+.wg-free.dm-fill b{color:#0E2F57}
+.dm-holding{animation:dmHold 2s linear forwards}
+@keyframes dmHold{from{box-shadow:0 0 0 0 rgba(127,216,240,0)}to{box-shadow:0 0 0 8px rgba(127,216,240,.55)}}
+#day2 .daybanner.dm-holding{animation:none}
+#day2 .daybanner.dm-holding::after{background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(2,10,16,.92));transition:background 2s}
+
+/* ---------- payoffs ---------- */
+.dm-svgl>svg{position:fixed;left:50%;top:45%;width:min(300px,78vw);transform:translate(-50%,-50%)}
+.dm-wave svg{position:fixed;left:0;right:0;bottom:0;top:auto;width:100%;height:120px;transform:none}
+.dm-beam i{position:absolute;width:0;height:0;transform-origin:0 0}
+.dm-beam i::before{content:"";position:absolute;left:0;top:-60px;width:min(120vw,900px);height:120px;transform-origin:0 50%;
+  background:linear-gradient(90deg,rgba(220,248,255,.85),rgba(160,225,255,.25) 60%,transparent);clip-path:polygon(0 48%,100% 0,100% 100%,0 52%);mix-blend-mode:screen}
+.dm-sonar b{position:absolute;left:var(--x);top:var(--y);width:min(90vw,560px);aspect-ratio:1;border-radius:50%;border:2px solid rgba(127,216,240,.9);box-shadow:0 0 18px rgba(127,216,240,.5),inset 0 0 18px rgba(127,216,240,.35)}
+.dm-sonar em{position:absolute;left:var(--x);top:var(--y);width:min(45vw,280px);height:2px;transform-origin:0 50%;background:linear-gradient(90deg,rgba(191,240,255,.95),transparent);box-shadow:0 0 10px #7FD8F0}
+.dm-clock svg{width:150px}
+.dm-clock .f{fill:rgba(242,252,255,.92);stroke:#3A7BD5;stroke-width:3}
+.dm-clock line{stroke:#2A56B0;stroke-width:2;stroke-linecap:round}
+.dm-clock .h{stroke-width:4;transform-origin:50px 50px}
+.dm-clock .m{stroke-width:2.5;transform-origin:50px 50px}
+.dm-clock .c{fill:#2A56B0}
+.dm-clock text{font:800 11px var(--sans);fill:#2A56B0;letter-spacing:.1em}
+.dm-scale .post,.dm-scale .bar,.dm-scale .str{fill:none;stroke:#3A7BD5;stroke-width:2.5;stroke-linecap:round}
+.dm-scale .str{stroke-width:1.2}
+.dm-scale .beam{transform-origin:100px 34px}
+.dm-scale .pan{fill:#BDEBFA;stroke:#3A7BD5;stroke-width:1.5}
+.dm-scale .coin{fill:#E2B93B;stroke:#A67C00}
+.dm-scale .gem{fill:#7FD8F0;stroke:#2A56B0;stroke-width:1.2}
+.dm-scale .pin{fill:#2A56B0}
+.dm-lights svg{position:fixed;left:0;top:calc(var(--toph) - 4px);width:100%;transform:none}
+.dm-lights path{fill:none;stroke:rgba(40,50,60,.6);stroke-width:1.5}
+.dm-lights circle{fill:rgba(255,255,255,.4);stroke:rgba(40,50,60,.4);transition:fill .2s}
+.dm-lights circle.lit{fill:#FFF3C4}
+html.sj-diamond .dm-lights circle.lit{fill:#DDF6FF}
+.dm-dusk{background:linear-gradient(180deg,rgba(8,16,48,.78),rgba(60,40,110,.35) 45%,transparent 70%)}
+.dm-spill i{position:absolute;width:160px;height:min(60vh,420px);transform-origin:50% 0;transform:translateX(-50%);
+  background:linear-gradient(180deg,rgba(220,245,255,.75),rgba(255,236,190,.2) 60%,transparent);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);mix-blend-mode:screen}
+.dm-compass svg{width:min(220px,60vw)}
+.dm-compass .ring{fill:rgba(242,252,255,.9);stroke:#3A7BD5;stroke-width:3}
+.dm-compass .rose{transform-origin:60px 60px}
+.dm-compass .ns{fill:#4C9BE6}.dm-compass .ew{fill:#BDEBFA;stroke:#3A7BD5;stroke-width:.8}.dm-compass .n{fill:#1C3F86}
+.dm-compass .c{fill:#fff;stroke:#2A56B0;stroke-width:2}
+.dm-compass text{font:800 12px var(--sans);fill:#1C3F86}
+.dm-flash{background:#fff;z-index:144}
+.dm-polaroid>div{position:fixed;left:50%;top:45%;width:170px;padding:10px 10px 14px;background:#fff;border-radius:3px;box-shadow:0 20px 40px -12px rgba(0,0,0,.5);text-align:center}
+.dm-polaroid .ph{display:grid;place-items:center;aspect-ratio:1;background:linear-gradient(160deg,#0E2F57,#2A56B0)}
+.dm-polaroid .ph svg{width:70%}
+.dm-polaroid em{display:block;margin-top:8px;font:italic 600 15px var(--serif);color:#1E2B33}
+.dm-postmark svg{width:min(260px,74vw)}
+.dm-postmark .st{fill:#fff;stroke:#3A7BD5;stroke-width:2;stroke-dasharray:4 3}
+.dm-postmark .gm{fill:#7FD8F0;stroke:#2A56B0;stroke-width:1.5}
+.dm-postmark .pm{fill:none;stroke:rgba(42,86,176,.85);stroke-width:3}
+.dm-postmark text{font:800 9px var(--sans);fill:rgba(42,86,176,.9);letter-spacing:.12em}
+.dm-postmark .wv{fill:none;stroke:rgba(42,86,176,.8);stroke-width:3;stroke-dasharray:600;stroke-linecap:round}
+.dm-case .case{position:fixed;left:50%;top:50%;width:120px}
+.dm-case .case svg{width:100%;overflow:visible}
+.dm-case .b{fill:#4C9BE6;stroke:#1C3F86;stroke-width:2}
+.dm-case .lid{fill:#7FD8F0;stroke:#1C3F86;stroke-width:2;transform-origin:6px 16px}
+.dm-case .h{fill:none;stroke:#1C3F86;stroke-width:3}
+.dm-case .s{stroke:#1C3F86;stroke-width:1.5}
+.dm-case span{position:fixed;left:50%;top:48%;font-size:28px;line-height:1}
+.dm-ghost svg{position:fixed;width:70px;transform:translate(-50%,-50%)}
+.dm-ghost path{fill:rgba(220,240,255,.75);stroke:#7FD8F0;stroke-width:1.5}
+.dm-ghost circle{fill:#0E2F57}
+.dm-jet svg{position:fixed;left:0;top:0;width:110px;color:#2A56B0;transform-origin:50% 50%}
+.dm-jet path,.dm-takeoff path{fill:currentColor}
+[data-theme="dark"] .dm-jet svg{color:#BDF0FF}
+.dm-takeoff svg{position:fixed;left:0;top:0;width:60px;color:#2A56B0}
+[data-theme="dark"] .dm-takeoff svg{color:#BDF0FF}
+.dm-walk svg{width:min(340px,86vw)}
+.dm-walk .rt{fill:none;stroke:#3A7BD5;stroke-width:4;stroke-linecap:round;stroke-dasharray:2 10;stroke-dashoffset:420}
+.dm-walk .ic{font-size:22px}
+.dm-walk .sw{fill:rgba(242,252,255,.95);stroke:#2A56B0;stroke-width:3}
+.dm-walk .sw2{fill:#2A56B0}
+.dm-walk .hand{stroke:#C8463A;stroke-width:2.5;stroke-linecap:round}
+.dm-walk .tm{font:800 16px var(--sans);fill:#1C3F86}
+[data-theme="dark"] .dm-walk .tm{fill:#BDF0FF}
+.dm-predawn{background:linear-gradient(180deg,rgba(10,14,40,.72),rgba(40,30,80,.55) 60%,rgba(120,70,90,.35))}
+.dm-ringing b{position:absolute;left:var(--x);top:var(--y);width:120px;height:120px;border-radius:50%;border:3px solid rgba(255,200,120,.9)}
+.dm-sky{position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,#F7B267 0%,#F4845F 30%,#B5527B 60%,#4B3A7A 85%,#1D2550 100%);background-size:100% 260%;pointer-events:none}
+.dm-sky.still{background:linear-gradient(180deg,#B5527B,#4B3A7A 60%,#1D2550)}
+.dm-sky .sun{position:absolute;left:50%;top:38%;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle,#FFF1C2,#FFB347 60%,rgba(255,150,60,0) 72%)}
+.dm-sky.still .sun{display:none}
+.dm-sky .sea{position:absolute;left:0;right:0;bottom:0;height:26%;background:linear-gradient(180deg,rgba(20,30,70,.85),rgba(8,14,40,.95))}
+.dm-receipts i{position:absolute;top:0;width:30px}
+.dm-receipts svg{width:100%;display:block}
+.dm-receipts path{fill:#FFFDF7;stroke:rgba(30,43,51,.35)}
+.dm-receipts .ln{fill:none;stroke:rgba(30,43,51,.45);stroke-width:1.2}
+.dm-stamp{position:absolute;left:50%;top:42%;z-index:5;padding:6px 14px;border:4px double rgba(42,86,176,.85);border-radius:8px;color:rgba(42,86,176,.9);font:800 22px var(--sans);letter-spacing:.14em;pointer-events:none;mix-blend-mode:multiply;background:rgba(255,255,255,.05)}
+[data-theme="dark"] .dm-stamp{mix-blend-mode:screen;color:#BDF0FF;border-color:#BDF0FF}
+.cmp-card{position:relative}
+.dm-vhs{background:rgba(0,0,0,.12)}
+.dm-vhs b{position:absolute;left:18px;top:calc(var(--toph) + 14px);font:700 22px ui-monospace,Menlo,monospace;color:#fff;text-shadow:2px 0 #f0f,-2px 0 #0ff;letter-spacing:.08em}
+.dm-vhs .scan{position:absolute;inset:0;background:repeating-linear-gradient(180deg,rgba(255,255,255,.06) 0 2px,transparent 2px 5px);mix-blend-mode:overlay}
+.dm-vhs .frost{position:absolute;inset:0;background:radial-gradient(ellipse at 0 0,rgba(240,250,255,.85),transparent 35%),radial-gradient(ellipse at 100% 0,rgba(240,250,255,.85),transparent 35%),radial-gradient(ellipse at 0 100%,rgba(240,250,255,.85),transparent 35%),radial-gradient(ellipse at 100% 100%,rgba(240,250,255,.85),transparent 35%)}
+.daybanner{-webkit-touch-callout:none}
+.dm-moonblk{position:absolute;inset:0;z-index:3;background:radial-gradient(circle at 70% 25%,rgba(30,40,60,.9),#010409 60%);pointer-events:none}
+.dm-conga{position:fixed;z-index:141;width:14px;height:14px;border-radius:50%;pointer-events:none;box-shadow:0 2px 4px rgba(0,0,0,.25)}
+.dm-split{position:absolute;inset:0;z-index:3;display:grid;grid-template-columns:1fr 1fr;pointer-events:none;border-radius:inherit;overflow:hidden}
+.dm-split>span{display:flex;flex-direction:column;justify-content:center;padding:10px}
+.dm-split small{font:700 10px var(--sans);letter-spacing:.1em;text-transform:uppercase;opacity:.85}
+.dm-split b{font:800 26px/1 var(--serif)}
+.dm-split .sj{background:linear-gradient(160deg,#FFD27A,#F4845F);color:#4A1E0C}
+.dm-split .bos{background:linear-gradient(160deg,#DDEBF5,#8AA9C2);color:#10263A}
+.dm-total{inset:auto;display:flex;flex-direction:column;align-items:center;padding:8px 16px;border-radius:16px;background:linear-gradient(135deg,#0E2F57,#2A56B0);color:#EAF9FF;box-shadow:0 14px 30px -12px rgba(20,60,140,.8)}
+.dm-total b{font:800 26px/1 var(--serif)}
+.dm-total span{font:700 10px var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.dm-duet b{position:absolute;left:var(--x);top:var(--y);width:min(110vw,700px);aspect-ratio:1;border-radius:50%;border:3px solid rgba(62,230,207,.85);box-shadow:0 0 22px rgba(62,230,207,.5)}
+#sjFloorplan .fp-stage{transition:filter .6s}
+#sjFloorplan.dm-lightsout .fp-stage{filter:brightness(.28) saturate(.4)}
+#sjFloorplan.dm-lightsout .dm-lit{filter:brightness(3.6) drop-shadow(0 0 10px #FFE7A8);animation:dmFlicker 1.2s steps(2) 2}
+@keyframes dmFlicker{0%{opacity:1}40%{opacity:.4}60%{opacity:1}}
+
+@media(prefers-reduced-motion:reduce){
+  .dfrog.dm-d11 svg,#facadeSvg .dm-win,.dm-holding{animation:none}
+  #sjFloorplan .fp-stage{transition:none}
+  #sjFloorplan.dm-lightsout .dm-lit{animation:none}
+}
 </style>
 <script>/* 05-lang.js */
 ;(function(){
@@ -4725,10 +5035,13 @@ function place() {
 var rt = 0; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(place, 150) });
 setInterval(function () { if (mode === 'pill') days.textContent = compactDays() }, 60000);
 function paintChip() {
-  var s = state();
+  var s = state(), D = window.SJDiamond, dm = !!(D && D.on());
+  if (dm) s = { n: D.count(), total: D.total };
+  $('.sc-f', chip).textContent = dm ? '💎' : '🐸';
   $('.sc-n', chip).textContent = mode === 'pill' ? String(s.n) : s.n + '/' + s.total;
-  chip.setAttribute('aria-label', 'Secrets: ' + s.n + ' of ' + s.total + ' found');
-  chip.classList.toggle('gold', s.n >= s.total);
+  chip.setAttribute('aria-label', (dm ? 'Modo Diamante: ' : 'Secrets: ') + s.n + ' of ' + s.total + ' found');
+  chip.classList.toggle('gold', !dm && s.n >= s.total);
+  chip.classList.toggle('dia', dm); chip.classList.toggle('dev', dm && D.dev());
 }
 place();
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
@@ -4745,7 +5058,18 @@ function note(n, t) {
   if (n < t) return 'Close. The last few are the annoying ones.';
   return 'All of them. Nobody asked you to, and yet.';
 }
+function renderDiamond(D) {
+  var n = D.count(), f = D.countKind('f'), sg = D.countKind('s'), c = D.nextClue(), items = D.items();
+  var pips = items.map(function (it, i) { return (i === 15 ? '<span class="sc-sep"></span>' : '') + '<i class="' + (D.has(it.id) ? 'on ' : '') + (it.kind === 'f' ? 'd' : 'ds') + '"></i>' }).join('');
+  drop.innerHTML = '<div class="sc-grab" aria-hidden="true"></div><div class="sc-k">Modo Diamante · ' + n + ' of ' + D.total + (D.dev() ? ' · dev' : '') + '</div>' +
+    '<div class="sc-stats dia"><div><b>' + f + '<i>/15</i></b><span>Diamond coquís</span></div><div><b>' + sg + '<i>/15</i></b><span>Diamond secrets</span></div><div class="' + (n >= D.total ? 'dia' : '') + '"><b>' + (n >= D.total ? '💎' : '🔒') + '</b><span>Diamond card</span></div></div>' +
+    '<div class="sc-pips dia" aria-hidden="true">' + pips + '</div>' +
+    '<p class="sc-note">' + esc(n === 0 ? 'Zero. These ones actually hide.' : n < 8 ? 'Harder than the first set. On purpose.' : n < 20 ? 'Deep in it now. Nobody will ask how.' : n < D.total ? 'The last ones are mean. Ask around.' : 'All 30. All 44. Go outside.') + '</p>' +
+    (c ? '<div class="sc-clue"><small>Riddle · ' + c.i + ' of ' + c.of + (c.kind === 'f' ? ' · frog' : ' · secret') + '</small>' + esc(c.text) + '</div>' : c === null ? '<div class="sc-clue"><small>Blind</small>The last three have no clues until someone else finds them.</div>' : '<div class="sc-clue"><small>Done</small>Your Diamond card is on Home.</div>') +
+    '<button class="sc-all tap" type="button">See all clues <span aria-hidden="true">→</span></button>';
+}
 function render() {
+  var D = window.SJDiamond; if (D && D.on()) return renderDiamond(D);
   var s = state(), cq = s.coq.filter(Boolean).length, sg = s.got.filter(Boolean).length;
   var unfound = [];
   s.meta.forEach(function (m, i) { if (!s.got[i]) unfound.push(m.clue) });
@@ -4785,7 +5109,7 @@ drop.addEventListener('click', function (e) {
   if (!e.target.closest('.sc-all')) return;
   close(); SJ.buzz(8); SJ.go('overview');
   setTimeout(function () {
-    var c = document.getElementById('secretsCard'); if (!c) return;
+    var D = window.SJDiamond, c = D && D.on() && document.getElementById('diamondCard') || document.getElementById('secretsCard'); if (!c) return;
     var d = c.querySelector('details'); if (d) d.open = true;
     var y = c.getBoundingClientRect().top + scrollY - 80; window.scrollTo({ top: Math.max(0, y), behavior: 'instant' });
     if (window.SJSearch) window.SJSearch.pulse(c);
@@ -4803,6 +5127,8 @@ function bump() {
   chip.classList.remove('bump'); void chip.offsetWidth; chip.classList.add('bump');
 }
 document.addEventListener('sj:secret', bump);
+document.addEventListener('sj:diamond', bump);
+document.addEventListener('sj:diamond-mode', function () { paintChip(); if (!drop.hidden) render() });
 document.addEventListener('click', function (e) { if (e.target.closest('.coqui,.svgcoqui')) setTimeout(bump, 120) }, true);
 document.addEventListener('sj:who', function () { paintChip(); close() });
 
@@ -4872,16 +5198,21 @@ function push() {
 function loadAll() {
   var q = SJ.T.people.map(function (p) { return p.slug });
   function w() { if (!q.length) return Promise.resolve(); var s = q.shift(); return get(s).then(function (m) { all[s] = (s === SJ.who() && dirty) ? ((all[s] || 0) | m) : m }).catch(function () { }).then(w) }
-  return Promise.all([w(), w(), w()]).then(function () { LS.set('sjSecretsAll', all); paint() });
+  return Promise.all([w(), w(), w()]).then(function () { LS.set('sjSecretsAll', all); paint(); var D = window.SJDiamond; if (D && D.loadBoard) return D.loadBoard(all).then(paint) });
 }
 function board() {
-  var me = SJ.who();
-  var rows = SJ.T.people.map(function (p) { var m = p.slug === me ? ((all[p.slug] || 0) | localMask()) : (all[p.slug] || 0); return { p: p, m: m, n: bits(m), c: bits(m & 31) } })
-    .filter(function (r) { return r.n > 0 }).sort(function (a, b) { return b.n - a.n || a.p.name.localeCompare(b.p.name) });
+  var me = SJ.who(), D = window.SJDiamond, FULL14 = (1 << IDS.length) - 1;
+  var rows = SJ.T.people.map(function (p) {
+    var m = p.slug === me ? ((all[p.slug] || 0) | localMask()) : (all[p.slug] || 0), dm = D ? D.boardMask(p.slug) : 0, d = 0;
+    for (var i = 0; i < 30; i++) if (dm & (1 << i)) d++;
+    return { p: p, m: m, n: bits(m), c: bits(m & 31), d: d, tk: (m & FULL14) === FULL14 };
+  }).filter(function (r) { return r.n > 0 || r.d > 0 }).sort(function (a, b) { return (b.n + b.d) - (a.n + a.d) || a.p.name.localeCompare(b.p.name) });
+  var anyD = rows.some(function (r) { return r.d > 0 }), first = D && D.first();
   if (!rows.length) return '<div class="ss-board"><small>Leaderboard</small><p class="ss-none">Nobody has found anything yet.</p></div>';
   return '<div class="ss-board"><small>Leaderboard</small>' + rows.map(function (r, i) {
-    return '<div class="ss-row' + (r.p.slug === me ? ' me' : '') + '"><span class="ss-rank">' + (i + 1) + '</span>' + SJ.avatar(r.p) + '<span class="ss-name">' + esc(r.p.name) + '</span>' +
-      '<span class="ss-n"><b>' + r.n + '</b>/' + IDS.length + '</span><span class="ss-c" title="Coquís">🐸 ' + r.c + '</span></div>';
+    var badge = r.d >= 30 ? (first === r.p.slug ? '<span class="ss-bd dia" title="First to all 44">💎 First</span>' : '<span class="ss-bd dia" title="All 44">💎</span>') : r.tk ? '<span class="ss-bd" title="Golden Ticket">🎟️</span>' : '';
+    return '<div class="ss-row' + (r.p.slug === me ? ' me' : '') + (r.d ? ' dia' : '') + '"><span class="ss-rank">' + (i + 1) + '</span>' + SJ.avatar(r.p) + '<span class="ss-name">' + esc(r.p.name) + badge + '</span>' +
+      '<span class="ss-n"><b>' + (r.n + r.d) + '</b>/' + (anyD ? IDS.length + 30 : IDS.length) + '</span><span class="ss-c" title="Coquís">🐸 ' + r.c + '</span>' + (anyD ? '<span class="ss-c ss-d" title="Modo Diamante">💎 ' + r.d + '</span>' : '') + '</div>';
   }).join('') + (me && dirty ? '<p class="ss-none">Saving your finds…</p>' : '') + '</div>';
 }
 function paint() {
@@ -4903,7 +5234,601 @@ window.addEventListener('online', push);
 setTimeout(function () { push().then(loadAll) }, 3000);
 [12000, 30000].forEach(function (ms) { setTimeout(function () { if (dirty) push() }, ms) });
 setInterval(function () { if (dirty || localMask().toString(36) !== lastPut) push() }, 60000);
-window.SJSecretSync = { push: push, loadAll: loadAll, all: function () { return all }, ids: IDS };
+document.addEventListener('sj:diamond', function () { setTimeout(paint, 50) });
+window.SJSecretSync = { push: push, loadAll: loadAll, all: function () { return all }, ids: IDS, paint: paint };
+
+})();
+/* 67-diamond.js */
+;(function(){
+/* 67-diamond: "Modo Diamante", the post-Golden-Ticket hunt. 15 diamond coquís + 15 diamond secrets = 30.
+   This file is the core: state, unlock (the ticket cracks → shatters → reveal), theme (html.sj-diamond), the Home card
+   with tiered clues, the endgame Diamond card, the lpd_<slug> sync, the boat.html bridge inbox, the frog factory and a
+   small sprite-based FX engine. The 30 triggers + their payoff animations live in 99-diamond-hunt.js.
+
+   Storage (localStorage, all per "bucket" = slug | 'guest' | 'dev:<slug>'):
+     sjDiamond {bucket:{id:ts}} finds · sjDiamondOn {bucket:bool} · sjDiamondRev {bucket:ts} revealed
+     sjDiamondOnAt {bucket:ts} · sjDiamondSeen {bucket:{id:countWhenFirstShown}} · sjDiamondDone {bucket:{ts,rank}}
+     sjDiamondProg {bucket:{key:val}} multi-session progress · sjDiamondInbox [{who,id,ts,dev}] from boat.html
+     sjDiamondAll {slug:mask} leaderboard cache · sjDiamondDev true = builder override (?diamond=1, ?diamond=0 clears)
+   KV: lpd_<slug> = base36 of a 30-bit mask (bits 0–14 d1..d15, 15–29 s1..s15). ORDER IS PERMANENT. lpd_first = '<slug>~<ts>'.
+   Dev override: finds go to 'dev:<slug>', never sync, unlock without the Golden Ticket.
+   API: window.SJDiamond (see bottom). Events: 'sj:diamond' {id} on a find, 'sj:diamond-mode' {on} on toggle. */
+var SJ = window.SJ, E = window.SJEggs2; if (!SJ || !E) return;
+var T = SJ.T, LS = SJ.LS, esc = SJ.esc, reduce = !!SJ.reduce, KV = T.votes_store;
+var $ = function (s, r) { return (r || document).querySelector(s) };
+var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)) };
+var root = document.documentElement;
+
+/* ---------- the 30 (order = bit order, append-only) ---------- */
+var ITEMS = [
+  ['d1', 'f', '⛵', 'Boat frog', 'Bring everyone. Even the maybes. Then three more.', 'The boat page: Tuesday\'s "Why the boat" link.', '"Why the boat" → drag "If N go" all the way to 15. The frog shows up by the price.'],
+  ['d2', 'f', '🏰', 'Garita frog', 'Stand guard where the Spanish did. From above, up close.', 'Map → Satellite → El Morro.', 'Map → Satellite, then zoom all the way in (street level) on El Morro. It sits on the fort wall, just up and left of the El Morro pin.'],
+  ['d3', 'f', '🚶', 'Fifteen-minute frog', 'Fifteen minutes from bed, on the way to the bars.', 'Map → the house pin → walking rings.', 'Map → tap the house → "Show 5 / 10 / 15-min walks". On the 15-min ring, west, toward La Placita.'],
+  ['d4', 'f', '🤝', 'Settle-up frog', 'Pay someone back before you have to. Don\'t actually.', 'Money tab → Settle up.', 'Money → "Paid someone back already? Log it". Open it. Don\'t log anything.'],
+  ['d5', 'f', '🌙', '2 AM frog', 'Arrival night ends later than the chart wants to show.', 'Days → "The week, hour by hour" → Saturday.', 'Week chart, Saturday\'s row at the 2 AM end. On a phone: ⇄ Timeline, then scroll all the way right.'],
+  ['d6', 'f', '📚', 'Homework frog', 'Griffin read everything about the boats. Read everything Griffin read.', 'Vote → Boat → ⚖️ Compare options.', 'Boat compare → "See everything I looked at" → the bottom of the list.'],
+  ['d7', 'f', '🌃', 'Loggia frog', 'Upstairs, outside, after dark.', 'The House → floor plan.', 'Floor plan → Upstairs → the balcony (the loggia). Dark mode only.'],
+  ['d8', 'f', '🌆', 'Dusk frog', 'Check the sunset after it\'s happened.', 'Home → Right now in San Juan.', 'The Sunset tile, any time after real sunset in San Juan and before sunrise (AST).'],
+  ['d9', 'f', '🪟', 'Window frog', 'One window in Old San Juan is the wrong color. Start over, lights off.', 'The welcome screen, in dark mode.', 'Dark mode on, then open the site with no # in the address so the welcome screen shows. One window glows ice blue.'],
+  ['d10', 'f', '🧭', 'Tour frog', 'Finish the tour. All of it. Yes, the packing step.', 'Show me around.', 'Run "Show me around" to the last step (no Skip). The frog\'s on the card.'],
+  ['d11', 'f', '📰', 'Ticker frog', 'It\'s in the facts. It doesn\'t stay put.', 'Home → the facts ticker at the bottom.', 'Facts ticker: it runs past once a loop. Hold the ticker to stop it, then tap.'],
+  ['d12', 'f', '💌', 'Postcard frog', 'The last postcard has a back. Hold it.', 'Home → the week as postcards.', 'Long-press Friday\'s postcard until it flips over.'],
+  ['d13', 'f', '🧳', 'Suitcase frog', 'Actually pack one bag. The frog\'s in the last thing.', 'Packing tab.', 'Tick every item in one packing list (ticks are per device). A frog climbs out of its heading.'],
+  ['d14', 'f', '👻', 'Maybe frog', 'Unconfirmed. Like this frog.', 'Home → The squad → the maybes.', 'Tap Xander\'s dashed ghost 3 times.'],
+  ['d15', 'f', '🛫', 'Wheels-up frog', 'Scrub to the end of the trip. Sorry.', 'Home → Next up → Scrub the week.', 'Drag the scrub slider all the way to the right end.'],
+  ['s1', 's', '🧭', 'Full 360', 'One full lap around the island. On the map. Calm down.', 'Map tab, rotated.', 'Turn the map one full circle. Phone: full screen ⛶, then a two-finger twist. Computer: right-click + drag sideways.'],
+  ['s2', 's', '🥾', 'Walk to the airport', 'Get to the flight home without an Uber.', 'Map → Fri → the airport.', 'Map → Fri chip → SJU airport pin → 🚶 Walk.'],
+  ['s3', 's', '⏰', '4 AM', 'Sit on the worst stop of the week until it rings.', 'Home → Next up → Scrub the week.', 'Scrub to Fri 4:00 AM ("Alarm. Lock up.") and leave it there for 4 seconds.'],
+  ['s4', 's', '🌅', 'Sunset', 'Tap the sunset while it\'s happening. In San Juan.', 'Home → Right now in San Juan → Sunset.', 'Tap the Sunset tile between sunset and 30 minutes after, San Juan time.'],
+  ['s5', 's', '📖', 'Party of six', 'Find out what the boat costs if half of us bail. Stay there.', 'The boat page.', '"Why the boat" → slide to 6 and hold it there for 3 seconds.'],
+  ['s6', 's', '🧾', 'Splitwise', 'Change your mind about who\'s paying. A lot.', 'Money → Add a payment → Split between.', 'Flip Everyone ⇄ Just some people 6 times in 4 seconds. Don\'t press Add.'],
+  ['s7', 's', '🙅', 'Read the skip', 'Read the case for doing nothing. Every time it\'s made.', 'The ⚖️ Compare popouts.', 'Open Details on the "Skip it" card in the Boat, ATV and Old San Juan compares. Any order, any day.'],
+  ['s8', 's', '⏪', 'Rewind', 'Do the week backwards, fast.', 'Days tab.', 'Go Fri → Thu → … → Sat, one day at a time, in under 7 seconds.'],
+  ['s9', 's', '🌑', 'New moon', 'Lights off. Hold the darkest night of the trip.', 'Dark mode, Days → Monday.', 'Dark mode, Days → Mon Mar 8, long-press the banner photo for 2 seconds.'],
+  ['s10', 's', '💃', 'Conga line', 'Get all twelve of us in line. The dial knows who.', 'Home → Trip readiness.', 'Tap all 12 dots under the readiness dial, each once, within 15 seconds.'],
+  ['s11', 's', '🥶', 'Boston', 'Check the weather somewhere worse. Repeatedly.', 'Home → Right now in San Juan.', 'Tap the Outside (temperature) tile 5 times, fast.'],
+  ['s12', 's', '🛌', 'Free time', 'Add up the time nobody planned. In order.', 'Days → "The week, hour by hour" → the Free column.', 'Tap the Free cell of every day, Sat → Fri, in order.'],
+  ['s13', 's', '🛩️', 'Wheels up', 'Don\'t tap the countdown. Hold it.', 'The countdown.', 'Hold the countdown for 3 seconds: the top-bar pill, or the welcome screen\'s countdown.'],
+  ['s14', 's', '🐸', 'Coquí duet', 'Call them. They\'ll call back.', 'Dark mode → Home → Night sounds.', 'Double-tap the 🐸 Night sounds button, three times, with a beat between.'],
+  ['s15', 's', '💡', 'Last one out', 'Be the last one up. Turn everything off.', 'The House → floor plan.', 'Tap every room on Upstairs, Downstairs and Outside within 90 seconds.']
+].map(function (a, i) { return { id: a[0], kind: a[1], icon: a[2], name: a[3], t1: a[4], t2: a[5], t3: a[6], bit: i } });
+var BY = {}; ITEMS.forEach(function (it) { BY[it.id] = it });
+var TOTAL = ITEMS.length, FULL = (Math.pow(2, TOTAL) - 1); /* 30 bits, never bit 31 */
+var LPS_FULL = Math.pow(2, 14) - 1; /* 'cn3': Golden Ticket */
+var TRIP_DAY0 = Date.parse(T.countdown.start);
+
+/* ---------- dev override ---------- */
+(function () {
+  var m = /[?&]diamond=([01])/.exec(location.search); if (!m) return;
+  LS.set('sjDiamondDev', m[1] === '1');
+  if (m[1] === '1') setTimeout(function () { SJ.toast('💎 Dev mode: Diamond unlocked on this device. Finds stay local. ?diamond=0 to leave.', 4200) }, 1200);
+})();
+function dev() { return !!LS.get('sjDiamondDev', false) }
+
+/* ---------- state ---------- */
+function who() { return SJ.who() }
+function bucket() { var w = who() || 'guest'; return dev() ? 'dev:' + w : w }
+function get(k) { return LS.get(k, {}) || {} }
+function mine() { return get('sjDiamond')[bucket()] || {} }
+function has(id) { return !!mine()[id] }
+function count() { var m = mine(); return ITEMS.filter(function (it) { return m[it.id] }).length }
+function countKind(k) { var m = mine(); return ITEMS.filter(function (it) { return it.kind === k && m[it.id] }).length }
+function unlocked() { return dev() || (E.gold && E.gold()) }
+function revealed() { return !!get('sjDiamondRev')[bucket()] }
+function isOn() { return unlocked() && !!get('sjDiamondOn')[bucket()] }
+function setKey(k, v) { var A = get(k); A[bucket()] = v; LS.set(k, A) }
+function prog(k, v) { var A = get('sjDiamondProg'), b = A[bucket()] || {}; if (arguments.length > 1) { b[k] = v; A[bucket()] = b; LS.set('sjDiamondProg', A) } return b[k] }
+function maskOf(rec) { var m = 0; ITEMS.forEach(function (it) { if (rec[it.id]) m |= (1 << it.bit) }); return m >>> 0 }
+function bits(m) { var n = 0; for (var i = 0; i < TOTAL; i++) if (m & (1 << i)) n++; return n }
+
+/* ---------- theme ---------- */
+function applyTheme() {
+  var on = isOn();
+  root.classList.toggle('sj-diamond', on);
+  if (on && root.classList.contains('sj-gold')) { root.classList.remove('sj-gold'); var G = LS.get('sjGold', {}) || {}; G[who() || 'guest'] = false; LS.set('sjGold', G) }
+  document.body.classList.toggle('dm-on', on);
+  document.body.classList.toggle('dm-dev', on && dev());
+  document.body.classList.toggle('dm-finished', on && count() >= TOTAL);
+}
+function setOn(on) {
+  setKey('sjDiamondOn', !!on);
+  if (on && !get('sjDiamondOnAt')[bucket()]) setKey('sjDiamondOnAt', Date.now());
+  applyTheme(); paintCard();
+  document.dispatchEvent(new CustomEvent('sj:diamond-mode', { detail: { on: !!on } }));
+}
+/* the gold-mode button in the Secrets card flips us back to gold */
+document.addEventListener('click', function (e) {
+  if (!e.target.closest('.sje-goldbtn') || !isOn()) return;
+  setKey('sjDiamondOn', false); applyTheme(); paintCard();
+  document.dispatchEvent(new CustomEvent('sj:diamond-mode', { detail: { on: false } }));
+  setTimeout(function () { SJ.toast('Diamond mode off. Gold\'s back. Your finds are kept.') }, 80);
+}, true);
+
+/* ====================================================================================================
+   FX engine: one lazily-created canvas, pre-rendered sprites, a rAF loop that stops when empty.
+   No per-frame shadowBlur / fillText. Everything else (stamps, overlays) is DOM + WAAPI one-shots.
+   ==================================================================================================== */
+var FX = (function () {
+  var cv = null, cx = null, P = [], running = false, DPR = Math.min(2, window.devicePixelRatio || 1), last = 0, S = {};
+  function ensure() {
+    if (cv) return;
+    cv = document.createElement('canvas'); cv.className = 'dm-fx'; cv.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(cv); cx = cv.getContext('2d'); size();
+    addEventListener('resize', size);
+  }
+  function size() { if (!cv) return; cv.width = innerWidth * DPR; cv.height = innerHeight * DPR; cv.style.width = innerWidth + 'px'; cv.style.height = innerHeight + 'px' }
+  function mk(w, h, fn) { var c = document.createElement('canvas'); c.width = w; c.height = h || w; fn(c.getContext('2d'), w, h || w); return c }
+  function spr(name, col) {
+    var k = name + (col || ''); if (S[k]) return S[k];
+    var c;
+    if (name === 'spark') c = mk(64, 64, function (g) { /* 4-point star with a soft core */
+      var gr = g.createRadialGradient(32, 32, 0, 32, 32, 30); gr.addColorStop(0, col || 'rgba(235,250,255,1)'); gr.addColorStop(.25, 'rgba(160,225,255,.55)'); gr.addColorStop(1, 'rgba(120,200,255,0)');
+      g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
+      g.fillStyle = col || '#F4FCFF'; g.beginPath(); g.moveTo(32, 2); g.quadraticCurveTo(35, 29, 62, 32); g.quadraticCurveTo(35, 35, 32, 62); g.quadraticCurveTo(29, 35, 2, 32); g.quadraticCurveTo(29, 29, 32, 2); g.fill();
+    });
+    else if (name === 'glow') c = mk(64, 64, function (g) { var gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, col || 'rgba(127,216,240,.95)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64) });
+    else if (name === 'puff') c = mk(96, 96, function (g) { var gr = g.createRadialGradient(48, 48, 4, 48, 48, 48); gr.addColorStop(0, col || 'rgba(235,235,230,.85)'); gr.addColorStop(.6, 'rgba(200,200,195,.35)'); gr.addColorStop(1, 'rgba(180,180,175,0)'); g.fillStyle = gr; g.fillRect(0, 0, 96, 96) });
+    else if (name === 'shard') c = mk(40, 40, function (g) { /* a random glass triangle */
+      var p = [[4 + Math.random() * 10, 2], [38, 10 + Math.random() * 14], [6 + Math.random() * 18, 38]];
+      var gr = g.createLinearGradient(0, 0, 40, 40); gr.addColorStop(0, 'rgba(240,252,255,.95)'); gr.addColorStop(.5, col || 'rgba(127,216,240,.75)'); gr.addColorStop(1, 'rgba(58,123,213,.85)');
+      g.fillStyle = gr; g.beginPath(); g.moveTo(p[0][0], p[0][1]); g.lineTo(p[1][0], p[1][1]); g.lineTo(p[2][0], p[2][1]); g.closePath(); g.fill();
+      g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = 1.5; g.stroke();
+    });
+    else if (name === 'gem') c = mk(40, 40, function (g) {
+      g.fillStyle = col || '#7FD8F0'; g.beginPath(); g.moveTo(8, 14); g.lineTo(14, 6); g.lineTo(26, 6); g.lineTo(32, 14); g.lineTo(20, 34); g.closePath(); g.fill();
+      g.fillStyle = 'rgba(255,255,255,.55)'; g.beginPath(); g.moveTo(8, 14); g.lineTo(14, 6); g.lineTo(20, 14); g.closePath(); g.fill();
+      g.fillStyle = 'rgba(20,60,120,.28)'; g.beginPath(); g.moveTo(20, 14); g.lineTo(32, 14); g.lineTo(20, 34); g.closePath(); g.fill();
+      g.strokeStyle = 'rgba(255,255,255,.85)'; g.lineWidth = 1; g.beginPath(); g.moveTo(8, 14); g.lineTo(32, 14); g.moveTo(14, 6); g.lineTo(20, 14); g.lineTo(26, 6); g.stroke();
+    });
+    else if (name === 'flake') c = mk(32, 32, function (g) { g.strokeStyle = col || '#fff'; g.lineWidth = 2; g.lineCap = 'round'; g.translate(16, 16); for (var i = 0; i < 6; i++) { g.rotate(Math.PI / 3); g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -13); g.moveTo(0, -8); g.lineTo(-4, -11); g.moveTo(0, -8); g.lineTo(4, -11); g.stroke() } });
+    else if (name === 'dot') c = mk(16, 16, function (g) { g.fillStyle = col || '#fff'; g.beginPath(); g.arc(8, 8, 7, 0, 7); g.fill() });
+    else if (name === 'streak') c = mk(64, 8, function (g, w, h) { var gr = g.createLinearGradient(0, 0, w, 0); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(1, col || 'rgba(255,255,255,.95)'); g.fillStyle = gr; g.fillRect(0, 2, w, 4) });
+    S[k] = c; return c;
+  }
+  function loop(ts) {
+    var dt = last ? Math.min(3, (ts - last) / 16.67) : 1; last = ts;
+    cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, cv.width, cv.height);
+    for (var i = P.length - 1; i >= 0; i--) {
+      var p = P[i]; if (!p) continue;
+      if (p.delay > 0) { p.delay -= dt; continue }
+      p.t += dt;
+      var k = p.t / p.life; if (k >= 1) { P.splice(i, 1); continue }
+      if (p.step) p.step(p, dt, k);
+      p.vx *= Math.pow(p.dr, dt); p.vy = p.vy * Math.pow(p.dr, dt) + p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt;
+      var a = p.a * (p.fin && k < p.fin ? k / p.fin : 1) * (k > p.fout ? (1 - k) / (1 - p.fout) : 1);
+      if (a <= 0.003) continue;
+      var s = p.s + (p.s1 - p.s) * k, w = s * (p.ar || 1);
+      cx.globalAlpha = a; cx.globalCompositeOperation = p.add ? 'lighter' : 'source-over';
+      if (p.rot || p.face) { cx.setTransform(DPR, 0, 0, DPR, p.x * DPR, p.y * DPR); cx.rotate(p.face ? Math.atan2(p.vy, p.vx) : p.rot); cx.drawImage(p.img, -w / 2, -s / 2, w, s); cx.setTransform(1, 0, 0, 1, 0, 0) }
+      else cx.drawImage(p.img, (p.x - w / 2) * DPR, (p.y - s / 2) * DPR, w * DPR, s * DPR);
+    }
+    cx.globalAlpha = 1; cx.globalCompositeOperation = 'source-over';
+    if (P.length && !document.hidden) requestAnimationFrame(loop);
+    else { running = false; last = 0; P.length = 0; cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, cv.width, cv.height) }
+  }
+  function add(p) {
+    if (reduce) return;
+    ensure();
+    P.push(Object.assign({ x: 0, y: 0, vx: 0, vy: 0, g: 0, dr: 0.985, t: 0, life: 60, s: 12, s1: null, rot: 0, vr: 0, a: 1, fin: 0, fout: 0.6, add: false, delay: 0 }, p));
+    var q = P[P.length - 1]; if (q.s1 == null) q.s1 = q.s;
+    if (P.length > 700) P.splice(0, P.length - 700);
+    if (!running) { running = true; requestAnimationFrame(loop) }
+  }
+  /* burst(x, y, opts): n particles out of a point */
+  function burst(x, y, o) {
+    o = o || {};
+    var n = o.n || 20;
+    for (var i = 0; i < n; i++) {
+      var ang = o.ang != null ? o.ang + (Math.random() - .5) * (o.spread != null ? o.spread : Math.PI * 2) : Math.random() * Math.PI * 2;
+      var sp = (o.speed || 4) * (0.4 + Math.random() * 0.8);
+      add({
+        x: x + (Math.random() - .5) * (o.jit || 0), y: y + (Math.random() - .5) * (o.jit || 0), vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp,
+        g: o.g != null ? o.g : 0.08, dr: o.dr || 0.97, life: (o.life || 60) * (0.7 + Math.random() * 0.6), img: typeof o.img === 'function' ? o.img(i) : o.img || spr('spark'),
+        s: (o.size || 14) * (0.6 + Math.random() * 0.8), s1: o.size1 != null ? o.size1 * (0.6 + Math.random() * 0.8) : null,
+        rot: Math.random() * 6, vr: (o.spin != null ? o.spin : 0.1) * (Math.random() - .5), add: o.add !== false, fout: o.fout || 0.55, fin: o.fin || 0,
+        delay: (o.delay || 0) + Math.random() * (o.stagger || 0), step: o.step, a: o.a || 1, face: o.face, ar: o.ar
+      });
+    }
+  }
+  /* prismatic sparkle: rainbow-tinted stars */
+  var PRISM = ['rgba(255,170,190,1)', 'rgba(255,230,150,1)', 'rgba(170,255,200,1)', 'rgba(150,220,255,1)', 'rgba(200,170,255,1)'];
+  function prism(x, y, n, speed) { burst(x, y, { n: n || 26, speed: speed || 5, g: 0.05, life: 55, size: 16, size1: 4, img: function (i) { return spr('spark', PRISM[i % PRISM.length]) } }) }
+  function shatter(x, y, n) { burst(x, y, { n: n || 18, speed: 6, g: 0.32, dr: 0.985, life: 70, size: 14, spin: 0.5, add: false, fout: 0.7, img: function () { return spr('shard') } }) }
+  return { add: add, burst: burst, prism: prism, shatter: shatter, spr: spr, clear: function () { P.length = 0 } };
+})();
+
+/* DOM overlay helpers */
+function layer(cls, html, parent) { var d = document.createElement('div'); d.className = 'dm-layer ' + (cls || ''); d.setAttribute('aria-hidden', 'true'); if (html) d.innerHTML = html; (parent || document.body).appendChild(d); return d }
+function kill(el, ms) { setTimeout(function () { if (el && el.parentNode) el.parentNode.removeChild(el) }, ms) }
+function anim(el, kf, o) { if (!el || !el.animate) return { onfinish: null, finished: Promise.resolve() }; return el.animate(kf, o) }
+function center(el) { var r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, r: r } }
+
+/* reduced motion: one still card per find, no movement */
+function still(it, sub) {
+  var d = layer('dm-still', '<div class="dm-still-in"><span class="dm-still-i">' + it.icon + '</span><b>' + esc(it.name) + '</b>' + (sub ? '<span>' + esc(sub) + '</span>' : '') + '</div>');
+  kill(d, 2200);
+}
+
+/* ---------- the frog factory ---------- */
+/* one shared <defs> so every inline frog can use url(#dmGlass) */
+(function () {
+  var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('width', '0'); s.setAttribute('height', '0'); s.setAttribute('aria-hidden', 'true'); s.style.position = 'absolute';
+  s.innerHTML = '<defs><linearGradient id="dmGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E8FBFF"/><stop offset=".35" stop-color="#8FE0F7"/><stop offset=".7" stop-color="#4C9BE6"/><stop offset="1" stop-color="#2A56B0"/></linearGradient>' +
+    '<linearGradient id="dmGlint" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>' +
+    '<clipPath id="dmFrogClip"><ellipse cx="16" cy="20" rx="9" ry="7"/><circle cx="11" cy="12" r="4"/><circle cx="21" cy="12" r="4"/></clipPath></defs>';
+  document.body.appendChild(s);
+})();
+var FROG_INNER = '<g class="dm-frog-g"><ellipse cx="16" cy="20" rx="9" ry="7" fill="url(#dmGlass)"/><circle cx="11" cy="12" r="4" fill="url(#dmGlass)"/><circle cx="21" cy="12" r="4" fill="url(#dmGlass)"/>' +
+  '<circle cx="7" cy="26" r="2" fill="#6FC6EE"/><circle cx="25" cy="26" r="2" fill="#6FC6EE"/>' +
+  '<path d="M7.5 19L16 13.5 24.5 19 16 27z M16 13.5V27 M7.5 19h17" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width=".7"/>' +
+  '<circle cx="11" cy="11.5" r="1.6" fill="#0B2547"/><circle cx="21" cy="11.5" r="1.6" fill="#0B2547"/><circle cx="10.4" cy="10.9" r=".55" fill="#fff"/><circle cx="20.4" cy="10.9" r=".55" fill="#fff"/>' +
+  '<path d="M12 22.5q4 2.4 8 0" stroke="#1D4F94" stroke-width="1.1" fill="none" stroke-linecap="round"/>' +
+  '<g clip-path="url(#dmFrogClip)"><rect class="dm-glint" x="-14" y="0" width="9" height="32" fill="url(#dmGlint)" transform="skewX(-20)"/></g>' +
+  '<ellipse cx="13" cy="17" rx="3" ry="1.4" fill="#fff" opacity=".55" transform="rotate(-25 13 17)"/></g>';
+function frogBtn(id, extra) {
+  var b = document.createElement('button'); b.type = 'button'; b.className = 'dfrog tap ' + (extra || ''); b.setAttribute('data-dfrog', id);
+  b.setAttribute('aria-label', 'A blue glass coquí'); b.innerHTML = '<svg viewBox="0 0 32 32" aria-hidden="true">' + FROG_INNER + '</svg>';
+  return b;
+}
+/* inside another SVG: a <g> at (x, y) with a 44px-ish hit circle */
+function frogG(id, x, y, scale) {
+  return '<g class="dfrog-g" data-dfrog="' + id + '" role="button" tabindex="0" aria-label="A blue glass coquí" transform="translate(' + x + ',' + y + ') scale(' + (scale || 1) + ')">' +
+    '<circle r="22" fill="transparent"/><g transform="translate(-16,-18)">' + FROG_INNER + '</g></g>';
+}
+/* a found frog leaves; ctx gets x/y */
+function catchFrog(el, id) {
+  if (!isOn()) return;
+  var c = center(el);
+  if (!reduce) {
+    FX.shatter(c.x, c.y, 16); FX.prism(c.x, c.y, 22, 4);
+    anim(el, [{ transform: (el.style.transform || '') + ' scale(1)', opacity: 1 }, { transform: (el.style.transform || '') + ' scale(1.6)', opacity: 0 }], { duration: 260, easing: 'ease-out', fill: 'forwards' });
+  }
+  setTimeout(function () { el.classList.add('dm-gone') }, reduce ? 0 : 250);
+  find(id, { x: c.x, y: c.y, el: el });
+}
+document.addEventListener('click', function (e) {
+  var f = e.target.closest('[data-dfrog]'); if (!f) return;
+  e.preventDefault(); e.stopPropagation();
+  catchFrog(f, f.getAttribute('data-dfrog'));
+}, true);
+document.addEventListener('keydown', function (e) {
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  var f = e.target.closest && e.target.closest('.dfrog-g'); if (!f) return; e.preventDefault(); catchFrog(f, f.getAttribute('data-dfrog'));
+});
+
+/* ---------- finding ---------- */
+var EFFECTS = {}; /* id → function(ctx), registered by 99-diamond-hunt */
+var badge = document.createElement('div'); badge.className = 'dm-badge'; badge.setAttribute('aria-live', 'polite'); document.body.appendChild(badge);
+function popBadge(html) { badge.innerHTML = html; badge.classList.remove('on'); void badge.offsetWidth; badge.classList.add('on'); clearTimeout(badge._t); badge._t = setTimeout(function () { badge.classList.remove('on') }, 2800) }
+function play(id, ctx) {
+  var it = BY[id]; ctx = ctx || {};
+  try { if (reduce) { if (EFFECTS[id] && EFFECTS[id].still) EFFECTS[id].still(ctx); still(it, ctx.sub) } else if (EFFECTS[id]) EFFECTS[id](ctx); else FX.prism(ctx.x || innerWidth / 2, ctx.y || innerHeight / 2, 30) } catch (err) { if (window.console) console.warn('diamond fx', id, err) }
+}
+function find(id, ctx) {
+  var it = BY[id]; if (!it || !isOn()) return false;
+  ctx = ctx || {};
+  play(id, ctx);
+  var A = get('sjDiamond'), b = bucket(), rec = A[b] || {}, isNew = !rec[id];
+  var line = ctx.line || LINES[id];
+  if (line) setTimeout(function () { SJ.toast(line, 4200) }, ctx.toastDelay || 350);
+  if (!isNew) return false;
+  rec[id] = Date.now(); A[b] = rec; LS.set('sjDiamond', A);
+  SJ.buzz([10, 40, 10, 40, 24]);
+  var n = count();
+  setTimeout(function () { popBadge('<span class="dm-bd-i">💎</span><span><b>' + n + ' / ' + TOTAL + '</b> · ' + esc(it.name) + '</span>') }, 200);
+  paintCard(); applyTheme();
+  document.dispatchEvent(new CustomEvent('sj:diamond', { detail: { id: id } }));
+  schedulePush();
+  if (n >= TOTAL) setTimeout(finish, 2600);
+  return true;
+}
+var LINES = {
+  d1: 'Frog on the boat. 15 people. We\'re 12. Somebody\'s bringing friends.',
+  d2: 'Diamond coquí on the garita. The Spanish stood guard here for 250 years. You zoomed.',
+  d3: '15 minutes on foot. The frog made it. You\'ll take an Uber.',
+  d4: 'Found it in the settle-up section. Nobody has ever opened that.',
+  d5: '2 AM, Saturday. The frog\'s still out. So are you.',
+  d6: 'Bottom of the list. Griffin read all of it. Now so have you.',
+  d7: 'Frog on the balcony. Upstairs gets the night air.',
+  d8: 'After sunset. Coquís start at dusk. Right on time.',
+  d9: 'One light on in Old San Juan. It was the frog.',
+  d10: 'You finished the tour. Nobody finishes the tour.',
+  d11: 'Caught it mid-ticker. Fact: you have too much time.',
+  d12: 'Wish you were here. You were.',
+  d13: 'One bag, fully packed. Eleven people haven\'t started.',
+  d14: 'Unconfirmed frog. Like half the flights.',
+  d15: 'Wheels up, Fri 6:54 AM. The frog\'s going back to Boston.',
+  s1: 'Full 360. The British tried to take San Juan in 1797. They left after two weeks.',
+  s3: '4 AM. Two Ubers. Nobody\'s packed.',
+  s4: 'Sunset. Somebody in Condado is filming it vertically.',
+  s5: 'Six people. That\'s not a spring break, that\'s a book club.',
+  s6: 'Anna N. made a Splitwise for this. Use it.',
+  s7: 'You read the skip option three times. Respect.',
+  s8: 'Rewind complete. You\'re in Boston. It\'s cold.',
+  s9: 'New moon, Mar 8. Darkest night of the trip. The pool lights will have to do.',
+  s10: '12 people. 2 bathrooms. Form a line.',
+  s13: 'Preview of Mar 6, 11:08 AM. Be at Logan by 9.',
+  s14: 'They answered. They\'ll do that until 5 AM.',
+  s15: 'Lights off. Someone left the AC on 62.'
+};
+
+/* ---------- boat.html bridge: finds made there land in sjDiamondInbox ---------- */
+function mergeInbox() {
+  var box = LS.get('sjDiamondInbox', []) || []; if (!box.length) return;
+  var keep = [], got = [];
+  box.forEach(function (x) {
+    var mineNow = (x.who || 'guest') === (who() || 'guest') && !!x.dev === dev();
+    if (!mineNow || !BY[x.id]) { keep.push(x); return }
+    var A = get('sjDiamond'), b = bucket(), rec = A[b] || {};
+    if (!rec[x.id]) { rec[x.id] = x.ts || Date.now(); A[b] = rec; LS.set('sjDiamond', A); got.push(x.id) }
+  });
+  LS.set('sjDiamondInbox', keep);
+  if (got.length) {
+    paintCard(); applyTheme(); schedulePush();
+    got.forEach(function (id) { document.dispatchEvent(new CustomEvent('sj:diamond', { detail: { id: id } })) });
+    setTimeout(function () { SJ.toast('💎 From the boat page: ' + got.map(function (id) { return BY[id].name }).join(' + ') + '. Saved.') }, 900);
+    if (count() >= TOTAL) setTimeout(finish, 2600);
+  }
+}
+addEventListener('storage', function (e) { if (e.key === 'sjDiamondInbox') mergeInbox() });
+document.addEventListener('visibilitychange', function () { if (!document.hidden) mergeInbox() });
+
+/* ====================================================================================================
+   Sync: lpd_<slug> (OR-merged; profile → device needs no reload, this module reads storage live)
+   ==================================================================================================== */
+var ALL = LS.get('sjDiamondAll', {}) || {}, FIRST = LS.get('sjDiamondFirst', '') || '';
+var dirty = LS.get('sjDiamondDirty', false), busy = false;
+function kurl(op, key, v) { return KV.base + '/' + op + '/' + KV.app + '/' + encodeURIComponent(key) + (v != null ? '/' + encodeURIComponent(v) : '') }
+function kget(key, tries) {
+  tries = tries || 3;
+  return fetch(kurl('GetValue', key), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json() })
+    .then(function (v) { return typeof v === 'string' ? v : '' })
+    .catch(function (e) { if (tries > 1) return new Promise(function (r) { setTimeout(r, 500) }).then(function () { return kget(key, tries - 1) }); throw e });
+}
+function kmask(slug) { return kget('lpd_' + slug).then(function (v) { var n = parseInt(v, 36); return isNaN(n) ? 0 : (n & FULL) >>> 0 }) }
+function kput(key, v) { return fetch(kurl('UpdateValue', key, v), { method: 'POST', mode: 'no-cors' }).catch(function () { }) }
+function applyRemote(m) {
+  var me = who(); if (!me || !m) return false;
+  var A = get('sjDiamond'), rec = A[me] || {}, ch = false, now = Date.now();
+  ITEMS.forEach(function (it) { if ((m & (1 << it.bit)) && !rec[it.id]) { rec[it.id] = now; ch = true } });
+  if (ch) { A[me] = rec; LS.set('sjDiamond', A) }
+  return ch;
+}
+/* push(slugOverride) — the override exists only so a throwaway slug can be tested; real pushes use who() */
+function push(as) {
+  var me = as || who(); if (!me || busy || (dev() && !as)) return Promise.resolve();
+  var real = get('sjDiamond')[me] || {};
+  busy = true;
+  return kmask(me).catch(function () { return -1 }).then(function (srv) {
+    if (srv < 0) throw 0;
+    if (!as && applyRemote(srv)) { real = get('sjDiamond')[me] || {}; paintCard(); applyTheme() }
+    var loc = maskOf(real); if (!loc && !srv) { ALL[me] = 0; return }
+    var m = (srv | loc | (as ? 0 : (ALL[me] || 0))) >>> 0, v = m.toString(36);
+    ALL[me] = m; LS.set('sjDiamondAll', ALL);
+    if (srv === m) { dirty = false; LS.set('sjDiamondDirty', false); return }
+    return kput('lpd_' + me, v).then(function () { return new Promise(function (r) { setTimeout(r, 700) }) })
+      .then(function () { return kmask(me) }).then(function (back) { dirty = back !== m; LS.set('sjDiamondDirty', dirty) });
+  }).catch(function () { dirty = true; LS.set('sjDiamondDirty', true) }).then(function () { busy = false });
+}
+var pushT = 0;
+function schedulePush() { if (dev()) return; clearTimeout(pushT); pushT = setTimeout(push, 400) }
+/* leaderboard read: only people whose lps_ is the full Golden Ticket can have Diamond finds */
+function loadBoard(lps) {
+  lps = lps || (window.SJSecretSync && SJSecretSync.all()) || {};
+  var q = T.people.map(function (p) { return p.slug }).filter(function (s) { return (lps[s] >>> 0) === LPS_FULL || s === who() });
+  function w() { if (!q.length) return Promise.resolve(); var s = q.shift(); return kmask(s).then(function (m) { ALL[s] = (s === who() && dirty) ? ((ALL[s] || 0) | m) >>> 0 : m }).catch(function () { }).then(w) }
+  var f = kget('lpd_first', 2).then(function (v) { if (/^[a-z0-9-]+~\d+$/.test(v || '')) { FIRST = v.split('~')[0]; LS.set('sjDiamondFirst', FIRST) } }).catch(function () { });
+  return Promise.all([w(), w(), f]).then(function () { LS.set('sjDiamondAll', ALL); paintCard() });
+}
+function boardMask(slug) {
+  if (slug === who() && !dev()) return (maskOf(get('sjDiamond')[slug] || {}) | (ALL[slug] || 0)) >>> 0;
+  return (ALL[slug] || 0) >>> 0;
+}
+function claimFirst() {
+  var me = who(); if (!me || dev()) return;
+  kget('lpd_first', 2).then(function (v) {
+    if (/^[a-z0-9-]+~\d+$/.test(v || '')) { FIRST = v.split('~')[0]; LS.set('sjDiamondFirst', FIRST); return }
+    return kput('lpd_first', me + '~' + Math.floor(Date.now() / 1000)).then(function () { return new Promise(function (r) { setTimeout(r, 800) }) })
+      .then(function () { return kget('lpd_first') }).then(function (b) { if (/~/.test(b || '')) { FIRST = b.split('~')[0]; LS.set('sjDiamondFirst', FIRST); paintCard() } });
+  }).catch(function () { });
+}
+setTimeout(function () { mergeInbox(); if (!dev() && who()) push().then(function () { if (isOn()) loadBoard() }) }, 3500);
+[15000, 40000].forEach(function (ms) { setTimeout(function () { if (dirty) push() }, ms) });
+setInterval(function () { if (dirty) push() }, 60000);
+addEventListener('online', function () { if (dirty) push() });
+
+/* ====================================================================================================
+   Clues: 1 riddle (always) · 2 where (5 more finds since first shown, someone else found it, or 72 h on)
+   · 3 exact (6+ people found it, or it's Mar 6). The last 3 unfound are blind until someone else finds them.
+   ==================================================================================================== */
+function others(it) {
+  var me = who(), out = [];
+  T.people.forEach(function (p) { if (p.slug !== me && (boardMask(p.slug) & (1 << it.bit))) out.push(p.name) });
+  return out;
+}
+function seen() { return get('sjDiamondSeen')[bucket()] || {} }
+function markSeen(ids) { var A = get('sjDiamondSeen'), b = A[bucket()] || {}, ch = false, n = count(); ids.forEach(function (id) { if (b[id] == null) { b[id] = n; ch = true } }); if (ch) { A[bucket()] = b; LS.set('sjDiamondSeen', A) } }
+function tierOf(it, unfoundLeft) {
+  if (has(it.id)) return { found: true };
+  var o = others(it), n = count(), s = seen()[it.id], onAt = get('sjDiamondOnAt')[bucket()] || Date.now();
+  if (o.length >= 6 || Date.now() >= TRIP_DAY0) return { tier: 3, o: o };
+  if (o.length) return { tier: 2, o: o };
+  if (unfoundLeft <= 3) return { blind: true, o: o };
+  if ((s != null && n - s >= 5) || Date.now() - onAt >= 72 * 3600e3) return { tier: 2, o: o };
+  return { tier: 1, o: o };
+}
+function clueRows() {
+  var left = TOTAL - count(), shown = [];
+  var html = ITEMS.map(function (it) {
+    var t = tierOf(it, left), cls = t.found ? 'got' : t.blind ? 'blind' : 't' + t.tier;
+    if (!t.found) shown.push(it.id);
+    var body = t.found ? '<b>' + esc(it.name) + '</b><small>' + esc(it.t1) + '</small>' :
+      t.blind ? '<b>???</b><small>No clue. One of the last three. Ask around.</small>' :
+        '<b>???</b><small>' + esc(it.t1) + '</small>' + (t.tier >= 2 ? '<small class="dm-t2"><i>Where:</i> ' + esc(it.t2) + '</small>' : '') + (t.tier >= 3 ? '<small class="dm-t3"><i>Exactly:</i> ' + esc(it.t3) + '</small>' : '');
+    var soc = !t.found && t.o && t.o.length ? '<small class="dm-soc">' + esc(t.o.length === 1 ? t.o[0] + ' found this one.' : t.o.slice(0, 2).join(', ') + (t.o.length > 2 ? ' + ' + (t.o.length - 2) + ' more' : '') + ' found this one.') + '</small>' : '';
+    return '<li class="' + cls + '"><span class="dm-ci" aria-hidden="true">' + (t.found ? it.icon : it.kind === 'f' ? '🐸' : '?') + '</span><span class="dm-ct">' + body + soc + '</span>' + (t.found ? '<span class="dm-tick" aria-label="found">✓</span>' : '<span class="dm-tier" title="Clue level">' + (t.blind ? '·' : t.tier) + '</span>') + '</li>';
+  }).join('');
+  markSeen(shown);
+  return html;
+}
+var clueIx = 0;
+function nextClue() {
+  var left = TOTAL - count();
+  var pool = ITEMS.filter(function (it) { var t = tierOf(it, left); return !t.found && !t.blind });
+  if (!pool.length) return left ? null : '';
+  var it = pool[clueIx++ % pool.length];
+  return { text: it.t1, i: (clueIx - 1) % pool.length + 1, of: pool.length, kind: it.kind };
+}
+
+/* ====================================================================================================
+   Home: crack on the Golden Ticket → shatter → the Diamond card
+   ==================================================================================================== */
+var card = document.createElement('section'); card.className = 'card dm-card'; card.id = 'diamondCard'; card.hidden = true;
+function placeCard() {
+  var sc = document.getElementById('secretsCard'); if (!sc) return;
+  if (card.parentNode !== sc.parentNode || card.previousElementSibling !== sc) sc.parentNode.insertBefore(card, sc.nextSibling);
+}
+var CRACK = '<svg class="dm-crack" viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true"><path d="M152 0 L146 22 L160 38 L141 57 L156 74 L138 96 L149 120 M146 22 L124 30 M160 38 L188 44 M141 57 L118 66 M156 74 L182 86"/></svg>';
+function decorateTicket() {
+  var tk = $('#secretsCard .sje-ticket'); if (!tk) return;
+  var need = unlocked() && !revealed();
+  var has = tk.querySelector('.dm-crack');
+  if (need && !has) {
+    tk.classList.add('dm-cracked'); tk.setAttribute('role', 'button'); tk.setAttribute('tabindex', '0'); tk.setAttribute('aria-label', 'Golden Ticket. It\'s cracked. Tap it.');
+    tk.querySelector('.sje-tk-in').insertAdjacentHTML('beforeend', CRACK + '<span class="dm-crack-hint">Something\'s under the ticket. Tap it.</span>');
+    var hint = LS.get('sjDiamondHint', {}) || {};
+    if (!hint[bucket()]) { hint[bucket()] = 1; LS.set('sjDiamondHint', hint); setTimeout(function () { SJ.buzz(30); SJ.toast('Something\'s under the ticket.', 3600) }, 5200) } /* after 60-eggs2's own Golden Ticket toast */
+  } else if (!need && has) { tk.classList.remove('dm-cracked'); has.remove(); var h = tk.querySelector('.dm-crack-hint'); if (h) h.remove(); tk.removeAttribute('role'); tk.removeAttribute('aria-label') }
+}
+function shatterTicket(tk) {
+  setKey('sjDiamondRev', Date.now());
+  var r = tk.getBoundingClientRect();
+  SJ.buzz([40, 30, 80]);
+  if (!reduce) {
+    /* 9 clip-path shards of the gold foil fall away */
+    var cuts = [[0, 0, 38, 0, 30, 45, 0, 38], [38, 0, 66, 0, 52, 40, 30, 45], [66, 0, 100, 0, 100, 30, 52, 40], [0, 38, 30, 45, 22, 100, 0, 100], [30, 45, 52, 40, 60, 72, 22, 100],
+      [52, 40, 100, 30, 100, 62, 60, 72], [22, 100, 60, 72, 74, 100], [60, 72, 100, 62, 100, 100, 74, 100]];
+    var box = layer('dm-shards'); box.style.cssText = 'left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px';
+    var html = tk.outerHTML;
+    cuts.forEach(function (c, i) {
+      var pts = []; for (var k = 0; k < c.length; k += 2) pts.push(c[k] + '% ' + c[k + 1] + '%');
+      var s = document.createElement('div'); s.className = 'dm-shard'; s.style.clipPath = 'polygon(' + pts.join(',') + ')'; s.innerHTML = html; box.appendChild(s);
+      var cxp = c.filter(function (_, k) { return k % 2 === 0 }).reduce(function (a, b) { return a + b }, 0) / (c.length / 2) - 50;
+      anim(s, [{ transform: 'translate(0,0) rotate(0)', opacity: 1 }, { transform: 'translate(' + (cxp * 1.4) + 'px,-18px) rotate(' + (cxp / 6) + 'deg)', opacity: 1, offset: .18 },
+        { transform: 'translate(' + (cxp * 3) + 'px,' + (innerHeight * .7) + 'px) rotate(' + (cxp * 1.6 + (i % 2 ? 40 : -40)) + 'deg)', opacity: 0 }], { duration: 1500 + i * 60, delay: i * 35, easing: 'cubic-bezier(.4,0,.9,.6)', fill: 'forwards' });
+    });
+    kill(box, 2200);
+    tk.style.visibility = 'hidden';
+    setTimeout(function () { tk.style.visibility = ''; anim(tk, [{ opacity: 0 }, { opacity: 1 }], { duration: 500 }) }, 1300);
+    FX.prism(r.left + r.width / 2, r.top + r.height / 2, 60, 7);
+    FX.shatter(r.left + r.width / 2, r.top + r.height / 2, 24);
+  }
+  decorateTicket();
+  paintCard(true);
+}
+document.addEventListener('click', function (e) { var tk = e.target.closest('.sje-ticket.dm-cracked'); if (tk && unlocked() && !revealed()) { e.preventDefault(); shatterTicket(tk) } });
+document.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest && e.target.closest('.sje-ticket.dm-cracked')) { e.preventDefault(); shatterTicket(e.target.closest('.sje-ticket')) } });
+
+function fmtDate(ts) { var d = new Date(ts); return ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear() }
+function ord(n) { var s = ['th', 'st', 'nd', 'rd'], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]) }
+function diamondHTML() {
+  var me = who() ? SJ.PBY[who()] : null, done = get('sjDiamondDone')[bucket()] || {};
+  return '<div class="dm-dcard tilt"><div class="dm-dcard-in"><div class="dm-dc-top"><span>MODO DIAMANTE</span><span>' + (FIRST && me && FIRST === me.slug ? '💎 FIRST' : 'No. ' + (me ? String(T.people.indexOf(me) + 1).padStart(3, '0') : '000')) + '</span></div>' +
+    '<div class="dm-dc-title">Diamond</div><div class="dm-dc-name">' + esc(me ? me.name : 'A guest') + ' found all 44.</div>' +
+    '<div class="dm-dc-meta"><span>Finished ' + esc(fmtDate(done.ts || Date.now())) + '</span>' + (done.rank ? '<span>' + ord(done.rank) + ' of ' + T.people.length + '</span>' : '') + (dev() ? '<span>dev run</span>' : '') + '</div>' +
+    '<div class="dm-dc-fine">Redeemable for the aux on the catamaran. Probably. Ask Griffin.</div></div></div>';
+}
+function paintCard(fresh) {
+  placeCard(); decorateTicket();
+  /* dev override without a Golden Ticket: there's no ticket to crack, so the card shows straight away */
+  if (!unlocked() || (!revealed() && !(dev() && !E.gold()))) { card.hidden = true; return }
+  card.hidden = false;
+  var on = isOn(), n = count(), f = countKind('f'), s = countKind('s');
+  var openList = card.querySelector('details') ? card.querySelector('details').open : false;
+  if (!on) {
+    var seenOn = !!get('sjDiamondOnAt')[bucket()];
+    card.className = 'card dm-card off';
+    card.innerHTML = '<div class="dm-gem" aria-hidden="true"></div><div class="eyebrow">Under the ticket</div><h3>Modo Diamante</h3>' +
+      '<p class="dm-lead">Diamond mode. ' + (seenOn ? n + ' of 30 found so far. It\'s off right now.' : '15 more coquís. 15 more secrets. Harder. No clues worth a damn. On?') + '</p>' +
+      '<div class="dm-row"><button class="btn tap dm-on" type="button">' + (seenOn ? 'Turn it back on' : 'Turn it on') + '</button>' + (seenOn ? '' : '<button class="btn ghost tap dm-later" type="button">Not now</button>') + '</div>' +
+      (dev() ? '<p class="dm-devnote">Dev mode (this device only). Finds stay local and never sync. <a href="?diamond=0">Leave dev mode</a></p>' : '');
+  } else {
+    card.className = 'card dm-card on';
+    card.innerHTML = (n >= TOTAL ? diamondHTML() : '') +
+      '<div class="dm-head"><div><div class="eyebrow">Modo Diamante' + (dev() ? ' · dev' : '') + '</div><h3>' + n + ' / ' + TOTAL + ' found</h3></div><div class="dm-meter" aria-hidden="true"><i style="width:' + (n / TOTAL * 100) + '%"></i></div></div>' +
+      '<div class="dm-stats"><div><b>' + f + '<i>/15</i></b><span>Diamond coquís</span></div><div><b>' + s + '<i>/15</i></b><span>Diamond secrets</span></div><div class="' + (n >= TOTAL ? 'dia' : '') + '"><b>' + (n >= TOTAL ? '💎' : '🔒') + '</b><span>Diamond card</span></div></div>' +
+      '<p class="dm-lead">Blue glass frogs, smaller than the first five, plus secrets. All doable on a phone. Nothing here votes, books or spends anything. Clues get better as you find more, as other people find them, and on Mar 6.</p>' +
+      '<details class="dm-list"' + (openList ? ' open' : '') + '><summary><span class="sje-chev" aria-hidden="true">▸</span><span class="dm-show">See all clues</span><span class="dm-hide">Hide clues</span></summary><ul>' + clueRows() + '</ul></details>' +
+      '<div class="dm-row"><button class="btn ghost sm tap dm-off" type="button">Turn Diamond mode off</button>' + (dev() ? '<button class="btn ghost sm tap dm-devreset" type="button">Reset dev finds</button>' : '') + '</div>' +
+      (dev() ? '<p class="dm-devnote">Dev mode (this device only). Finds stay local and never sync. <a href="?diamond=0">Leave dev mode</a></p>' : '');
+  }
+  if (fresh && !reduce) { anim(card, [{ opacity: 0, transform: 'translateY(16px) scale(.97)', filter: 'brightness(1.6)' }, { opacity: 1, transform: 'none', filter: 'none' }], { duration: 700, easing: 'cubic-bezier(.2,.8,.2,1)' }); setTimeout(function () { var y = card.getBoundingClientRect().top + scrollY - 90; scrollTo({ top: y, behavior: 'instant' }) }, 60) }
+}
+card.addEventListener('click', function (e) {
+  if (e.target.closest('.dm-on')) {
+    setOn(true); SJ.buzz([10, 40, 10]);
+    if (!reduce) { var r = card.getBoundingClientRect(); FX.prism(r.left + r.width / 2, r.top + 40, 70, 8) }
+    SJ.toast('Modo Diamante: on. 30 more. The frogs are blue now.', 3800); return;
+  }
+  if (e.target.closest('.dm-later')) { card.classList.add('later'); SJ.toast('It\'ll be here. Under the ticket.'); return }
+  if (e.target.closest('.dm-off')) { setOn(false); SJ.toast('Diamond mode off. Your finds are kept.'); return }
+  if (e.target.closest('.dm-devreset')) { var A = get('sjDiamond'); delete A[bucket()]; LS.set('sjDiamond', A); var P = get('sjDiamondProg'); delete P[bucket()]; LS.set('sjDiamondProg', P); var D = get('sjDiamondDone'); delete D[bucket()]; LS.set('sjDiamondDone', D); paintCard(); applyTheme(); document.dispatchEvent(new CustomEvent('sj:diamond', { detail: { id: null } })); SJ.toast('Dev finds cleared.') }
+});
+
+/* endgame */
+function finish() {
+  var D = get('sjDiamondDone'); if (D[bucket()]) { paintCard(); return }
+  var others = T.people.filter(function (p) { return p.slug !== who() && (boardMask(p.slug) >>> 0) === FULL }).length;
+  D[bucket()] = { ts: Date.now(), rank: others + 1 }; LS.set('sjDiamondDone', D);
+  if (others === 0) claimFirst();
+  applyTheme(); paintCard();
+  SJ.toast('💎 Modo Diamante. All 30. Check Home.', 5000); SJ.buzz([30, 60, 30, 60, 120]);
+  if (!reduce) {
+    var k = 0, iv = setInterval(function () { FX.prism(innerWidth * (0.15 + Math.random() * 0.7), innerHeight * (0.2 + Math.random() * 0.4), 50, 8); FX.shatter(innerWidth * Math.random(), -10, 10); if (++k > 6) clearInterval(iv) }, 260);
+  }
+}
+/* finisher perk: ice-blue tap sparkles */
+document.addEventListener('pointerdown', function (e) {
+  if (reduce || !document.body.classList.contains('dm-finished')) return;
+  if (e.target.closest('input,textarea,.mapstage,#map,#lb')) return;
+  FX.burst(e.clientX, e.clientY, { n: 5, speed: 2, g: 0, life: 32, size: 12, size1: 2 });
+}, { passive: true });
+
+/* ---------- wiring ---------- */
+new MutationObserver(function () { placeCard(); decorateTicket() }).observe(document.getElementById('overview') || document.body, { childList: true, subtree: true });
+document.addEventListener('sj:who', function () { applyTheme(); paintCard(); mergeInbox() });
+document.addEventListener('sj:secret', function () { setTimeout(function () { applyTheme(); paintCard() }, 950) });
+document.addEventListener('click', function (e) { if (e.target.closest('.coqui,.svgcoqui')) setTimeout(function () { applyTheme(); paintCard() }, 950) }, true);
+document.addEventListener('sj:tab', function () { if (SJ.cur() === 'overview' && isOn()) { var d = card.querySelector('details'); if (d && d.open) paintCard() } });
+applyTheme(); paintCard();
+setTimeout(mergeInbox, 600);
+document.dispatchEvent(new CustomEvent('sj:diamond-mode', { detail: { on: isOn() } })); /* 65's chip painted before we existed */
+
+/* shared gesture helpers for 99-diamond-hunt */
+function longPress(sel, ms, cb, opts) {
+  var timer = null, sx = 0, sy = 0, el = null, fired = 0, firedEl = null;
+  document.addEventListener('pointerdown', function (e) {
+    if (!isOn()) return;
+    var t = e.target.closest(sel); if (!t || (opts && opts.test && !opts.test(t, e))) return;
+    el = t; sx = e.clientX; sy = e.clientY; clearTimeout(timer);
+    if (opts && opts.start) opts.start(t, e);
+    timer = setTimeout(function () { timer = null; fired = Date.now(); firedEl = el; cb(el, { x: sx, y: sy }) }, ms);
+  }, true);
+  function cancel() { if (timer && opts && opts.cancel) opts.cancel(el); clearTimeout(timer); timer = null }
+  document.addEventListener('pointerup', cancel, true); document.addEventListener('pointercancel', cancel, true);
+  document.addEventListener('pointermove', function (e) { if (timer && Math.hypot(e.clientX - sx, e.clientY - sy) > 12) cancel() }, true);
+  document.addEventListener('click', function (e) { if (fired && Date.now() - fired < 600 && firedEl && firedEl.contains(e.target)) { e.preventDefault(); e.stopPropagation() } fired = 0 }, true);
+}
+
+window.SJDiamond = {
+  items: function () { return ITEMS.slice() }, total: TOTAL, on: isOn, unlocked: unlocked, revealed: revealed, dev: dev,
+  count: count, countKind: countKind, has: has, find: find, play: play, setOn: setOn, nextClue: nextClue,
+  prog: prog, frogBtn: frogBtn, frogG: frogG, catchFrog: catchFrog, fx: FX, layer: layer, kill: kill, anim: anim, center: center, still: still, longPress: longPress,
+  effects: EFFECTS, lines: LINES, item: function (id) { return BY[id] },
+  mask: function () { return maskOf(mine()) }, boardMask: boardMask, first: function () { return FIRST }, full: FULL, loadBoard: loadBoard,
+  push: push, paint: paintCard,
+  force: function (id) { if (!isOn()) return 'diamond mode is off'; return find(id, { x: innerWidth / 2, y: innerHeight / 2, forced: true }) }
+};
 
 })();
 /* 70-floorplan.js */
@@ -8860,6 +9785,681 @@ setInterval(function () { if (SJ.cur() === 'money' && !document.hidden) loadAll(
 paint();
 if (SJ.cur() === 'money') loadAll(true); else setTimeout(function () { loadAll(true) }, 5000);
 window.SJMoney = { entries: entries, balances: function () { return balances(entries()) }, plan: function () { return plan(balances(entries())) }, loadAll: loadAll, sync: syncMine };
+
+})();
+/* 99-diamond-hunt.js */
+;(function(){
+/* 99-diamond-hunt: the 30 Modo Diamante finds (15 blue glass coquís + 15 secrets) and their payoff animations.
+   Core state, sync, card, FX engine: 67-diamond.js (window.SJDiamond). Runs last so every host module's DOM exists.
+   Rules: every trigger returns early unless Diamond mode is on. Nothing here votes, logs money, ticks a booking or
+   sends anything: listeners only read clicks/toggles/slider values. Frogs only exist in the DOM while Diamond is on.
+   Map items (d2, d3, s1, s2) use window.SJMap3D read-only (+ the sj:map-heading / sj:map-route events if the map fires them).
+   Test helper: SJDiamond.force(id) plays + records any item (dev mode recommended: ?diamond=1). */
+var SJ = window.SJ, D = window.SJDiamond; if (!SJ || !D) return;
+var T = SJ.T, LS = SJ.LS, esc = SJ.esc, reduce = !!SJ.reduce, FX = D.fx, EF = D.effects;
+var $ = function (s, r) { return (r || document).querySelector(s) };
+var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)) };
+var on = D.on, has = D.has, layer = D.layer, kill = D.kill, anim = D.anim, center = D.center;
+function dark() { return document.documentElement.getAttribute('data-theme') === 'dark' }
+function rnd(a, b) { return a + Math.random() * (b - a) }
+function svgLayer(cls, svg) { return layer('dm-svgl ' + (cls || ''), svg) }
+
+/* ---------- San Juan time (AST, UTC-4) + sunrise/sunset (NOAA, same as 40-gatesky). ?skyt=HH:MM overrides ---------- */
+var LAT = 18.45, LNG = -66.06, R = Math.PI / 180;
+function sunTimes(d) {
+  var start = Date.UTC(d.getUTCFullYear(), 0, 0), N = Math.floor((d - start) / 864e5), g = 2 * Math.PI / 365 * (N - 1);
+  var eq = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g));
+  var decl = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
+  var ha = Math.acos(Math.cos(90.833 * R) / (Math.cos(LAT * R) * Math.cos(decl)) - Math.tan(LAT * R) * Math.tan(decl)) / R;
+  return { rise: 720 - 4 * (LNG + ha) - eq - 240, set: 720 - 4 * (LNG - ha) - eq - 240 };
+}
+function astMin() { var d = new Date(), m = /[?&]skyt=(\d\d?):(\d\d)/.exec(location.search); if (m) return (+m[1]) * 60 + (+m[2]); return ((d.getUTCHours() * 60 + d.getUTCMinutes() - 240) % 1440 + 1440) % 1440 }
+function afterDark() { var s = sunTimes(new Date()), m = astMin(); return m >= s.set || m < s.rise }
+function inSunset() { var s = sunTimes(new Date()), m = astMin(); return m >= s.set && m <= s.set + 30 }
+
+/* ---------- sound (only if the coquí sound toggle is on, like the first set) ---------- */
+var actx = null;
+function soundOn() { return !!LS.get('sjCoquiSound', false) }
+function ac() { try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume(); return actx } catch (e) { return null } }
+function boom(t0) {
+  if (!soundOn()) return; var c = ac(); if (!c) return; var t = c.currentTime + (t0 || 0);
+  var b = c.createBuffer(1, Math.floor(c.sampleRate * .9), c.sampleRate), d = b.getChannelData(0); for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  var n = c.createBufferSource(), lp = c.createBiquadFilter(), g = c.createGain(); n.buffer = b; lp.type = 'lowpass'; lp.frequency.setValueAtTime(700, t); lp.frequency.exponentialRampToValueAtTime(110, t + .8);
+  g.gain.setValueAtTime(.5, t); g.gain.exponentialRampToValueAtTime(.001, t + .85); n.connect(lp); lp.connect(g); g.connect(c.destination); n.start(t);
+}
+function chorus() {
+  if (!soundOn()) return; var c = ac(); if (!c) return; var t = c.currentTime + .05;
+  [1080, 1130, 1190, 1240, 1300].forEach(function (f, k) {
+    [[0, f, f * 1.05, .11], [.16, f * 1.35, f * 1.7, .2]].forEach(function (n) {
+      var o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(n[1], t + n[0]); o.frequency.exponentialRampToValueAtTime(n[2], t + n[0] + n[3]);
+      g.gain.setValueAtTime(0, t + n[0]); g.gain.linearRampToValueAtTime(.07, t + n[0] + .015); g.gain.exponentialRampToValueAtTime(.0005, t + n[0] + n[3] + .05);
+      o.connect(g); g.connect(c.destination); o.start(t + n[0]); o.stop(t + n[0] + n[3] + .08);
+    });
+  });
+}
+function chime() {
+  if (!soundOn()) return; var c = ac(); if (!c) return; var t = c.currentTime;
+  [1568, 2093, 2637].forEach(function (f, k) { var o = c.createOscillator(), g = c.createGain(); o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(0, t + k * .09); g.gain.linearRampToValueAtTime(.06, t + k * .09 + .01); g.gain.exponentialRampToValueAtTime(.0005, t + k * .09 + .9); o.connect(g); g.connect(c.destination); o.start(t + k * .09); o.stop(t + k * .09 + 1) });
+}
+
+/* ====================================================================================================
+   Frog placement: idempotent "ensure" functions, re-run on tab/day/theme/mode changes + DOM mutations.
+   ==================================================================================================== */
+function want(id) { return on() && !has(id) }
+function ensureIn(host, id, cls, where) {
+  var ex = host && host.querySelector('[data-dfrog="' + id + '"]');
+  if (!host || !want(id)) { if (ex) ex.remove(); return null }
+  if (ex) return ex;
+  var f = D.frogBtn(id, cls); if (where === 'first') host.insertBefore(f, host.firstChild); else host.appendChild(f);
+  return f;
+}
+
+/* d4: Money → "Paid someone back already?" (only once that section is opened; nothing in the form is touched) */
+function placeD4() { var det = $('#moneyWrap details.mn-early'); ensureIn(det && det.open ? det : null, 'd4', 'dm-d4') }
+/* d5: week chart, Saturday's 2 AM edge */
+function placeD5() { var tr = $('#weekGrid .wg-row[data-di="0"] .wg-track'); ensureIn(tr, 'd5', 'dm-d5') }
+/* d6: the boat compare → "See everything I looked at" → end of the list */
+function cmpId() { var h = $('.cmp-ov.on #cmpTitle'); if (!h) return null; var A = (T.compare && T.compare.activities) || {}, t = h.textContent; for (var k in A) if (t.indexOf(A[k].title) >= 0) return k; return null }
+function placeD6() { var all = $('.cmp-ov.on .cmp-all'); ensureIn(all && cmpId() === 'boat' ? all : null, 'd6', 'dm-d6') }
+/* d7: floor plan, upstairs balcony (the loggia), dark mode only */
+function placeD7() {
+  var svg = $('#sjFloorplan .fp-panel[data-fpp="f2"] svg'), ex = svg && svg.querySelector('[data-dfrog="d7"]');
+  if (!svg || !want('d7') || !dark()) { if (ex) ex.remove(); return }
+  if (!ex) svg.insertAdjacentHTML('beforeend', D.frogG('d7', 286, 58, .62));
+}
+/* d8: Home sunset tile, after real sunset until sunrise (San Juan time) */
+function placeD8() { var t = $('.hm-tile[data-k="sun"]'); ensureIn(t && afterDark() ? t : null, 'd8', 'dm-d8'); if (t && !afterDark()) { var f = t.querySelector('[data-dfrog="d8"]'); if (f) f.remove() } }
+/* d9: the welcome screen in dark mode: one window glows ice blue */
+function placeD9() {
+  var svg = $('#gate #facadeSvg'); if (!svg) return;
+  var ex = svg.querySelector('[data-dfrog="d9"]'), lit = svg.querySelector('.dm-win');
+  if (!want('d9') || !dark()) { if (ex) ex.remove(); if (lit) { lit.classList.remove('dm-win'); lit.setAttribute('fill', lit.getAttribute('data-fill') || '#FFE7A8') } return }
+  if (ex) return;
+  /* the window nearest x≈520 (visible on a phone, clear of the core's coquí at 612) */
+  var best = null, bd = 1e9;
+  $$('rect', svg).forEach(function (r) { if (+r.getAttribute('width') !== 22 || +r.getAttribute('height') !== 40) return; var x = +r.getAttribute('x'), dd = Math.abs(x - 520); if (dd < bd) { bd = dd; best = r } });
+  if (!best) return;
+  best.setAttribute('data-fill', best.getAttribute('fill')); best.setAttribute('fill', '#BDF0FF'); best.classList.add('dm-win');
+  svg.insertAdjacentHTML('beforeend', D.frogG('d9', +best.getAttribute('x') + 11, +best.getAttribute('y') + 24, 1.05));
+}
+/* d10: last step of the walkthrough */
+function placeD10() {
+  var n = $('#sjTour.on .sjt-n'), m = n && /^(\d+) \/ (\d+)$/.exec(n.textContent.trim()), top = n && n.parentNode;
+  var last = !!(m && m[1] === m[2]);
+  var ex = $('#sjTour [data-dfrog="d10"]');
+  if (!last || !want('d10')) { if (ex) ex.remove(); return }
+  if (!ex) { var f = D.frogBtn('d10', 'dm-d10'); top.insertBefore(f, n.nextSibling) }
+}
+/* d11: the facts ticker (first run only, so it passes once per loop) */
+function placeD11() {
+  var run = $('.hm-ticker .hm-tk-run'); if (!run) return;
+  var ex = run.querySelector('[data-dfrog="d11"]');
+  if (!want('d11')) { if (ex) ex.remove(); return }
+  if (ex) return;
+  var spans = $$('span', run), at = spans[9] || spans[spans.length - 1]; if (!at) return;
+  var f = D.frogBtn('d11', 'dm-d11'); at.parentNode.insertBefore(f, at.nextSibling);
+}
+/* d13: Packing: a list where every item is ticked */
+function placeD13() {
+  $$('#packingWrap .pack .card').forEach(function (c, i) {
+    var items = $$('.pk', c), full = items.length && items.every(function (li) { return li.classList.contains('on') });
+    var h = $('h3', c); if (!h) return;
+    var ex = h.querySelector('[data-dfrog="d13"]');
+    if (!full || !want('d13')) { if (ex) ex.remove(); return }
+    if (!ex && !$('#packingWrap [data-dfrog="d13"]')) {
+      var f = D.frogBtn('d13', 'dm-d13'); h.appendChild(f);
+      if (!reduce) anim(f, [{ transform: 'translateY(26px) scale(.4)', opacity: 0 }, { transform: 'translateY(-8px) scale(1.1)', opacity: 1, offset: .7 }, { transform: 'none' }], { duration: 700, easing: 'cubic-bezier(.3,1.4,.5,1)' });
+      SJ.buzz([6, 30, 6]);
+    }
+  });
+}
+/* d15: Next up → scrub slider at the very end */
+function placeD15() {
+  var inp = $('#nextUp .nu-range input'), box = inp && inp.parentNode;
+  var at = !!(inp && +inp.value >= +inp.max);
+  var ex = box && box.querySelector('[data-dfrog="d15"]');
+  if (!at || !want('d15')) { if (ex) ex.remove(); return }
+  if (!ex) { var f = D.frogBtn('d15', 'dm-d15'); f.insertAdjacentHTML('beforeend', '<span class="dm-plane" aria-hidden="true">✈</span>'); box.appendChild(f) }
+}
+/* conveniences for later steps: tap targets that the water-balloon fight must ignore */
+function markInteractive() {
+  var o = on();
+  $$('.hm-voters i').forEach(function (i) { if (o) { i.setAttribute('role', 'button'); i.setAttribute('tabindex', '0'); i.classList.add('dm-hit') } else if (i.classList.contains('dm-hit')) { i.removeAttribute('role'); i.removeAttribute('tabindex'); i.classList.remove('dm-hit') } });
+  $$('#weekGrid .wg-free').forEach(function (c) { if (o) { c.setAttribute('role', 'button'); c.classList.add('dm-hit') } else if (c.classList.contains('dm-hit')) { c.removeAttribute('role'); c.classList.remove('dm-hit') } });
+  $$('.hm-ghost').forEach(function (g) { if (o) { g.setAttribute('role', 'button'); g.classList.add('dm-hit') } else if (g.classList.contains('dm-hit')) { g.removeAttribute('role'); g.classList.remove('dm-hit') } });
+}
+function placeAll() {
+  if (!on()) { $$('[data-dfrog]').forEach(function (f) { if (f.closest('.mapstage,#mapWrap')) return; f.remove() }); placeD9(); markInteractive(); mapSync(); return }
+  [placeD4, placeD5, placeD6, placeD7, placeD8, placeD9, placeD10, placeD11, placeD13, placeD15, markInteractive, mapSync].forEach(function (fn) { try { fn() } catch (e) { if (window.console) console.warn('diamond place', e) } });
+}
+var pq = 0;
+function queue() { if (pq) return; pq = requestAnimationFrame(function () { pq = 0; placeAll() }) }
+['sj:tab', 'sj:who', 'sj:diamond', 'sj:diamond-mode', 'sj:personal', 'sj:gate-closed', 'sj:tour-end'].forEach(function (ev) { document.addEventListener(ev, function () { setTimeout(queue, 30) }) });
+new MutationObserver(function () { queue() }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+var mo = new MutationObserver(function (muts) {
+  if (!on()) return;
+  for (var i = 0; i < muts.length; i++) { var t = muts[i].target; if (t.nodeType !== 1 || t.closest('.dm-layer,#navCount,#gateCount,.hm-tiles,.hm-tk-in,.sjsky,.dm-badge,#toast')) continue; queue(); return }
+});
+mo.observe(document.body, { childList: true, subtree: true });
+document.addEventListener('toggle', function () { queue() }, true);
+document.addEventListener('input', function (e) { if (e.target.closest && e.target.closest('#nextUp')) queue() }, true);
+document.addEventListener('click', function (e) { if (e.target.closest('[data-pk],[data-nustep]')) setTimeout(queue, 20) }, true);
+setInterval(function () { if (on() && SJ.cur() === 'overview') placeD8() }, 60000);
+queue();
+
+/* ====================================================================================================
+   Map items. Read-only use of window.SJMap3D: our own DOM markers on its MapLibre map + bearing / route reads.
+   ==================================================================================================== */
+var GARITA = [-66.12452, 18.47122], RING15 = (function () { /* 15 min × 80 m on the straight-line ring, bearing 266° (west, along Calle Loíza) */
+  var h = [-66.04692, 18.44955], r = 15 * 80, b = 266 * R, lat = h[1] * R;
+  return [h[0] + (r * Math.sin(b)) / (111320 * Math.cos(lat)), h[1] + (r * Math.cos(b)) / 111320];
+})();
+var MK = { map: null, g: null, r: null }, mapIv = 0;
+function M() { var m = window.SJMap3D; try { return m && m.map } catch (e) { return null } }
+function MS() { var m = window.SJMap3D; return (m && m._state) || {} }
+function mapSync() {
+  var map = M(), ok = on() && map && window.maplibregl && SJ.cur() === 'map-tab';
+  if (MK.map && MK.map !== map) { if (MK.g) MK.g.remove(); if (MK.r) MK.r.remove(); MK = { map: null, g: null, r: null } }
+  if (!ok) { if (MK.g) MK.g.getElement().hidden = true; if (MK.r) MK.r.getElement().hidden = true; if (!on() || SJ.cur() !== 'map-tab') { clearInterval(mapIv); mapIv = 0 } return }
+  MK.map = map;
+  if (!MK.g && !has('d2')) MK.g = new window.maplibregl.Marker({ element: D.frogBtn('d2', 'dm-map'), anchor: 'center' }).setLngLat(GARITA).addTo(map);
+  if (!MK.r && !has('d3')) MK.r = new window.maplibregl.Marker({ element: D.frogBtn('d3', 'dm-map'), anchor: 'center' }).setLngLat(RING15).addTo(map);
+  var S = MS();
+  if (MK.g) { var g = MK.g.getElement(); g.hidden = has('d2') || !(S.sat && map.getZoom() >= 16.6) }
+  if (MK.r) { var r = MK.r.getElement(); r.hidden = has('d3') || !S.rings }
+  if (!mapIv) mapIv = setInterval(function () { mapSync(); var mm = M(); if (mm && mm.getBearing) bearing(mm.getBearing()) }, 250);
+}
+/* s1: one full 360 (sum of unwrapped bearing deltas; resets after 10 s of no turning) */
+var spin = { last: null, sum: 0, at: 0, done: 0 };
+function bearing(b) {
+  if (!on() || typeof b !== 'number') return;
+  var now = Date.now();
+  if (spin.last == null || now - spin.at > 10000) { spin.last = b; spin.sum = 0; spin.at = now; return }
+  var d = b - spin.last; if (d > 180) d -= 360; if (d < -180) d += 360;
+  spin.last = b; if (Math.abs(d) > 0.05) spin.at = now; spin.sum += d;
+  if (Math.abs(spin.sum) >= 360 && now - spin.done > 4000) { spin.done = now; spin.sum = 0; D.find('s1', {}) }
+}
+document.addEventListener('sj:map-heading', function (e) { if (e.detail) bearing(+e.detail.bearing) });
+/* s2: walk to the airport */
+var walkAt = 0;
+function airportWalk(min, km) {
+  if (!on() || Date.now() - walkAt < 5000) return; walkAt = Date.now();
+  if (!min || !km) { var d = 5273 * 1.3; km = Math.round(d / 100) / 10; min = Math.round(d / 80) }
+  var be = 5 * 60 + 30, leave = be - min, h = Math.floor(leave / 60), mm = leave % 60;
+  var hm = Math.floor(min / 60) + ' h ' + (min % 60) + ' min';
+  D.find('s2', { min: min, km: km, line: km + ' km. ' + hm + ' on foot, with a bag. Flight\'s at 6:54. Leave by ' + h + ':' + (mm < 10 ? '0' : '') + mm + ' AM. Or take the Uber like a person.' });
+}
+document.addEventListener('sj:map-route', function (e) { var d = e.detail || {}; if (d.mode === 'walk' && /sju|airport/i.test(String(d.to || ''))) airportWalk(Math.round(d.min || 0), d.km) });
+document.addEventListener('click', function (e) { var b = e.target.closest('#mapCard [data-r="walk"]'); if (!b || !on()) return; if (MS().open === 'sju') setTimeout(function () { airportWalk() }, 600) }, true);
+
+/* ====================================================================================================
+   Secret triggers
+   ==================================================================================================== */
+/* s3: 4 AM: park the scrub slider on Fri's alarm for 4 s */
+var alarmT = 0;
+function armAlarm() {
+  clearTimeout(alarmT); if (!on()) return;
+  var inp = $('#nextUp .nu-range input'); if (!inp || !window.SJNextUp) return;
+  var v = +inp.value, r = SJNextUp.at(v); if (!(r && r.now && r.now.id === 's6-alarm')) return;
+  alarmT = setTimeout(function () { var i2 = $('#nextUp .nu-range input'); if (i2 && +i2.value === v) D.find('s3', { el: $('#nextUp') }) }, 4000);
+}
+document.addEventListener('input', function (e) { if (e.target.matches && e.target.matches('#nextUp .nu-range input')) armAlarm() }, true);
+document.addEventListener('click', function (e) { if (e.target.closest('#nextUp [data-nustep]')) setTimeout(armAlarm, 30) }, true);
+
+/* s4: tap the sunset tile during sunset · s11: tap the temperature tile 5× */
+var wxTaps = { n: 0, t: 0 };
+document.addEventListener('click', function (e) {
+  if (!on() || e.target.closest('[data-dfrog]')) return;
+  var t = e.target.closest('.hm-tile'); if (!t) return;
+  if (t.dataset.k === 'sun' && inSunset()) { D.find('s4', { el: t, toastDelay: 1100 }); return }
+  if (t.dataset.k === 'wx') {
+    var now = Date.now(); wxTaps.n = now - wxTaps.t < 900 ? wxTaps.n + 1 : 1; wxTaps.t = now;
+    if (wxTaps.n >= 5) { wxTaps.n = 0; boston(t) }
+  }
+}, true);
+function boston(tile) {
+  var c = LS.get('sjDiamondBos', null), sj = LS.get('sjHomeWx', null), here = sj && sj.t != null ? Math.round(sj.t) : 81;
+  function go(bt) { D.find('s11', { el: tile, here: here, bos: bt, line: bt == null ? 'Boston: colder. Trust me. Sorry, Boston.' : 'San Juan ' + here + '°. Boston ' + bt + '°. Sorry, Boston.' }) }
+  if (c && Date.now() - c.at < 30 * 60e3) return go(c.t);
+  fetch('https://api.open-meteo.com/v1/forecast?latitude=42.36&longitude=-71.06&current=temperature_2m&temperature_unit=fahrenheit')
+    .then(function (r) { if (!r.ok) throw 0; return r.json() }).then(function (j) { var t = Math.round(j.current.temperature_2m); LS.set('sjDiamondBos', { at: Date.now(), t: t }); go(t) })
+    .catch(function () { go(c ? c.t : null) });
+}
+
+/* s6: Splitwise: flip Everyone ⇄ Just some people 6× in 4 s (never submits) */
+var flips = [];
+document.addEventListener('click', function (e) {
+  if (!on()) return; var b = e.target.closest('#moneyWrap [data-mn="all"], #moneyWrap [data-mn="some"]'); if (!b) return;
+  var now = Date.now(); flips = flips.filter(function (t) { return now - t < 4000 }); flips.push(now);
+  if (flips.length >= 6) { flips = []; setTimeout(function () { D.find('s6', {}) }, 60) }
+}, true);
+
+/* s7: open Details on the "Skip it" card in the boat, ATV and Old San Juan compares (progress kept per person) */
+var SKIPS = ['boat', 'atv', 'oldsj'];
+document.addEventListener('toggle', function (e) {
+  var det = e.target; if (!on() || !det.open || !det.matches || !det.matches('.cmp-card.skip .cmp-det')) return;
+  var id = cmpId(); if (!id) return;
+  var got = (D.prog('skips') || '').split(',').filter(Boolean); if (got.indexOf(id) < 0) got.push(id); D.prog('skips', got.join(','));
+  var n = SKIPS.filter(function (k) { return got.indexOf(k) >= 0 }).length;
+  if (n >= SKIPS.length) D.find('s7', { el: det.closest('.cmp-card') });
+  else if (SKIPS.indexOf(id) >= 0 && !has('s7')) SJ.toast('Noted. ' + n + ' of ' + SKIPS.length + '.', 1600);
+}, true);
+
+/* s8: Rewind: Fri → Sat, one day at a time, in under 7 s */
+var rw = [], lastDay = -1;
+document.addEventListener('sj:tab', function () {
+  setTimeout(function () {
+    if (SJ.cur() !== 'days') { lastDay = -1; return }
+    var d = SJ.curDay(), now = Date.now(); if (d === lastDay) return; lastDay = d;
+    if (!on()) return;
+    if (d === T.days.length - 1) rw = [{ d: d, t: now }];
+    else if (rw.length && rw[rw.length - 1].d === d + 1) rw.push({ d: d, t: now });
+    else rw = [];
+    if (rw.length === T.days.length && now - rw[0].t < 7000) { rw = []; D.find('s8', {}) }
+  }, 0);
+});
+
+/* s9: New moon: dark mode, long-press Monday's banner for 2 s */
+D.longPress('#day2 .daybanner', 2000, function (el, p) { if (dark()) D.find('s9', { el: el, x: p.x, y: p.y }) }, {
+  test: function () { return dark() },
+  start: function (el) { if (!reduce) el.classList.add('dm-holding') }, cancel: function (el) { if (el) el.classList.remove('dm-holding') }
+});
+document.addEventListener('pointerup', function () { $$('.dm-holding').forEach(function (b) { b.classList.remove('dm-holding') }) }, true);
+
+/* s10: Conga line: tap all 12 readiness dots, each once, within 15 s */
+var conga = { set: {}, t: 0 };
+document.addEventListener('click', function (e) {
+  if (!on()) return; var dot = e.target.closest('.hm-voters i'); if (!dot) return;
+  e.stopPropagation();
+  var dots = $$('.hm-voters i'), i = dots.indexOf(dot), now = Date.now();
+  if (now - conga.t > 15000) conga = { set: {}, t: now };
+  conga.set[i] = 1; dot.classList.add('dm-tapped'); SJ.buzz(5);
+  if (!reduce) anim(dot, [{ transform: 'scale(1)' }, { transform: 'scale(1.6)' }, { transform: 'scale(1)' }], { duration: 260 });
+  if (Object.keys(conga.set).length >= dots.length && dots.length >= 12) { conga = { set: {}, t: 0 }; D.find('s10', { dots: dots }) }
+}, true);
+
+/* s12: Free time: tap the Free cell of every day in order, Sat → Fri */
+var fr = 0;
+document.addEventListener('click', function (e) {
+  if (!on()) return; var c = e.target.closest('#weekGrid .wg-row .wg-free'); if (!c) return;
+  var di = +c.closest('.wg-row').dataset.di;
+  if (di === fr) { fr++; c.classList.add('dm-lit'); SJ.buzz(5) } else { fr = di === 0 ? 1 : 0; $$('#weekGrid .wg-free.dm-lit').forEach(function (x) { x.classList.remove('dm-lit') }); if (di === 0) c.classList.add('dm-lit') }
+  if (fr >= T.days.length) { fr = 0; var f = window.SJWeekGrid ? SJWeekGrid.free() : { total: 0 }, h = Math.round(f.total * 10) / 10; D.find('s12', { total: h, line: h + ' free hours, 9 AM to 11 PM. You\'ll sleep through most of them.' }) }
+}, true);
+
+/* s13: Wheels up: hold the countdown 3 s (top-bar pill or the gate's countdown) */
+D.longPress('#navCount, #gateCount', 3000, function (el) { D.find('s13', { el: el }) }, {
+  test: function (t, e) { return !e.target.closest('.sc-chip') },
+  start: function (el) { if (!reduce) el.classList.add('dm-holding') }, cancel: function (el) { if (el) el.classList.remove('dm-holding') }
+});
+
+/* s14: Coquí duet: double-tap the Night sounds button 3 times with a beat between */
+var cq = [];
+document.addEventListener('click', function (e) {
+  if (!on() || !e.target.closest('#coquiBtn') || !dark()) return;
+  var now = Date.now(); cq.push(now); cq = cq.slice(-6);
+  if (cq.length < 6) return;
+  var ok = cq[1] - cq[0] < 450 && cq[3] - cq[2] < 450 && cq[5] - cq[4] < 450 && cq[2] - cq[1] > 450 && cq[2] - cq[1] < 3000 && cq[4] - cq[3] > 450 && cq[4] - cq[3] < 3000;
+  if (ok) { cq = []; setTimeout(function () { D.find('s14', { el: $('#coquiBtn') }) }, 250) }
+}, true);
+
+/* s15: Last one out: tap every room in the floor plan (all three floors) within 90 s */
+var lo = { set: {}, t: 0 };
+document.addEventListener('click', function (e) {
+  if (!on()) return; var g = e.target.closest('#sjFloorplan .fp-tap'); if (!g) return;
+  var now = Date.now(); if (now - lo.t > 90000) lo = { set: {}, t: now };
+  lo.set[g.dataset.fp] = 1;
+  var all = {}; $$('#sjFloorplan .fp-tap').forEach(function (x) { all[x.dataset.fp] = 1 });
+  var need = Object.keys(all), got = need.filter(function (k) { return lo.set[k] }).length;
+  if (got >= need.length && need.length > 10) { lo = { set: {}, t: 0 }; setTimeout(function () { D.find('s15', {}) }, 120) }
+}, true);
+
+/* d12: long-press Friday's postcard → it flips; the frog is on the back */
+D.longPress('.hm-pc[data-day="6"]', 650, function (el) {
+  if (el.classList.contains('dm-flipped')) return;
+  SJ.buzz([10, 30, 10]);
+  var back = el.querySelector('.dm-pc-back');
+  if (!back) {
+    back = document.createElement('span'); back.className = 'dm-pc-back'; back.setAttribute('aria-hidden', 'false');
+    back.innerHTML = '<span class="dm-pc-stamp" aria-hidden="true"><svg viewBox="0 0 40 48"><rect x="1" y="1" width="38" height="46" rx="2" fill="#fff" stroke="#3A7BD5" stroke-dasharray="3 2"/><path d="M10 20l5-7h10l5 7-10 16z" fill="#7FD8F0" stroke="#2A56B0"/><text x="20" y="44" font-size="5" text-anchor="middle" fill="#2A56B0" font-family="sans-serif">PR 27¢</text></svg></span>' +
+      '<span class="dm-pc-msg">Wish you were here.<br>You were.</span><span class="dm-pc-lines"><i></i><i></i><i></i></span><span class="dm-pc-to">To: Boston, MA<br>Fri Mar 12, 6:54 AM</span>';
+    var f = D.frogBtn('d12', 'dm-d12'); f.setAttribute('data-keep', '1');
+    if (has('d12')) f.classList.add('dm-gone'); back.appendChild(f);
+    el.appendChild(back);
+  }
+  if (!reduce) { anim(el, [{ transform: 'rotate(var(--r)) rotateY(0)' }, { transform: 'rotate(var(--r)) rotateY(90deg)' }], { duration: 180, easing: 'ease-in' }).onfinish = function () { el.classList.add('dm-flipped'); anim(el, [{ transform: 'rotate(var(--r)) rotateY(-90deg)' }, { transform: 'rotate(var(--r)) rotateY(0)' }], { duration: 220, easing: 'ease-out' }) } }
+  else el.classList.add('dm-flipped');
+});
+document.addEventListener('click', function (e) {
+  var pc = e.target.closest('.hm-pc.dm-flipped'); if (!pc || e.target.closest('[data-dfrog]')) return;
+  e.preventDefault(); e.stopPropagation(); pc.classList.remove('dm-flipped'); SJ.buzz(6);
+}, true);
+
+/* d14: tap Xander's ghost 3× → it fades and the frog is behind it */
+var gh = { n: 0, t: 0 };
+document.addEventListener('click', function (e) {
+  if (!on()) return; var g = e.target.closest('.hm-ghost'); if (!g || e.target.closest('[data-dfrog]') || !/Xander/.test(g.textContent)) return;
+  var now = Date.now(); gh.n = now - gh.t < 2500 ? gh.n + 1 : 1; gh.t = now; SJ.buzz(5);
+  if (!reduce) anim(g, [{ transform: 'translateX(0)' }, { transform: 'translateX(-3px)' }, { transform: 'translateX(3px)' }, { transform: 'translateX(0)' }], { duration: 200 });
+  if (gh.n < 3 || has('d14')) return; gh.n = 0;
+  if (g.querySelector('[data-dfrog="d14"]')) return;
+  g.classList.add('dm-faded');
+  var c = center(g);
+  if (!reduce) for (var i = 0; i < 18; i++) FX.add({ x: c.x + rnd(-14, 14), y: c.y + rnd(-10, 14), vx: rnd(-.3, .3), vy: rnd(-1.4, -.6), dr: .99, life: rnd(50, 80), img: FX.spr('glow', 'rgba(210,225,240,.8)'), s: rnd(14, 26), s1: 40, add: true, a: .6, step: function (p) { p.vx += Math.sin(p.t / 6) * .05 } });
+  var f = D.frogBtn('d14', 'dm-d14'); g.appendChild(f);
+}, true);
+document.addEventListener('sj:diamond', function (e) { if (e.detail && e.detail.id === 'd14') setTimeout(function () { $$('.hm-ghost.dm-faded').forEach(function (g) { g.classList.remove('dm-faded') }) }, 1800) });
+
+/* ====================================================================================================
+   Payoffs. Each one is its own animation (FX canvas sprites, DOM, SVG, WAAPI one-shots). The frog shatter +
+   prism burst is common to the 15 frogs (67's catchFrog); everything below is per item. `.still` = reduced motion.
+   ==================================================================================================== */
+function at(ctx) { if (ctx.x != null) return { x: ctx.x, y: ctx.y }; if (ctx.el) { var c = center(ctx.el); return c } return { x: innerWidth / 2, y: innerHeight * .45 } }
+
+/* d1 · wave: a curling ice-blue wave washes across the bottom, spray off the crest */
+EF.d1 = function (ctx) {
+  var l = svgLayer('dm-wave', '<svg viewBox="0 0 400 120" preserveAspectRatio="none"><path d="M0 70 Q50 30 100 60 T200 60 T300 60 T400 60 V120 H0Z" fill="rgba(127,216,240,.55)"/><path d="M0 85 Q60 55 120 80 T240 78 T400 82 V120 H0Z" fill="rgba(58,123,213,.55)"/></svg>');
+  anim(l.firstChild, [{ transform: 'translateX(-100%)' }, { transform: 'translateX(100%)' }], { duration: 2000, easing: 'ease-in-out' }); kill(l, 2000);
+  for (var k = 0; k < 6; k++) setTimeout(function () { FX.burst(rnd(0, innerWidth), innerHeight - 70, { n: 10, ang: -Math.PI / 2, spread: 1, speed: 7, g: .25, life: 50, size: 8, img: FX.spr('dot', 'rgba(220,245,255,.95)'), add: false }) }, k * 260);
+};
+/* d2 · searchlight: a beam sweeps from the garita across the screen */
+EF.d2 = function (ctx) {
+  var p = at(ctx), l = layer('dm-beam'); l.innerHTML = '<i style="left:' + p.x + 'px;top:' + p.y + 'px"></i>';
+  anim(l.firstChild, [{ transform: 'rotate(-150deg)', opacity: 0 }, { opacity: 1, offset: .15 }, { transform: 'rotate(-20deg)', opacity: 1, offset: .8 }, { transform: 'rotate(10deg)', opacity: 0 }], { duration: 2200, easing: 'cubic-bezier(.4,0,.3,1)' }); kill(l, 2200);
+  for (var i = 0; i < 26; i++) FX.add({ delay: 10 + i * 3, x: p.x + Math.cos(-2.6 + i * .09) * rnd(80, 340), y: p.y + Math.sin(-2.6 + i * .09) * rnd(80, 340), life: 40, img: FX.spr('spark'), s: rnd(8, 18), s1: 2, add: true, fin: .3 });
+};
+/* d3 · sonar: rings pulse out and a radar arm sweeps once */
+EF.d3 = function (ctx) {
+  var p = at(ctx), l = layer('dm-sonar'); l.style.setProperty('--x', p.x + 'px'); l.style.setProperty('--y', p.y + 'px');
+  l.innerHTML = '<b></b><b></b><b></b><b></b><em></em>';
+  $$('b', l).forEach(function (b, i) { anim(b, [{ transform: 'translate(-50%,-50%) scale(.05)', opacity: .9 }, { transform: 'translate(-50%,-50%) scale(1)', opacity: 0 }], { duration: 1600, delay: i * 260, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'both' }) });
+  anim($('em', l), [{ transform: 'rotate(0)' }, { transform: 'rotate(360deg)' }], { duration: 1500, easing: 'linear' });
+  kill(l, 2500);
+};
+/* d4 · gem rain: faceted gems fall and bounce on the bottom edge */
+EF.d4 = function () {
+  for (var i = 0; i < 46; i++) FX.add({ delay: i * 2.2, x: rnd(20, innerWidth - 20), y: -20, vx: rnd(-1, 1), vy: rnd(2, 5), g: .35, dr: .995, life: 150, img: FX.spr('gem', ['#7FD8F0', '#BDF0FF', '#4C9BE6', '#A6C8FF'][i % 4]), s: rnd(14, 24), vr: rnd(-.15, .15), rot: rnd(0, 6), add: false, fout: .8,
+    step: function (p) { var floor = innerHeight - 14; if (p.y > floor && p.vy > 0) { p.y = floor; p.vy *= -.42; p.vx *= .8; if (Math.abs(p.vy) > 1.5) FX.add({ x: p.x, y: floor, life: 16, img: FX.spr('spark'), s: 12, s1: 2, add: true }) } } });
+};
+/* d5 · 2 AM: a clock face spins its hands round to 2:00 and chimes */
+EF.d5 = function (ctx) {
+  var p = at(ctx), ticks = '';
+  for (var i = 0; i < 12; i++) ticks += '<line x1="50" y1="8" x2="50" y2="' + (i % 3 ? 13 : 17) + '" transform="rotate(' + i * 30 + ' 50 50)"/>';
+  var l = svgLayer('dm-clock', '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" class="f"/>' + ticks + '<line class="h" x1="50" y1="50" x2="50" y2="28"/><line class="m" x1="50" y1="50" x2="50" y2="16"/><circle cx="50" cy="50" r="3.5" class="c"/><text x="50" y="74" text-anchor="middle">2 AM</text></svg>');
+  var s = l.firstChild; s.style.left = Math.min(innerWidth - 90, Math.max(90, p.x)) + 'px'; s.style.top = Math.min(innerHeight - 100, Math.max(100, p.y)) + 'px';
+  anim(s, [{ transform: 'translate(-50%,-50%) scale(.3)', opacity: 0 }, { transform: 'translate(-50%,-50%) scale(1)', opacity: 1, offset: .15 }, { transform: 'translate(-50%,-50%) scale(1)', opacity: 1, offset: .85 }, { transform: 'translate(-50%,-50%) scale(1.2)', opacity: 0 }], { duration: 2600, fill: 'both' });
+  anim($('.m', s), [{ transform: 'rotate(0)' }, { transform: 'rotate(' + 360 * 6 + 'deg)' }], { duration: 1500, easing: 'cubic-bezier(.3,0,.2,1)', fill: 'forwards' });
+  anim($('.h', s), [{ transform: 'rotate(0)' }, { transform: 'rotate(' + (360 * .5 + 60) + 'deg)' }], { duration: 1500, easing: 'cubic-bezier(.3,0,.2,1)', fill: 'forwards' });
+  setTimeout(function () { chime(); var r = s.getBoundingClientRect(); FX.burst(r.left + r.width / 2, r.top + r.height / 2, { n: 30, speed: 6, g: 0, life: 40, size: 14, size1: 2 }) }, 1500);
+  kill(l, 2700);
+};
+/* d6 · the scales: a diamond outweighs a gold coin */
+EF.d6 = function () {
+  var l = svgLayer('dm-scale', '<svg viewBox="0 0 200 150"><path class="post" d="M100 30V128M70 132h60"/><g class="beam"><path d="M30 34h140" class="bar"/><path d="M30 34l-18 40h36zM170 34l-18 40h36z" class="str"/>' +
+    '<path d="M10 74h40a20 9 0 0 1-40 0z" class="pan"/><path d="M150 74h40a20 9 0 0 1-40 0z" class="pan"/><circle cx="30" cy="66" r="8" class="coin"/><path d="M160 66l5-7h10l5 7-10 12z" class="gem"/></g><circle cx="100" cy="32" r="5" class="pin"/></svg>');
+  var b = $('.beam', l); anim(b, [{ transform: 'rotate(0)' }, { transform: 'rotate(-9deg)', offset: .25 }, { transform: 'rotate(14deg)', offset: .6 }, { transform: 'rotate(11deg)' }], { duration: 1400, easing: 'cubic-bezier(.3,1.4,.5,1)', fill: 'forwards' });
+  anim(l.firstChild, [{ opacity: 0, transform: 'translate(-50%,-40%)' }, { opacity: 1, transform: 'translate(-50%,-50%)', offset: .15 }, { opacity: 1, transform: 'translate(-50%,-50%)', offset: .85 }, { opacity: 0, transform: 'translate(-50%,-50%)' }], { duration: 2600, fill: 'both' });
+  setTimeout(function () { var r = $('.gem', l).getBoundingClientRect(); FX.prism(r.left + r.width / 2, r.top + r.height / 2, 24, 4) }, 900);
+  kill(l, 2700);
+};
+/* d7 · string lights: a catenary of bulbs lights up one by one across the top */
+EF.d7 = function () {
+  var n = 13, W = innerWidth, bulbs = '', path = 'M0 20 Q' + W / 2 + ' 120 ' + W + ' 20';
+  for (var i = 0; i < n; i++) { var t = (i + .5) / n, x = W * t, y = (1 - t) * (1 - t) * 20 + 2 * (1 - t) * t * 120 + t * t * 20; bulbs += '<circle cx="' + x.toFixed(1) + '" cy="' + (y + 8).toFixed(1) + '" r="6"/>' }
+  var l = svgLayer('dm-lights', '<svg viewBox="0 0 ' + W + ' 160" preserveAspectRatio="none" style="height:160px"><path d="' + path + '"/>' + bulbs + '</svg>');
+  $$('circle', l).forEach(function (c, i) {
+    var cl = c; setTimeout(function () { cl.classList.add('lit'); var r = cl.getBoundingClientRect(); FX.add({ x: r.left + 6, y: r.top + 6, life: 90, img: FX.spr('glow', 'rgba(255,236,170,.9)'), s: 30, s1: 50, add: true, fin: .1, fout: .4 }) }, 120 + i * 110);
+  });
+  anim(l, [{ opacity: 1 }, { opacity: 1, offset: .8 }, { opacity: 0 }], { duration: 3200, fill: 'both' }); kill(l, 3200);
+};
+/* d8 · the stars come out: the top of the screen dusks over, stars twinkle, one shooting star */
+EF.d8 = function () {
+  var l = layer('dm-dusk'); anim(l, [{ opacity: 0 }, { opacity: 1, offset: .25 }, { opacity: 1, offset: .75 }, { opacity: 0 }], { duration: 3200, fill: 'both' }); kill(l, 3200);
+  for (var i = 0; i < 40; i++) FX.add({ delay: rnd(10, 90), x: rnd(0, innerWidth), y: rnd(10, innerHeight * .45), life: rnd(60, 110), img: FX.spr('spark'), s: rnd(5, 13), add: true, fin: .4, fout: .5, step: function (p) { p.a = .55 + .45 * Math.sin(p.t / 5) } });
+  FX.add({ delay: 60, x: innerWidth * .15, y: innerHeight * .08, vx: 13, vy: 4.5, dr: 1, life: 55, img: FX.spr('streak'), s: 6, ar: 14, face: true, add: true, fin: .1 });
+};
+/* d9 · light spill: a warm-to-ice beam spills out of the window with dust motes */
+EF.d9 = function (ctx) {
+  var p = at(ctx), l = layer('dm-spill'); l.innerHTML = '<i style="left:' + p.x + 'px;top:' + p.y + 'px"></i>';
+  anim(l.firstChild, [{ opacity: 0, transform: 'translateX(-50%) scaleY(.2)' }, { opacity: 1, transform: 'translateX(-50%) scaleY(1)', offset: .3 }, { opacity: 1, offset: .75 }, { opacity: 0, transform: 'translateX(-50%) scaleY(1)' }], { duration: 2600, fill: 'both' });
+  for (var i = 0; i < 40; i++) FX.add({ delay: rnd(0, 60), x: p.x + rnd(-40, 40), y: p.y + rnd(0, 220), vx: rnd(-.2, .2), vy: rnd(-.3, .1), life: rnd(60, 100), img: FX.spr('glow', 'rgba(255,240,200,.9)'), s: rnd(3, 7), add: true, fin: .3, step: function (q) { q.vx += Math.sin(q.t / 9) * .02 } });
+  kill(l, 2600);
+};
+/* d10 · compass: a big compass rose spins and settles pointing at where the frog was */
+EF.d10 = function (ctx) {
+  var p = at(ctx), cx = innerWidth / 2, cy = innerHeight * .4, ang = Math.atan2(p.y - cy, p.x - cx) * 180 / Math.PI + 90;
+  var l = svgLayer('dm-compass', '<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" class="ring"/><g class="rose"><path d="M60 6L68 60 60 114 52 60z" class="ns"/><path d="M6 60L60 52 114 60 60 68z" class="ew"/><path d="M60 6L68 60H52z" class="n"/></g><circle cx="60" cy="60" r="5" class="c"/><text x="60" y="22" text-anchor="middle">N</text></svg>');
+  var s = l.firstChild; s.style.left = cx + 'px'; s.style.top = cy + 'px';
+  anim(s, [{ opacity: 0, transform: 'translate(-50%,-50%) scale(.4)' }, { opacity: 1, transform: 'translate(-50%,-50%) scale(1)', offset: .15 }, { opacity: 1, transform: 'translate(-50%,-50%) scale(1)', offset: .85 }, { opacity: 0, transform: 'translate(-50%,-50%) scale(.9)' }], { duration: 2800, fill: 'both' });
+  anim($('.rose', l), [{ transform: 'rotate(0)' }, { transform: 'rotate(' + (720 + ang + 20) + 'deg)', offset: .6 }, { transform: 'rotate(' + (720 + ang - 8) + 'deg)', offset: .8 }, { transform: 'rotate(' + (720 + ang) + 'deg)' }], { duration: 1900, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'forwards' });
+  kill(l, 2800);
+};
+/* d11 · freeze frame: white flash, then a polaroid of the frog drops in */
+EF.d11 = function () {
+  var f = layer('dm-flash'); anim(f, [{ opacity: .95 }, { opacity: 0 }], { duration: 500, fill: 'forwards' }); kill(f, 520);
+  var l = layer('dm-polaroid', '<div><span class="ph"><svg viewBox="0 0 32 32">' + D.frogBtn('x').querySelector('svg').innerHTML + '</svg></span><em>Caught mid-fact.</em></div>');
+  anim(l.firstChild, [{ transform: 'translate(-50%,-160%) rotate(-14deg)', opacity: 0 }, { transform: 'translate(-50%,-50%) rotate(5deg)', opacity: 1, offset: .25 }, { transform: 'translate(-50%,-50%) rotate(-3deg)', offset: .4 }, { transform: 'translate(-50%,-50%) rotate(-3deg)', opacity: 1, offset: .85 }, { transform: 'translate(-50%,40%) rotate(-8deg)', opacity: 0 }], { duration: 2800, easing: 'cubic-bezier(.3,1.2,.5,1)', fill: 'both' });
+  kill(l, 2800);
+};
+/* d12 · postmark: a diamond stamp slams down and the wavy cancel lines draw across it */
+EF.d12 = function (ctx) {
+  var p = at(ctx), l = svgLayer('dm-postmark', '<svg viewBox="0 0 220 120"><rect x="130" y="18" width="70" height="84" rx="3" class="st"/><path d="M147 52l9-12h18l9 12-18 30z" class="gm"/><circle cx="118" cy="60" r="38" class="pm"/><text x="118" y="56" text-anchor="middle">SAN JUAN</text><text x="118" y="70" text-anchor="middle">MAR 12 · 27</text>' +
+    '<path class="wv" d="M8 40q15-8 30 0t30 0t30 0t30 0t30 0t30 0M8 60q15-8 30 0t30 0t30 0t30 0t30 0t30 0M8 80q15-8 30 0t30 0t30 0t30 0t30 0t30 0"/></svg>');
+  var s = l.firstChild; s.style.left = Math.min(innerWidth - 120, Math.max(120, p.x)) + 'px'; s.style.top = Math.max(90, p.y) + 'px';
+  anim(s, [{ transform: 'translate(-50%,-50%) scale(1.8) rotate(-10deg)', opacity: 0 }, { transform: 'translate(-50%,-50%) scale(.95) rotate(-4deg)', opacity: 1, offset: .12 }, { transform: 'translate(-50%,-50%) scale(1) rotate(-4deg)', opacity: 1, offset: .85 }, { opacity: 0, transform: 'translate(-50%,-50%) scale(1) rotate(-4deg)' }], { duration: 2800, easing: 'cubic-bezier(.5,0,.2,1)', fill: 'both' });
+  anim($('.wv', l), [{ strokeDashoffset: 600 }, { strokeDashoffset: 0 }], { duration: 900, delay: 350, easing: 'ease-out', fill: 'both' });
+  setTimeout(function () { SJ.buzz(40); var r = s.getBoundingClientRect(); FX.burst(r.left + r.width / 2, r.top + r.height / 2, { n: 18, speed: 5, g: .1, life: 30, size: 6, img: FX.spr('dot', 'rgba(58,123,213,.8)'), add: false }) }, 300);
+  kill(l, 2800);
+};
+/* d13 · suitcase burst: a case pops open and the packing list flies out */
+EF.d13 = function () {
+  var l = layer('dm-case', '<div class="case"><svg viewBox="0 0 80 64"><rect x="6" y="16" width="68" height="44" rx="7" class="b"/><path d="M28 16v-7h24v7" class="h"/><rect x="6" y="16" width="68" height="14" rx="7" class="lid"/><path d="M6 36h68" class="s"/></svg></div>');
+  var c = $('.case', l); anim(c, [{ transform: 'translate(-50%,-50%) scale(.4)' }, { transform: 'translate(-50%,-50%) scale(1.1)', offset: .3 }, { transform: 'translate(-50%,-50%) scale(1)', offset: .4 }, { transform: 'translate(-50%,-50%) scale(1)', opacity: 1, offset: .85 }, { transform: 'translate(-50%,-50%) scale(.8)', opacity: 0 }], { duration: 2600, fill: 'both' });
+  anim($('.lid', l), [{ transform: 'rotate(0)' }, { transform: 'rotate(-38deg)' }], { duration: 300, delay: 450, fill: 'forwards' });
+  ['🩴', '🕶️', '🧴', '👕', '🩳', '🔌', '🧢', '💊', '📱', '🪥'].forEach(function (e, i) {
+    var s = document.createElement('span'); s.textContent = e; l.appendChild(s);
+    var a = -Math.PI / 2 + (i - 4.5) * .28, d = rnd(150, 240);
+    anim(s, [{ transform: 'translate(-50%,-50%) scale(.2)', opacity: 0 }, { transform: 'translate(-50%,-50%) scale(1)', opacity: 1, offset: .1 },
+      { transform: 'translate(calc(-50% + ' + (Math.cos(a) * d).toFixed(0) + 'px),calc(-50% + ' + (Math.sin(a) * d).toFixed(0) + 'px)) rotate(' + rnd(-200, 200).toFixed(0) + 'deg)', opacity: 1, offset: .5 },
+      { transform: 'translate(calc(-50% + ' + (Math.cos(a) * d * 1.2).toFixed(0) + 'px),calc(-50% + ' + (Math.sin(a) * d + 380).toFixed(0) + 'px)) rotate(' + rnd(-300, 300).toFixed(0) + 'deg)', opacity: 0 }], { duration: 1900, delay: 480 + i * 30, easing: 'cubic-bezier(.2,.6,.6,1)', fill: 'both' });
+  });
+  kill(l, 2800);
+};
+/* d14 · ectoplasm: a ghost outline drifts up and dissolves into wisps */
+EF.d14 = function (ctx) {
+  var p = at(ctx), l = svgLayer('dm-ghost', '<svg viewBox="0 0 60 70"><path d="M8 66V30a22 22 0 0 1 44 0v36l-7-6-8 6-7-6-7 6-8-6z"/><circle cx="23" cy="30" r="3.5"/><circle cx="37" cy="30" r="3.5"/></svg>');
+  var s = l.firstChild; s.style.left = p.x + 'px'; s.style.top = p.y + 'px';
+  anim(s, [{ transform: 'translate(-50%,-50%) scale(.8)', opacity: .9 }, { transform: 'translate(-50%,-180%) scale(1.3) skewX(8deg)', opacity: .7, offset: .5 }, { transform: 'translate(-50%,-300%) scale(1.6) skewX(-8deg)', opacity: 0 }], { duration: 2200, easing: 'ease-out', fill: 'both' });
+  for (var i = 0; i < 40; i++) FX.add({ delay: i * 1.2, x: p.x + rnd(-20, 20), y: p.y + rnd(-10, 20), vx: rnd(-.4, .4), vy: rnd(-2.4, -1), dr: .99, life: rnd(60, 100), img: FX.spr('glow', 'rgba(170,230,255,.85)'), s: rnd(8, 18), s1: 34, add: true, a: .7, step: function (q) { q.vx += Math.sin(q.t / 7 + q.x) * .06 } });
+  kill(l, 2300);
+};
+/* d15 · contrail: a jet climbs across the screen leaving a sparkling trail */
+EF.d15 = function (ctx) {
+  var l = svgLayer('dm-jet', '<svg viewBox="0 0 120 40"><path d="M6 21c0-2.2 2-3.6 5-3.6h66l22-14h8l-12 14h14c5 0 9 1.6 9 3.6s-4 3.6-9 3.6H66l-14 11h-7l7-11H22l-6 6h-6l3-7.2C9 23.6 6 22.6 6 21z"/></svg>');
+  var s = l.firstChild, x0 = -140, y0 = innerHeight * .78, x1 = innerWidth + 140, y1 = innerHeight * .12, dur = 2000, t0 = performance.now();
+  anim(s, [{ transform: 'translate(' + x0 + 'px,' + y0 + 'px) rotate(-18deg) scale(.7)' }, { transform: 'translate(' + x1 + 'px,' + y1 + 'px) rotate(-18deg) scale(1.2)' }], { duration: dur, easing: 'cubic-bezier(.4,.1,.6,.9)', fill: 'both' });
+  var iv = setInterval(function () {
+    var k = (performance.now() - t0) / dur; if (k > 1) { clearInterval(iv); return }
+    var e = k * k * (3 - 2 * k), x = x0 + (x1 - x0) * e + 40, y = y0 + (y1 - y0) * e + 14;
+    FX.add({ x: x, y: y, vx: rnd(-.3, .3), vy: rnd(.1, .4), life: 70, img: FX.spr('puff', 'rgba(230,245,255,.8)'), s: 10, s1: 40, a: .6, add: false });
+    FX.add({ x: x, y: y, life: 30, img: FX.spr('spark'), s: 10, s1: 2, add: true });
+  }, 40);
+  kill(l, dur + 50);
+};
+
+/* s1 · Full 360: twelve cannon puffs ring the screen edge, staggered, with a boom each quarter */
+EF.s1 = function () {
+  var W = innerWidth, H = innerHeight, pts = [];
+  for (var i = 0; i < 12; i++) { var a = i / 12 * Math.PI * 2, x = W / 2 + Math.cos(a) * W * .55, y = H / 2 + Math.sin(a) * H * .55; pts.push([Math.max(10, Math.min(W - 10, x)), Math.max(10, Math.min(H - 10, y)), a]) }
+  pts.forEach(function (p, i) {
+    setTimeout(function () {
+      FX.add({ x: p[0], y: p[1], life: 18, img: FX.spr('glow', 'rgba(255,200,120,.95)'), s: 30, s1: 90, add: true });
+      FX.burst(p[0], p[1], { n: 9, ang: p[2] + Math.PI, spread: 1.4, speed: 3, g: -.02, dr: .96, life: 90, size: 40, size1: 110, img: FX.spr('puff'), add: false, a: .8, fout: .4 });
+      if (i % 3 === 0) boom(); SJ.buzz(12);
+    }, i * 120);
+  });
+  if (!reduce) { var m = $('#main'); if (m) anim(m, [{ transform: 'none' }, { transform: 'translate(-4px,2px)' }, { transform: 'translate(3px,-3px)' }, { transform: 'none' }], { duration: 300, delay: 200, iterations: 3 }) }
+};
+/* s2 · the walk: a dotted route draws itself house → airport while a stopwatch spins to the time */
+EF.s2 = function (ctx) {
+  var min = ctx.min || 86;
+  var l = svgLayer('dm-walk', '<svg viewBox="0 0 300 180"><path class="rt" d="M30 140 C80 60 120 150 170 90 S250 40 270 40"/><text x="30" y="166" text-anchor="middle" class="ic">🏠</text><text x="270" y="30" text-anchor="middle" class="ic">✈️</text>' +
+    '<g transform="translate(150 120)"><circle r="26" class="sw"/><line y2="-20" class="hand"/><rect x="-4" y="-34" width="8" height="6" rx="2" class="sw2"/><text y="44" text-anchor="middle" class="tm">0:00</text></g></svg>');
+  anim($('.rt', l), [{ strokeDashoffset: 420 }, { strokeDashoffset: 0 }], { duration: 1800, easing: 'ease-in-out', fill: 'both' });
+  anim($('.hand', l), [{ transform: 'rotate(0)' }, { transform: 'rotate(' + (min / 60 * 360 * 3) + 'deg)' }], { duration: 1800, easing: 'ease-in-out', fill: 'both' });
+  var tm = $('.tm', l), t0 = performance.now(), iv = setInterval(function () { var k = Math.min(1, (performance.now() - t0) / 1800), m = Math.round(min * k); tm.textContent = Math.floor(m / 60) + ':' + ('0' + m % 60).slice(-2); if (k >= 1) clearInterval(iv) }, 60);
+  anim(l.firstChild, [{ opacity: 0 }, { opacity: 1, offset: .1 }, { opacity: 1, offset: .85 }, { opacity: 0 }], { duration: 3200, fill: 'both' });
+  kill(l, 3200);
+};
+/* s3 · 4 AM: the card rings like a phone, the screen dims to pre-dawn */
+EF.s3 = function (ctx) {
+  var el = ctx.el || $('#nextUp'), l = layer('dm-predawn'); anim(l, [{ opacity: 0 }, { opacity: 1, offset: .3 }, { opacity: 1, offset: .75 }, { opacity: 0 }], { duration: 3400, fill: 'both' }); kill(l, 3400);
+  if (el) {
+    anim(el, [{ transform: 'rotate(0)' }, { transform: 'rotate(-1.6deg) translateX(-3px)' }, { transform: 'rotate(1.6deg) translateX(3px)' }, { transform: 'rotate(0)' }], { duration: 120, iterations: 10 });
+    var c = center(el), rl = layer('dm-ringing', '<b></b><b></b><b></b>'); rl.style.setProperty('--x', c.x + 'px'); rl.style.setProperty('--y', (c.r.top + 20) + 'px');
+    $$('b', rl).forEach(function (b, i) { anim(b, [{ transform: 'translate(-50%,-50%) scale(.6)', opacity: .9 }, { transform: 'translate(-50%,-50%) scale(1.8)', opacity: 0 }], { duration: 700, delay: i * 230, iterations: 2 }) });
+    kill(rl, 2200);
+  }
+  SJ.buzz([200, 100, 200, 100, 200]);
+};
+EF.s3.still = function () { var l = layer('dm-predawn'); l.style.opacity = 1; kill(l, 1800) };
+/* s4 · sunset: the tile turns into the sky, the sun sinks under its bottom edge */
+function sunsetTile(t, still) {
+  var s = document.createElement('span'); s.className = 'dm-sky' + (still ? ' still' : ''); s.innerHTML = '<i class="sun"></i><i class="sea"></i>'; t.appendChild(s);
+  if (!still) {
+    anim(s, [{ opacity: 0 }, { opacity: 1, offset: .15 }, { opacity: 1, offset: .85 }, { opacity: 0 }], { duration: 4200, fill: 'both' });
+    anim(s, [{ backgroundPosition: '0% 0%' }, { backgroundPosition: '0% 100%' }], { duration: 3600, fill: 'both' });
+    anim($('.sun', s), [{ transform: 'translate(-50%,0)' }, { transform: 'translate(-50%,90px)' }], { duration: 3000, delay: 300, easing: 'ease-in', fill: 'both' });
+    var r = t.getBoundingClientRect(); setTimeout(function () { for (var i = 0; i < 12; i++) FX.add({ delay: i * 4, x: rnd(r.left + 6, r.right - 6), y: rnd(r.top + 6, r.top + r.height * .5), life: 60, img: FX.spr('spark'), s: rnd(4, 9), add: true, fin: .5 }) }, 2200);
+  }
+  kill(s, still ? 1800 : 4200);
+}
+EF.s4 = function (ctx) { if (ctx.el) sunsetTile(ctx.el) };
+EF.s4.still = function (ctx) { if (ctx.el) sunsetTile(ctx.el, true) };
+/* s5 · party of six (fired on boat.html; this is the replay): the screen lists 3° and bobs */
+EF.s5 = function () { var m = $('#main'); if (m) anim(m, [{ transform: 'rotate(0)' }, { transform: 'rotate(3deg) translateY(4px)' }, { transform: 'rotate(1.5deg) translateY(-3px)' }, { transform: 'rotate(3deg) translateY(4px)' }, { transform: 'rotate(0)' }], { duration: 2400, easing: 'ease-in-out' }) };
+/* s6 · receipts flutter down */
+EF.s6 = function () {
+  var l = layer('dm-receipts');
+  for (var i = 0; i < 16; i++) {
+    var r = document.createElement('i'); r.style.left = rnd(0, 92) + '%'; r.innerHTML = '<svg viewBox="0 0 30 44"><path d="M2 2h26v36l-3.25 4-3.25-4-3.25 4-3.25-4-3.25 4-3.25-4-3.25 4L2 38z"/><path class="ln" d="M7 10h16M7 15h12M7 20h16M7 25h9M18 31h5"/></svg>'; l.appendChild(r);
+    var sw = rnd(30, 80) * (i % 2 ? 1 : -1);
+    anim(r, [{ transform: 'translate(0,-60px) rotate(0)' }, { transform: 'translate(' + sw + 'px,' + (innerHeight * .35) + 'px) rotate(' + rnd(-60, 60) + 'deg)', offset: .33 }, { transform: 'translate(' + (-sw) + 'px,' + (innerHeight * .7) + 'px) rotate(' + rnd(-90, 90) + 'deg)', offset: .66 }, { transform: 'translate(' + sw / 2 + 'px,' + (innerHeight + 60) + 'px) rotate(' + rnd(-120, 120) + 'deg)' }], { duration: rnd(2200, 3200), delay: i * 70, easing: 'ease-in-out', fill: 'both' });
+  }
+  kill(l, 4400);
+};
+/* s7 · CONSIDERED: a rubber stamp thunks onto the skip card */
+EF.s7 = function (ctx) {
+  var card = ctx.el; if (!card) return;
+  var st = document.createElement('span'); st.className = 'dm-stamp'; st.textContent = 'CONSIDERED'; card.appendChild(st);
+  anim(st, [{ transform: 'translate(-50%,-50%) rotate(-14deg) scale(2.6)', opacity: 0 }, { transform: 'translate(-50%,-50%) rotate(-14deg) scale(.92)', opacity: 1, offset: .55 }, { transform: 'translate(-50%,-50%) rotate(-14deg) scale(1)', opacity: 1 }], { duration: 380, easing: 'cubic-bezier(.6,0,.4,1)', fill: 'forwards' });
+  setTimeout(function () { SJ.buzz(60); anim(card, [{ transform: 'translateY(0)' }, { transform: 'translateY(3px)' }, { transform: 'translateY(0)' }], { duration: 160 }); var c = center(st); FX.burst(c.x, c.y, { n: 20, speed: 4, g: .15, life: 30, size: 5, img: FX.spr('dot', 'rgba(58,123,213,.7)'), add: false }) }, 220);
+};
+EF.s7.still = function (ctx) { if (!ctx.el) return; var st = document.createElement('span'); st.className = 'dm-stamp'; st.textContent = 'CONSIDERED'; st.style.transform = 'translate(-50%,-50%) rotate(-14deg)'; ctx.el.appendChild(st) };
+/* s8 · rewind: VHS scanlines + "◀◀", the banner drains to grey and frost creeps in from the corners */
+EF.s8 = function () {
+  var l = layer('dm-vhs', '<b>◀◀ REWIND</b><span class="scan"></span><span class="frost"></span>');
+  anim($('.scan', l), [{ backgroundPosition: '0 0' }, { backgroundPosition: '0 -400px' }], { duration: 600, iterations: 4 });
+  anim($('.frost', l), [{ opacity: 0, transform: 'scale(1.3)' }, { opacity: 1, transform: 'scale(1)', offset: .6 }, { opacity: 1, offset: .85 }, { opacity: 0 }], { duration: 3600, fill: 'both' });
+  anim(l, [{ opacity: 1 }, { opacity: 1, offset: .85 }, { opacity: 0 }], { duration: 3600, fill: 'both' });
+  var b = $('#day0 .daybanner img'); if (b) anim(b, [{ filter: 'none' }, { filter: 'grayscale(1) brightness(.8) contrast(.9)', offset: .3 }, { filter: 'grayscale(1) brightness(.8) contrast(.9)', offset: .8 }, { filter: 'none' }], { duration: 3600 });
+  for (var i = 0; i < 50; i++) FX.add({ delay: i * 1.5, x: rnd(0, innerWidth), y: -10, vx: rnd(-.5, .5), vy: rnd(1, 2.5), dr: 1, life: 160, img: FX.spr('flake'), s: rnd(8, 16), vr: rnd(-.05, .05), add: false, a: .85, step: function (q) { q.vx = Math.sin(q.t / 20 + q.s) * .8 } });
+  kill(l, 3600);
+};
+/* s9 · new moon: the banner goes black, glowing tendrils trace out from your finger */
+EF.s9 = function (ctx) {
+  var el = ctx.el; if (!el) return;
+  var blk = document.createElement('span'); blk.className = 'dm-moonblk'; el.appendChild(blk);
+  anim(blk, [{ opacity: 0 }, { opacity: .96, offset: .15 }, { opacity: .96, offset: .8 }, { opacity: 0 }], { duration: 4200, fill: 'both' }); kill(blk, 4200);
+  var p = at(ctx);
+  for (var k = 0; k < 9; k++) {
+    var a = k / 9 * Math.PI * 2 + rnd(-.2, .2);
+    FX.add({ delay: 10, x: p.x, y: p.y, vx: Math.cos(a) * 3.2, vy: Math.sin(a) * 3.2, dr: .995, life: 120, img: FX.spr('glow', 'rgba(62,230,207,.95)'), s: 12, s1: 4, add: true, cv: rnd(-.06, .06),
+      step: function (q, dt) { var an = Math.atan2(q.vy, q.vx) + q.cv * dt + Math.sin(q.t / 8) * .03, sp = Math.hypot(q.vx, q.vy); q.vx = Math.cos(an) * sp; q.vy = Math.sin(an) * sp; if ((q.t | 0) % 2 === 0) FX.add({ x: q.x, y: q.y, life: 70, img: FX.spr('glow', 'rgba(62,230,207,.8)'), s: 9, s1: 3, add: true, a: .8 }) } });
+  }
+};
+/* s10 · conga: the twelve dots leave the dial and conga across the card in everyone's colors */
+EF.s10 = function (ctx) {
+  var dots = ctx.dots || $$('.hm-voters i'); if (!dots.length) return;
+  var card = dots[0].closest('.hm-hype') || dots[0].parentNode, cr = card.getBoundingClientRect(), w = cr.width - 40;
+  dots.forEach(function (d, i) {
+    var r = d.getBoundingClientRect(), c = document.createElement('i'); c.className = 'dm-conga';
+    c.style.cssText = 'left:' + r.left + 'px;top:' + r.top + 'px;background:' + getComputedStyle(d).borderTopColor;
+    document.body.appendChild(c);
+    var kf = [], N = 14; for (var k = 0; k <= N; k++) { var t = k / N, x = cr.left + 20 + w * t - r.left, y = cr.top + cr.height * .55 + Math.sin(t * Math.PI * 4 + i * .5) * 22 - r.top; kf.push({ transform: 'translate(' + (k === 0 ? 0 : x).toFixed(0) + 'px,' + (k === 0 ? 0 : y).toFixed(0) + 'px) scale(' + (k % 2 ? 1.25 : .9) + ')' }) }
+    kf.push({ transform: 'translate(0,0) scale(1)' });
+    anim(c, kf, { duration: 3000, delay: i * 90, easing: 'ease-in-out', fill: 'both' });
+    d.style.visibility = 'hidden'; setTimeout(function () { d.style.visibility = ''; d.classList.remove('dm-tapped') }, 3000 + i * 90);
+    kill(c, 3000 + i * 90);
+  });
+};
+EF.s10.still = function () { $$('.hm-voters i.dm-tapped').forEach(function (d) { d.classList.remove('dm-tapped') }) };
+/* s11 · Boston: the tile splits, San Juan warm on the left, Boston snowing on the right */
+function split(t, here, bos, still) {
+  var s = document.createElement('span'); s.className = 'dm-split';
+  s.innerHTML = '<span class="sj"><small>San Juan</small><b>' + here + '°</b></span><span class="bos"><small>Boston</small><b>' + (bos == null ? '?' : bos + '°') + '</b></span>'; t.appendChild(s);
+  if (!still) {
+    anim($('.sj', s), [{ transform: 'translateX(-100%)' }, { transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.3,1.3,.5,1)', fill: 'both' });
+    anim($('.bos', s), [{ transform: 'translateX(100%)' }, { transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.3,1.3,.5,1)', fill: 'both' });
+    var r = t.getBoundingClientRect();
+    for (var i = 0; i < 26; i++) FX.add({ delay: 20 + i * 5, x: rnd(r.left + r.width / 2 + 6, r.right - 6), y: r.top - 6, vx: rnd(-.3, .3), vy: rnd(.6, 1.2), dr: 1, life: (r.height + 10) / 1, img: FX.spr('flake', '#EAF6FF'), s: rnd(6, 11), vr: rnd(-.05, .05), add: false, step: function (q) { q.vx = Math.sin(q.t / 12 + q.s) * .5 } });
+  }
+  setTimeout(function () { if (!still) anim(s, [{ opacity: 1 }, { opacity: 0 }], { duration: 400, fill: 'forwards' }); kill(s, 420) }, 5200);
+}
+EF.s11 = function (ctx) { if (ctx.el) split(ctx.el, ctx.here, ctx.bos) };
+EF.s11.still = function (ctx) { if (ctx.el) split(ctx.el, ctx.here, ctx.bos, true) };
+/* s12 · free time: the Free column fills like a progress bar, then the week's total floats up */
+EF.s12 = function (ctx) {
+  var cells = $$('#weekGrid .wg-row .wg-free');
+  cells.forEach(function (c, i) { setTimeout(function () { c.classList.add('dm-fill'); SJ.buzz(4) }, i * 130) });
+  setTimeout(function () {
+    var last = cells[cells.length - 1] || $('#weekGrid'); if (!last) return; var r = last.getBoundingClientRect();
+    var p = layer('dm-total', '<b>' + (ctx.total || 0) + ' h</b><span>free</span>'); p.style.cssText = 'left:' + Math.min(innerWidth - 80, r.left + r.width / 2) + 'px;top:' + r.top + 'px';
+    anim(p, [{ transform: 'translate(-50%,0) scale(.6)', opacity: 0 }, { transform: 'translate(-50%,-60px) scale(1.1)', opacity: 1, offset: .25 }, { transform: 'translate(-50%,-70px) scale(1)', opacity: 1, offset: .8 }, { transform: 'translate(-50%,-90px)', opacity: 0 }], { duration: 2600, fill: 'both' });
+    FX.prism(Math.min(innerWidth - 80, r.left + r.width / 2), r.top - 40, 20, 3); kill(p, 2600);
+  }, cells.length * 130 + 100);
+  setTimeout(function () { cells.forEach(function (c) { c.classList.remove('dm-fill', 'dm-lit') }) }, cells.length * 130 + 3200);
+};
+EF.s12.still = function () { $$('#weekGrid .wg-free').forEach(function (c) { c.classList.remove('dm-lit') }) };
+/* s13 · wheels up: the countdown spins down to zero and a plane takes off from the pill */
+EF.s13 = function (ctx) {
+  var el = ctx.el; if (!el) return; el.classList.remove('dm-holding');
+  var b = el.id === 'navCount' ? el.querySelector('b') : null, orig = b ? b.textContent : '', t0 = performance.now();
+  var m = /(\d+)d/.exec(orig), d0 = m ? +m[1] : 95;
+  if (b) { var iv = setInterval(function () { var k = Math.min(1, (performance.now() - t0) / 1100), d = Math.round(d0 * (1 - k * k)), h = Math.round(23 * (1 - k)); b.textContent = d + 'd ' + h + 'h'; if (k >= 1) { clearInterval(iv); b.textContent = '0d 0h'; setTimeout(function () { b.textContent = orig }, 1800) } }, 40) }
+  else anim(el, [{ filter: 'none' }, { filter: 'blur(2px)', offset: .5 }, { filter: 'none' }], { duration: 1100 });
+  var c = center(el);
+  setTimeout(function () {
+    var l = svgLayer('dm-takeoff', '<svg viewBox="0 0 120 40"><path d="M6 21c0-2.2 2-3.6 5-3.6h66l22-14h8l-12 14h14c5 0 9 1.6 9 3.6s-4 3.6-9 3.6H66l-14 11h-7l7-11H22l-6 6h-6l3-7.2C9 23.6 6 22.6 6 21z"/></svg>');
+    var s = l.firstChild, x1 = innerWidth + 60, y1 = -60;
+    anim(s, [{ transform: 'translate(' + (c.x - 30) + 'px,' + (c.y - 10) + 'px) rotate(0) scale(.4)' }, { transform: 'translate(' + (c.x + 40) + 'px,' + (c.y - 14) + 'px) rotate(-8deg) scale(.6)', offset: .3 }, { transform: 'translate(' + x1 + 'px,' + y1 + 'px) rotate(-28deg) scale(1.3)' }], { duration: 1500, easing: 'cubic-bezier(.5,0,.8,.6)', fill: 'both' });
+    for (var i = 0; i < 20; i++) FX.add({ delay: 8 + i * 3, x: c.x + i * ((x1 - c.x) / 20) * .5, y: c.y - i * ((c.y - y1) / 20) * .45, life: 60, img: FX.spr('puff', 'rgba(255,255,255,.75)'), s: 8, s1: 30, a: .55, add: false });
+    kill(l, 1550);
+  }, 1100);
+};
+/* s14 · coquí duet: sound rings pulse out of the button, frogs glow everywhere in unison: co … QUÍ */
+EF.s14 = function (ctx) {
+  chorus();
+  var el = ctx.el, c = el ? center(el) : { x: innerWidth / 2, y: innerHeight / 2 };
+  var l = layer('dm-duet', '<b></b><b></b><b></b><b></b>'); l.style.setProperty('--x', c.x + 'px'); l.style.setProperty('--y', c.y + 'px');
+  $$('b', l).forEach(function (b, i) { anim(b, [{ transform: 'translate(-50%,-50%) scale(.2)', opacity: 1 }, { transform: 'translate(-50%,-50%) scale(1)', opacity: 0 }], { duration: 1100, delay: (i % 2) * 160 + (i > 1 ? 700 : 0), easing: 'ease-out', fill: 'both' }) });
+  kill(l, 2200);
+  var fr = el && el.querySelector('.cq-frog'); if (fr) anim(fr, [{ transform: 'scale(1)' }, { transform: 'scale(1.8)', offset: .12 }, { transform: 'scale(1)', offset: .3 }, { transform: 'scale(2.2)', offset: .45 }, { transform: 'scale(1)' }], { duration: 1400 });
+  var spots = []; for (var i = 0; i < 16; i++) spots.push([rnd(20, innerWidth - 20), rnd(60, innerHeight - 60)]);
+  [0, 22, 60, 82].forEach(function (dl, j) { spots.forEach(function (s) { FX.add({ delay: dl, x: s[0], y: s[1], life: j % 2 ? 30 : 18, img: FX.spr('glow', 'rgba(62,230,207,.95)'), s: j % 2 ? 46 : 26, s1: j % 2 ? 60 : 30, add: true, fin: .15 }) }) });
+};
+/* s15 · last one out: every room goes dark; one bathroom light stays on, flickering */
+EF.s15 = function () {
+  var fp = $('#sjFloorplan'); if (!fp) return;
+  fp.classList.add('dm-lightsout');
+  var panel = $('.fp-panel.on', fp), bath = panel && (panel.querySelector('.k-bath') || panel.querySelector('.k-pool'));
+  if (bath) bath.classList.add('dm-lit');
+  setTimeout(function () { fp.classList.remove('dm-lightsout'); if (bath) bath.classList.remove('dm-lit') }, 5200);
+};
+EF.s15.still = EF.s15;
+
+/* ---------- boat.html finds merged later still get a replay if forced ---------- */
+window.SJDiamondHunt = { place: placeAll, ring15: RING15, garita: GARITA, sunTimes: sunTimes, inSunset: inSunset, afterDark: afterDark };
 
 })();</script>
 </body>

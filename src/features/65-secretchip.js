@@ -60,10 +60,13 @@ function place() {
 var rt = 0; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(place, 150) });
 setInterval(function () { if (mode === 'pill') days.textContent = compactDays() }, 60000);
 function paintChip() {
-  var s = state();
+  var s = state(), D = window.SJDiamond, dm = !!(D && D.on());
+  if (dm) s = { n: D.count(), total: D.total };
+  $('.sc-f', chip).textContent = dm ? '💎' : '🐸';
   $('.sc-n', chip).textContent = mode === 'pill' ? String(s.n) : s.n + '/' + s.total;
-  chip.setAttribute('aria-label', 'Secrets: ' + s.n + ' of ' + s.total + ' found');
-  chip.classList.toggle('gold', s.n >= s.total);
+  chip.setAttribute('aria-label', (dm ? 'Modo Diamante: ' : 'Secrets: ') + s.n + ' of ' + s.total + ' found');
+  chip.classList.toggle('gold', !dm && s.n >= s.total);
+  chip.classList.toggle('dia', dm); chip.classList.toggle('dev', dm && D.dev());
 }
 place();
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
@@ -80,7 +83,18 @@ function note(n, t) {
   if (n < t) return 'Close. The last few are the annoying ones.';
   return 'All of them. Nobody asked you to, and yet.';
 }
+function renderDiamond(D) {
+  var n = D.count(), f = D.countKind('f'), sg = D.countKind('s'), c = D.nextClue(), items = D.items();
+  var pips = items.map(function (it, i) { return (i === 15 ? '<span class="sc-sep"></span>' : '') + '<i class="' + (D.has(it.id) ? 'on ' : '') + (it.kind === 'f' ? 'd' : 'ds') + '"></i>' }).join('');
+  drop.innerHTML = '<div class="sc-grab" aria-hidden="true"></div><div class="sc-k">Modo Diamante · ' + n + ' of ' + D.total + (D.dev() ? ' · dev' : '') + '</div>' +
+    '<div class="sc-stats dia"><div><b>' + f + '<i>/15</i></b><span>Diamond coquís</span></div><div><b>' + sg + '<i>/15</i></b><span>Diamond secrets</span></div><div class="' + (n >= D.total ? 'dia' : '') + '"><b>' + (n >= D.total ? '💎' : '🔒') + '</b><span>Diamond card</span></div></div>' +
+    '<div class="sc-pips dia" aria-hidden="true">' + pips + '</div>' +
+    '<p class="sc-note">' + esc(n === 0 ? 'Zero. These ones actually hide.' : n < 8 ? 'Harder than the first set. On purpose.' : n < 20 ? 'Deep in it now. Nobody will ask how.' : n < D.total ? 'The last ones are mean. Ask around.' : 'All 30. All 44. Go outside.') + '</p>' +
+    (c ? '<div class="sc-clue"><small>Riddle · ' + c.i + ' of ' + c.of + (c.kind === 'f' ? ' · frog' : ' · secret') + '</small>' + esc(c.text) + '</div>' : c === null ? '<div class="sc-clue"><small>Blind</small>The last three have no clues until someone else finds them.</div>' : '<div class="sc-clue"><small>Done</small>Your Diamond card is on Home.</div>') +
+    '<button class="sc-all tap" type="button">See all clues <span aria-hidden="true">→</span></button>';
+}
 function render() {
+  var D = window.SJDiamond; if (D && D.on()) return renderDiamond(D);
   var s = state(), cq = s.coq.filter(Boolean).length, sg = s.got.filter(Boolean).length;
   var unfound = [];
   s.meta.forEach(function (m, i) { if (!s.got[i]) unfound.push(m.clue) });
@@ -120,7 +134,7 @@ drop.addEventListener('click', function (e) {
   if (!e.target.closest('.sc-all')) return;
   close(); SJ.buzz(8); SJ.go('overview');
   setTimeout(function () {
-    var c = document.getElementById('secretsCard'); if (!c) return;
+    var D = window.SJDiamond, c = D && D.on() && document.getElementById('diamondCard') || document.getElementById('secretsCard'); if (!c) return;
     var d = c.querySelector('details'); if (d) d.open = true;
     var y = c.getBoundingClientRect().top + scrollY - 80; window.scrollTo({ top: Math.max(0, y), behavior: 'instant' });
     if (window.SJSearch) window.SJSearch.pulse(c);
@@ -138,5 +152,7 @@ function bump() {
   chip.classList.remove('bump'); void chip.offsetWidth; chip.classList.add('bump');
 }
 document.addEventListener('sj:secret', bump);
+document.addEventListener('sj:diamond', bump);
+document.addEventListener('sj:diamond-mode', function () { paintChip(); if (!drop.hidden) render() });
 document.addEventListener('click', function (e) { if (e.target.closest('.coqui,.svgcoqui')) setTimeout(bump, 120) }, true);
 document.addEventListener('sj:who', function () { paintChip(); close() });
