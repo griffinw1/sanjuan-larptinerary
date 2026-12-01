@@ -183,6 +183,7 @@ function decorate() {
   m.addLayer({ id: 'sj-route-case', type: 'line', source: 'sj-route', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': dark ? '#06161F' : '#ffffff', 'line-width': 9, 'line-opacity': 0.85 } });
   m.addLayer({ id: 'sj-route-drive', type: 'line', source: 'sj-route', filter: ['==', ['get', 'mode'], 'drive'], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#E8705A', 'line-width': 5 } });
   m.addLayer({ id: 'sj-route-walk', type: 'line', source: 'sj-route', filter: ['==', ['get', 'mode'], 'walk'], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': dark ? '#3EE6CF' : '#0F8A90', 'line-width': 6, 'line-dasharray': [0, 1.6] } });
+  if (S.sat) baseVis(m, true);
 }
 function empty() { return { type: 'FeatureCollection', features: [] } }
 function restyle() { var m = S.map; if (!m) return; m.setStyle(styleUrl(), { diff: false }) }
@@ -389,6 +390,16 @@ function set3d(on) {
   if (on) { m.setMaxPitch(70); S.userPitched = false; if (m.getZoom() >= 14) m.easeTo({ pitch: PITCH, duration: reduce ? 0 : 600 }) }
   else { if (reduce) { m.setPitch(0); m.setMaxPitch(0) } else { m.easeTo({ pitch: 0, duration: 500 }); m.once('moveend', function () { if (!S.d3) m.setMaxPitch(0) }) } }
 }
+/* In satellite, hide the vector style's own fills/lines (buildings, roads, land): in dark mode they're near-black and
+   cover the imagery. Only labels (symbols) and our own sj-* layers stay on top. */
+function baseVis(m, on) {
+  m.getStyle().layers.forEach(function (l) {
+    if (/^sj-/.test(l.id) || l.type === 'symbol' || l.type === 'raster') return;
+    if (l.type === 'background' || l.type === 'fill' || l.type === 'line' || l.type === 'fill-extrusion') {
+      try { m.setLayoutProperty(l.id, 'visibility', on ? 'none' : 'visible') } catch (e) { }
+    }
+  });
+}
 function setSat(on) {
   var m = S.map; S.sat = on; LS.set('sjMapSat', on);
   $$('.layerswitch button').forEach(function (b) { b.classList.toggle('on', (b.dataset.layer === 'sat') === on) });
@@ -396,6 +407,7 @@ function setSat(on) {
   if (!m) return;
   if (m.getLayer('sj-sat')) m.setLayoutProperty('sj-sat', 'visibility', on ? 'visible' : 'none');
   if (m.getLayer('sj-3d')) m.setLayoutProperty('sj-3d', 'visibility', on ? 'none' : 'visible');
+  baseVis(m, on);
 }
 function setFs(on) {
   S.fs = on; var stage = $('#mapStage');
