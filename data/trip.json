@@ -81,8 +81,8 @@
    "date_short": "Sat Mar 6",
    "date_long": "Saturday, March 6",
    "title": "Arrive",
-   "glance": "Fly in, check in, eat at the house, pool and drinking games, then La Placita.",
-   "intro": "Land 4:13 PM local. Two Uber XLs to the house, ~10 min. Check-in is after 4. Dinner is a 12-minute walk. Saturday is La Placita's big night, optional.",
+   "glance": "Fly in, check in, food at the house, pool + games, then La Placita.",
+   "intro": "Land 4:13 PM local. Two Uber XLs to the house, ~10 min. Check-in is after 4. Food at the house, pool + games, then out. Saturday is La Placita's big night.",
    "banner": "landing",
    "stops": [
     {
@@ -206,8 +206,8 @@
    "date_short": "Sun Mar 7",
    "date_long": "Sunday, March 7",
    "title": "Old San Juan",
-   "glance": "Forts in the morning, lunch, pool, private room at Vianda, salsa at La Factoría.",
-   "intro": "15 min away. Forts before it gets hot, walk downhill through town, pool break, then nice dinner #1 at Vianda and Sunday salsa. <b>Definite.</b>",
+   "glance": "Forts in the morning, lunch, pool, pool + games, private room at Vianda, salsa at La Factoría.",
+   "intro": "15 min away. Forts before it gets hot, walk downhill through town, pool break, pool + games, then nice dinner #1 at Vianda and Sunday salsa. <b>Definite.</b>",
    "banner": "elmorro",
    "stops": [
     {
@@ -379,8 +379,8 @@
    "date_short": "Mon Mar 8",
    "date_long": "Monday, March 8",
    "title": "Rainforest ATV",
-   "glance": "Tour van from the house. ATV in the El Yunque foothills, river swim, Luquillo beach.",
-   "intro": "ATV day. A tour van picks us up at the house, so nobody drives. New moon tonight.",
+   "glance": "Tour van from the house. ATV in the El Yunque foothills, river swim, Luquillo beach. Dinner + pool + games at the house.",
+   "intro": "ATV day. A tour van picks us up at the house, so nobody drives. Back by ~3:30, then dinner and pool + games at the house. New moon tonight.",
    "banner": "luquillo",
    "stops": [
     {
@@ -474,8 +474,8 @@
    "date_short": "Tue Mar 9",
    "date_long": "Tuesday, March 9",
    "title": "Catamaran + house night",
-   "glance": "Catamaran to Icacos, back by late afternoon, then beer pong at the house.",
-   "intro": "Boat in the morning with pickup from the house, back by late afternoon. Then nothing: food at the house, beer pong, pool. <b>The boat is a vote.</b> Boats cancel about one winter day in several; Thursday is the rain date.",
+   "glance": "Catamaran to Icacos, back by late afternoon, then pool + games at the house.",
+   "intro": "Boat in the morning with pickup from the house, back by late afternoon. Then nothing: food at the house, pool + games. <b>The boat is a vote.</b> Boats cancel about one winter day in several; Thursday is the rain date.",
    "banner": "boat",
    "stops": [
     {
@@ -644,9 +644,9 @@
    "chip": "Condado",
    "date_short": "Thu Mar 11",
    "date_long": "Thursday, March 11",
-   "title": "Condado + early night",
+   "title": "Condado + last night out",
    "glance": "Beach. Pack. Sunset drinks, Mario Pagán at 8, last night out.",
-   "intro": "Last full day. The cars come at 4:30 AM, so dinner is early and so is bed. If Tuesday's boat got cancelled, this morning is the backup.",
+   "intro": "Last full day. Pack in the afternoon, sunset drinks in Condado, Mario Pagán at 8, then the last night out. Stay out or sleep; just be back by 4 AM, the cars come at 4:30. If Tuesday's boat got cancelled, this morning is the backup.",
    "banner": "condado",
    "stops": [
     {
