@@ -5206,8 +5206,10 @@ function loadAll() {
 }
 function board() {
   var me = SJ.who(), D = window.SJDiamond, FULL14 = (1 << IDS.length) - 1;
+  /* Diamond progress is only visible to people who've unlocked Diamond themselves (no spoilers for everyone else) */
+  var seeD = !!(D && D.unlocked && D.unlocked());
   var rows = SJ.T.people.map(function (p) {
-    var m = p.slug === me ? ((all[p.slug] || 0) | localMask()) : (all[p.slug] || 0), dm = D ? D.boardMask(p.slug) : 0, d = 0;
+    var m = p.slug === me ? ((all[p.slug] || 0) | localMask()) : (all[p.slug] || 0), dm = seeD ? D.boardMask(p.slug) : 0, d = 0;
     for (var i = 0; i < 30; i++) if (dm & (1 << i)) d++;
     return { p: p, m: m, n: bits(m), c: bits(m & 31), d: d, tk: (m & FULL14) === FULL14 };
   }).filter(function (r) { return r.n > 0 || r.d > 0 }).sort(function (a, b) { return (b.n + b.d) - (a.n + a.d) || a.p.name.localeCompare(b.p.name) });
