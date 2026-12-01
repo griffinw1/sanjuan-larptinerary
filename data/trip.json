@@ -208,7 +208,7 @@
    "date_long": "Sunday, March 7",
    "title": "Old San Juan",
    "glance": "Forts in the morning, lunch, pool + pregame at the house, private room at Vianda, salsa at La Factoría.",
-   "intro": "15 min away. Forts before it gets hot, walk downhill through town, pool break and pregame at the house, then nice dinner #1 at Vianda and Sunday salsa. <b>Definite.</b>",
+   "intro": "15 min away. Forts before it gets hot, walk downhill through town, pool break and pregame at the house, then nice dinner #1 at Vianda and Sunday salsa. <b>The forts are definite; a private guide for the walk is a vote.</b>",
    "banner": "elmorro",
    "stops": [
     {
@@ -236,7 +236,7 @@
      "end": "12:30",
      "cat": "activity",
      "title": "Castillo San Felipe del Morro",
-     "text": "Two Uber XLs (~$20–32 per car). Our private guide meets us at El Morro. $10 covers <b>both</b> forts for 24 hours. <b>Card or contactless only, no cash.</b> 1.5–2 hrs.",
+     "text": "Two Uber XLs (~$20–32 per car). If the guide wins the vote, they meet us here. $10 covers <b>both</b> forts for 24 hours. <b>Card or contactless only, no cash.</b> 1.5–2 hrs.",
      "chips": [
       "$10 both forts",
       "Card only",
@@ -260,14 +260,13 @@
      "time": "12:30",
      "end": "13:30",
      "cat": "activity",
-     "title": "Private guided walk: Calle del Cristo, Fortaleza, La Perla",
-     "text": "Our own guide walks us downhill from El Morro: Capilla del Cristo, Calle Fortaleza (umbrellas if they're up), the La Perla overlook, Paseo de la Princesa. ~$288+ for the group (~$25–35 each), tip extra. Ends right at lunch.",
+     "title": "The walk: Calle del Cristo, Fortaleza, La Perla",
+     "text": "Downhill from El Morro: Capilla del Cristo, Calle Fortaleza (umbrellas if they're up), the La Perla overlook, Paseo de la Princesa. <b>Vote:</b> a private guide for this (~$288+ for the group, ~$25–35 each, plus tip), or walk it ourselves for free. Ends right at lunch.",
      "chips": [
-      "Private guide",
-      "~$25–35 pp",
+      "Guide is a vote",
+      "~$25–35 pp or free",
       "Walking shoes"
      ],
-     "definite": true,
      "key": true,
      "links": [
       {
@@ -280,7 +279,8 @@
        "label": "Civitatis private tour",
        "icon": "🧭"
       }
-     ]
+     ],
+     "vote": "oldsj"
     },
     {
      "id": "s1-lunch",
@@ -396,7 +396,7 @@
    "date_long": "Monday, March 8",
    "title": "Rainforest ATV",
    "glance": "Tour van from the house. ATV in the El Yunque foothills, river swim, Luquillo beach. Dinner + pool + games at the house.",
-   "intro": "ATV day. A tour van picks us up at the house, so nobody drives. Back by ~3:30, then dinner and pool + games at the house. New moon tonight.",
+   "intro": "ATV day, <b>if it wins the vote</b>. A tour van picks us up at the house, so nobody drives. Back by ~3:30, then dinner and pool + games at the house. New moon tonight.",
    "banner": "luquillo",
    "stops": [
     {
@@ -429,8 +429,8 @@
        "icon": "🏍️"
       }
      ],
-     "definite": true,
-     "key": true
+     "key": true,
+     "vote": "atv"
     },
     {
      "id": "s2-kiosks",
@@ -836,13 +836,13 @@
    ]
   }
  ],
- "plans_lead": "Tap In, Maybe or Pass on each one. Votes are live for everyone, no login, just pick your name. Old San Juan and the ATV day are set. This is a democracy, unlike the house vote.",
+ "plans_lead": "Tap In, Maybe or Pass on each one. Votes are live for everyone, no login, just pick your name. The Old San Juan forts are happening either way; the guide, ATVs, boat and jet skis are all votes. This is a democracy, unlike the house vote.",
  "activities": [
   {
    "id": "atv",
    "title": "ATV in the rainforest foothills",
    "emoji": "🏍️",
-   "status": "definite",
+   "status": "vote",
    "summary": "Mon Mar 8. Griffin's pick: PR As A Local, a van-pickup day with ATV under El Yunque, a river swim and Luquillo Beach, ~$173 each. Cheapest: Campo Rico in Carolina, 2 hrs, ~$111 each with Ubers. Or skip it and take the beach.",
    "facts": [
     "Mon Mar 8",
@@ -1027,8 +1027,8 @@
    "id": "oldsj",
    "title": "Old San Juan + the forts",
    "emoji": "🏰",
-   "status": "definite",
-   "summary": "Two Spanish forts on one $10 ticket, a private guide for the walk through the old city, and the best bar street on the island. 15 min from the house.",
+   "status": "vote",
+   "summary": "The forts are happening either way ($10 for both). The vote: a private guide for the walk through the old city, ~$25–35 each.",
    "facts": [
     "$10 both forts / 24 hrs",
     "Private guide ~$25–35 pp",
@@ -1868,8 +1868,8 @@
   },
   {
    "id": "oldsjguide",
-   "title": "Book a private Old San Juan guide (Sun Mar 7)",
-   "text": "Private walking guide for all 12, Sun Mar 7, meeting at El Morro ~10:30 for ~2–3 hrs (fort + the walk down to lunch). ~$288+ for the group (~$25–35 each), plus tip. Priced per group, not per person. Confirm they work Sunday.",
+   "title": "Book a private Old San Juan guide (if it wins the vote)",
+   "text": "If the guide wins the vote: Private walking guide for all 12, Sun Mar 7, meeting at El Morro ~10:30 for ~2–3 hrs (fort + the walk down to lunch). ~$288+ for the group (~$25–35 each), plus tip. Priced per group, not per person. Confirm they work Sunday.",
    "urgency": "soon",
    "when": "By mid-Feb",
    "done": false,
@@ -1892,8 +1892,8 @@
   },
   {
    "id": "carabali",
-   "title": "Book the ATV (Mon Mar 8)",
-   "text": "If PR As A Local: 12 seats on the 7:30 AM rainforest ATV + swim + Luquillo day, ~$2,080, pay in full, full refund 48+ hrs out. Ask them to confirm pickup in Ocean Park. Cap is 13 per slot, so book early. If Campo Rico: call (787) 629-0222 (online takes only 4), and book Ubers both ways.",
+   "title": "Book the ATV (Mon Mar 8, if it wins the vote)",
+   "text": "If the ATV wins the vote, and it's PR As A Local: 12 seats on the 7:30 AM rainforest ATV + swim + Luquillo day, ~$2,080, pay in full, full refund 48+ hrs out. Ask them to confirm pickup in Ocean Park. Cap is 13 per slot, so book early. If Campo Rico: call (787) 629-0222 (online takes only 4), and book Ubers both ways.",
    "urgency": "soon",
    "when": "1–3 weeks ahead",
    "done": false,
