@@ -1977,6 +1977,7 @@ html.sj-diamond[data-theme="dark"] .sc-k,html.sj-diamond[data-theme="dark"] .sc-
   .dm-crack path{animation:none;stroke-dashoffset:0}
   .dm-badge{transition:none}
 }
+.dm-locknote{font-size:13px;color:var(--muted);align-self:center;flex:1 1 220px}
 
 /* 70-floorplan.css */
 /* 70-floorplan: hand-drawn SVG floor plan in the House tab */
@@ -5329,13 +5330,20 @@ function maskOf(rec) { var m = 0; ITEMS.forEach(function (it) { if (rec[it.id]) 
 function bits(m) { var n = 0; for (var i = 0; i < TOTAL; i++) if (m & (1 << i)) n++; return n }
 
 /* ---------- theme ---------- */
+/* Two separate things, like gold:
+   - the HUNT (isOn): the 30 Diamond finds, available after the Golden Ticket. body.dm-on.
+   - Diamond MODE (themeOn): the ice-blue look + tap sparkles, the reward for the Diamond Ticket (all 30). html.sj-diamond.
+     You can't turn the look on until you've earned it, same as gold mode and the Golden Ticket. */
+function earned() { return count() >= TOTAL }
+function themeOn() { return earned() && get('sjDiamondTheme')[bucket()] !== false }
+function setTheme(on) { if (on && !earned()) return; setKey('sjDiamondTheme', !!on); applyTheme(); paintCard() }
 function applyTheme() {
-  var on = isOn();
-  root.classList.toggle('sj-diamond', on);
-  if (on && root.classList.contains('sj-gold')) { root.classList.remove('sj-gold'); var G = LS.get('sjGold', {}) || {}; G[who() || 'guest'] = false; LS.set('sjGold', G) }
-  document.body.classList.toggle('dm-on', on);
-  document.body.classList.toggle('dm-dev', on && dev());
-  document.body.classList.toggle('dm-finished', on && count() >= TOTAL);
+  var hunt = isOn(), th = themeOn();
+  root.classList.toggle('sj-diamond', th);
+  if (th && root.classList.contains('sj-gold')) { root.classList.remove('sj-gold'); var G = LS.get('sjGold', {}) || {}; G[who() || 'guest'] = false; LS.set('sjGold', G) }
+  document.body.classList.toggle('dm-on', hunt);
+  document.body.classList.toggle('dm-dev', hunt && dev());
+  document.body.classList.toggle('dm-finished', th);
 }
 function setOn(on) {
   if (on && !unlocked()) return;   /* Diamond needs the Golden Ticket */
@@ -5346,10 +5354,9 @@ function setOn(on) {
 }
 /* the gold-mode button in the Secrets card flips us back to gold */
 document.addEventListener('click', function (e) {
-  if (!e.target.closest('.sje-goldbtn') || !isOn()) return;
-  setKey('sjDiamondOn', false); applyTheme(); paintCard();
-  document.dispatchEvent(new CustomEvent('sj:diamond-mode', { detail: { on: false } }));
-  setTimeout(function () { SJ.toast('Diamond mode off. Gold\'s back. Your finds are kept.') }, 80);
+  if (!e.target.closest('.sje-goldbtn') || !themeOn()) return;
+  setKey('sjDiamondTheme', false); applyTheme(); paintCard();
+  setTimeout(function () { SJ.toast('Diamond mode off. Gold\'s back.') }, 80);
 }, true);
 
 /* ====================================================================================================
@@ -5742,7 +5749,7 @@ function ord(n) { var s = ['th', 'st', 'nd', 'rd'], v = n % 100; return n + (s[(
 function diamondHTML() {
   var me = who() ? SJ.PBY[who()] : null, done = get('sjDiamondDone')[bucket()] || {};
   return '<div class="dm-dcard tilt"><div class="dm-dcard-in"><div class="dm-dc-top"><span>MODO DIAMANTE</span><span>' + (FIRST && me && FIRST === me.slug ? '💎 FIRST' : 'No. ' + (me ? String(T.people.indexOf(me) + 1).padStart(3, '0') : '000')) + '</span></div>' +
-    '<div class="dm-dc-title">Diamond</div><div class="dm-dc-name">' + esc(me ? me.name : 'A guest') + ' found all 44.</div>' +
+    '<div class="dm-dc-title">Diamond Ticket</div><div class="dm-dc-name">' + esc(me ? me.name : 'A guest') + ' found all 44.</div>' +
     '<div class="dm-dc-meta"><span>Finished ' + esc(fmtDate(done.ts || Date.now())) + '</span>' + (done.rank ? '<span>' + ord(done.rank) + ' of ' + T.people.length + '</span>' : '') + (dev() ? '<span>dev run</span>' : '') + '</div>' +
     '<div class="dm-dc-fine">Redeemable for the aux on the catamaran. Probably. Ask Griffin.</div></div></div>';
 }
@@ -5757,8 +5764,8 @@ function paintCard(fresh) {
     var seenOn = !!get('sjDiamondOnAt')[bucket()];
     card.className = 'card dm-card off';
     card.innerHTML = '<div class="dm-gem" aria-hidden="true"></div><div class="eyebrow">Under the ticket</div><h3>Modo Diamante</h3>' +
-      '<p class="dm-lead">Diamond mode. ' + (seenOn ? n + ' of 30 found so far. It\'s off right now.' : '15 more coquís. 15 more secrets. Harder. No clues worth a damn. On?') + '</p>' +
-      '<div class="dm-row"><button class="btn tap dm-on" type="button">' + (seenOn ? 'Turn it back on' : 'Turn it on') + '</button>' + (seenOn ? '' : '<button class="btn ghost tap dm-later" type="button">Not now</button>') + '</div>' +
+      '<p class="dm-lead">' + (seenOn ? 'The Diamond hunt is paused. ' + n + ' of 30 found.' : '15 more coquís. 15 more secrets. Harder. Find all 30 for the Diamond Ticket, which unlocks Diamond mode. Start?') + '</p>' +
+      '<div class="dm-row"><button class="btn tap dm-on" type="button">' + (seenOn ? 'Resume the hunt' : 'Start the hunt') + '</button>' + (seenOn ? '' : '<button class="btn ghost tap dm-later" type="button">Not now</button>') + '</div>' +
       (dev() ? '<p class="dm-devnote">Dev mode (this device only). Finds stay local and never sync. <a href="?diamond=0">Leave dev mode</a></p>' : '');
   } else {
     card.className = 'card dm-card on';
@@ -5767,7 +5774,7 @@ function paintCard(fresh) {
       '<div class="dm-stats"><div><b>' + f + '<i>/15</i></b><span>Diamond coquís</span></div><div><b>' + s + '<i>/15</i></b><span>Diamond secrets</span></div><div class="' + (n >= TOTAL ? 'dia' : '') + '"><b>' + (n >= TOTAL ? '💎' : '🔒') + '</b><span>Diamond card</span></div></div>' +
       '<p class="dm-lead">Blue glass frogs, smaller than the first five, plus secrets. All doable on a phone. Nothing here votes, books or spends anything. Clues get better as you find more, as other people find them, and on Mar 6.</p>' +
       '<details class="dm-list"' + (openList ? ' open' : '') + '><summary><span class="sje-chev" aria-hidden="true">▸</span><span class="dm-show">See all clues</span><span class="dm-hide">Hide clues</span></summary><ul>' + clueRows() + '</ul></details>' +
-      '<div class="dm-row"><button class="btn ghost sm tap dm-off" type="button">Turn Diamond mode off</button>' + (dev() ? '<button class="btn ghost sm tap dm-devreset" type="button">Reset dev finds</button>' : '') + '</div>' +
+      '<div class="dm-row">' + (earned() ? '<button class="btn sm tap dm-theme" type="button">' + (themeOn() ? 'Diamond mode: on' : 'Turn on Diamond mode') + '</button>' : '<span class="dm-locknote">🔒 Diamond mode unlocks with the Diamond Ticket (all 30).</span>') + '<button class="btn ghost sm tap dm-off" type="button">Pause the hunt</button>' + (dev() ? '<button class="btn ghost sm tap dm-devreset" type="button">Reset dev finds</button>' : '') + '</div>' +
       (dev() ? '<p class="dm-devnote">Dev mode (this device only). Finds stay local and never sync. <a href="?diamond=0">Leave dev mode</a></p>' : '');
   }
   if (fresh && !reduce) { anim(card, [{ opacity: 0, transform: 'translateY(16px) scale(.97)', filter: 'brightness(1.6)' }, { opacity: 1, transform: 'none', filter: 'none' }], { duration: 700, easing: 'cubic-bezier(.2,.8,.2,1)' }); setTimeout(function () { var y = card.getBoundingClientRect().top + scrollY - 90; scrollTo({ top: y, behavior: 'instant' }) }, 60) }
@@ -5776,10 +5783,11 @@ card.addEventListener('click', function (e) {
   if (e.target.closest('button.dm-on')) { /* button only: body also carries .dm-on while Diamond is on */
     setOn(true); SJ.buzz([10, 40, 10]);
     if (!reduce) { var r = card.getBoundingClientRect(); FX.prism(r.left + r.width / 2, r.top + 40, 70, 8) }
-    SJ.toast('Modo Diamante: on. 30 more. The frogs are blue now.', 3800); return;
+    SJ.toast('Diamond hunt: on. 30 more. The frogs are blue.', 3800); return;
   }
   if (e.target.closest('.dm-later')) { card.classList.add('later'); SJ.toast('It\'ll be here. Under the ticket.'); return }
-  if (e.target.closest('.dm-off')) { setOn(false); SJ.toast('Diamond mode off. Your finds are kept.'); return }
+  if (e.target.closest('.dm-off')) { setOn(false); SJ.toast('Hunt paused. Your finds are kept.'); return }
+  if (e.target.closest('.dm-theme')) { var t = !themeOn(); setTheme(t); SJ.buzz(10); SJ.toast(t ? '💎 Diamond mode on.' : 'Diamond mode off.'); return }
   if (e.target.closest('.dm-devreset')) { var A = get('sjDiamond'); delete A[bucket()]; LS.set('sjDiamond', A); var P = get('sjDiamondProg'); delete P[bucket()]; LS.set('sjDiamondProg', P); var D = get('sjDiamondDone'); delete D[bucket()]; LS.set('sjDiamondDone', D); paintCard(); applyTheme(); document.dispatchEvent(new CustomEvent('sj:diamond', { detail: { id: null } })); SJ.toast('Dev finds cleared.') }
 });
 
@@ -5789,8 +5797,8 @@ function finish() {
   var others = T.people.filter(function (p) { return p.slug !== who() && (boardMask(p.slug) >>> 0) === FULL }).length;
   D[bucket()] = { ts: Date.now(), rank: others + 1 }; LS.set('sjDiamondDone', D);
   if (others === 0) claimFirst();
-  applyTheme(); paintCard();
-  SJ.toast('💎 Modo Diamante. All 30. Check Home.', 5000); SJ.buzz([30, 60, 30, 60, 120]);
+  setKey('sjDiamondTheme', true); applyTheme(); paintCard();
+  SJ.toast('💎 Diamond Ticket. All 30. Diamond mode is unlocked: check Home.', 5000); SJ.buzz([30, 60, 30, 60, 120]);
   if (!reduce) {
     var k = 0, iv = setInterval(function () { FX.prism(innerWidth * (0.15 + Math.random() * 0.7), innerHeight * (0.2 + Math.random() * 0.4), 50, 8); FX.shatter(innerWidth * Math.random(), -10, 10); if (++k > 6) clearInterval(iv) }, 260);
   }
@@ -5833,7 +5841,7 @@ function longPress(sel, ms, cb, opts) {
 }
 
 window.SJDiamond = {
-  items: function () { return ITEMS.slice() }, total: TOTAL, on: isOn, unlocked: unlocked, revealed: revealed, dev: dev,
+  items: function () { return ITEMS.slice() }, total: TOTAL, on: isOn, themeOn: themeOn, earned: earned, setTheme: setTheme, unlocked: unlocked, revealed: revealed, dev: dev,
   count: count, countKind: countKind, has: has, find: find, play: play, setOn: setOn, nextClue: nextClue,
   prog: prog, frogBtn: frogBtn, frogG: frogG, catchFrog: catchFrog, fx: FX, layer: layer, kill: kill, anim: anim, center: center, still: still, longPress: longPress,
   effects: EFFECTS, lines: LINES, item: function (id) { return BY[id] },

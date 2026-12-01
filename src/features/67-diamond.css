@@ -128,3 +128,4 @@ html.sj-diamond[data-theme="dark"] .sc-k,html.sj-diamond[data-theme="dark"] .sc-
   .dm-crack path{animation:none;stroke-dashoffset:0}
   .dm-badge{transition:none}
 }
+.dm-locknote{font-size:13px;color:var(--muted);align-self:center;flex:1 1 220px}
