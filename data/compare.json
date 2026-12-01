@@ -316,6 +316,136 @@
         }
       ],
       "more": []
+    },
+    "oldsj": {
+      "title": "Old San Juan tour",
+      "emoji": "🧭",
+      "when": "Sun Mar 7",
+      "stop": "s1-walk",
+      "vote_picks": [
+        0,
+        1
+      ],
+      "note": "Prices are from booking sites (ToursByLocals, Civitatis, GuruWalk, Expedia), not checked on each guide's own page. The $10 fort ticket is separate on every option.",
+      "picks": [
+        {
+          "name": "Private guide, just us",
+          "tag": "Griffin's pick",
+          "pp": 30,
+          "pp_note": "~$288+ for the group, plus tip",
+          "cmp": 30,
+          "total": 360,
+          "total_note": "rough: ~$288–420 for the group, plus tip",
+          "time": "~10:30 AM, 2–3 hrs: El Morro, then the walk down to lunch",
+          "transport": "Same Ubers as the fort (~$20–32 per car)",
+          "line": "Our own guide, our pace, and it ends right at lunch.",
+          "pros": [
+            "No strangers",
+            "Priced per group, so 12 makes it cheap"
+          ],
+          "cons": [
+            "Need to book ahead and confirm Sunday"
+          ],
+          "flex": false,
+          "fixed": {
+            "n": 10,
+            "pp": 36,
+            "note": "plus tip"
+          },
+          "details": [
+            "Civitatis lists private Old San Juan tours from $288 per group; ToursByLocals guides also price per tour, not per person.",
+            "Route: El Morro, Calle del Cristo, Calle Fortaleza, the La Perla overlook, Paseo de la Princesa.",
+            "Tip the guide ~15–20%."
+          ],
+          "url": "https://www.toursbylocals.com/tours/puerto-rico/san-juan/neighbourhoods/old-san-juan",
+          "url_label": "Find a guide",
+          "verified": false
+        },
+        {
+          "name": "Tip-based \"free\" walking tour",
+          "tag": "Cheapest guided",
+          "pp": 18,
+          "pp_note": "tips, ~$15–20 each",
+          "cmp": 18,
+          "total": 216,
+          "total_note": "in tips for 12",
+          "time": "~1h45, set start times from Plaza Colón",
+          "transport": "Same Ubers as the fort",
+          "line": "A real guide for the price of a tip.",
+          "pros": [
+            "Cheap",
+            "Pay what you think it was worth"
+          ],
+          "cons": [
+            "Shared with strangers",
+            "Fixed times, may not line up with El Morro",
+            "Some reviews mention tip pressure"
+          ],
+          "flex": true,
+          "details": [
+            "GuruWalk suggests ~$15–50 each as a tip.",
+            "Starts at Plaza Colón, the other end of the old city from El Morro."
+          ],
+          "url": "https://www.guruwalk.com/walks/51454-free-tour-of-old-san-juan",
+          "url_label": "GuruWalk",
+          "verified": false
+        },
+        {
+          "name": "Skip it: walk it ourselves",
+          "tag": "Skip it",
+          "skip": true,
+          "pp": 0,
+          "time": "Your call",
+          "line": "Same streets, no guide. Free.",
+          "pros": [
+            "Free",
+            "Go at our own pace"
+          ],
+          "cons": [
+            "No stories"
+          ],
+          "flex": true,
+          "details": [
+            "The forts have free ranger talks if you want some history."
+          ],
+          "url": "",
+          "verified": true
+        }
+      ],
+      "more": [
+        {
+          "name": "NPS ranger talk at El Morro",
+          "tag": "Free",
+          "pp": 0,
+          "summary": "Free with the $10 fort ticket. Check the day's talk times at the desk when we arrive.",
+          "url": "https://www.nps.gov/saju/planyourvisit/fees.htm",
+          "verified": false
+        },
+        {
+          "name": "Per-person private / small-group walks",
+          "tag": "Pricier",
+          "pp": 90,
+          "summary": "~$50–130 each on Expedia/Travelocity/AAA. Same idea as our pick but priced per head, so ~$600–1,560 for 12.",
+          "url": "https://www.aaa.com/tripcanvas/thing-to-do/private-tour-of-old-san-juan-15210P1",
+          "verified": false
+        },
+        {
+          "name": "Ghosts & legends walk (evening)",
+          "tag": "Night option",
+          "pp": 65,
+          "summary": "~$65 each, 2–3.5 hrs. Fun, but Sunday night is Vianda then La Factoría.",
+          "url": "https://carnival.com/shore-excursions/san-juan/ghosts--legends-of-old-san-juan-427141",
+          "verified": false
+        },
+        {
+          "name": "Food tour (Flavors of San Juan / Spoon)",
+          "tag": "Skip",
+          "pp": 150,
+          "summary": "~$129–179 each, 3 hrs, 4–5 tasting stops. Clashes with lunch and Vianda that night.",
+          "url": "https://www.travelocity.com/things-to-do/old-san-juan-food-history-tour-with-tastings.a481922.activity-details",
+          "verified": false
+        }
+      ]
     }
   }
 }

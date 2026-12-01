@@ -33,7 +33,7 @@ var CATS = {
 var LAB = {
   's0-fly': [['Flight in', 'Flight'], '✈️'], 's0-uber': ['Ubers', '🚕'], 's0-house': [['Check in + food', 'Check in'], '🏠'], 's0-dinner': ['Dinner in', '🍝'],
   's0-pregame': [['Pool + games', 'Games'], '🍻'], 's0-out': [['Going out', 'Out'], '🪩'],
-  's1-kasalta': ['Kasalta', '☕'], 's1-morro': ['El Morro', '🏰'], 's1-walk': ['The walk', '🚶'], 's1-lunch': [['Lunch', 'Lunch'], '🍛'],
+  's1-kasalta': ['Kasalta', '☕'], 's1-morro': ['El Morro', '🏰'], 's1-walk': ['Guided walk', '🧭'], 's1-lunch': [['Lunch', 'Lunch'], '🍛'],
   's1-sancris': [['San Cristóbal', 'San Cris'], '🏰'], 's1-pool': [['Pool, nap, pregame', 'Pool + pre'], '🏊'], 's1-dinner': ['Vianda', '🍽️'], 's1-factoria': [['La Factoría', 'Factoría'], '💃'],
   's2-leave': ['Van', '🚐'], 's2-atv': ['ATV', '🏍️'], 's2-yunque': [['El Yunque hike', 'Hike'], '🥾'], 's2-kiosks': [['Luquillo kiosks', 'Kiosks'], '🌮'],
   's2-home': ['Van back', '🚐'], 's2-dinner': ['Dinner in', '🍝'],

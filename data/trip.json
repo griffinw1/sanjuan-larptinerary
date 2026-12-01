@@ -236,7 +236,7 @@
      "end": "12:30",
      "cat": "activity",
      "title": "Castillo San Felipe del Morro",
-     "text": "Two Uber XLs (~$20–32 per car). $10 covers <b>both</b> forts for 24 hours. <b>Card or contactless only, no cash.</b> 1.5–2 hrs.",
+     "text": "Two Uber XLs (~$20–32 per car). Our private guide meets us at El Morro. $10 covers <b>both</b> forts for 24 hours. <b>Card or contactless only, no cash.</b> 1.5–2 hrs.",
      "chips": [
       "$10 both forts",
       "Card only",
@@ -260,13 +260,27 @@
      "time": "12:30",
      "end": "13:30",
      "cat": "activity",
-     "title": "The walk: Calle del Cristo, Fortaleza, La Perla overlook",
-     "text": "Downhill from El Morro: Capilla del Cristo, Calle Fortaleza (umbrellas if they're up), the La Perla overlook, Paseo de la Princesa. Free.",
+     "title": "Private guided walk: Calle del Cristo, Fortaleza, La Perla",
+     "text": "Our own guide walks us downhill from El Morro: Capilla del Cristo, Calle Fortaleza (umbrellas if they're up), the La Perla overlook, Paseo de la Princesa. ~$288+ for the group (~$25–35 each), tip extra. Ends right at lunch.",
      "chips": [
-      "Free",
+      "Private guide",
+      "~$25–35 pp",
       "Walking shoes"
      ],
-     "definite": true
+     "definite": true,
+     "key": true,
+     "links": [
+      {
+       "url": "https://www.toursbylocals.com/tours/puerto-rico/san-juan/neighbourhoods/old-san-juan",
+       "label": "ToursByLocals",
+       "icon": "🧭"
+      },
+      {
+       "url": "https://www.civitatis.com/en/san-juan/san-juan-private-tour",
+       "label": "Civitatis private tour",
+       "icon": "🧭"
+      }
+     ]
     },
     {
      "id": "s1-lunch",
@@ -1014,10 +1028,10 @@
    "title": "Old San Juan + the forts",
    "emoji": "🏰",
    "status": "definite",
-   "summary": "Two Spanish forts on one $10 ticket, the old city, and the best bar street on the island. 15 min from the house.",
+   "summary": "Two Spanish forts on one $10 ticket, a private guide for the walk through the old city, and the best bar street on the island. 15 min from the house.",
    "facts": [
     "$10 both forts / 24 hrs",
-    "Card only",
+    "Private guide ~$25–35 pp",
     "~15 min Uber",
     "Half day + night"
    ],
@@ -1053,12 +1067,12 @@
      ]
     },
     {
-     "name": "Self-guided walk",
-     "price": "Free",
-     "duration": "3–4 hrs",
-     "note": "Calle del Cristo, Fortaleza (the umbrella street, when it's up), the La Perla overlook, Paseo de la Princesa, Calle San Sebastián.",
-     "url": "https://www.discoverpuertorico.com/",
-     "url_label": "Discover Puerto Rico",
+     "name": "Private guided walk (just us)",
+     "price": "~$288+ for the group (~$25–35 each)",
+     "duration": "~2–3 hrs",
+     "note": "Our own guide from El Morro down through Calle del Cristo, Fortaleza (the umbrella street), the La Perla overlook and Paseo de la Princesa. Priced per group, so it's cheaper than per-person tours for 12. Confirm Sunday availability and give them the group size.",
+     "url": "https://www.toursbylocals.com/tours/puerto-rico/san-juan/neighbourhoods/old-san-juan",
+     "url_label": "ToursByLocals (private guides)",
      "photos": [
       {
        "file": "media/opt/oldsj_walk_1.webp",
@@ -1851,6 +1865,18 @@
    "owner": "",
    "url": "",
    "url_label": ""
+  },
+  {
+   "id": "oldsjguide",
+   "title": "Book a private Old San Juan guide (Sun Mar 7)",
+   "text": "Private walking guide for all 12, Sun Mar 7, meeting at El Morro ~10:30 for ~2–3 hrs (fort + the walk down to lunch). ~$288+ for the group (~$25–35 each), plus tip. Priced per group, not per person. Confirm they work Sunday.",
+   "urgency": "soon",
+   "when": "By mid-Feb",
+   "done": false,
+   "who": "all",
+   "owner": "",
+   "url": "https://www.toursbylocals.com/tours/puerto-rico/san-juan/neighbourhoods/old-san-juan",
+   "url_label": "Find a guide"
   },
   {
    "id": "fajardo",
