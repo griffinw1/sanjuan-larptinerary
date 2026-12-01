@@ -119,7 +119,7 @@ function build() {
       S.ready = true; clearTimeout(S.timer);
       addMarkers();
       m.on('click', function (e) { var t = e.originalEvent && e.originalEvent.target; if (t && t.closest && t.closest('.sjpin')) return; closeCard() });
-      m.on('pitchend', function (e) { if (e.originalEvent) S.userPitched = true });
+      m.on('pitchend', function (e) { if (e.originalEvent) S.userPitched = true; paintCtl() });
       m.on('zoomend', autoPitch);
       frame('metro', true);
       SJ.map = m; SJ.markers = shim;
@@ -137,7 +137,7 @@ Ctl.prototype.onAdd = function () {
   d.innerHTML = '<button type="button" data-c="3d"></button><button type="button" data-c="rings" title="5, 10 and 15-minute walks from the house" aria-label="Walking rings around the house" aria-pressed="false">🚶</button><button type="button" data-c="fs" aria-label="Full screen" title="Full screen">⛶</button>';
   d.addEventListener('click', function (e) {
     var b = e.target.closest('[data-c]'); if (!b) return; SJ.buzz(8);
-    if (b.dataset.c === '3d') set3d(!S.d3);
+    if (b.dataset.c === '3d') tap3d();
     else if (b.dataset.c === 'rings') setRings(!S.rings, true);
     else setFs(!S.fs);
   });
@@ -145,7 +145,7 @@ Ctl.prototype.onAdd = function () {
 };
 Ctl.prototype.onRemove = function () { if (this._d && this._d.parentNode) this._d.parentNode.removeChild(this._d) };
 function paintCtl() {
-  var b3 = $('.sj-ctl [data-c="3d"]'); if (b3) { b3.textContent = S.d3 ? '2D' : '3D'; b3.title = S.d3 ? 'Flat map' : 'Tilt and show buildings in 3D'; b3.setAttribute('aria-label', b3.title) }
+  var b3 = $('.sj-ctl [data-c="3d"]'); if (b3) { var t = S.d3 && S.map && S.map.getPitch() > 5 && !S.sat; b3.textContent = '3D'; b3.classList.toggle('on', !!t); b3.title = t ? 'Back to a flat map' : 'Tilt and show buildings in 3D'; b3.setAttribute('aria-label', b3.title); b3.setAttribute('aria-pressed', t ? 'true' : 'false') }
   var br = $('.sj-ctl [data-c="rings"]'); if (br) { br.classList.toggle('on', S.rings); br.setAttribute('aria-pressed', S.rings) }
   var bf = $('.sj-ctl [data-c="fs"]'); if (bf) { bf.textContent = S.fs ? '✕' : '⛶'; bf.title = S.fs ? 'Exit full screen' : 'Full screen'; bf.setAttribute('aria-label', bf.title) }
 }
@@ -385,6 +385,19 @@ function setRings(on, fit) {
 }
 
 /* ---------- toggles ---------- */
+/* The 3D button: if we're flat (zoomed out, 3D off, or on satellite), it always DOES something visible: turns 3D on,
+   leaves satellite (buildings only draw on the Map view) and flies in to street level, tilted. Tapping it again while
+   tilted goes back to flat. */
+function tap3d() {
+  var m = S.map; if (!m) { set3d(!S.d3); return }
+  var tilted = S.d3 && m.getPitch() > 5 && !S.sat;
+  if (tilted) { set3d(false); return }
+  if (S.sat) { setSat(false); SJ.toast('3D buildings show on the Map view') }
+  if (!S.d3) set3d(true);
+  S.userPitched = false;
+  var z = m.getZoom();
+  m.easeTo({ center: z < 14 ? (S.lastPin || HOME) : m.getCenter(), zoom: Math.max(z, 15.6), pitch: PITCH, bearing: m.getBearing() || -20, duration: reduce ? 0 : 1200 });
+}
 function set3d(on) {
   var m = S.map; S.d3 = on; LS.set('sjMap3d', on); paintCtl(); if (!m) return;
   if (on) { m.setMaxPitch(70); S.userPitched = false; if (m.getZoom() >= 14) m.easeTo({ pitch: PITCH, duration: reduce ? 0 : 600 }) }
@@ -407,7 +420,7 @@ function setSat(on) {
   if (!m) return;
   if (m.getLayer('sj-sat')) m.setLayoutProperty('sj-sat', 'visibility', on ? 'visible' : 'none');
   if (m.getLayer('sj-3d')) m.setLayoutProperty('sj-3d', 'visibility', on ? 'none' : 'visible');
-  baseVis(m, on);
+  baseVis(m, on); paintCtl();
 }
 function setFs(on) {
   S.fs = on; var stage = $('#mapStage');
