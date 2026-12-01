@@ -338,14 +338,14 @@
      "photo_caption": "Santaella",
      "links": [
       {
+       "url": "https://www.viandapr.com/",
+       "label": "Website",
+       "icon": "🌐"
+      },
+      {
        "url": "https://viandapr.com/private-events",
        "label": "Private room",
        "icon": "🚪"
-      },
-      {
-       "url": "https://resy.com/cities/san-juan-puerto-rico/venues/vianda",
-       "label": "Resy",
-       "icon": "📅"
       }
      ],
      "kind": "reserved"
@@ -425,6 +425,13 @@
      "chips": [
       "~$12–25 pp",
       "Beach"
+     ],
+     "links": [
+      {
+       "url": "https://www.google.com/maps/search/?api=1&query=Kioskos+de+Luquillo",
+       "label": "Luquillo kiosks",
+       "icon": "📍"
+      }
      ]
     },
     {
@@ -575,6 +582,18 @@
      "text": "Pinky's on Calle Loíza for wraps and batidos, or Café con Cé for coffee.",
      "chips": [
       "Slow morning"
+     ],
+     "links": [
+      {
+       "url": "https://www.google.com/maps/search/?api=1&query=Pinky's+1902+Calle+Loiza+San+Juan",
+       "label": "Pinky's",
+       "icon": "📍"
+      },
+      {
+       "url": "https://www.google.com/maps/search/?api=1&query=Cafe+con+Ce+1765+Calle+Loiza+San+Juan",
+       "label": "Café con Cé",
+       "icon": "📍"
+      }
      ]
     },
     {
@@ -622,7 +641,19 @@
       "~$15–30 pp",
       "Walk-in"
      ],
-     "kind": "easy"
+     "kind": "easy",
+     "links": [
+      {
+       "url": "https://www.google.com/maps/search/?api=1&query=Calle+Loiza+San+Juan+restaurants",
+       "label": "Calle Loíza",
+       "icon": "📍"
+      },
+      {
+       "url": "tel:+17877268700",
+       "label": "La Cueva (takeout)",
+       "icon": "📞"
+      }
+     ]
     },
     {
      "id": "s4-bars",
@@ -700,14 +731,14 @@
      ],
      "links": [
       {
+       "url": "https://www.mariopagan.com/mprestaurants",
+       "label": "Website",
+       "icon": "🌐"
+      },
+      {
        "url": "tel:+17875226444",
        "label": "(787) 522-6444",
        "icon": "📞"
-      },
-      {
-       "url": "https://www.opentable.com/r/mario-pagan-restaurant-reservations-san-juan",
-       "label": "OpenTable",
-       "icon": "📅"
       }
      ],
      "kind": "reserved"
@@ -1536,7 +1567,7 @@
     "price": "~$80–110 pp",
     "text": "Nice night #2, the farewell. Private dining room; call to book it. 8 PM, then the last night out. Backup: Cocina al Fondo (Thu–Sun, call for 12).",
     "order": "Ask what the kitchen is proud of that week.",
-    "url": "",
+    "url": "https://www.mariopagan.com/mprestaurants",
     "book_url": "https://www.opentable.com/r/mario-pagan-restaurant-reservations-san-juan",
     "book_label": "OpenTable",
     "phone": "(787) 522-6444",
