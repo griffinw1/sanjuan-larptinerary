@@ -66,91 +66,31 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:13px}
 </head>
 <body>
 
-<header class="hero">
-  <img src="media/opt/boat_private_2.webp" alt="Eco Isleño catamaran anchored in clear turquoise water with people on a floating mat" fetchpriority="high">
-  <div class="wrap">
-    <div class="eyebrow">Tue Mar 9 · Icacos · Fajardo</div>
-    <h1>Our own boat.</h1>
-    <p>Six hours on a private catamaran at an uninhabited island. Lunch, open bar, snorkel gear, our music, zero strangers.</p>
-    <div class="price-hero"><b>~$245</b><span>each, all-in, if all 12 go</span></div>
-  </div>
-</header>
+<main class="wrap" style="padding-top:16px">
+  <img src="media/opt/boat_private_2.webp" alt="Eco Isleño catamaran anchored in clear turquoise water with people on a floating mat" style="border-radius:18px;aspect-ratio:16/9;object-fit:cover;width:100%">
+  <div class="eyebrow" style="margin-top:14px">Tue Mar 9 · Icacos · 9:30–3:30</div>
+  <h1 style="font-size:clamp(34px,8vw,52px);margin:6px 0 8px">Our own boat.</h1>
+  <p style="margin:0;color:var(--soft)">Private catamaran to an uninhabited island. Lunch, open bar, snorkel gear, our music, no strangers.</p>
 
-<main class="wrap">
-
-<section>
-  <h2>Yes, it's not cheap. Here's the math.</h2>
-  <div class="card">
-    <div class="row"><span>Private boat for the day (tip, tax, fees included)</span><span class="v">$2,583</span></div>
-    <div class="row"><span>÷ 12 people</span><span class="v">$215 each</span></div>
-    <div class="row"><span>Uber XLs to Fajardo and back (~1 hr each way)</span><span class="v">~$30 each</span></div>
-    <div class="row"><span><b>Total</b></span><span class="v"><b>~$245 each</b></span></div>
-  </div>
-  <div class="grid" style="margin-top:12px">
-    <div class="card stat"><b>~$36/hr</b><span>Six hours on the water, food and drinks included.</span></div>
-    <div class="card stat"><b>Lunch + bar</b><span>Already in the price. You'd spend $60–80 on food and drinks on a beach day anyway.</span></div>
-    <div class="card stat"><b>+$42</b><span>Over the shared boat. That's the whole premium for no strangers and a rain date.</span></div>
-  </div>
-</section>
-
-<section>
-  <h2>What this costs in the States</h2>
-  <p class="lead">A crewed private power catamaran in Miami for 6 hours, with drinks, lists at <b>$4,300–5,500</b>. No lunch, tax and tip on top.</p>
-  <div class="grid">
-    <div class="card"><div class="eyebrow" style="color:var(--muted)">Miami, for 12</div><div class="big" style="color:var(--muted)">$360–460</div><div class="note" style="margin-top:6px">each, before food, tax and tip</div></div>
-    <div class="card us"><div class="eyebrow">Us, Puerto Rico</div><div class="big">~$245</div><div class="note" style="margin-top:6px">each, lunch, bar, tip and Ubers included</div></div>
-  </div>
-  <p class="note">Miami figures are listed rates from Boatsetter and GetMyBoat, not quotes.</p>
-</section>
-
-<section>
-  <h2>The catch: it's one price for the boat</h2>
-  <p class="lead">The boat costs the same whether 8 of us go or 12. Every person who bails makes it more expensive for everyone else. So: everyone in.</p>
-  <div class="card">
-    <div class="slider"><span>How many of us go</span><input id="n" type="range" min="6" max="15" step="1" value="12" aria-label="Number of people"><span class="ppl" id="nOut">12</span></div>
+  <div class="card" style="margin-top:16px">
+    <div class="slider" style="margin-top:0"><span>If</span><input id="n" type="range" min="6" max="15" step="1" value="12" aria-label="Number of people"><span class="ppl" id="nOut">12</span><span>go</span></div>
     <div class="pp" id="pp">$245 <small>each, all-in</small></div>
     <p class="note" id="ppNote">Boat $215 + Ubers ~$30.</p>
   </div>
-</section>
 
-<section>
-  <h2>What's included</h2>
-  <div class="card">
-    <ul class="incl">
-      <li>9:30 AM – 3:30 PM at Icacos, an uninhabited cay with white sand and clear water</li>
-      <li>Lunch and snacks on board</li>
-      <li>Drinks: Don Q rum, Medalla, piña coladas, juice, soda, water</li>
-      <li>Snorkel gear, fins, floating belts</li>
-      <li>Captain + crew. Our playlist.</li>
-      <li>Thursday Mar 11 is open as a rain date</li>
-    </ul>
-    <div class="photos">
-      <img src="media/opt/boat_private_1.webp" alt="People on a floating mat next to the Eco Isleño catamaran by a green hillside" loading="lazy">
-      <img src="media/opt/boat_private_3.webp" alt="Lunch on board: sandwiches, fruit and drinks at a table in the cabin" loading="lazy">
-    </div>
-    <div class="credit">Photos: East Island Excursions (official site)</div>
-  </div>
-</section>
+  <ul class="incl" style="margin-top:16px">
+    <li><span><b>Only +$42 each</b> over the shared boat. That's the whole price of no strangers + a Thursday rain date.</span></li>
+    <li><span><b>Lunch and drinks are included</b>, and you'd spend $60–80 on those at the beach anyway.</span></li>
+    <li><span><b>Miami lists this at $4,300–5,500</b> for 6 hrs (~$400 each), without food, tax or tip.</span></li>
+    <li><span><b>One charter a day.</b> Mar 9 is still open. Fully refundable until Feb 23.</span></li>
+  </ul>
 
-<section>
-  <div class="card deadline">
-    <h2 style="font-size:24px">Why decide now</h2>
-    <p style="margin:0">Each boat does <b>one private charter a day</b>. Mar 9 is still open, but whoever books it first gets it. The deposit is fully refundable until Feb 23, so locking it in costs nothing if plans change.</p>
-  </div>
-</section>
-
-<section>
-  <div class="card skip">
-    <h2 style="font-size:24px">Not in? Fair.</h2>
-    <p style="margin:0;color:var(--soft)">Skip it and take a beach day at Ocean Park for free, then meet everyone back at the house for dinner. Just say so in the chat early, because the price is split by however many go.</p>
-  </div>
+  <p class="note" style="margin-top:14px">Not in? Fair: beach day, free. Just say so early, since the boat is one price split by whoever goes.</p>
   <div class="cta">
-    <a class="btn" href="./#plans">Vote on the Larptinerary</a>
+    <a class="btn" href="./#plans">Vote</a>
     <a class="btn alt" href="https://eastislandpr.com/charters/eco-isleno-power-catamaran/" target="_blank" rel="noopener">See the boat ↗</a>
   </div>
-</section>
-
-<footer>Prices checked Nov 30, 2026 on East Island's booking page. Uber cost is an estimate (2 XLs each way, ~$75–100 per car). Nothing is booked yet.</footer>
+  <footer style="padding:24px 0 36px">Prices from East Island's booking page (Nov 30). Ubers estimated. Miami: listed rates on Boatsetter/GetMyBoat. Photo: East Island Excursions. Nothing booked yet.</footer>
 </main>
 
 <script>
