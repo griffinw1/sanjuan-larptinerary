@@ -199,3 +199,9 @@ filtered.
 8. **Emma / Xander:** if either confirms, add them to `people`, the split and the rooms.
 9. **Unverified:** some dinner phone numbers and catamaran/jet-ski prices (marked in the research JSON). Beli scores for the
    dinner picks aren't pulled yet (beli-lookup skill).
+
+## Secrets sync (Nov 30)
+- `src/features/66-secretsync.*`: each person's coquí + secret finds are saved to the shared KV store as `lps_<slug>` = base36 bitmask of 14 bits (c1..c5, then the 9 secrets in `SJEggs2.meta()` order). Full set = `cn3`.
+- Profile → device: on load, bits saved under your name are written into localStorage, then the page reloads once. Device → profile: OR-merged, never wiped.
+- One-time reset `EPOCH = 'r1-2026-11-30'`: everyone except `KEEP` (griffin, anna-b, patty) is wiped to 0 on each device, once per person.
+- Leaderboard sits inside the secrets dropdown (`.ss-board`). KV writes from curl need `-H "Content-Length: 0"` (else 411).
