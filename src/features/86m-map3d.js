@@ -678,3 +678,43 @@ window.SJMap3D = {
   photo: function (on) { on === false ? closePR(true) : openPR() },
   get failed() { return S.failed }, get map() { return S.map }, _state: S, _pr: PR
 };
+
+/* ---------- "How to move" help: a small ? button on the map, content follows the device + mode ---------- */
+(function () {
+  var wrap = document.getElementById('mapWrap'); if (!wrap) return;
+  var touch = matchMedia('(pointer: coarse)').matches, dev = touch ? 'phone' : 'computer';
+  var ROWS = {
+    flat: {
+      computer: [['Move', 'Click and drag'], ['Zoom', 'Hold Ctrl/⌘ + scroll, or + / −'], ['Tilt', 'Right-click + drag up/down'], ['Rotate', 'Right-click + drag left/right'], ['Face north', 'Compass ▲'], ['3D', 'Tap 3D to fly in and tilt; again for flat']],
+      phone: [['Move', 'Two fingers (or ⛶ full screen for one)'], ['Zoom', 'Pinch, or + / −'], ['Tilt', 'Two-finger drag up/down'], ['Rotate', 'Two-finger twist'], ['Face north', 'Compass ▲'], ['3D', 'Tap 3D to fly in and tilt; again for flat']]
+    },
+    photo: {
+      computer: [['Move', 'Click and drag'], ['Zoom', 'Scroll wheel'], ['Tilt', 'Ctrl + drag up/down (or middle-click drag)'], ['Rotate', 'Ctrl + drag left/right (or right-click drag)'], ['Leave', '✕ Flat map, top right']],
+      phone: [['Move', 'One finger'], ['Zoom', 'Pinch'], ['Tilt', 'Two-finger drag up/down'], ['Rotate', 'Two-finger twist'], ['Leave', '✕ Flat map, top right']]
+    }
+  };
+  var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'sj-help'; btn.setAttribute('aria-expanded', 'false');
+  btn.innerHTML = '<b>?</b><span>Controls</span>';
+  var pan = document.createElement('div'); pan.className = 'sj-helpp'; pan.hidden = true; pan.setAttribute('role', 'dialog'); pan.setAttribute('aria-label', 'Map controls');
+  wrap.appendChild(btn); wrap.appendChild(pan);
+  function mode() { return wrap.classList.contains('pr') ? 'photo' : 'flat' }
+  function paint() {
+    var m = mode();
+    pan.innerHTML = '<div class="sjh-top"><b>' + (m === 'photo' ? '3D photo' : 'Map') + ' controls</b><button type="button" class="sjh-x" aria-label="Close">×</button></div>' +
+      '<div class="sjh-seg">' + ['phone', 'computer'].map(function (d) { return '<button type="button" data-d="' + d + '" class="' + (d === dev ? 'on' : '') + '">' + (d === 'phone' ? '📱 Phone' : '💻 Computer') + '</button>' }).join('') + '</div>' +
+      '<dl>' + ROWS[m][dev].map(function (r) { return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>' }).join('') + '</dl>' +
+      '<p class="sjh-tip">Tap a pin, then 🚶 for the walk from the house.' + (m === 'flat' ? ' <b>3D photo</b> (top left) shows the real city in 3D.' : '') + '</p>';
+  }
+  function show(on) { pan.hidden = !on; btn.setAttribute('aria-expanded', on ? 'true' : 'false'); btn.classList.remove('nudge'); if (on) { paint(); try { localStorage.setItem('sjMapHelpSeen', '1') } catch (e) { } } }
+  btn.addEventListener('click', function (e) { e.stopPropagation(); SJ.buzz && SJ.buzz(6); show(pan.hidden) });
+  pan.addEventListener('click', function (e) {
+    e.stopPropagation();
+    var d = e.target.closest('[data-d]'); if (d) { dev = d.dataset.d; paint(); return }
+    if (e.target.closest('.sjh-x')) show(false);
+  });
+  /* repaint when switching between flat and 3D photo */
+  new MutationObserver(function () { if (!pan.hidden) paint() }).observe(wrap, { attributes: true, attributeFilter: ['class'] });
+  var seen = false; try { seen = !!localStorage.getItem('sjMapHelpSeen') } catch (e) { }
+  if (!seen) btn.classList.add('nudge');
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pan.hidden) show(false) });
+})();

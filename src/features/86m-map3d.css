@@ -95,3 +95,22 @@ html.sj-mapfs main{z-index:57}
 .mapwrap.pr .maproute{right:auto}
 @media (prefers-reduced-motion:reduce){.sjpr-load .sp{animation:none}}
 @media(max-width:560px){.sjpr-bar{top:70px}.mapwrap.pr .maproute{top:122px}.mapwrap.pr:has(.mcard:not([hidden])) .sjpr-cred{top:122px}.mapwrap.pr:has(.maproute:not([hidden])):has(.mcard:not([hidden])) .sjpr-cred{top:174px}.sjpr-cred{max-width:calc(100% - 16px);font-size:8.5px;padding:2px 6px}.sjpr-cred .cesium-credit-logoContainer img{height:12px!important}}
+/* "? Controls" help */
+.sj-help{position:absolute;left:10px;bottom:10px;z-index:6;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px 0 6px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 13px var(--sans);box-shadow:var(--shadow);cursor:pointer}
+.sj-help b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-size:14px}
+[data-theme="dark"] .sj-help b{color:#05201C}
+.sj-help.nudge{animation:sjh-pulse 2s var(--ease) 3}
+@keyframes sjh-pulse{0%,100%{box-shadow:var(--shadow)}50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 35%,transparent)}}
+@media (prefers-reduced-motion:reduce){.sj-help.nudge{animation:none}}
+.mapwrap:has(.mcard:not([hidden])) .sj-help{display:none}
+.sj-helpp{position:absolute;left:10px;bottom:54px;z-index:7;width:min(330px,calc(100% - 20px));max-height:calc(100% - 70px);overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 40px -12px rgba(0,0,0,.5);padding:12px 14px;font:500 14px/1.35 var(--sans)}
+.sjh-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.sjh-x{width:32px;height:32px;border-radius:50%;border:0;background:var(--card2);color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
+.sjh-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:3px;margin-bottom:10px}
+.sjh-seg button{min-height:34px;border:0;border-radius:9px;background:none;color:var(--soft);font:600 13px var(--sans);cursor:pointer}
+.sjh-seg button.on{background:var(--accent);color:#fff}
+[data-theme="dark"] .sjh-seg button.on{color:#05201C}
+.sj-helpp dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:0}
+.sj-helpp dt{font-weight:700;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em;padding-top:2px}
+.sj-helpp dd{margin:0}
+.sjh-tip{margin:10px 0 0;font-size:13px;color:var(--soft)}
