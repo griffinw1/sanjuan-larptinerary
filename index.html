@@ -713,7 +713,7 @@ body.gated #prog{display:none}
   </section>
 
   <footer>
-    <div>The Larptinerary · San Juan · built for Senior Spreak <span class="coqui" data-egg="c5" aria-label="a hidden coquí"></span></div>
+    <div>The Larptinerary · San Juan · built for Senior Spreak <span class="coqui" data-egg="c5" aria-label="a hidden coquí"></span> · <a href="./" class="tap" onclick="location.href=location.pathname;return false">Welcome screen</a></div>
     <div>Prices are estimates unless marked booked. Nothing here is a confirmation: check your own booking emails.</div>
     <details><summary>Photo credits</summary><div id="credits"></div></details>
   </footer>
@@ -873,7 +873,7 @@ function openPicker(){
   $('#sheet').classList.add('on');$('#sheetBg').classList.add('on');
 }
 document.addEventListener('click',function(e){var b=e.target.closest('[data-who]');if(!b)return;buzz(10);setWho(b.dataset.who||null);closeSheet();buildNav2();toast(b.dataset.who?'Hi '+PBY[b.dataset.who].name+'!':'Browsing as a guest')});
-function buildNav2(){var g=$('#sheetGrid');delete g.dataset.mode;g.innerHTML=TABS.filter(function(t){return ['overview','days','plans','map-tab'].indexOf(t[0])<0}).map(function(t){return '<button class="sheet-b tap" data-go="'+t[0]+'"><span>'+t[2]+'</span>'+t[1]+'</button>'}).join('')+'<button class="sheet-b tap" id="sheetTheme"><span>🌗</span>Light / dark</button>';$('#sheetTheme').addEventListener('click',function(){toggleTheme();closeSheet()})}
+function buildNav2(){var g=$('#sheetGrid');delete g.dataset.mode;g.innerHTML=TABS.filter(function(t){return ['overview','days','plans','map-tab'].indexOf(t[0])<0}).map(function(t){return '<button class="sheet-b tap" data-go="'+t[0]+'"><span>'+t[2]+'</span>'+t[1]+'</button>'}).join('')+'<button class="sheet-b tap" id="sheetTheme"><span>🌗</span>Light / dark</button><button class="sheet-b tap" id="sheetWelcome"><span>🌅</span>Welcome screen</button>';$('#sheetTheme').addEventListener('click',function(){toggleTheme();closeSheet()});$('#sheetWelcome').addEventListener('click',function(){location.href=location.pathname})}
 
 /* ---------- DAYS (tabs + swipe) ---------- */
 var curDay=0;
@@ -3258,6 +3258,7 @@ function build() {
   });
   add(L, 'Pages', '🐸', 'The coquí hunt', 'Five frogs hidden on the site', 'coqui frog eggs hidden secret golden', function () { jump('overview', function () { return $('.eggs-card') }) });
   add(L, 'Pages', '🌗', 'Dark mode', 'Bio bay night. Tap empty space to glow', 'dark mode light theme night bio', function () { var b = $('#themeBtn'); if (b) b.click() });
+  add(L, 'Pages', '🌅', 'Welcome screen', 'Back to the opening screen', 'welcome start intro gate opening home screen sun', function () { location.href = location.pathname });
   /* days + stops */
   T.days.forEach(function (d, i) {
     add(L, 'Days', '📅', d.date_short + ' · ' + d.title, d.glance, [d.dow, d.date_long, d.chip, d.intro, 'day ' + (i + 1)].join(' '), function () {

@@ -68,6 +68,7 @@ function build() {
   });
   add(L, 'Pages', '🐸', 'The coquí hunt', 'Five frogs hidden on the site', 'coqui frog eggs hidden secret golden', function () { jump('overview', function () { return $('.eggs-card') }) });
   add(L, 'Pages', '🌗', 'Dark mode', 'Bio bay night. Tap empty space to glow', 'dark mode light theme night bio', function () { var b = $('#themeBtn'); if (b) b.click() });
+  add(L, 'Pages', '🌅', 'Welcome screen', 'Back to the opening screen', 'welcome start intro gate opening home screen sun', function () { location.href = location.pathname });
   /* days + stops */
   T.days.forEach(function (d, i) {
     add(L, 'Days', '📅', d.date_short + ' · ' + d.title, d.glance, [d.dow, d.date_long, d.chip, d.intro, 'day ' + (i + 1)].join(' '), function () {
