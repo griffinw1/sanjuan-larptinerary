@@ -470,28 +470,28 @@
    "date_long": "Tuesday, March 9",
    "title": "Catamaran + house night",
    "glance": "Catamaran to Icacos, back by late afternoon, then pool + games at the house.",
-   "intro": "Boat in the morning with pickup from the house, back by late afternoon. Then nothing: food at the house, pool + games. <b>The boat is a vote.</b> Boats cancel about one winter day in several; Thursday is the rain date.",
+   "intro": "Boat in the morning, Uber XLs to Fajardo and back, back by late afternoon. Then nothing: food at the house, pool + games. <b>The boat is a vote.</b> Boats cancel about one winter day in several; Thursday is the rain date.",
    "banner": "boat",
    "stops": [
     {
      "id": "s3-leave",
-     "time": "7:45",
-     "end": "09:00",
+     "time": "8:15",
+     "end": "09:15",
      "cat": "travel",
-     "title": "Catamaran pickup at the house",
-     "text": "Book the catamaran <b>with San Juan pickup</b> (East Island and others offer it), or 2 Uber XLs to the marina (~1 hr).",
+     "title": "Uber XLs to the marina",
+     "text": "2 Uber XLs to Fajardo, ~1 hr. ~$75–100 per car each way (~$30 each round trip). Request both at once.",
      "chips": [
-      "No driving",
-      "Book pickup"
+      "~1 hr",
+      "~$30 pp round trip"
      ]
     },
     {
      "id": "s3-boat",
-     "time": "9:00",
+     "time": "9:30",
      "end": "15:30",
      "cat": "activity",
      "title": "Catamaran to Icacos",
-     "text": "Snorkel and beach at the uninhabited cays. Lunch and piña coladas on board. Shared boat ~$80–140 pp, private boat for 12 ~$75–190 pp. <b>Reef-safe sunscreen only.</b><br><b>Not doing the boat?</b> Stay in San Juan: Ocean Park beach, a Condado Lagoon paddleboard (~$30), or Piñones by Uber for the boardwalk and kiosks. Rejoin at the bio bay or dinner.",
+     "text": "Snorkel and beach at the uninhabited cays. Lunch and piña coladas on board. Private boat (Eco Isleño) ~$215 each + Ubers ~$30; shared ~$173. <b>Reef-safe sunscreen only.</b><br><b>Not doing the boat?</b> Stay in San Juan: Ocean Park beach, a Condado Lagoon paddleboard (~$30), or Piñones by Uber for the boardwalk and kiosks. Rejoin at the bio bay or dinner.",
      "chips": [
       "~6 hrs",
       "Lunch incl.",
@@ -513,17 +513,17 @@
     },
     {
      "id": "s3-home",
-     "time": "3:30",
+     "time": "4:30",
      "end": "20:30",
      "cat": "loose",
      "title": "Back to the house: pool, nap, dinner",
-     "text": "Shuttle drops us home. Shower, pool, nap. Dinner at the house: grill or order in (Uber Eats reaches Ocean Park).",
+     "text": "Uber XLs back (~1 hr). Shower, pool, nap. Dinner at the house: grill or order in (Uber Eats reaches Ocean Park).",
      "chips": [
       "Downtime",
       "~$10–20 pp",
       "At the house"
      ],
-     "start": "15:30",
+     "start": "16:30",
      "kind": "easy"
     },
     {
@@ -1814,7 +1814,7 @@
   {
    "id": "cars",
    "title": "Book tour transport for Mon + Tue",
-   "text": "No rental cars. Book the ATV tour and the catamaran <b>with San Juan pickup</b>.",
+   "text": "No rental cars. Book the ATV tour <b>with San Juan pickup</b>. Catamaran: Uber XLs to Fajardo.",
    "urgency": "soon",
    "when": "By mid-January",
    "done": false,
@@ -1826,7 +1826,7 @@
   {
    "id": "fajardo",
    "title": "Book the catamaran (Tue Mar 9)",
-   "text": "If it wins the vote: the catamaran from Fajardo with San Juan pickup (East Island runs a ~$25 pp shuttle).",
+   "text": "If it wins the vote: Eco Isleño (East Island) private catamaran to Icacos, Tue Mar 9, rain date Thu. $2,583 for 12; we Uber to the marina. One charter a day, so book early. Full refund until 14 days out.",
    "urgency": "soon",
    "when": "2–4 weeks ahead (by early Feb)",
    "done": false,
