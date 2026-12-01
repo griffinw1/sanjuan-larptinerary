@@ -500,6 +500,11 @@
      "vote": "boat",
      "links": [
       {
+       "url": "https://eastislandpr.com/charters/eco-isleno-power-catamaran/",
+       "label": "Book Eco Isleño (private)",
+       "icon": "⛵"
+      },
+      {
        "url": "https://www.eastislandpr.com/",
        "label": "East Island",
        "icon": "⛵"
@@ -1832,8 +1837,8 @@
    "done": false,
    "who": "all",
    "owner": "",
-   "url": "",
-   "url_label": ""
+   "url": "https://eastislandpr.com/charters/eco-isleno-power-catamaran/",
+   "url_label": "Book Eco Isleño"
   },
   {
    "id": "carabali",
