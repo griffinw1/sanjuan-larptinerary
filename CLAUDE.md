@@ -209,7 +209,7 @@ filtered.
 ## The Map tab (3D, Dec 1 2026)
 - `src/features/86m-map3d.{js,css}`. MapLibre GL **4.7.1** (unpkg, exact pin) + OpenFreeMap vector tiles: `liberty` in light, `dark`
   (repainted navy) in bio-bay mode. It loads lazily on the first Map tab open: core `initMap()` → `SJMap3D.open()`. Griffin picked
-  "3D buildings + walks", NOT Google photoreal.
+  "3D buildings + walks" first; Google photoreal was added Dec 1 as the "3D photo" mode (below).
 - **3D buildings** are our own `sj-3d` fill-extrusion (the style's own extrusion layer is removed). Pitch is 50° when zoomed to ≥14, flat
   when zoomed out. The 2D button locks pitch to 0 (`sjMap3d`). Satellite = Esri raster under the labels; buildings are hidden on it (`sjMapSat`).
 - **Pins** are DOM markers with the same `.pinx` / `.pinhome` look. A tap opens the bottom card `#mapCard`. 87-mappics and 88-distances are
@@ -225,3 +225,16 @@ filtered.
 - Theme changes call `setStyle`; `decorate()` re-adds every sj-* layer on `style.load`. Reduced motion → `jumpTo` instead of `flyTo`.
 - **Fallback:** if WebGL, the library or the style fails (15 s timeout), the module tears down and calls `SJ.mapFallback()`, the old
   Leaflet map (still in the template). Force-test: stub `getContext('webgl')` to null before opening the tab.
+- **3D photo (Photoreal, Dec 1):** Google Photorealistic 3D Tiles through CesiumJS **1.121.0** (jsdelivr, SRI-pinned, loaded
+  lazily on first use), same approach and same ion token as the Aspen site (token is restricted to griffinw1.github.io +
+  127.0.0.1:8791, so it's public on purpose). Entry: the third layer button **3D photo** (added by JS, so the Leaflet fallback never
+  shows it), or **3D while on Satellite**. It's a `#sjpr` layer over the live MapLibre map, which stays underneath: the card, day
+  chips, place chips and Walk/Drive all keep working, and pins/routes are mirrored into Cesium (DOM pins projected per frame, the
+  route as a clamped polyline). Opens at the MapLibre camera (`prCam`), tilted 55°, at least street zoom. **✕ Flat map** hands the
+  camera back (`prBack`) to whatever layer was on. Phones (coarse pointer) go full screen automatically, since Cesium takes every touch.
+- Heights: Google tiles are WGS84 ellipsoid heights. The geoid here is ~-42 m, so street level ≈ -38 (`PR_BASE`); pins then snap to
+  `scene.sampleHeight` as tiles load (El Yunque needs it). Collision detection only turns on after the first full load (the coarse root
+  tile otherwise shoves the camera km up), and there's deliberately no sampled-height camera clamp for the same reason.
+- Fail-safe: no WebGL, Cesium/script failure, token rejected (any origin but the two above, e.g. `localhost`), 25 s timeout, or >25
+  tile failures before the first load → toast "3D photo couldn't load here", the button is removed, and it stays on MapLibre. Leaving the
+  Map tab destroys the viewer. API: `SJMap3D.photo()` / `photo(false)`, state `SJMap3D._pr`. Walking rings don't draw in 3D photo.

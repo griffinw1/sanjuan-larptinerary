@@ -71,3 +71,27 @@ html.sj-mapfs main{z-index:57}
 .mapstage.fs .mapwrap.ml{flex:1;height:auto;min-height:0;border-radius:16px}
 .mapstage.fs .maprail{flex:none;padding:8px 0 0}
 @media (prefers-reduced-motion:reduce){.sjpin .pinx{transition:none}}
+
+/* 3D photo (Google Photorealistic 3D Tiles via Cesium), layered over the MapLibre map inside .mapwrap */
+.sjpr{position:absolute;inset:0;z-index:3;background:#a9d3ea;overflow:hidden}
+.sjpr .cesium-viewer,.sjpr .cesium-widget{width:100%;height:100%}
+.sjpr .cesium-widget canvas{outline:none}
+.sjpr-load{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;z-index:2;background:linear-gradient(#a9d3ea,#d9ecf3);color:#0E3B4A;font:700 15px var(--sans)}
+.sjpr-load .sp{width:34px;height:34px;border-radius:50%;border:3px solid rgba(14,59,74,.2);border-top-color:#0F8A90;animation:sjprSpin 1s linear infinite}
+@keyframes sjprSpin{to{transform:rotate(360deg)}}
+.sjpr-pins{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.sjpr-pins>.sjpin{position:absolute;left:0;top:0;pointer-events:auto;will-change:transform}
+.sjpr-bar{position:absolute;top:10px;right:10px;z-index:4;display:flex;gap:6px}
+.sjpr-bar button{min-height:44px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:800 14px var(--sans);box-shadow:var(--shadow)}
+.sjpr-bar .sjpr-fs{width:44px;padding:0;font-size:18px}
+.sjpr-cred{position:absolute;right:8px;bottom:8px;z-index:2;width:max-content;max-width:min(70%,560px);display:flex;align-items:center;gap:6px;font:500 10px/1.2 var(--sans);color:#fff;background:rgba(0,0,0,.45);padding:3px 8px;border-radius:12px}
+.sjpr-cred .cesium-widget-credits{position:static!important;display:flex!important;align-items:center;gap:6px;flex-wrap:wrap;padding:0!important;background:none!important;font:inherit!important;color:inherit!important;inset:auto!important}
+.sjpr-cred .cesium-credit-logoContainer{display:inline-flex!important;align-items:center}
+.sjpr-cred .cesium-credit-logoContainer img{height:16px!important;width:auto!important}
+.sjpr-cred .cesium-credit-textContainer{display:inline!important}
+.sjpr-cred .cesium-credit-textContainer img{height:12px!important;vertical-align:-2px!important}
+.sjpr-cred a,.sjpr-cred .cesium-credit-expand-link{color:#FFD27A}
+@media(max-width:699px){.mapwrap.pr:has(.mcard:not([hidden])) .sjpr-cred{bottom:auto;top:64px;right:8px}}
+.mapwrap.pr .maproute{right:auto}
+@media (prefers-reduced-motion:reduce){.sjpr-load .sp{animation:none}}
+@media(max-width:560px){.sjpr-bar{top:70px}.mapwrap.pr .maproute{top:122px}.mapwrap.pr:has(.mcard:not([hidden])) .sjpr-cred{top:122px}.mapwrap.pr:has(.maproute:not([hidden])):has(.mcard:not([hidden])) .sjpr-cred{top:174px}.sjpr-cred{max-width:calc(100% - 16px);font-size:8.5px;padding:2px 6px}.sjpr-cred .cesium-credit-logoContainer img{height:12px!important}}
