@@ -153,6 +153,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;op
 .dtabs::-webkit-scrollbar{display:none}
 .dtab{border:0;background:none;padding:0 12px;min-height:44px;border-radius:12px;font-weight:600;font-size:15px;color:var(--soft);white-space:nowrap}
 .dtab.on{color:var(--ink);background:var(--card);box-shadow:var(--shadow)}
+.dtab.dmore{display:none}
+@media(min-width:1000px) and (max-width:1399px){.dtab[data-go="lodging"],.dtab[data-go="travel"],.dtab[data-go="food"],.dtab[data-go="booking"],.dtab[data-go="packing"]{display:none}.dtab.dmore{display:inline-flex;align-items:center}}
 .top-right{margin-left:auto;display:flex;align-items:center;gap:6px}
 .icon-b{width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;font-size:18px}
 .navcount{display:inline-flex;align-items:center;gap:6px;padding:0 10px;min-height:36px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -707,6 +709,11 @@ body.gated #prog{display:none}
     <div class="wrap" id="bookingWrap"></div>
   </section>
 
+  <!-- MONEY (98-money) -->
+  <section class="panel" id="money" data-title="Money">
+    <div class="wrap" id="moneyWrap"></div>
+  </section>
+
   <!-- PACKING -->
   <section class="panel" id="packing" data-title="Packing">
     <div class="wrap" id="packingWrap"></div>
@@ -815,9 +822,10 @@ function tickCount(){
 }
 
 /* ---------- NAV ---------- */
-var TABS=[['overview','Home','🏠'],['days','Days','📅'],['plans','Vote','🗳️'],['lodging','The House','🏡'],['travel','Flights','✈️'],['map-tab','Map','🗺️'],['food','Food','🍽️'],['booking','Booking','✅'],['packing','Packing','🧳']];
+var TABS=[['overview','Home','🏠'],['days','Days','📅'],['plans','Vote','🗳️'],['lodging','The House','🏡'],['travel','Flights','✈️'],['map-tab','Map','🗺️'],['food','Food','🍽️'],['booking','Booking','✅'],['money','Money','💸'],['packing','Packing','🧳']];
 function buildNav(){
-  $('#dtabs').innerHTML=TABS.map(function(t){return '<button class="dtab tap" data-go="'+t[0]+'">'+t[1]+'</button>'}).join('');
+  $('#dtabs').innerHTML=TABS.map(function(t){return '<button class="dtab tap" data-go="'+t[0]+'">'+t[1]+'</button>'}).join('')+'<button class="dtab tap dmore" id="dMore">More ▾</button>';
+  $('#dMore').addEventListener('click',function(){$('#moreBtn').click()});
   $('#sheetGrid').innerHTML=TABS.filter(function(t){return ['overview','days','plans','map-tab'].indexOf(t[0])<0}).map(function(t){return '<button class="sheet-b tap" data-go="'+t[0]+'"><span>'+t[2]+'</span>'+t[1]+'</button>'}).join('')+'<button class="sheet-b tap" id="sheetTheme"><span>🌗</span>Light / dark</button>';
   document.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(!b)return;e.preventDefault();buzz(6);go(b.dataset.go);closeSheet();});
   $('#moreBtn').addEventListener('click',function(){buzz(6);buildNav2();$('#sheet').classList.add('on');$('#sheetBg').classList.add('on')});
@@ -835,7 +843,7 @@ function go(id,fromHash){
   if(!document.getElementById(id))return;
   cur=id;$$('.panel').forEach(function(p){p.classList.toggle('on',p.id===id)});
   $$('[data-go]').forEach(function(b){if(b.classList.contains('bt')||b.classList.contains('dtab'))b.classList.toggle('on',b.dataset.go===id)});
-  var more=['lodging','travel','food','booking','packing'].indexOf(id)>=0;$('#moreBtn').classList.toggle('on',more);
+  var more=['lodging','travel','food','booking','money','packing'].indexOf(id)>=0;$('#moreBtn').classList.toggle('on',more);var dm=$('#dMore');if(dm)dm.classList.toggle('on',more&&id!=='money');
   /* real history entries, so the browser Back button goes to the previous tab instead of leaving the site */
   if(!fromHash&&location.hash!=='#'+id)history.pushState(null,'','#'+id);
   window.scrollTo({top:0,behavior:'instant'});

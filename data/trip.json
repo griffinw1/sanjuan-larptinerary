@@ -393,15 +393,15 @@
      "end": "12:30",
      "cat": "activity",
      "title": "ATV through the rainforest",
-     "text": "Mud, river crossings and views, with the rainforest included. See the ATV options on the Vote tab; most include pickup. Drivers need a <b>physical license</b>.<br><b>Not paying for ATV?</b> Take the same van and do the free stuff at the ranch's beach end, or stay back: Ocean Park beach, pool, Kasalta. Meet up for dinner.",
+     "text": "Griffin's pick: PR As A Local. ATV at the ranch under El Yunque, a rope-swing swimming hole, then Luquillo Beach; the van picks us up (confirm Ocean Park). Cheaper: Campo Rico in Carolina, 2 hrs, ~$111 each with Ubers. Drivers need a <b>physical license</b>.<br><b>Not paying for ATV?</b> Stay back: Ocean Park beach, pool, Kasalta. Meet up for dinner.",
      "chips": [
-      "From $80 (1 hr)",
+      "~$173 each (PR As A Local)",
       "16+ to drive"
      ],
      "links": [
       {
-       "url": "https://carabalirainforestpark.com/adventures/fourtrack/",
-       "label": "Carabalí ATV",
+       "url": "https://puertoricoasalocal.com/packages/rainforest-atv-swimming-and-beach-adventure-in-puerto-rico/",
+       "label": "PR As A Local",
        "icon": "🏍️"
       }
      ],
@@ -497,7 +497,7 @@
      "end": "15:30",
      "cat": "activity",
      "title": "Catamaran to Icacos",
-     "text": "Snorkel and beach at the uninhabited cays. Lunch and piña coladas on board. Private boat (Eco Isleño) ~$215 each + Ubers ~$35 each; shared half-day ~$141 each + Ubers. <b>Reef-safe sunscreen only.</b><br><b>Not doing the boat?</b> Stay in San Juan: Ocean Park beach, a Condado Lagoon paddleboard (~$30), or Piñones by Uber for the boardwalk and kiosks. Rejoin at the bio bay or dinner.",
+     "text": "Snorkel and beach at the uninhabited cays. Lunch and piña coladas on board. Private boat (Eco Isleño) ~$215 each + Ubers ~$35 each; shared half-day (1–5 PM) ~$141 each + Ubers. <b>Reef-safe sunscreen only.</b><br><b>Not doing the boat?</b> Stay in San Juan: Ocean Park beach, a Condado Lagoon paddleboard (~$30), or Piñones by Uber for the boardwalk and kiosks. Rejoin at the house ~4:30 or for dinner.",
      "chips": [
       "~6 hrs",
       "Lunch incl.",
@@ -607,7 +607,7 @@
      "vote": "jetski",
      "links": [
       {
-       "url": "https://www.discoverpuertorico.com/profile/ocean-pro-adventure-jet-ski-tour-boat-rental/9639",
+       "url": "https://oceanproadventure.com/",
        "label": "Ocean Pro",
        "icon": "🌊"
       }
@@ -819,22 +819,21 @@
    "title": "ATV in the rainforest foothills",
    "emoji": "🏍️",
    "status": "definite",
-   "summary": "Top pick: a pickup-included day with ATV in the El Yunque foothills, a swimming hole and Luquillo Beach. Beach-only UTVs leave from Ocean Park; Isabela has the best coast but no ride there.",
+   "summary": "Mon Mar 8. Griffin's pick: PR As A Local, a van-pickup day with ATV under El Yunque, a river swim and Luquillo Beach, ~$173 each. Cheapest: Campo Rico in Carolina, 2 hrs, ~$111 each with Ubers. Or skip it and take the beach.",
    "facts": [
-    "Rainforest, river, beach",
-    "Half or full day",
-    "From ~$90 pp",
-    "Pickup options",
+    "Mon Mar 8",
+    "~$111–173 pp",
+    "Pickup on the top pick",
     "Physical license"
    ],
-   "caveat": "Drivers need a physical driver's license (16+, 18+ at Toro Verde and Aventoura) and usually a card for a damage hold. Uber can drop at Carabalí or Campo Rico, but rides back from rural ranches are unreliable, so prefer the pickup options. Same-day cancellations are non-refundable almost everywhere.",
+   "caveat": "Drivers need a physical driver's license (16+). PR As A Local is pay-in-full, full refund 48+ hrs out, and caps a slot at 13, so any other booking that day locks us out. Campo Rico has no pickup and rides back from a rural ranch are unreliable, so book the return Uber.",
    "photo": "atv_2",
    "options": [
     {
      "name": "Rainforest ATV + swim + Luquillo Beach (Puerto Rico As A Local)",
-     "price": "$135 passenger / $160 driver (1-hr ATV); $160 / $210 (2-hr) + 11.5% tax. ~$165 pp for 6 doubles",
-     "duration": "7–8 hrs, door to door",
-     "note": "Hotel pickup (Old San Juan, Condado, Isla Verde; ask about Ocean Park), ATV at the 600-acre ranch under El Yunque, a rope-swing swimming hole, then an hour at Luquillo Beach. Group cap is 13, so 12 fits; lunch isn't included and it eats the whole day.",
+     "price": "$160 driver / $135 passenger (1-hr ATV) + 17.5% tax and fees = ~$173 each, 2 per ATV. 2-hr ATV: $210 / $160 (~$217 each)",
+     "duration": "7:30 AM–2:30 PM, door to door",
+     "note": "Van pickup (Old San Juan, Condado, Isla Verde; Ocean Park isn't listed, so confirm), ATV at the ranch under El Yunque, a rope-swing swimming hole, then an hour at Luquillo Beach. Lunch and tip are extra. Cap is 13 per slot.",
      "url": "https://puertoricoasalocal.com/packages/rainforest-atv-swimming-and-beach-adventure-in-puerto-rico/",
      "url_label": "Puerto Rico As A Local",
      "photos": [
@@ -860,9 +859,9 @@
     },
     {
      "name": "Carabalí 2-hr ATV or UTV + park van",
-     "price": "ATV from $80 (1 hr); UTV from $145. Van $105 for 1–3 + $35 each extra (~$420 for 12)",
-     "duration": "2 hrs + 45 min check-in + ~45 min each way",
-     "note": "El Yunque foothills, creek splashes, east-coast views and a 30-min Mameyes River swim. The park's own van does Metro-area pickup; UTVs seat up to 6, so two of them carry all 12. Same ranch as the package above, minus the beach.",
+     "price": "2-hr ATV, 6 doubles: $1,458 (~$121 each) + park van ~$420 = ~$156 each",
+     "duration": "2 hrs (9:30, 12:30 or 2:30) + check-in + ~45 min each way",
+     "note": "Foothill trails, creek splashes and a Mameyes River swim. Van: $105 for the first 3 + $35 each extra; call (787) 889-4954. The payer must show the physical card + matching ID (no Apple Pay). 2-hr UTVs seat a driver + 2 (~$115 each + van), so only 4 people drive.",
      "url": "https://carabalirainforestpark.com/adventures/fourtrack/",
      "url_label": "Carabalí",
      "photos": [
@@ -888,9 +887,9 @@
     },
     {
      "name": "Royal Adventures beach UTV (from Ocean Park)",
-     "price": "$350 per UTV (1–3 riders) + $111.50 insurance/tax. ~$155 pp for 4 UTVs",
+     "price": "\"$350 per group\" + $111.50 insurance. For 4 UTVs, ~$126–154 each depending on what \"group\" means (unverified)",
      "duration": "2 hrs",
-     "note": "Leaves from Ocean Park itself, then Isla Verde, Vacía Talega and Piñones: palm-lined sand tracks, ocean lookouts, a food stop. No rainforest, and 12 people means four Can-Ams at once; confirm they have four. UTV drivers must be 22+.",
+     "note": "Leaves from Ocean Park itself, then Isla Verde, Vacía Talega and Piñones: sand tracks, ocean lookouts, a food stop. No rainforest. WhatsApp only, no calendar, so ask if they can run four Can-Ams at once. Drivers must be 22+.",
      "url": "https://www.royaladventurespr.com/beach.html",
      "url_label": "Royal Adventures",
      "photos": [
@@ -916,9 +915,9 @@
     },
     {
      "name": "Campo Rico ATV (Carolina)",
-     "price": "2 hrs: $120 single / $175 double; private $175 / $230",
-     "duration": "2 hrs",
-     "note": "Ranch trails past a lake, limestone hills and bat caves with Taíno petroglyphs, plus a hilltop mojito bar. No pickup on the official site; it's ~20 min, so two UberXLs each way (est. $30–45 each), but book the ride back ahead since it's a rural ranch.",
+     "price": "$175 per double + 17.5% tax and fees = ~$103 each, + ~$8 each in Ubers",
+     "duration": "2 hrs (9, 12 or 3)",
+     "note": "Ranch trails past a lake, limestone hills and bat caves, plus a hilltop mojito bar. 20 min away: 2 UberXLs each way, ~$8 each round trip. Online takes only 4 people; for 12, call (787) 629-0222. Cancel 48 hrs out. No refund if anyone's caught drinking on site.",
      "url": "https://camporicotrailrides.com/trail-rides/atv-tours/",
      "url_label": "Campo Rico",
      "photos": [
@@ -944,9 +943,9 @@
     },
     {
      "name": "Aventoura Isabela coastal UTV",
-     "price": "$425 per UTV (up to 3) or $525 per 4-seat UTV. ~$130 pp for 3 UTVs",
+     "price": "3 + 1 UTVs = $2,115 (~$176 each), but the booking page says there's no room for 4 UTVs",
      "duration": "2.5 hrs + ~2 hrs drive each way",
-     "note": "The best coastline on this list: off-road to Punta Aguacate beach, the Pozo de Jacinto blowhole, Jobos, and the El Redondel overlook. Meets in Aguadilla with no transport, so it needs a hired van for 12; the FAQ says guides drive even though one price tier says self-drive.",
+     "note": "The best coastline on this list: Punta Aguacate, the Pozo de Jacinto blowhole, Jobos. Only Mon Mar 8 is open, it can't fit 12 online, and it needs a hired van. Skip.",
      "url": "https://aventourapr.com/our-tours/",
      "url_label": "Aventoura",
      "photos": [
@@ -972,9 +971,9 @@
     },
     {
      "name": "Toro Verde ATV + The Monster zipline",
-     "price": "ATV $99.99 per ATV (1–2 riders) + tax; Monster $114.99",
+     "price": "$99.99 per ATV (1–2 riders) + tax (~$56 each); The Monster zip +$114.99",
      "duration": "Full day with ~1.5 hrs each way",
-     "note": "Central mountains: an hour-long 14-mph caravan to an observation peak. The 2.5 km zipline is the real reason to go. No park transport; a third-party shuttle (787-245-9002) is the only no-car option.",
+     "note": "Central mountains: an hour-long caravan to an observation peak. The 2.5 km zipline is the real reason to go. Open Mon, closed Tue/Wed. No park transport; a third-party shuttle (787-245-9002) is the only no-car option.",
      "url": "https://toroverdepr.com/tour/toro-atv/reserve",
      "url_label": "Toro Verde",
      "photos": [
@@ -1078,23 +1077,23 @@
    "title": "Boat day to Icacos",
    "emoji": "⛵",
    "status": "vote",
-   "summary": "Catamaran from Fajardo to the Icacos cays. Snorkel, lunch, piña coladas.",
+   "summary": "Tue Mar 9, Thursday is the rain date. Griffin's pick: our own catamaran (Eco Isleño) to Icacos, 9:30–3:30, ~$250 each all-in. Or the shared half-day, 1–5 PM, ~$176 each. Lunch + drinks on both.",
    "facts": [
-    "~$80–190 pp",
-    "~6 hrs",
-    "~1 hr drive",
-    "Lunch incl."
+    "Tue Mar 9",
+    "~$176–250 pp all-in",
+    "~1 hr Uber each way",
+    "Lunch + drinks incl."
    ],
-   "caveat": "Shared boats are 40–70 strangers. A private boat for 12 is ~$875–2,250 total. Winter swell cancels some days; Thursday is the backup.",
+   "caveat": "All-in prices include Ubers: 2 UberXLs each way to Fajardo, ~$105 per car, ~$35 each round trip. The private boat is one price split by whoever goes, so ~$300 each if 10 go. Full refund 14+ days out (by Feb 23), or if the sea or the boat cancels.",
    "photo": "boat",
    "options": [
     {
-     "name": "Icacos snorkel + beach catamaran (East Island)",
-     "price": "~$80–140 pp (unverified) + 11.5% tax + $3 fee",
-     "duration": "~6 hrs",
-     "note": "Leaves Puerto del Rey Marina. Big power cats, so 12 fit easily.",
-     "url": "https://www.eastislandpr.com/",
-     "url_label": "East Island Excursions",
+     "name": "Shared half-day to Icacos (East Island)",
+     "price": "$141 each (tax + fees incl.) + ~$35 Ubers = ~$176",
+     "duration": "1:00–5:00 PM",
+     "note": "Same company, same island, 4 hrs, shared with strangers. Lunch buffet + drinks (piña coladas, rum punch, beer). Join or skip one by one.",
+     "url": "https://eastislandpr.com/tours/icacos-half-day-adventure/",
+     "url_label": "East Island half-day",
      "photos": [
       {
        "file": "media/opt/boat_icacos_1.webp",
@@ -1118,9 +1117,9 @@
     },
     {
      "name": "Spread Eagle II sail + snorkel",
-     "price": "~$90–130 pp (unverified)",
-     "duration": "~5–6 hrs",
-     "note": "From Villa Marina, Dock J. Max ~49 people, and you keep the snorkel. Lunch is a sandwich buffet.",
+     "price": "$1,645 for 12 (~$137 each) + ~$35 Ubers = ~$172",
+     "duration": "9:00 AM–2:30 PM",
+     "note": "Villa Marina, Dock J. Big shared boat (up to 49 people), sandwich buffet, and you keep the snorkel.",
      "url": "https://www.snorkelpr.com/",
      "url_label": "Spread Eagle II",
      "photos": [
@@ -1145,12 +1144,12 @@
      ]
     },
     {
-     "name": "Private catamaran for the 12 of us",
-     "price": "~$875–2,250 per boat (~$75–190 pp)",
-     "duration": "4–6 hrs",
-     "note": "Get the price in writing with tax, fuel and tip spelled out.",
-     "url": "https://www.eastislandpr.com/",
-     "url_label": "East Island private fleet",
+     "name": "Private catamaran: Eco Isleño (just us)",
+     "price": "$2,583 for the boat (~$215 each) + ~$35 Ubers = ~$250 each",
+     "duration": "9:30 AM–3:30 PM",
+     "note": "Up to 15 people. Deli buffet, open bar (Don Q, Medalla, piña coladas), snorkel gear. 10% tip, tax and fees included. Deposit $1,652. East Island's pickup is $525 (~$44 each), so Ubers are cheaper.",
+     "url": "https://eastislandpr.com/charters/eco-isleno-power-catamaran/",
+     "url_label": "Eco Isleño (East Island)",
      "photos": [
       {
        "file": "media/opt/boat_private_1.webp",
@@ -1176,7 +1175,7 @@
      "name": "Culebra / Flamenco Beach by public ferry",
      "price": "~$8.50 round trip + taxis",
      "duration": "Full day",
-     "note": "From Ceiba, not Fajardo. Cheapest, but sellouts and cancellations are common.",
+     "note": "From Ceiba, not Fajardo. Cheapest, but online seats sell out weeks ahead, residents board first, and winter seas cancel sailings. Not for 12.",
      "url": "https://puertoricoferry.com/en/buy-tickets/ceiba-culebra/",
      "url_label": "Puerto Rico Ferry",
      "photos": [
@@ -1204,26 +1203,26 @@
   },
   {
    "id": "jetski",
-   "title": "Jet skis at Isla Verde",
+   "title": "Jet skis in Piñones",
    "emoji": "🌊",
    "status": "vote",
-   "summary": "Isla Verde beach, 10 min away. Guided ride to Piñones or a freestyle rental. Two per ski.",
+   "summary": "Wed Mar 10, 10 AM. Griffin's pick: Ocean Pro freestyle, 30 min, ~$71 each with 2 per ski. Or their 90-min guided tour, ~$132 each. Leaves from Piñones, ~10 min by Uber.",
    "facts": [
-    "~$75–110 pp shared",
-    "45–90 min",
-    "~10 min away",
-    "18+/21+ drivers"
+    "Wed 10 AM",
+    "~$71 each (2 per ski)",
+    "Solo = pay for a double",
+    "18+ driver, physical ID"
    ],
-   "caveat": "Drivers need to be 18+ with a license, and some operators require 21+. The north-coast chop can be rough in March, so go in the morning. Use a PRTC-certified operator; DNER fines unlicensed ones.",
+   "caveat": "Going solo means paying for the whole ski (~$141 for 30 min). Drivers 18+ with a physical ID; the payer's card + matching ID at check-in. March opens online ~Feb 8, so call +1 787 399 1446 to hold it. No refunds within 24 hrs; a weather cancel isn't charged.",
    "photo": "jetski_2",
    "options": [
     {
-     "name": "Guided tour, Isla Verde → Piñones (Ocean Pro)",
-     "price": "~$150–215 per ski (unverified)",
-     "duration": "~90 min",
-     "note": "Includes a swim stop. Call ahead, since 12 may go in 2 waves. Leaves from Cangrejos Yacht Club in Piñones, not Isla Verde beach.",
-     "url": "https://www.discoverpuertorico.com/profile/ocean-pro-adventure-jet-ski-tour-boat-rental/9639",
-     "url_label": "Ocean Pro (Discover PR)",
+     "name": "Ocean Pro guided tour, 90 min",
+     "price": "$225 + tax per ski (~$264), ~$132 each with 2 per ski",
+     "duration": "90 min. Slots 10, 12, 2, 4",
+     "note": "A guide leads the ride along the coast, with a swim stop. Leaves from Boca de Cangrejos in Piñones, not Isla Verde beach. Up to 7 skis per slot, so one wave fits us.",
+     "url": "https://oceanproadventure.com/",
+     "url_label": "Ocean Pro",
      "photos": [
       {
        "file": "media/opt/jetski_oceanpro_1.webp",
@@ -1246,18 +1245,18 @@
      ]
     },
     {
-     "name": "Freestyle rental off Isla Verde",
-     "price": "~$115–160 per ski / 30 min (unverified)",
-     "duration": "30–60 min",
-     "note": "Small buoy-marked zones. Walk-up is possible on weekdays.",
-     "url": "",
-     "url_label": ""
+     "name": "Ocean Pro freestyle, 30 min",
+     "price": "$120 + tax per ski (~$141), ~$71 each with 2 per ski",
+     "duration": "30 min (45 min $170, 60 min $225 per ski). Hourly, 9–5",
+     "note": "No guide; we already have one on ATV day. Same dock in Piñones. 60 min works out to ~$132 each.",
+     "url": "https://oceanproadventure.com/",
+     "url_label": "Ocean Pro"
     },
     {
      "name": "San Juan Bay tour past El Morro",
      "price": "From ~$169 per ski (unverified)",
      "duration": "45–60 min",
-     "note": "Calmer water, and you see El Morro from the sea. Pricier.",
+     "note": "Calmer water, and you see El Morro from the sea. Pricier, and the listing says drivers 21+.",
      "url": "",
      "url_label": ""
     }
@@ -1857,26 +1856,26 @@
   },
   {
    "id": "carabali",
-   "title": "Book Carabalí ATV (Mon Mar 8)",
-   "text": "If they win: ~2 PM check-in. The person who pays must show up with the <b>physical card + ID</b>, and drivers need a physical license. Same-day bookings are non-refundable. Their van holds 11, so 12 needs 2 vans (~$420) or a private van.",
+   "title": "Book the ATV (Mon Mar 8)",
+   "text": "If PR As A Local: 12 seats on the 7:30 AM rainforest ATV + swim + Luquillo day, ~$2,080, pay in full, full refund 48+ hrs out. Ask them to confirm pickup in Ocean Park. Cap is 13 per slot, so book early. If Campo Rico: call (787) 629-0222 (online takes only 4), and book Ubers both ways.",
    "urgency": "soon",
    "when": "1–3 weeks ahead",
    "done": false,
    "who": "all",
    "owner": "",
-   "url": "https://carabalirainforestpark.com/",
-   "url_label": "Carabalí"
+   "url": "https://puertoricoasalocal.com/packages/rainforest-atv-swimming-and-beach-adventure-in-puerto-rico/",
+   "url_label": "PR As A Local"
   },
   {
    "id": "jetski",
    "title": "Book jet skis (Wed Mar 10 morning)",
-   "text": "If they win. Isla Verde, 18+/21+ drivers with a license. 12 people may go in 2 waves.",
+   "text": "Ocean Pro freestyle, Wed Mar 10, 10 AM, Piñones. Get a headcount first (2 per ski). March opens online ~Feb 8; call +1 787 399 1446 to hold it. Drivers 18+ with a physical ID; the payer's card + matching ID at check-in.",
    "urgency": "later",
-   "when": "3–7 days ahead",
+   "when": "Call to hold now; online ~Feb 8",
    "done": false,
    "who": "all",
    "owner": "",
-   "url": "https://www.discoverpuertorico.com/profile/ocean-pro-adventure-jet-ski-tour-boat-rental/9639",
+   "url": "https://oceanproadventure.com/",
    "url_label": "Ocean Pro"
   },
   {

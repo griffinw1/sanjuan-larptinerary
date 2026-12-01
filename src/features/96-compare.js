@@ -42,13 +42,23 @@ function ensureButtons() {
 function digestOpts() {
   document.querySelectorAll('#acts article.act').forEach(function (art) {
     var aid = (art.id || '').replace(/^act-/, ''), opts = art.querySelectorAll('.opt');
-    if (opts.length <= 2 || art.querySelector('.cmp-moreopts')) return;
+    if (opts.length <= 2 || art.dataset.cmpDone) return;
+    art.dataset.cmpDone = '1';
     var keep = (A[aid] && A[aid].vote_picks) || [0, 1], hidden = 0;
     opts.forEach(function (o, i) {
+      o.dataset.oi = i; /* original index: 89-optvotes keys thumbs by it, so moving rows is safe */
       if (keep.indexOf(i) >= 0) { o.classList.add('cmp-pickopt'); return }
       o.classList.add('cmp-xopt'); hidden++;
     });
+    /* picks first, in vote_picks order (Griffin's pick on top) */
+    var anchor = opts[0], box = anchor.parentNode;
+    keep.forEach(function (k, n) {
+      var o = opts[k]; if (!o) return;
+      if (n === 0 && A[aid]) o.insertAdjacentHTML('afterbegin', '<span class="cmp-gpick">Griffin\'s pick</span>');
+      if (o === anchor) anchor = o.nextElementSibling; else box.insertBefore(o, anchor);
+    });
     if (!hidden) return;
+    opts = art.querySelectorAll('.opt');
     var last = opts[opts.length - 1];
     last.insertAdjacentHTML('afterend', '<button type="button" class="cmp-moreopts tap" aria-expanded="false" data-cmp-more="' + hidden + '">More options (' + hidden + ')</button>');
   });

@@ -20,7 +20,7 @@
           "pp_note": "boat $215 + Ubers ~$35",
           "cmp": 250,
           "total": 2583,
-          "total_note": "for the boat; 10% tip, tax and fees included. Ubers extra (~$350)",
+          "total_note": "for the boat; 10% tip, tax and fees included. Ubers extra (~$420)",
           "time": "9:30 AM–3:30 PM (Ubers leave ~7:45; check in 30–45 min early at Puerto del Rey)",
           "transport": "2 Uber XLs each way to the marina (~1 hr). ~$105 per car each way (Uber's average), ~$420 round trip for the group (~$35 each). Or East Island's own round-trip transport: per-person fee, ask for a quote for 12 from Ocean Park; their driver waits if the boat runs late",
           "line": "Our own boat. Probably one of the best days of the trip.",
@@ -71,7 +71,7 @@
           "flex": true,
           "fixed": null,
           "details": [
-            "$110 + 11.5% tax + $3 fee per adult = $141 each on the booking page for Tue Mar 9.",
+            "$141 each on the booking page for Tue Mar 9, tax and fees included.",
             "Afternoon run, so a slow morning first."
           ],
           "url": "https://eastislandpr.com/tours/icacos-half-day-adventure/",
@@ -130,7 +130,7 @@
         0,
         3
       ],
-      "note": "Uber estimate: XL ~$15–30 per car in town, 6 per car.",
+      "note": "PR As A Local includes the van. Campo Rico: 2 Uber XLs each way, ~20 min, ~$8 each round trip.",
       "picks": [
         {
           "name": "PR As A Local: rainforest ATV + river swim + Luquillo",
@@ -215,7 +215,7 @@
           "name": "Carabalí 2-hr ATV",
           "tag": "Middle",
           "pp": 156,
-          "summary": "$1,458 (~$121 each) + park van ~$420 = ~$1,878 (~$156 each). Slots at 9:30, 12:30 or 2:30. The payer must show the physical card + matching ID (no Apple Pay). With 10 people, the flat van makes it ~$164 each.",
+          "summary": "$1,458 (~$121 each) + park van ~$420 = ~$1,878 (~$156 each). Slots at 9:30, 12:30 or 2:30. The payer must show the physical card + matching ID (no Apple Pay). The van is priced per head ($105 for the first 3 + $35 each extra), so it stays ~$156 each at 10.",
           "url": "https://carabalirainforestpark.com/adventures/fourtrack/",
           "verified": true
         }

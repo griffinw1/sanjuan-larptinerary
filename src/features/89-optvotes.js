@@ -28,7 +28,8 @@ function paint() {
   var me = SJ.who();
   document.querySelectorAll('#acts article.act').forEach(function (art) {
     var aid = (art.id || '').replace(/^act-/, ''); if (!aid) return;
-    art.querySelectorAll('.opt').forEach(function (opt, i) {
+    art.querySelectorAll('.opt').forEach(function (opt, j) {
+      var i = opt.dataset.oi != null ? +opt.dataset.oi : j; /* 96-compare may move rows; keep the trip.json index */
       var bar = opt.querySelector('.ov'); if (!bar) { bar = document.createElement('div'); bar.className = 'ov'; opt.appendChild(bar) }
       var t = tally(aid, i), mine = me ? state(me, aid, i) : 'N';
       bar.innerHTML = '<button class="ov-b tap' + (mine === 'U' ? ' on up' : '') + '" data-ov="' + aid + ':' + i + ':U" aria-label="Thumbs up">👍 <b>' + t.u.length + '</b></button>' +
