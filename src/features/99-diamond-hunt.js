@@ -138,7 +138,7 @@ function markInteractive() {
   $$('.hm-ghost').forEach(function (g) { if (o) { g.setAttribute('role', 'button'); g.classList.add('dm-hit') } else if (g.classList.contains('dm-hit')) { g.removeAttribute('role'); g.classList.remove('dm-hit') } });
 }
 function placeAll() {
-  if (!on()) { $$('[data-dfrog]').forEach(function (f) { if (f.closest('.mapstage,#mapWrap')) return; f.remove() }); placeD9(); markInteractive(); mapSync(); return }
+  if (!on()) { $$('[data-dfrog]').forEach(function (f) { if (f.closest('.mapstage,#mapWrap')) return; f.remove() }); $$('.hm-pc.dm-flipped').forEach(function (p) { p.classList.remove('dm-flipped') }); $$('.hm-ghost.dm-faded').forEach(function (g) { g.classList.remove('dm-faded') }); placeD9(); markInteractive(); mapSync(); return }
   [placeD4, placeD5, placeD6, placeD7, placeD8, placeD9, placeD10, placeD11, placeD13, placeD15, markInteractive, mapSync].forEach(function (fn) { try { fn() } catch (e) { if (window.console) console.warn('diamond place', e) } });
 }
 var pq = 0;
@@ -198,22 +198,26 @@ function airportWalk(min, km) {
   var hm = Math.floor(min / 60) + ' h ' + (min % 60) + ' min';
   D.find('s2', { min: min, km: km, line: km + ' km. ' + hm + ' on foot, with a bag. Flight\'s at 6:54. Leave by ' + h + ':' + (mm < 10 ? '0' : '') + mm + ' AM. Or take the Uber like a person.' });
 }
-document.addEventListener('sj:map-route', function (e) { var d = e.detail || {}; if (d.mode === 'walk' && /sju|airport/i.test(String(d.to || ''))) airportWalk(Math.round(d.min || 0), d.km) });
-document.addEventListener('click', function (e) { var b = e.target.closest('#mapCard [data-r="walk"]'); if (!b || !on()) return; if (MS().open === 'sju') setTimeout(function () { airportWalk() }, 600) }, true);
+/* the real walking route arrives as sj:map-route; the click is only a fallback if that never comes (route lookup failed) */
+var walkFb = 0;
+document.addEventListener('sj:map-route', function (e) { var d = e.detail || {}; if (d.mode === 'walk' && /sju|airport/i.test(String(d.to || ''))) { clearTimeout(walkFb); airportWalk(Math.round(d.min || 0), d.km) } });
+document.addEventListener('click', function (e) { var b = e.target.closest('#mapCard [data-r="walk"]'); if (!b || !on()) return; if (MS().open === 'sju') { clearTimeout(walkFb); walkFb = setTimeout(function () { airportWalk() }, 9600) } }, true);
 
 /* ====================================================================================================
    Secret triggers
    ==================================================================================================== */
-/* s3: 4 AM: park the scrub slider on Fri's alarm for 4 s */
-var alarmT = 0;
+/* s3: 4 AM: keep a finger on the scrub slider at Fri's alarm for 4 s. Only while the slider is held, so someone stepping
+   through Friday with the arrows and reading the alarm stop doesn't trip it by accident. */
+var alarmT = 0, nuHeld = false;
 function armAlarm() {
-  clearTimeout(alarmT); if (!on()) return;
+  clearTimeout(alarmT); if (!on() || !nuHeld) return;
   var inp = $('#nextUp .nu-range input'); if (!inp || !window.SJNextUp) return;
   var v = +inp.value, r = SJNextUp.at(v); if (!(r && r.now && r.now.id === 's6-alarm')) return;
-  alarmT = setTimeout(function () { var i2 = $('#nextUp .nu-range input'); if (i2 && +i2.value === v) D.find('s3', { el: $('#nextUp') }) }, 4000);
+  alarmT = setTimeout(function () { var i2 = $('#nextUp .nu-range input'); if (nuHeld && i2 && +i2.value === v) D.find('s3', { el: $('#nextUp') }) }, 4000);
 }
+document.addEventListener('pointerdown', function (e) { if (e.target.matches && e.target.matches('#nextUp .nu-range input')) { nuHeld = true; armAlarm() } }, true);
+['pointerup', 'pointercancel'].forEach(function (t) { document.addEventListener(t, function () { if (nuHeld) { nuHeld = false; clearTimeout(alarmT) } }, true) });
 document.addEventListener('input', function (e) { if (e.target.matches && e.target.matches('#nextUp .nu-range input')) armAlarm() }, true);
-document.addEventListener('click', function (e) { if (e.target.closest('#nextUp [data-nustep]')) setTimeout(armAlarm, 30) }, true);
 
 /* s4: tap the sunset tile during sunset · s11: tap the temperature tile 5× */
 var wxTaps = { n: 0, t: 0 };
@@ -262,7 +266,7 @@ document.addEventListener('sj:tab', function () {
     var d = SJ.curDay(), now = Date.now(); if (d === lastDay) return; lastDay = d;
     if (!on()) return;
     if (d === T.days.length - 1) rw = [{ d: d, t: now }];
-    else if (rw.length && rw[rw.length - 1].d === d + 1) rw.push({ d: d, t: now });
+    else if (rw.length && rw[rw.length - 1].d === d + 1) { if (rw.length === 1) rw[0].t = now; rw.push({ d: d, t: now }) } /* the clock starts at the first step back, not on arriving at Fri */
     else rw = [];
     if (rw.length === T.days.length && now - rw[0].t < 7000) { rw = []; D.find('s8', {}) }
   }, 0);
@@ -332,10 +336,10 @@ D.longPress('.hm-pc[data-day="6"]', 650, function (el) {
     back = document.createElement('span'); back.className = 'dm-pc-back'; back.setAttribute('aria-hidden', 'false');
     back.innerHTML = '<span class="dm-pc-stamp" aria-hidden="true"><svg viewBox="0 0 40 48"><rect x="1" y="1" width="38" height="46" rx="2" fill="#fff" stroke="#3A7BD5" stroke-dasharray="3 2"/><path d="M10 20l5-7h10l5 7-10 16z" fill="#7FD8F0" stroke="#2A56B0"/><text x="20" y="44" font-size="5" text-anchor="middle" fill="#2A56B0" font-family="sans-serif">PR 27¢</text></svg></span>' +
       '<span class="dm-pc-msg">Wish you were here.<br>You were.</span><span class="dm-pc-lines"><i></i><i></i><i></i></span><span class="dm-pc-to">To: Boston, MA<br>Fri Mar 12, 6:54 AM</span>';
-    var f = D.frogBtn('d12', 'dm-d12'); f.setAttribute('data-keep', '1');
-    if (has('d12')) f.classList.add('dm-gone'); back.appendChild(f);
     el.appendChild(back);
   }
+  /* (re)add the frog: turning Diamond off and on again strips frogs but keeps the back */
+  if (!has('d12') && !back.querySelector('[data-dfrog="d12"]')) back.appendChild(D.frogBtn('d12', 'dm-d12'));
   if (!reduce) { anim(el, [{ transform: 'rotate(var(--r)) rotateY(0)' }, { transform: 'rotate(var(--r)) rotateY(90deg)' }], { duration: 180, easing: 'ease-in' }).onfinish = function () { el.classList.add('dm-flipped'); anim(el, [{ transform: 'rotate(var(--r)) rotateY(-90deg)' }, { transform: 'rotate(var(--r)) rotateY(0)' }], { duration: 220, easing: 'ease-out' }) } }
   else el.classList.add('dm-flipped');
 });

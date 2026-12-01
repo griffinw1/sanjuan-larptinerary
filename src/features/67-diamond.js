@@ -36,9 +36,9 @@ var ITEMS = [
   ['d15', 'f', '🛫', 'Wheels-up frog', 'Scrub to the end of the trip. Sorry.', 'Home → Next up → Scrub the week.', 'Drag the scrub slider all the way to the right end.'],
   ['s1', 's', '🧭', 'Full 360', 'One full lap around the island. On the map. Calm down.', 'Map tab, rotated.', 'Turn the map one full circle. Phone: full screen ⛶, then a two-finger twist. Computer: right-click + drag sideways.'],
   ['s2', 's', '🥾', 'Walk to the airport', 'Get to the flight home without an Uber.', 'Map → Fri → the airport.', 'Map → Fri chip → SJU airport pin → 🚶 Walk.'],
-  ['s3', 's', '⏰', '4 AM', 'Sit on the worst stop of the week until it rings.', 'Home → Next up → Scrub the week.', 'Scrub to Fri 4:00 AM ("Alarm. Lock up.") and leave it there for 4 seconds.'],
+  ['s3', 's', '⏰', '4 AM', 'Sit on the worst stop of the week until it rings.', 'Home → Next up → Scrub the week.', 'Drag the scrub slider to Fri 4:00 AM ("Alarm. Lock up.") and keep your finger on it there for 4 seconds.'],
   ['s4', 's', '🌅', 'Sunset', 'Tap the sunset while it\'s happening. In San Juan.', 'Home → Right now in San Juan → Sunset.', 'Tap the Sunset tile between sunset and 30 minutes after, San Juan time.'],
-  ['s5', 's', '📖', 'Party of six', 'Find out what the boat costs if half of us bail. Stay there.', 'The boat page.', '"Why the boat" → slide to 6 and hold it there for 3 seconds.'],
+  ['s5', 's', '📖', 'Party of six', 'Find out what the boat costs if half of us bail. Stay there.', 'The boat page.', '"Why the boat" → slide to 6 and keep your finger on the slider there for 3 seconds.'],
   ['s6', 's', '🧾', 'Splitwise', 'Change your mind about who\'s paying. A lot.', 'Money → Add a payment → Split between.', 'Flip Everyone ⇄ Just some people 6 times in 4 seconds. Don\'t press Add.'],
   ['s7', 's', '🙅', 'Read the skip', 'Read the case for doing nothing. Every time it\'s made.', 'The ⚖️ Compare popouts.', 'Open Details on the "Skip it" card in the Boat, ATV and Old San Juan compares. Any order, any day.'],
   ['s8', 's', '⏪', 'Rewind', 'Do the week backwards, fast.', 'Days tab.', 'Go Fri → Thu → … → Sat, one day at a time, in under 7 seconds.'],
@@ -523,7 +523,7 @@ function paintCard(fresh) {
   if (fresh && !reduce) { anim(card, [{ opacity: 0, transform: 'translateY(16px) scale(.97)', filter: 'brightness(1.6)' }, { opacity: 1, transform: 'none', filter: 'none' }], { duration: 700, easing: 'cubic-bezier(.2,.8,.2,1)' }); setTimeout(function () { var y = card.getBoundingClientRect().top + scrollY - 90; scrollTo({ top: y, behavior: 'instant' }) }, 60) }
 }
 card.addEventListener('click', function (e) {
-  if (e.target.closest('.dm-on')) {
+  if (e.target.closest('button.dm-on')) { /* button only: body also carries .dm-on while Diamond is on */
     setOn(true); SJ.buzz([10, 40, 10]);
     if (!reduce) { var r = card.getBoundingClientRect(); FX.prism(r.left + r.width / 2, r.top + 40, 70, 8) }
     SJ.toast('Modo Diamante: on. 30 more. The frogs are blue now.', 3800); return;
@@ -564,18 +564,22 @@ document.dispatchEvent(new CustomEvent('sj:diamond-mode', { detail: { on: isOn()
 
 /* shared gesture helpers for 99-diamond-hunt */
 function longPress(sel, ms, cb, opts) {
-  var timer = null, sx = 0, sy = 0, el = null, fired = 0, firedEl = null;
+  var timer = null, sx = 0, sy = 0, el = null, fired = 0, firedEl = null, armed = false;
   document.addEventListener('pointerdown', function (e) {
     if (!isOn()) return;
     var t = e.target.closest(sel); if (!t || (opts && opts.test && !opts.test(t, e))) return;
     el = t; sx = e.clientX; sy = e.clientY; clearTimeout(timer);
     if (opts && opts.start) opts.start(t, e);
-    timer = setTimeout(function () { timer = null; fired = Date.now(); firedEl = el; cb(el, { x: sx, y: sy }) }, ms);
+    armed = false;
+    timer = setTimeout(function () { timer = null; fired = Date.now(); armed = true; firedEl = el; cb(el, { x: sx, y: sy }) }, ms);
   }, true);
   function cancel() { if (timer && opts && opts.cancel) opts.cancel(el); clearTimeout(timer); timer = null }
-  document.addEventListener('pointerup', cancel, true); document.addEventListener('pointercancel', cancel, true);
+  /* the click that ends a fired press is swallowed however long the finger stayed down (timed from the release) */
+  document.addEventListener('pointerup', function () { if (armed) { fired = Date.now(); armed = false } cancel() }, true); document.addEventListener('pointercancel', cancel, true);
   document.addEventListener('pointermove', function (e) { if (timer && Math.hypot(e.clientX - sx, e.clientY - sy) > 12) cancel() }, true);
-  document.addEventListener('click', function (e) { if (fired && Date.now() - fired < 600 && firedEl && firedEl.contains(e.target)) { e.preventDefault(); e.stopPropagation() } fired = 0 }, true);
+  document.addEventListener('click', function (e) { if (fired && Date.now() - fired < 600 && firedEl && firedEl.contains(e.target)) { e.preventDefault(); e.stopImmediatePropagation() } fired = 0 }, true); /* immediate: other capture listeners on document (e.g. the postcard un-flip) must not see it */
+  /* phones: a long press would open the copy / save-image menu and cancel the hold */
+  document.addEventListener('contextmenu', function (e) { if (isOn() && e.target.closest && e.target.closest(sel)) e.preventDefault() }, true);
 }
 
 window.SJDiamond = {

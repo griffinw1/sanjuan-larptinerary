@@ -1902,6 +1902,7 @@ body:not(.dm-on) .dfrog,body:not(.dm-on) .dfrog-g{display:none}
 .dm-card{margin-top:12px;position:relative;overflow:hidden}
 .dm-card.off{background:linear-gradient(150deg,color-mix(in srgb,#BDEBFA 40%,var(--card)),var(--card) 55%,color-mix(in srgb,#8CCBEF 30%,var(--card)));border-color:color-mix(in srgb,#7FD8F0 55%,transparent)}
 .dm-card.off.later{padding-block:12px}
+.dm-card.off>*:not(.dm-gem){position:relative;z-index:1} /* text above the decorative gem */
 .dm-card.off.later .dm-lead,.dm-card.off.later .dm-later{display:none}
 .dm-card h3{margin:2px 0 4px;font-size:26px}
 .dm-gem{position:absolute;right:-16px;top:-18px;width:120px;height:120px;opacity:.5;pointer-events:none;
@@ -3232,7 +3233,7 @@ body.key-only .wg-b:not(.ko-key) .wg-lab{visibility:hidden}
 /* d6 compare: end of "See everything I looked at" */
 .dfrog.dm-d6{display:grid;margin:4px 0 0 auto}
 /* d8 sunset tile */
-.hm-tile{position:relative;overflow:hidden}
+.dm-on .hm-tile{position:relative;overflow:hidden}
 .dfrog.dm-d8{position:absolute;right:0;top:0}
 /* d10 tour card, next to the step counter */
 .dfrog.dm-d10{margin:-10px 0 -10px 4px}
@@ -3261,6 +3262,7 @@ body.key-only .wg-b:not(.ko-key) .wg-lab{visibility:hidden}
 /* d15 scrub end */
 .dfrog.dm-d15{position:absolute;right:-6px;top:-34px;z-index:2}
 .dfrog.dm-d15 .dm-plane{position:absolute;right:-2px;top:4px;font-size:11px;color:#2F69B8;transform:rotate(-20deg)}
+.nu-scrub:has(.dm-d15) .nu-hint{visibility:hidden} /* the frog sits where "Your version" is */
 /* map markers */
 .dfrog.dm-map{background:radial-gradient(circle,rgba(255,255,255,.55),transparent 65%)}
 .dfrog.dm-map[hidden]{display:none}
@@ -3279,6 +3281,8 @@ body.key-only .wg-b:not(.ko-key) .wg-lab{visibility:hidden}
 .wg-free.dm-fill{background:linear-gradient(0deg,#7FD8F0,#BDF0FF);color:#0E2F57;transition:background .3s}
 .wg-free.dm-fill b{color:#0E2F57}
 .dm-holding{animation:dmHold 2s linear forwards}
+/* long-press targets: no text selection / callout menu stealing the hold on phones */
+.dm-on #navCount,.dm-on #gateCount,.dm-on #day2 .daybanner{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 @keyframes dmHold{from{box-shadow:0 0 0 0 rgba(127,216,240,0)}to{box-shadow:0 0 0 8px rgba(127,216,240,.55)}}
 #day2 .daybanner.dm-holding{animation:none}
 #day2 .daybanner.dm-holding::after{background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(2,10,16,.92));transition:background 2s}
@@ -5278,9 +5282,9 @@ var ITEMS = [
   ['d15', 'f', '🛫', 'Wheels-up frog', 'Scrub to the end of the trip. Sorry.', 'Home → Next up → Scrub the week.', 'Drag the scrub slider all the way to the right end.'],
   ['s1', 's', '🧭', 'Full 360', 'One full lap around the island. On the map. Calm down.', 'Map tab, rotated.', 'Turn the map one full circle. Phone: full screen ⛶, then a two-finger twist. Computer: right-click + drag sideways.'],
   ['s2', 's', '🥾', 'Walk to the airport', 'Get to the flight home without an Uber.', 'Map → Fri → the airport.', 'Map → Fri chip → SJU airport pin → 🚶 Walk.'],
-  ['s3', 's', '⏰', '4 AM', 'Sit on the worst stop of the week until it rings.', 'Home → Next up → Scrub the week.', 'Scrub to Fri 4:00 AM ("Alarm. Lock up.") and leave it there for 4 seconds.'],
+  ['s3', 's', '⏰', '4 AM', 'Sit on the worst stop of the week until it rings.', 'Home → Next up → Scrub the week.', 'Drag the scrub slider to Fri 4:00 AM ("Alarm. Lock up.") and keep your finger on it there for 4 seconds.'],
   ['s4', 's', '🌅', 'Sunset', 'Tap the sunset while it\'s happening. In San Juan.', 'Home → Right now in San Juan → Sunset.', 'Tap the Sunset tile between sunset and 30 minutes after, San Juan time.'],
-  ['s5', 's', '📖', 'Party of six', 'Find out what the boat costs if half of us bail. Stay there.', 'The boat page.', '"Why the boat" → slide to 6 and hold it there for 3 seconds.'],
+  ['s5', 's', '📖', 'Party of six', 'Find out what the boat costs if half of us bail. Stay there.', 'The boat page.', '"Why the boat" → slide to 6 and keep your finger on the slider there for 3 seconds.'],
   ['s6', 's', '🧾', 'Splitwise', 'Change your mind about who\'s paying. A lot.', 'Money → Add a payment → Split between.', 'Flip Everyone ⇄ Just some people 6 times in 4 seconds. Don\'t press Add.'],
   ['s7', 's', '🙅', 'Read the skip', 'Read the case for doing nothing. Every time it\'s made.', 'The ⚖️ Compare popouts.', 'Open Details on the "Skip it" card in the Boat, ATV and Old San Juan compares. Any order, any day.'],
   ['s8', 's', '⏪', 'Rewind', 'Do the week backwards, fast.', 'Days tab.', 'Go Fri → Thu → … → Sat, one day at a time, in under 7 seconds.'],
@@ -5765,7 +5769,7 @@ function paintCard(fresh) {
   if (fresh && !reduce) { anim(card, [{ opacity: 0, transform: 'translateY(16px) scale(.97)', filter: 'brightness(1.6)' }, { opacity: 1, transform: 'none', filter: 'none' }], { duration: 700, easing: 'cubic-bezier(.2,.8,.2,1)' }); setTimeout(function () { var y = card.getBoundingClientRect().top + scrollY - 90; scrollTo({ top: y, behavior: 'instant' }) }, 60) }
 }
 card.addEventListener('click', function (e) {
-  if (e.target.closest('.dm-on')) {
+  if (e.target.closest('button.dm-on')) { /* button only: body also carries .dm-on while Diamond is on */
     setOn(true); SJ.buzz([10, 40, 10]);
     if (!reduce) { var r = card.getBoundingClientRect(); FX.prism(r.left + r.width / 2, r.top + 40, 70, 8) }
     SJ.toast('Modo Diamante: on. 30 more. The frogs are blue now.', 3800); return;
@@ -5806,18 +5810,22 @@ document.dispatchEvent(new CustomEvent('sj:diamond-mode', { detail: { on: isOn()
 
 /* shared gesture helpers for 99-diamond-hunt */
 function longPress(sel, ms, cb, opts) {
-  var timer = null, sx = 0, sy = 0, el = null, fired = 0, firedEl = null;
+  var timer = null, sx = 0, sy = 0, el = null, fired = 0, firedEl = null, armed = false;
   document.addEventListener('pointerdown', function (e) {
     if (!isOn()) return;
     var t = e.target.closest(sel); if (!t || (opts && opts.test && !opts.test(t, e))) return;
     el = t; sx = e.clientX; sy = e.clientY; clearTimeout(timer);
     if (opts && opts.start) opts.start(t, e);
-    timer = setTimeout(function () { timer = null; fired = Date.now(); firedEl = el; cb(el, { x: sx, y: sy }) }, ms);
+    armed = false;
+    timer = setTimeout(function () { timer = null; fired = Date.now(); armed = true; firedEl = el; cb(el, { x: sx, y: sy }) }, ms);
   }, true);
   function cancel() { if (timer && opts && opts.cancel) opts.cancel(el); clearTimeout(timer); timer = null }
-  document.addEventListener('pointerup', cancel, true); document.addEventListener('pointercancel', cancel, true);
+  /* the click that ends a fired press is swallowed however long the finger stayed down (timed from the release) */
+  document.addEventListener('pointerup', function () { if (armed) { fired = Date.now(); armed = false } cancel() }, true); document.addEventListener('pointercancel', cancel, true);
   document.addEventListener('pointermove', function (e) { if (timer && Math.hypot(e.clientX - sx, e.clientY - sy) > 12) cancel() }, true);
-  document.addEventListener('click', function (e) { if (fired && Date.now() - fired < 600 && firedEl && firedEl.contains(e.target)) { e.preventDefault(); e.stopPropagation() } fired = 0 }, true);
+  document.addEventListener('click', function (e) { if (fired && Date.now() - fired < 600 && firedEl && firedEl.contains(e.target)) { e.preventDefault(); e.stopImmediatePropagation() } fired = 0 }, true); /* immediate: other capture listeners on document (e.g. the postcard un-flip) must not see it */
+  /* phones: a long press would open the copy / save-image menu and cancel the hold */
+  document.addEventListener('contextmenu', function (e) { if (isOn() && e.target.closest && e.target.closest(sel)) e.preventDefault() }, true);
 }
 
 window.SJDiamond = {
@@ -9929,7 +9937,7 @@ function markInteractive() {
   $$('.hm-ghost').forEach(function (g) { if (o) { g.setAttribute('role', 'button'); g.classList.add('dm-hit') } else if (g.classList.contains('dm-hit')) { g.removeAttribute('role'); g.classList.remove('dm-hit') } });
 }
 function placeAll() {
-  if (!on()) { $$('[data-dfrog]').forEach(function (f) { if (f.closest('.mapstage,#mapWrap')) return; f.remove() }); placeD9(); markInteractive(); mapSync(); return }
+  if (!on()) { $$('[data-dfrog]').forEach(function (f) { if (f.closest('.mapstage,#mapWrap')) return; f.remove() }); $$('.hm-pc.dm-flipped').forEach(function (p) { p.classList.remove('dm-flipped') }); $$('.hm-ghost.dm-faded').forEach(function (g) { g.classList.remove('dm-faded') }); placeD9(); markInteractive(); mapSync(); return }
   [placeD4, placeD5, placeD6, placeD7, placeD8, placeD9, placeD10, placeD11, placeD13, placeD15, markInteractive, mapSync].forEach(function (fn) { try { fn() } catch (e) { if (window.console) console.warn('diamond place', e) } });
 }
 var pq = 0;
@@ -9989,22 +9997,26 @@ function airportWalk(min, km) {
   var hm = Math.floor(min / 60) + ' h ' + (min % 60) + ' min';
   D.find('s2', { min: min, km: km, line: km + ' km. ' + hm + ' on foot, with a bag. Flight\'s at 6:54. Leave by ' + h + ':' + (mm < 10 ? '0' : '') + mm + ' AM. Or take the Uber like a person.' });
 }
-document.addEventListener('sj:map-route', function (e) { var d = e.detail || {}; if (d.mode === 'walk' && /sju|airport/i.test(String(d.to || ''))) airportWalk(Math.round(d.min || 0), d.km) });
-document.addEventListener('click', function (e) { var b = e.target.closest('#mapCard [data-r="walk"]'); if (!b || !on()) return; if (MS().open === 'sju') setTimeout(function () { airportWalk() }, 600) }, true);
+/* the real walking route arrives as sj:map-route; the click is only a fallback if that never comes (route lookup failed) */
+var walkFb = 0;
+document.addEventListener('sj:map-route', function (e) { var d = e.detail || {}; if (d.mode === 'walk' && /sju|airport/i.test(String(d.to || ''))) { clearTimeout(walkFb); airportWalk(Math.round(d.min || 0), d.km) } });
+document.addEventListener('click', function (e) { var b = e.target.closest('#mapCard [data-r="walk"]'); if (!b || !on()) return; if (MS().open === 'sju') { clearTimeout(walkFb); walkFb = setTimeout(function () { airportWalk() }, 9600) } }, true);
 
 /* ====================================================================================================
    Secret triggers
    ==================================================================================================== */
-/* s3: 4 AM: park the scrub slider on Fri's alarm for 4 s */
-var alarmT = 0;
+/* s3: 4 AM: keep a finger on the scrub slider at Fri's alarm for 4 s. Only while the slider is held, so someone stepping
+   through Friday with the arrows and reading the alarm stop doesn't trip it by accident. */
+var alarmT = 0, nuHeld = false;
 function armAlarm() {
-  clearTimeout(alarmT); if (!on()) return;
+  clearTimeout(alarmT); if (!on() || !nuHeld) return;
   var inp = $('#nextUp .nu-range input'); if (!inp || !window.SJNextUp) return;
   var v = +inp.value, r = SJNextUp.at(v); if (!(r && r.now && r.now.id === 's6-alarm')) return;
-  alarmT = setTimeout(function () { var i2 = $('#nextUp .nu-range input'); if (i2 && +i2.value === v) D.find('s3', { el: $('#nextUp') }) }, 4000);
+  alarmT = setTimeout(function () { var i2 = $('#nextUp .nu-range input'); if (nuHeld && i2 && +i2.value === v) D.find('s3', { el: $('#nextUp') }) }, 4000);
 }
+document.addEventListener('pointerdown', function (e) { if (e.target.matches && e.target.matches('#nextUp .nu-range input')) { nuHeld = true; armAlarm() } }, true);
+['pointerup', 'pointercancel'].forEach(function (t) { document.addEventListener(t, function () { if (nuHeld) { nuHeld = false; clearTimeout(alarmT) } }, true) });
 document.addEventListener('input', function (e) { if (e.target.matches && e.target.matches('#nextUp .nu-range input')) armAlarm() }, true);
-document.addEventListener('click', function (e) { if (e.target.closest('#nextUp [data-nustep]')) setTimeout(armAlarm, 30) }, true);
 
 /* s4: tap the sunset tile during sunset · s11: tap the temperature tile 5× */
 var wxTaps = { n: 0, t: 0 };
@@ -10053,7 +10065,7 @@ document.addEventListener('sj:tab', function () {
     var d = SJ.curDay(), now = Date.now(); if (d === lastDay) return; lastDay = d;
     if (!on()) return;
     if (d === T.days.length - 1) rw = [{ d: d, t: now }];
-    else if (rw.length && rw[rw.length - 1].d === d + 1) rw.push({ d: d, t: now });
+    else if (rw.length && rw[rw.length - 1].d === d + 1) { if (rw.length === 1) rw[0].t = now; rw.push({ d: d, t: now }) } /* the clock starts at the first step back, not on arriving at Fri */
     else rw = [];
     if (rw.length === T.days.length && now - rw[0].t < 7000) { rw = []; D.find('s8', {}) }
   }, 0);
@@ -10123,10 +10135,10 @@ D.longPress('.hm-pc[data-day="6"]', 650, function (el) {
     back = document.createElement('span'); back.className = 'dm-pc-back'; back.setAttribute('aria-hidden', 'false');
     back.innerHTML = '<span class="dm-pc-stamp" aria-hidden="true"><svg viewBox="0 0 40 48"><rect x="1" y="1" width="38" height="46" rx="2" fill="#fff" stroke="#3A7BD5" stroke-dasharray="3 2"/><path d="M10 20l5-7h10l5 7-10 16z" fill="#7FD8F0" stroke="#2A56B0"/><text x="20" y="44" font-size="5" text-anchor="middle" fill="#2A56B0" font-family="sans-serif">PR 27¢</text></svg></span>' +
       '<span class="dm-pc-msg">Wish you were here.<br>You were.</span><span class="dm-pc-lines"><i></i><i></i><i></i></span><span class="dm-pc-to">To: Boston, MA<br>Fri Mar 12, 6:54 AM</span>';
-    var f = D.frogBtn('d12', 'dm-d12'); f.setAttribute('data-keep', '1');
-    if (has('d12')) f.classList.add('dm-gone'); back.appendChild(f);
     el.appendChild(back);
   }
+  /* (re)add the frog: turning Diamond off and on again strips frogs but keeps the back */
+  if (!has('d12') && !back.querySelector('[data-dfrog="d12"]')) back.appendChild(D.frogBtn('d12', 'dm-d12'));
   if (!reduce) { anim(el, [{ transform: 'rotate(var(--r)) rotateY(0)' }, { transform: 'rotate(var(--r)) rotateY(90deg)' }], { duration: 180, easing: 'ease-in' }).onfinish = function () { el.classList.add('dm-flipped'); anim(el, [{ transform: 'rotate(var(--r)) rotateY(-90deg)' }, { transform: 'rotate(var(--r)) rotateY(0)' }], { duration: 220, easing: 'ease-out' }) } }
   else el.classList.add('dm-flipped');
 });

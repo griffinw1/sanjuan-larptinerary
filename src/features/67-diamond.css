@@ -53,6 +53,7 @@ body:not(.dm-on) .dfrog,body:not(.dm-on) .dfrog-g{display:none}
 .dm-card{margin-top:12px;position:relative;overflow:hidden}
 .dm-card.off{background:linear-gradient(150deg,color-mix(in srgb,#BDEBFA 40%,var(--card)),var(--card) 55%,color-mix(in srgb,#8CCBEF 30%,var(--card)));border-color:color-mix(in srgb,#7FD8F0 55%,transparent)}
 .dm-card.off.later{padding-block:12px}
+.dm-card.off>*:not(.dm-gem){position:relative;z-index:1} /* text above the decorative gem */
 .dm-card.off.later .dm-lead,.dm-card.off.later .dm-later{display:none}
 .dm-card h3{margin:2px 0 4px;font-size:26px}
 .dm-gem{position:absolute;right:-16px;top:-18px;width:120px;height:120px;opacity:.5;pointer-events:none;

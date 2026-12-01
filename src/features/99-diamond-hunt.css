@@ -8,7 +8,7 @@
 /* d6 compare: end of "See everything I looked at" */
 .dfrog.dm-d6{display:grid;margin:4px 0 0 auto}
 /* d8 sunset tile */
-.hm-tile{position:relative;overflow:hidden}
+.dm-on .hm-tile{position:relative;overflow:hidden}
 .dfrog.dm-d8{position:absolute;right:0;top:0}
 /* d10 tour card, next to the step counter */
 .dfrog.dm-d10{margin:-10px 0 -10px 4px}
@@ -37,6 +37,7 @@
 /* d15 scrub end */
 .dfrog.dm-d15{position:absolute;right:-6px;top:-34px;z-index:2}
 .dfrog.dm-d15 .dm-plane{position:absolute;right:-2px;top:4px;font-size:11px;color:#2F69B8;transform:rotate(-20deg)}
+.nu-scrub:has(.dm-d15) .nu-hint{visibility:hidden} /* the frog sits where "Your version" is */
 /* map markers */
 .dfrog.dm-map{background:radial-gradient(circle,rgba(255,255,255,.55),transparent 65%)}
 .dfrog.dm-map[hidden]{display:none}
@@ -55,6 +56,8 @@
 .wg-free.dm-fill{background:linear-gradient(0deg,#7FD8F0,#BDF0FF);color:#0E2F57;transition:background .3s}
 .wg-free.dm-fill b{color:#0E2F57}
 .dm-holding{animation:dmHold 2s linear forwards}
+/* long-press targets: no text selection / callout menu stealing the hold on phones */
+.dm-on #navCount,.dm-on #gateCount,.dm-on #day2 .daybanner{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 @keyframes dmHold{from{box-shadow:0 0 0 0 rgba(127,216,240,0)}to{box-shadow:0 0 0 8px rgba(127,216,240,.55)}}
 #day2 .daybanner.dm-holding{animation:none}
 #day2 .daybanner.dm-holding::after{background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(2,10,16,.92));transition:background 2s}

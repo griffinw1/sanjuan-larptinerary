@@ -121,7 +121,7 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:13px}
 </script>
 <script>
 /* Modo Diamante bridge (the main site's 67-diamond.js merges sjDiamondInbox on load). Only active for someone who turned
-   Diamond mode on there. D1: slider at 15 shows a blue glass frog. S5: hold the slider at 6 for 3 s. Writes nothing shared. */
+   Diamond mode on there. D1: slider at 15 shows a blue glass frog. S5: keep a finger on the slider at 6 for 3 s. Writes nothing shared. */
 (function(){
   function get(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}}
   function set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
@@ -149,10 +149,13 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:13px}
         frog.addEventListener('click',function(){frog.remove();frog=null;wave();save('d1','💎 Boat frog. 15 people. We\'re 12. Somebody\'s bringing friends.')})}}
     else if(frog){frog.remove();frog=null}
     clearTimeout(holdT);
-    if(v===6)holdT=setTimeout(function(){if(+n.value!==6)return;
+    if(v===6&&held)holdT=setTimeout(function(){if(+n.value!==6||!held)return;
       if(img&&!reduce)img.animate([{transform:'rotate(0)'},{transform:'rotate(3deg) translateY(4px)'},{transform:'rotate(1.4deg) translateY(-3px)'},{transform:'rotate(3deg) translateY(4px)'},{transform:'rotate(0)'}],{duration:2600,easing:'ease-in-out'});
       save('s5','💎 Party of six. That\'s not a spring break, that\'s a book club.')},3000);
   }
+  /* S5 needs a finger kept on the slider at 6, so just checking the 6-person price doesn't trip it */
+  var held=false;n.addEventListener('pointerdown',function(){held=true;check()});
+  ['pointerup','pointercancel'].forEach(function(t){document.addEventListener(t,function(){held=false;clearTimeout(holdT)})});
   n.addEventListener('input',check);check();
 })();
 </script>
