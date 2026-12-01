@@ -1,0 +1,9 @@
+/* 97-keyonly: Everything / Just the bookings */
+.ko-seg{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--card2);border:1px solid var(--line)}
+.ko-seg button{min-height:36px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:var(--soft);font:600 14px var(--sans);cursor:pointer;display:inline-flex;align-items:center}
+.ko-seg button.on{background:var(--ink);color:var(--bg)}
+.ko-days{display:flex;justify-content:center;margin-top:10px}
+body.key-only #daysRail li.stop:not(.ko-key){display:none}
+body.key-only .wg-b:not(.ko-key){opacity:.14;filter:saturate(.3)}
+body.key-only .wg-b:not(.ko-key) .wg-lab{visibility:hidden}
+@media(max-width:1000px),(pointer:coarse){.ko-seg button{min-height:40px}}

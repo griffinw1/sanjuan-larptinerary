@@ -105,7 +105,8 @@
        "label": "Frontier",
        "icon": "✈️"
       }
-     ]
+     ],
+     "key": true
     },
     {
      "id": "s0-uber",
@@ -160,7 +161,8 @@
        "label": "Uber Eats",
        "icon": "🛵"
       }
-     ]
+     ],
+     "key": true
     },
     {
      "id": "s0-pregame",
@@ -250,7 +252,8 @@
        "label": "NPS fees & hours",
        "icon": "🏰"
       }
-     ]
+     ],
+     "key": true
     },
     {
      "id": "s1-walk",
@@ -336,7 +339,8 @@
        "icon": "🚪"
       }
      ],
-     "kind": "reserved"
+     "kind": "reserved",
+     "key": true
     },
     {
      "id": "s1-factoria",
@@ -401,7 +405,8 @@
        "icon": "🏍️"
       }
      ],
-     "definite": true
+     "definite": true,
+     "key": true
     },
     {
      "id": "s2-kiosks",
@@ -519,7 +524,8 @@
        "label": "Spread Eagle II",
        "icon": "⛵"
       }
-     ]
+     ],
+     "key": true
     },
     {
      "id": "s3-home",
@@ -604,7 +610,8 @@
        "label": "Ocean Pro",
        "icon": "🌊"
       }
-     ]
+     ],
+     "key": true
     },
     {
      "id": "s4-beach",
@@ -730,7 +737,8 @@
        "icon": "📞"
       }
      ],
-     "kind": "reserved"
+     "kind": "reserved",
+     "key": true
     },
     {
      "id": "s5-bed",
@@ -797,7 +805,8 @@
        "label": "Frontier",
        "icon": "✈️"
       }
-     ]
+     ],
+     "key": true
     }
    ]
   }
