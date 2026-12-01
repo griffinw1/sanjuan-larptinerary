@@ -50,32 +50,32 @@
           "verified": true
         },
         {
-          "name": "Shared catamaran: East Island Icacos",
+          "name": "Shared boat: East Island Icacos half-day",
           "tag": "Pay for yourself",
-          "pp": 203,
-          "pp_note": "$173 boat + ~$30 Uber",
-          "cmp": 203,
-          "total": 2075,
-          "total_note": "for 12, boat only",
-          "time": "8:30 AM–2:30 PM",
+          "pp": 171,
+          "pp_note": "$141 boat + ~$30 Ubers",
+          "cmp": 171,
+          "total": 1698,
+          "total_note": "for 12, boat only (tax + fees included)",
+          "time": "1:00–5:00 PM",
           "transport": "2 Uber XLs each way to the marina (~1 hr). ~$75–100 per car each way, so ~$300–400 round trip for the group (~$30 each)",
-          "line": "Same island, same company, plus strangers.",
+          "line": "Same island, same company, 4 hours, plus strangers.",
           "pros": [
-            "Join or skip one by one",
-            "Cheaper if only some of us go"
+            "Lunch buffet + drinks included (piña coladas, rum punch, beer)",
+            "Join or skip one by one"
           ],
           "cons": [
             "Shared with strangers",
-            "Mon–Wed only, no Thursday rain date"
+            "4 hours instead of 6"
           ],
           "flex": true,
           "fixed": null,
           "details": [
-            "Cancel 48 hrs out; +15% trip protection lets you cancel up to 1 hr out.",
-            "Pickup exists, but the fee only shows after you pick a hotel, so it's unpriced."
+            "$110 + 11.5% tax + $3 fee per adult = $141 each on the booking page for Tue Mar 9.",
+            "Afternoon run, so a slow morning first."
           ],
-          "url": "https://eastislandpr.com/tours/icacos-island/",
-          "url_label": "Book the shared sail",
+          "url": "https://eastislandpr.com/tours/icacos-half-day-adventure/",
+          "url_label": "Book the shared half-day",
           "verified": true
         },
         {
@@ -100,6 +100,14 @@
       ],
       "more": [
         {
+          "name": "Shared full-day: East Island Icacos sail",
+          "tag": "Shared, full day",
+          "pp": 203,
+          "summary": "$2,075 for 12 (~$173 each) + Ubers ~$30. 8:30 AM–2:30 PM on the East Wind II sailing cat, lunch + open bar. Mon–Wed only.",
+          "url": "https://eastislandpr.com/tours/icacos-island/",
+          "verified": true
+        },
+        {
           "name": "Shared catamaran: Spread Eagle II",
           "tag": "Cheapest boat",
           "pp": 167,
@@ -109,7 +117,7 @@
         },
         {
           "name": "Gap, private vs shared",
-          "summary": "Private Eco Isleño vs shared East Island: about +$42 each, both with Ubers."
+          "summary": "Private Eco Isleño (~$245) vs the shared half-day (~$171): +$74 each for 2 more hours and the boat to ourselves."
         }
       ]
     },
