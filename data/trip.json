@@ -460,7 +460,7 @@
      "end": "00:00",
      "cat": "loose",
      "title": "Pool + games",
-     "text": "Stay in. Catamaran pickup is 7:45 tomorrow.",
+     "text": "Stay in. Ubers to the marina leave at 7:45 tomorrow.",
      "chips": [
       "At the house"
      ]
@@ -480,14 +480,15 @@
    "stops": [
     {
      "id": "s3-leave",
-     "time": "8:15",
-     "end": "09:15",
+     "time": "7:45",
+     "end": "08:45",
      "cat": "travel",
-     "title": "Uber XLs to the marina",
-     "text": "2 Uber XLs to Fajardo, ~1 hr. ~$75–100 per car each way (~$30 each round trip). Request both at once.",
+     "title": "Ubers to the marina (Puerto del Rey)",
+     "text": "2 Uber XLs to Puerto del Rey Marina, Fajardo, ~1 hr. Check-in is 30–45 min before the 9:30 departure. ~$105 per car each way (~$35 each round trip). <b>Better:</b> ask East Island for their round-trip transport quote for 12 from Ocean Park when booking; their driver waits if the boat runs late. Uber Reserve isn't guaranteed out there.",
      "chips": [
       "~1 hr",
-      "~$30 pp round trip"
+      "~$35 pp round trip",
+      "Leave 7:45"
      ]
     },
     {
@@ -496,7 +497,7 @@
      "end": "15:30",
      "cat": "activity",
      "title": "Catamaran to Icacos",
-     "text": "Snorkel and beach at the uninhabited cays. Lunch and piña coladas on board. Private boat (Eco Isleño) ~$215 each + Ubers ~$30 each; shared half-day ~$141 each + Ubers. <b>Reef-safe sunscreen only.</b><br><b>Not doing the boat?</b> Stay in San Juan: Ocean Park beach, a Condado Lagoon paddleboard (~$30), or Piñones by Uber for the boardwalk and kiosks. Rejoin at the bio bay or dinner.",
+     "text": "Snorkel and beach at the uninhabited cays. Lunch and piña coladas on board. Private boat (Eco Isleño) ~$215 each + Ubers ~$35 each; shared half-day ~$141 each + Ubers. <b>Reef-safe sunscreen only.</b><br><b>Not doing the boat?</b> Stay in San Juan: Ocean Park beach, a Condado Lagoon paddleboard (~$30), or Piñones by Uber for the boardwalk and kiosks. Rejoin at the bio bay or dinner.",
      "chips": [
       "~6 hrs",
       "Lunch incl.",
@@ -533,7 +534,7 @@
      "end": "20:30",
      "cat": "loose",
      "title": "Back to the house: pool, nap, dinner",
-     "text": "Uber XLs back (~1 hr). Shower, pool, nap. Dinner at the house: grill or order in (Uber Eats reaches Ocean Park).",
+     "text": "Ride back (~1 hr). Book it ahead: getting an Uber out of Fajardo late in the day is hard. Shower, pool, nap. Dinner at the house: grill or order in (Uber Eats reaches Ocean Park).",
      "chips": [
       "Downtime",
       "~$10–20 pp",
@@ -1845,7 +1846,7 @@
   {
    "id": "fajardo",
    "title": "Book the catamaran (Tue Mar 9)",
-   "text": "If it wins the vote: Eco Isleño (East Island) private catamaran to Icacos, Tue Mar 9, rain date Thu. $2,583 for 12; we Uber to the marina. One charter a day, so book early. Full refund until 14 days out.",
+   "text": "If it wins the vote: Eco Isleño (East Island) private catamaran to Icacos, Tue Mar 9, rain date Thu. $2,583 for 12. One charter a day, so book early. When booking, ask for their round-trip transport quote for 12 from Ocean Park (else Uber XLs, ~$35 each). Full refund until 14 days out.",
    "urgency": "soon",
    "when": "2–4 weeks ahead (by early Feb)",
    "done": false,

@@ -11,18 +11,18 @@
         2,
         0
       ],
-      "note": "Getting there: 2 Uber XLs each way, Ocean Park ⇄ Fajardo, ~1 hr. ~$30 each round trip (estimate).",
+      "note": "Getting there: 2 Uber XLs each way, Ocean Park ⇄ Fajardo, ~1 hr. ~$35 each round trip (Uber's average XL fare ~$105/car each way).",
       "picks": [
         {
           "name": "Private catamaran: Eco Isleño",
           "tag": "Griffin's pick",
-          "pp": 245,
-          "pp_note": "boat $215 + Ubers ~$30",
-          "cmp": 245,
+          "pp": 250,
+          "pp_note": "boat $215 + Ubers ~$35",
+          "cmp": 250,
           "total": 2583,
           "total_note": "for the boat; 10% tip, tax and fees included. Ubers extra (~$350)",
-          "time": "9:30 AM–3:30 PM (Ubers leave ~8:15)",
-          "transport": "2 Uber XLs each way to the marina (~1 hr). ~$75–100 per car each way, so ~$300–400 round trip for the group (~$30 each)",
+          "time": "9:30 AM–3:30 PM (Ubers leave ~7:45; check in 30–45 min early at Puerto del Rey)",
+          "transport": "2 Uber XLs each way to the marina (~1 hr). ~$105 per car each way (Uber's average), ~$420 round trip for the group (~$35 each). Or East Island's own round-trip transport: per-person fee, ask for a quote for 12 from Ocean Park; their driver waits if the boat runs late",
           "line": "Our own boat. Probably one of the best days of the trip.",
           "pros": [
             "No strangers, our music",
@@ -35,13 +35,13 @@
           "flex": false,
           "fixed": {
             "n": 10,
-            "pp": 288,
+            "pp": 300,
             "note": "incl. Ubers"
           },
           "details": [
             "A private boat day like this would cost way, way more in the States.",
             "Up to 15 people. Open bar is Don Q rum, Medalla and piña coladas.",
-            "$2,583 for the boat (~$215 each) + Ubers (~$30 each) = ~$245 each.",
+            "$2,583 for the boat (~$215 each) + Ubers (~$35 each) = ~$250 each.",
             "East Island also offers pickup for $525 (~$44 each); Ubers are cheaper.",
             "Deposit $1,652. Full refund 14+ days out, and if the sea or the boat cancels."
           ],
@@ -52,13 +52,13 @@
         {
           "name": "Shared boat: East Island Icacos half-day",
           "tag": "Pay for yourself",
-          "pp": 171,
-          "pp_note": "$141 boat + ~$30 Ubers",
-          "cmp": 171,
+          "pp": 176,
+          "pp_note": "$141 boat + ~$35 Ubers",
+          "cmp": 176,
           "total": 1698,
           "total_note": "for 12, boat only (tax + fees included)",
           "time": "1:00–5:00 PM",
-          "transport": "2 Uber XLs each way to the marina (~1 hr). ~$75–100 per car each way, so ~$300–400 round trip for the group (~$30 each)",
+          "transport": "2 Uber XLs each way to the marina (~1 hr). ~$105 per car each way (Uber's average), ~$420 round trip for the group (~$35 each). Or East Island's own round-trip transport: per-person fee, ask for a quote for 12 from Ocean Park; their driver waits if the boat runs late",
           "line": "Same island, same company, 4 hours, plus strangers.",
           "pros": [
             "Lunch buffet + drinks included (piña coladas, rum punch, beer)",
@@ -102,22 +102,22 @@
         {
           "name": "Shared full-day: East Island Icacos sail",
           "tag": "Shared, full day",
-          "pp": 203,
-          "summary": "$2,075 for 12 (~$173 each) + Ubers ~$30. 8:30 AM–2:30 PM on the East Wind II sailing cat, lunch + open bar. Mon–Wed only.",
+          "pp": 208,
+          "summary": "$2,075 for 12 (~$173 each) + Ubers ~$35. 8:30 AM–2:30 PM on the East Wind II sailing cat, lunch + open bar. Mon–Wed only.",
           "url": "https://eastislandpr.com/tours/icacos-island/",
           "verified": true
         },
         {
           "name": "Shared catamaran: Spread Eagle II",
           "tag": "Cheapest boat",
-          "pp": 167,
-          "summary": "$1,645 for 12 (~$137 each) + Ubers to Villa Marina, Fajardo (~$30 each round trip). 9:00 AM–2:30 PM, sandwich buffet. Big shared boat (49 people). Join or skip one by one.",
+          "pp": 172,
+          "summary": "$1,645 for 12 (~$137 each) + Ubers to Villa Marina, Fajardo (~$35 each round trip). 9:00 AM–2:30 PM, sandwich buffet. Big shared boat (49 people). Join or skip one by one.",
           "url": "https://www.snorkelpr.com/",
           "verified": true
         },
         {
           "name": "Gap, private vs shared",
-          "summary": "Private Eco Isleño (~$245) vs the shared half-day (~$171): +$74 each for 2 more hours and the boat to ourselves."
+          "summary": "Private Eco Isleño (~$250) vs the shared half-day (~$176): +$74 each for 2 more hours and the boat to ourselves."
         }
       ]
     },
