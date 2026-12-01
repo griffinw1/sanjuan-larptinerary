@@ -273,16 +273,26 @@
      "time": "1:30",
      "end": "14:45",
      "cat": "meal",
-     "title": "Lunch: El Jibarito",
-     "text": "Cheap homestyle Puerto Rican food. Small room, so split into two tables.",
+     "title": "Lunch: El Jibarito or Mercado La Carreta",
+     "text": "<b>Option 1: El Jibarito.</b> Cheap homestyle Puerto Rican food. Small room, so we split into two tables. Walk-in, ~$18–28 pp.<br><b>Option 2: Mercado La Carreta</b> (279 Calle Luna, across from Plaza de la Barandilla). Brunch spot with a colonial patio: chicken and waffles, Mallorca sandwiches, bandeja jíbara, bacon-cheese croquettes. Google 4.7 (2,000+ reviews). Takes reservations, so call ahead for 12. It closes at 3 PM on Sunday (one listing says 5), so lunch at 1:30 is the latest we should go.",
      "chips": [
-      "~$18–28 pp",
-      "Walk-in"
+      "Two options",
+      "Old San Juan"
      ],
      "links": [
       {
        "url": "tel:+17877258375",
-       "label": "Call",
+       "label": "Call El Jibarito",
+       "icon": "📞"
+      },
+      {
+       "url": "https://www.mercadolacarreta.com/",
+       "label": "La Carreta",
+       "icon": "🌐"
+      },
+      {
+       "url": "tel:+17873069237",
+       "label": "Call La Carreta",
        "icon": "📞"
       }
      ]
