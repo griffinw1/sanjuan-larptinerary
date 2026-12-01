@@ -363,7 +363,7 @@
   {
    "dow": "Mon",
    "dnum": "8",
-   "chip": "Rainforest",
+   "chip": "ATV",
    "date_short": "Mon Mar 8",
    "date_long": "Monday, March 8",
    "title": "Rainforest ATV",
@@ -465,7 +465,7 @@
   {
    "dow": "Tue",
    "dnum": "9",
-   "chip": "Fajardo",
+   "chip": "Catamaran",
    "date_short": "Tue Mar 9",
    "date_long": "Tuesday, March 9",
    "title": "Catamaran + house night",
@@ -656,7 +656,7 @@
   {
    "dow": "Thu",
    "dnum": "11",
-   "chip": "Condado",
+   "chip": "Last night",
    "date_short": "Thu Mar 11",
    "date_long": "Thursday, March 11",
    "title": "Condado + last night out",
