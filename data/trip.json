@@ -131,10 +131,9 @@
      "time": "5:15",
      "end": "20:00",
      "cat": "loose",
-     "title": "Check in, pool, food at the house",
+     "title": "Check in + food at the house",
      "text": "Check-in after 4:00 PM. Noah has the address and door code in the Airbnb app. Pick beds, pool, sunset ~6:35. Someone does the grocery + drinks run (breakfast stuff, Mon–Tue dinners, beer pong cups).<br><b>Dinner, pick up or deliver:</b> Kasalta (5-min walk, sandwiches and pastries, open till ~9), La Cueva del Mar takeout (mofongo to go, Calle Loíza, call (787) 726-8700), Si No Corro pizza (Calle Loíza 1917, check hours), Acapulco Taquería (Calle Loíza, to-go), or Uber Eats to the house.",
      "chips": [
-      "Pool",
       "~$10–20 pp",
       "At the house"
      ],
@@ -206,8 +205,8 @@
    "date_short": "Sun Mar 7",
    "date_long": "Sunday, March 7",
    "title": "Old San Juan",
-   "glance": "Forts in the morning, lunch, pool, pool + games, private room at Vianda, salsa at La Factoría.",
-   "intro": "15 min away. Forts before it gets hot, walk downhill through town, pool break, pool + games, then nice dinner #1 at Vianda and Sunday salsa. <b>Definite.</b>",
+   "glance": "Forts in the morning, lunch, pool + pregame at the house, private room at Vianda, salsa at La Factoría.",
+   "intro": "15 min away. Forts before it gets hot, walk downhill through town, pool break and pregame at the house, then nice dinner #1 at Vianda and Sunday salsa. <b>Definite.</b>",
    "banner": "elmorro",
    "stops": [
     {
@@ -301,23 +300,12 @@
     {
      "id": "s1-pool",
      "time": "4:00",
-     "end": "18:30",
-     "cat": "loose",
-     "title": "Back to the house: pool + nap",
-     "text": "Uber home, nap, pool. Sunset ~6:35 PM.",
-     "chips": [
-      "Downtime"
-     ]
-    },
-    {
-     "id": "s1-pre",
-     "time": "6:30",
-     "start": "18:30",
      "end": "19:10",
      "cat": "loose",
-     "title": "Pool + games",
-     "text": "Pre before dinner. Ubers to Vianda at ~7:10 (10 min).",
+     "title": "Back to the house: pool, nap, pregame",
+     "text": "Uber home, nap, pool. Sunset ~6:35 PM. Drinks at the house from ~6:30, then Ubers to Vianda at ~7:10 (10 min).",
      "chips": [
+      "Downtime",
       "At the house"
      ]
     },
@@ -526,25 +514,16 @@
     {
      "id": "s3-home",
      "time": "3:30",
-     "end": "19:00",
-     "cat": "loose",
-     "title": "Back to the house",
-     "text": "Shuttle drops us home. Shower, pool, nap.",
-     "chips": [
-      "Downtime"
-     ]
-    },
-    {
-     "id": "s3-dinner",
-     "time": "7:00",
      "end": "20:30",
      "cat": "loose",
-     "title": "Dinner at the house",
-     "text": "Grill, or order in (Uber Eats reaches Ocean Park). Cheapest night of the trip.",
+     "title": "Back to the house: pool, nap, dinner",
+     "text": "Shuttle drops us home. Shower, pool, nap. Dinner at the house: grill or order in (Uber Eats reaches Ocean Park).",
      "chips": [
+      "Downtime",
       "~$10–20 pp",
       "At the house"
      ],
+     "start": "15:30",
      "kind": "easy"
     },
     {
