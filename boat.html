@@ -6,7 +6,7 @@
 <title>The Boat Day · Larptinerary</title>
 <meta name="description" content="Our own catamaran to Icacos, Tue Mar 9. The case for it, with the math.">
 <meta property="og:title" content="The boat day: our own catamaran">
-<meta property="og:description" content="Tue Mar 9 · Icacos · lunch + open bar · ~$250 each all-in. Here's the math.">
+<meta property="og:description" content="Tue Mar 9 · Icacos · lunch + open bar · ~$262 each all-in. Here's the math.">
 <meta property="og:image" content="media/opt/boat_private_2.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -74,8 +74,8 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:13px}
 
   <div class="card" style="margin-top:16px">
     <div class="slider" style="margin-top:0"><span>If</span><input id="n" type="range" min="6" max="15" step="1" value="12" aria-label="Number of people"><span class="ppl" id="nOut">12</span><span>go</span></div>
-    <div class="pp" id="pp">$250 <small>each, all-in</small></div>
-    <p class="note" id="ppNote">Boat $215 + Ubers ~$35.</p>
+    <div class="pp" id="pp">$262 <small>each, all-in</small></div>
+    <p class="note" id="ppNote">Boat $215 + van ~$46.</p>
   </div>
 
   <div class="card" style="margin-top:14px;padding:14px 16px">
@@ -83,8 +83,8 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:13px}
     <div class="row"><span>Icacos half-day tour, 1–5 PM, with strangers. Lunch buffet + drinks included.</span><span class="v">$141 each</span></div>
     <div class="row"><span>Ubers to Fajardo and back</span><span class="v">~$35 each</span></div>
     <div class="row"><span><b>Shared, all-in</b></span><span class="v"><b>~$176 each</b></span></div>
-    <div class="row"><span><b>Ours, all-in</b>: 6 hours, just us, our music, Thursday rain date</span><span class="v"><b>~$250 each</b></span></div>
-    <p class="note" style="margin-top:6px"><b>+$74 each</b> buys two more hours on the water and the boat to ourselves.</p>
+    <div class="row"><span><b>Ours, all-in</b>: 6 hours, just us, our music, East Island's van from the house, Thursday rain date</span><span class="v"><b>~$262 each</b></span></div>
+    <p class="note" style="margin-top:6px"><b>+$86 each</b> buys two more hours on the water, the boat to ourselves and a van door to door.</p>
   </div>
   <ul class="incl" style="margin-top:16px">
     <li><span><b>Lunch and drinks are included</b>: Don Q rum, Medalla, piña coladas.</span></li>
@@ -97,18 +97,18 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:13px}
     <a class="btn" href="./#plans">Vote</a>
     <a class="btn alt" href="https://eastislandpr.com/charters/eco-isleno-power-catamaran/" target="_blank" rel="noopener">See the boat ↗</a>
   </div>
-  <footer style="padding:24px 0 36px">Prices from East Island's booking page (Nov 30). Ubers: Uber's average XL fare, Fajardo ⇄ San Juan (~$105/car). Miami: listed rates on Boatsetter/GetMyBoat. Photo: East Island Excursions. Nothing booked yet.</footer>
+  <footer style="padding:24px 0 36px">Prices from East Island's booking page (Nov 30). Van: East Island's San Juan pickup ($525 + fees, round trip). Shared-boat Ubers: Uber's average XL fare, Fajardo ⇄ San Juan (~$105/car). Miami: listed rates on Boatsetter/GetMyBoat. Photo: East Island Excursions. Nothing booked yet.</footer>
 </main>
 
 <script>
 (function(){
-  var BOAT=2583, CAR=105;
+  var BOAT=2583.09, VAN=556.5; /* seen on East Island's booking page: $3,139.59 with San Juan pickup */
   var n=document.getElementById('n'), out=document.getElementById('nOut'), pp=document.getElementById('pp'), note=document.getElementById('ppNote');
   function calc(){
-    var k=+n.value, cars=Math.ceil(k/6), uber=cars*2*CAR/k, boat=BOAT/k, tot=Math.round((boat+uber)/5)*5;
+    var k=+n.value, van=VAN/k, boat=BOAT/k, tot=Math.round(boat+van);
     out.textContent=k;
     pp.innerHTML='$'+tot+' <small>each, all-in</small>';
-    note.textContent='Boat $'+Math.round(boat)+' + Ubers ~$'+Math.round(uber)+' ('+cars+' XL'+(cars>1?'s':'')+' each way).'+(k<12?' That\'s $'+(tot-250)+' more each than if all 12 go.':'');
+    note.textContent='Boat $'+Math.round(boat)+' + van ~$'+Math.round(van)+'.'+(k<12?' That\'s $'+(tot-262)+' more each than if all 12 go.':'');
   }
   n.addEventListener('input',calc); calc();
 })();

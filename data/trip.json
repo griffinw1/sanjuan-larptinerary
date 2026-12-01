@@ -470,7 +470,7 @@
      "end": "00:00",
      "cat": "loose",
      "title": "Pool + games",
-     "text": "Stay in. Ubers to the marina leave at 7:45 tomorrow.",
+     "text": "Stay in. The van to the marina picks us up at 7:45 tomorrow.",
      "chips": [
       "At the house"
      ]
@@ -485,7 +485,7 @@
    "date_long": "Tuesday, March 9",
    "title": "Catamaran + house night",
    "glance": "Catamaran to Icacos, back by late afternoon, then pool + games at the house.",
-   "intro": "Boat in the morning, Uber XLs to Fajardo and back, back by late afternoon. Then nothing: food at the house, pool + games. <b>The boat is a vote.</b> Boats cancel about one winter day in several; Thursday is the rain date.",
+   "intro": "Boat in the morning, East Island's van to Fajardo and back, back by late afternoon. Then nothing: food at the house, pool + games. <b>The boat is a vote.</b> Boats cancel about one winter day in several; Thursday is the rain date.",
    "banner": "boat",
    "stops": [
     {
@@ -493,11 +493,11 @@
      "time": "7:45",
      "end": "08:45",
      "cat": "travel",
-     "title": "Ubers to the marina (Puerto del Rey)",
-     "text": "2 Uber XLs to Puerto del Rey Marina, Fajardo, ~1 hr. Check-in is 30–45 min before the 9:30 departure. ~$105 per car each way (~$35 each round trip). <b>Better:</b> ask East Island for their round-trip transport quote for 12 from Ocean Park when booking; their driver waits if the boat runs late. Uber Reserve isn't guaranteed out there.",
+     "title": "Van to the marina (Puerto del Rey)",
+     "text": "East Island's van picks all 12 of us up at the house and takes us to Puerto del Rey Marina, Fajardo (~1 hr), then brings us back after. $525 + fees (~$557) for the group (~$46 each), added when booking the boat. Check-in is 30–45 min before the 9:30 departure. Confirm Ocean Park pickup and that it's round trip.",
      "chips": [
       "~1 hr",
-      "~$35 pp round trip",
+      "~$46 pp round trip",
       "Leave 7:45"
      ]
     },
@@ -507,7 +507,7 @@
      "end": "15:30",
      "cat": "activity",
      "title": "Catamaran to Icacos",
-     "text": "Snorkel and beach at the uninhabited cays. Lunch and piña coladas on board. Private boat (Eco Isleño) ~$215 each + Ubers ~$35 each; shared half-day (1–5 PM) ~$141 each + Ubers. <b>Reef-safe sunscreen only.</b><br><b>Not doing the boat?</b> Stay in San Juan: Ocean Park beach, a Condado Lagoon paddleboard (~$30), or Piñones by Uber for the boardwalk and kiosks. Rejoin at the house ~4:30 or for dinner.",
+     "text": "Snorkel and beach at the uninhabited cays. Lunch and piña coladas on board. Private boat (Eco Isleño) ~$215 each + van ~$46 each = ~$262; shared half-day (1–5 PM) ~$141 each + Ubers. <b>Reef-safe sunscreen only.</b><br><b>Not doing the boat?</b> Stay in San Juan: Ocean Park beach, a Condado Lagoon paddleboard (~$30), or Piñones by Uber for the boardwalk and kiosks. Rejoin at the house ~4:30 or for dinner.",
      "chips": [
       "~6 hrs",
       "Lunch incl.",
@@ -544,7 +544,7 @@
      "end": "20:30",
      "cat": "loose",
      "title": "Back to the house: pool, nap, dinner",
-     "text": "Ride back (~1 hr). Book it ahead: getting an Uber out of Fajardo late in the day is hard. Shower, pool, nap. Dinner at the house: grill or order in (Uber Eats reaches Ocean Park).",
+     "text": "Van back to the house (~1 hr). Shower, pool, nap. Dinner at the house: grill or order in (Uber Eats reaches Ocean Park).",
      "chips": [
       "Downtime",
       "~$10–20 pp",
@@ -836,7 +836,7 @@
     "Pickup on the top pick",
     "Physical license"
    ],
-   "caveat": "Drivers need a physical driver's license (16+). PR As A Local is pay-in-full, full refund 48+ hrs out, and caps a slot at 13, so any other booking that day locks us out. Campo Rico has no pickup and rides back from a rural ranch are unreliable, so book the return Uber.",
+   "caveat": "Drivers need a physical driver's license (16+). PR As A Local is pay-in-full, full refund 48+ hrs out, and caps a slot at 13, so any other booking that day locks us out. Campo Rico has no pickup and rides back from a rural ranch are unreliable, so book the return Uber. Footnote: your own ATV (no sharing) costs more. PR As A Local ~$188 each (1-hr, vs ~$173 sharing). Campo Rico $120 single + tax/fees ≈ ~$141 + ~$8 Uber ≈ ~$149 each (vs ~$111).",
    "photo": "atv_2",
    "options": [
     {
@@ -1087,14 +1087,14 @@
    "title": "Boat day to Icacos",
    "emoji": "⛵",
    "status": "vote",
-   "summary": "Tue Mar 9, Thursday is the rain date. Griffin's pick: our own catamaran (Eco Isleño) to Icacos, 9:30–3:30, ~$250 each all-in. Or the shared half-day, 1–5 PM, ~$176 each. Lunch + drinks on both.",
+   "summary": "Tue Mar 9, Thursday is the rain date. Griffin's pick: our own catamaran (Eco Isleño) to Icacos, 9:30–3:30, ~$262 each all-in with East Island's van. Or the shared half-day, 1–5 PM, ~$176 each. Lunch + drinks on both.",
    "facts": [
     "Tue Mar 9",
-    "~$176–250 pp all-in",
-    "~1 hr Uber each way",
+    "~$176–262 pp all-in",
+    "~1 hr van each way",
     "Lunch + drinks incl."
    ],
-   "caveat": "All-in prices include Ubers: 2 UberXLs each way to Fajardo, ~$105 per car, ~$35 each round trip. The private boat is one price split by whoever goes, so ~$300 each if 10 go. Full refund 14+ days out (by Feb 23), or if the sea or the boat cancels.",
+   "caveat": "Private boat price includes East Island's van ($525 + fees (~$557) for the group, ~$46 each, round trip from the house). The shared half-day is Ubers: 2 UberXLs each way, ~$35 each. The private boat + van is one price split by whoever goes, so ~$314 each if 10 go. Full refund 14+ days out (by Feb 23), or if the sea or the boat cancels.",
    "photo": "boat",
    "options": [
     {
@@ -1155,9 +1155,9 @@
     },
     {
      "name": "Private catamaran: Eco Isleño (just us)",
-     "price": "$2,583 for the boat (~$215 each) + ~$35 Ubers = ~$250 each",
+     "price": "$2,583 for the boat (~$215 each) + ~$557 van (~$46 each) = ~$262 each",
      "duration": "9:30 AM–3:30 PM",
-     "note": "Up to 15 people. Deli buffet, open bar (Don Q, Medalla, piña coladas), snorkel gear. 10% tip, tax and fees included. Deposit $1,652. East Island's pickup is $525 (~$44 each), so Ubers are cheaper.",
+     "note": "Up to 15 people. Deli buffet, open bar (Don Q, Medalla, piña coladas), snorkel gear. 10% tip, tax and fees included. Deposit $1,652. East Island's van picks us up at the house: $525 + fees (~$557) for the group (~$46 each), round trip.",
      "url": "https://eastislandpr.com/charters/eco-isleno-power-catamaran/",
      "url_label": "Eco Isleño (East Island)",
      "photos": [
@@ -1843,7 +1843,7 @@
   {
    "id": "cars",
    "title": "Book tour transport for Mon + Tue",
-   "text": "No rental cars. Book the ATV tour <b>with San Juan pickup</b>. Catamaran: Uber XLs to Fajardo.",
+   "text": "No rental cars. Book the ATV tour <b>with San Juan pickup</b>. Catamaran: East Island's van from the house.",
    "urgency": "soon",
    "when": "By mid-January",
    "done": false,
@@ -1855,7 +1855,7 @@
   {
    "id": "fajardo",
    "title": "Book the catamaran (Tue Mar 9)",
-   "text": "If it wins the vote: Eco Isleño (East Island) private catamaran to Icacos, Tue Mar 9, rain date Thu. $2,583 for 12. One charter a day, so book early. When booking, ask for their round-trip transport quote for 12 from Ocean Park (else Uber XLs, ~$35 each). Full refund until 14 days out.",
+   "text": "If it wins the vote: Eco Isleño (East Island) private catamaran to Icacos, Tue Mar 9, rain date Thu. $2,583 for 12, plus their van ($525 + fees (~$557) for the group, round trip). One charter a day, so book early. When booking, add the pickup and confirm Ocean Park is covered and it's round trip. ~$3,140 total. Full refund until 14 days out.",
    "urgency": "soon",
    "when": "2–4 weeks ahead (by early Feb)",
    "done": false,

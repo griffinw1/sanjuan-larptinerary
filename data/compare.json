@@ -11,18 +11,18 @@
         2,
         0
       ],
-      "note": "Getting there: 2 Uber XLs each way, Ocean Park ⇄ Fajardo, ~1 hr. ~$35 each round trip (Uber's average XL fare ~$105/car each way).",
+      "note": "Getting there: the private boat uses East Island's van ($525 + fees (~$557) for the group, ~$46 each, round trip from the house). The shared options use 2 Uber XLs each way, ~$35 each round trip.",
       "picks": [
         {
           "name": "Private catamaran: Eco Isleño",
           "tag": "Griffin's pick",
-          "pp": 250,
-          "pp_note": "boat $215 + Ubers ~$35",
-          "cmp": 250,
-          "total": 2583,
-          "total_note": "for the boat; 10% tip, tax and fees included. Ubers extra (~$420)",
-          "time": "9:30 AM–3:30 PM (Ubers leave ~7:45; check in 30–45 min early at Puerto del Rey)",
-          "transport": "2 Uber XLs each way to the marina (~1 hr). ~$105 per car each way (Uber's average), ~$420 round trip for the group (~$35 each). Or East Island's own round-trip transport: per-person fee, ask for a quote for 12 from Ocean Park; their driver waits if the boat runs late",
+          "pp": 262,
+          "pp_note": "boat $215 + van ~$46",
+          "cmp": 262,
+          "total": 3139,
+          "total_note": "for the boat + van; 10% tip, tax and fees included",
+          "time": "9:30 AM–3:30 PM (van picks us up ~7:45; check in 30–45 min early at Puerto del Rey)",
+          "transport": "East Island's van, house ⇄ Puerto del Rey (~1 hr each way). $525 + fees (~$557) for the group, round trip (~$46 each). Confirm Ocean Park pickup when booking",
           "line": "Our own boat. Probably one of the best days of the trip.",
           "pros": [
             "No strangers, our music",
@@ -35,14 +35,14 @@
           "flex": false,
           "fixed": {
             "n": 10,
-            "pp": 300,
-            "note": "incl. Ubers"
+            "pp": 314,
+            "note": "incl. the van"
           },
           "details": [
             "A private boat day like this would cost way, way more in the States.",
             "Up to 15 people. Open bar is Don Q rum, Medalla and piña coladas.",
-            "$2,583 for the boat (~$215 each) + Ubers (~$35 each) = ~$250 each.",
-            "East Island also offers pickup for $525 (~$44 each); Ubers are cheaper.",
+            "$2,583 for the boat (~$215 each) + ~$557 van (~$46 each) = ~$262 each.",
+            "Their van takes all 12 together, so nobody orders cars at 7:45 AM or gets stuck in Fajardo.",
             "Deposit $1,652. Full refund 14+ days out, and if the sea or the boat cancels."
           ],
           "url": "https://eastislandpr.com/charters/eco-isleno-power-catamaran/",
@@ -117,7 +117,7 @@
         },
         {
           "name": "Gap, private vs shared",
-          "summary": "Private Eco Isleño (~$250) vs the shared half-day (~$176): +$74 each for 2 more hours and the boat to ourselves."
+          "summary": "Private Eco Isleño with the van (~$262) vs the shared half-day with Ubers (~$176): +$86 each for 2 more hours, the boat to ourselves and door-to-door rides."
         }
       ]
     },
@@ -130,7 +130,7 @@
         0,
         3
       ],
-      "note": "PR As A Local includes the van. Campo Rico: 2 Uber XLs each way, ~20 min, ~$8 each round trip.",
+      "note": "PR As A Local includes the van. Campo Rico: 2 Uber XLs each way, ~20 min, ~$8 each round trip. Footnote: your own ATV (no sharing) costs more. PR As A Local ~$188 each (1-hr, vs ~$173 sharing). Campo Rico $120 single + tax/fees ≈ ~$141 + ~$8 Uber ≈ ~$149 each (vs ~$111).",
       "picks": [
         {
           "name": "PR As A Local: rainforest ATV + river swim + Luquillo",
