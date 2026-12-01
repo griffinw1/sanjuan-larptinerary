@@ -25,8 +25,19 @@ var PITCH = 50;
 var S = {
   failed: false, map: null, ready: false, p: null, ui: false,
   filter: 'all', sat: !!LS.get('sjMapSat', false), d3: LS.get('sjMap3d', true) !== false, rings: false,
-  from: 'house', me: null, open: null, route: null, pending: null, fs: false, userPitched: false
+  from: 'house', me: null, open: null, route: null, pending: null, fs: false, userPitched: false,
+  dr: null, drSel: null, drMin: !!LS.get('sjMapDayMin', false)
 };
+var DR = (T.dayroutes && T.dayroutes.days) || {}, dayEls = [];
+/* events for other modules (e.g. 67-diamond) to hook the map without editing this file */
+function emit(name, detail) { try { document.dispatchEvent(new CustomEvent(name, { detail: detail })) } catch (e) { } }
+var hdT = 0, hdLast = null, hdTimer = null;
+function emitHeading(b) {
+  b = Math.round(((b % 360) + 360) % 360 * 10) / 10; if (b === hdLast) return;
+  var now = Date.now(); clearTimeout(hdTimer);
+  if (now - hdT >= 150) { hdT = now; hdLast = b; emit('sj:map-heading', { bearing: b }) }
+  else hdTimer = setTimeout(function () { emitHeading(b) }, 150 - (now - hdT));
+}
 var markers = {}, popHTML = {}, shim = {}, cache = {}, ringLabels = [], meMarker = null;
 
 function isDark() { return document.documentElement.getAttribute('data-theme') === 'dark' }
@@ -65,6 +76,7 @@ function buildUI() {
   if (ls && prOK() && !$('[data-layer="pr"]', ls)) { var pb = document.createElement('button'); pb.className = 'tap'; pb.dataset.layer = 'pr'; pb.title = 'Real 3D photo of the city (Google)'; pb.textContent = '3D photo'; ls.appendChild(pb) }
   $$('.layerswitch button').forEach(function (b) { b.addEventListener('click', layerClick) }); paintLayers();
   $('#mapCard').addEventListener('click', cardClick);
+  if (!$('#mapDayCard')) { var dc = document.createElement('div'); dc.className = 'mdaycard'; dc.id = 'mapDayCard'; dc.hidden = true; dc.setAttribute('role', 'region'); dc.setAttribute('aria-label', 'The day, in order'); wrap.appendChild(dc); dc.addEventListener('click', dayCardClick) }
   $('#mapRoute').addEventListener('click', function (e) { if (e.target.closest('[data-r="clear"]')) { SJ.buzz(6); clearRoute() } });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && S.fs) setFs(false) });
   document.addEventListener('sj:tab', function () { if (S.fs && SJ.cur() !== 'map-tab') setFs(false) });
@@ -92,7 +104,7 @@ function fail(err) {
   closePR(false); var prb = $('.layerswitch [data-layer="pr"]'); if (prb) prb.remove();
   if (S.fs) setFs(false);
   var wrap = $('#mapWrap'); wrap.classList.remove('ml'); $('#map').innerHTML = ''; $('#map').className = '';
-  $('#mapDays').hidden = true; $('#mapCard').hidden = true; $('#mapRoute').hidden = true;
+  $('#mapDays').hidden = true; $('#mapCard').hidden = true; $('#mapRoute').hidden = true; if ($('#mapDayCard')) $('#mapDayCard').hidden = true; dayEls = []; S.dr = null;
   var r = $('#mapRail'); r.removeEventListener('click', railClick); r.innerHTML = ''; delete r.dataset.built;
   $$('.layerswitch button').forEach(function (b) { b.removeEventListener('click', layerClick) });
   if (window.SJ) { SJ.map = null; SJ.markers = null }
@@ -124,9 +136,12 @@ function build() {
       m.on('click', function (e) { var t = e.originalEvent && e.originalEvent.target; if (t && t.closest && t.closest('.sjpin')) return; closeCard() });
       m.on('pitchend', function (e) { if (e.originalEvent) S.userPitched = true; paintCtl() });
       m.on('zoomend', autoPitch);
+      m.on('rotate', function () { if (!PR.on) emitHeading(m.getBearing()) });
+      m.on('moveend', function () { if (S.dr && !PR.on) collideSoon() });
       frame('metro', true);
       SJ.map = m; SJ.markers = shim;
       document.dispatchEvent(new Event('sj:map'));
+      if (S.dr) { var dd = S.dr; S.dr = null; setDay(dd); frameDay() }
       if (S.pending) { var f = S.pending; S.pending = null; fly(f) }
       res(m);
     });
@@ -182,6 +197,11 @@ function decorate() {
   var vis = S.rings ? 'visible' : 'none';
   m.addLayer({ id: 'sj-rings-fill', type: 'fill', source: 'sj-rings', layout: { visibility: vis }, paint: { 'fill-color': gold, 'fill-opacity': ['interpolate', ['linear'], ['get', 'min'], 5, 0.12, 15, 0.04] } });
   m.addLayer({ id: 'sj-rings-line', type: 'line', source: 'sj-rings', layout: { visibility: vis }, paint: { 'line-color': gold, 'line-width': 2, 'line-dasharray': [2, 2] } });
+  if (!m.getSource('sj-day')) m.addSource('sj-day', { type: 'geojson', data: dayGeo() });
+  m.addLayer({ id: 'sj-day-case', type: 'line', source: 'sj-day', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': dark ? '#06161F' : '#ffffff', 'line-width': ['match', ['get', 'm'], 'walk', 8, 9], 'line-opacity': 0.9 } });
+  m.addLayer({ id: 'sj-day-car', type: 'line', source: 'sj-day', filter: ['==', ['get', 'm'], 'car'], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': dark ? '#FF8A73' : '#E8705A', 'line-width': 5 } });
+  m.addLayer({ id: 'sj-day-van', type: 'line', source: 'sj-day', filter: ['==', ['get', 'm'], 'van'], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': dark ? '#8EA4FF' : '#5B4FC4', 'line-width': 5 } });
+  m.addLayer({ id: 'sj-day-walk', type: 'line', source: 'sj-day', filter: ['==', ['get', 'm'], 'walk'], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': dark ? '#3EE6CF' : '#0F8A90', 'line-width': 5.5, 'line-dasharray': [0, 1.7] } });
   if (!m.getSource('sj-route')) m.addSource('sj-route', { type: 'geojson', data: S.route ? S.route.feature : empty() });
   m.addLayer({ id: 'sj-route-case', type: 'line', source: 'sj-route', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': dark ? '#06161F' : '#ffffff', 'line-width': 9, 'line-opacity': 0.85 } });
   m.addLayer({ id: 'sj-route-drive', type: 'line', source: 'sj-route', filter: ['==', ['get', 'mode'], 'drive'], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#E8705A', 'line-width': 5 } });
@@ -218,8 +238,16 @@ function addMarkers() {
 }
 
 /* ---------- camera ---------- */
-function cardPad() { var c = $('#mapCard'), w = $('#mapWrap'); if (!c || c.hidden) return 40; return Math.min(c.offsetHeight + 24, w.offsetHeight * 0.62) }
-function pad() { return { top: 70, left: 40, right: 84, bottom: cardPad() } }
+function cardPad() {
+  var c = $('#mapCard'), w = $('#mapWrap'); if (!w) return 40;
+  if (c && !c.hidden) return Math.min(c.offsetHeight + 24, w.offsetHeight * 0.62);
+  var d = $('#mapDayCard'); if (d && !d.hidden && !wideDay()) return Math.min(d.offsetHeight + 20, w.offsetHeight * 0.6);
+  return 40;
+}
+/* desktop: the day card sits on the left instead of the bottom */
+function wideDay() { var w = $('#mapWrap'); return !!w && w.offsetWidth >= 700 }
+function leftPad() { var d = $('#mapDayCard'), c = $('#mapCard'); return d && !d.hidden && wideDay() && (!c || c.hidden) ? d.offsetWidth + 90 : (S.dr ? 60 : 40) }
+function pad() { return { top: 70, left: leftPad(), right: 84, bottom: cardPad() } }
 function off() { return [0, -Math.max(0, cardPad() - 40) / 2] }
 function pitchFor(z) { return S.d3 && z >= 14 ? PITCH : 0 }
 function move(cam) {
@@ -250,13 +278,18 @@ function autoPitch(e) {
   if (z < 12.5 && p > 5) m.easeTo({ pitch: 0, duration: reduce ? 0 : 500 });
   else if (z >= 14.5 && p < 5 && !S.userPitched) m.easeTo({ pitch: PITCH, duration: reduce ? 0 : 500 });
 }
+function onRoute(p) { return !!(S.dr && DR[S.dr] && DR[S.dr].nodes.some(function (n) { return n.k === 'pin' && n.place === p.id })) }
+function pinVisible(p) { return shown(p) && !onRoute(p) }
 function setFilter(id, fit) {
+  var changed = S.filter !== id;
   S.filter = id;
   $$('#mapDays [data-mday]').forEach(function (b) { var on = b.dataset.mday === id; b.classList.toggle('on', on); b.setAttribute('aria-selected', on) });
-  PLACES.forEach(function (p) { var on = shown(p); if (markers[p.id]) markers[p.id].getElement().classList.toggle('off', !on); var c = $('#mapRail [data-fly="' + p.id + '"]'); if (c) c.hidden = !on });
+  setDay(DR[id] ? id : null);
+  PLACES.forEach(function (p) { var on = shown(p); if (markers[p.id]) { var el = markers[p.id].getElement(); el.classList.toggle('off', !pinVisible(p)); el.classList.toggle('dim', !!S.dr && p.cat !== 'home') } var c = $('#mapRail [data-fly="' + p.id + '"]'); if (c) c.hidden = !on });
   if (S.open && !shown(BY[S.open])) closeCard();
-  if (fit) { closeCard(); frame(id === 'all' ? 'all' : 'day'); if (PR.on) prFrame() }
-  if (PR.on) prSync();
+  if (fit) { closeCard(); if (S.dr) frameDay(); else frame(id === 'all' ? 'all' : 'day'); if (PR.on) prFrame() }
+  if (PR.on) { prSync(); prDay(); prLines() }
+  if (changed || fit) emit('sj:map-day', { day: id });
   var on = $('#mapDays .on'); if (on) on.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'instant' });
 }
 function fly(id) {
@@ -264,6 +297,7 @@ function fly(id) {
   if (id === '__metro' || id === '__all') { setFilter('all', false); closeCard(); frame(id === '__all' ? 'all' : 'metro'); if (PR.on) prFrame(); return }
   var p = BY[id]; if (!p) return;
   if (!shown(p)) setFilter('all', false);
+  if (S.dr) { var ni = DR[S.dr].nodes.findIndex(function (n) { return n.place === id && n.k === 'pin' }); S.drSel = ni >= 0 ? ni : null; paintDaySel() }
   openCard(id, false);
   move({ center: [p.lng, p.lat], zoom: p.zoom || 15, bearing: S.map.getBearing(), offset: off() });
   if (PR.on) prFly(p);
@@ -274,7 +308,7 @@ function fly(id) {
 function openCard(id, nudge) {
   var p = BY[id]; if (!p) return;
   if (S.open && markers[S.open]) markers[S.open].getElement().classList.remove('on');
-  S.open = id; if (markers[id]) markers[id].getElement().classList.add('on');
+  S.open = id; S.stopCard = null; if (markers[id]) markers[id].getElement().classList.add('on');
   var c = $('#mapCard'); c.hidden = false;
   c.innerHTML = '<button class="mc-x tap" data-r="close" aria-label="Close">×</button><div class="mc-body"></div><div class="mc-route"></div>';
   c.scrollTop = 0; paintBody(); paintRoute(); pill(); if (PR.on) prSync();
@@ -282,8 +316,10 @@ function openCard(id, nudge) {
 }
 function closeCard() {
   if (S.open && markers[S.open]) markers[S.open].getElement().classList.remove('on');
-  S.open = null; var c = $('#mapCard'); if (c) { c.hidden = true; c.innerHTML = '' }
+  var had = !!(S.open || S.stopCard != null);
+  S.open = null; S.stopCard = null; var c = $('#mapCard'); if (c) { c.hidden = true; c.innerHTML = '' }
   pill(); if (PR.on) prSync();
+  if (had && S.dr) { S.drSel = null; paintDaySel(); collideSoon() }
 }
 function paintBody() { var b = $('#mapCard .mc-body'); if (b && S.open) b.innerHTML = popHTML[S.open] || '' }
 function paintRoute() {
@@ -330,6 +366,7 @@ function route(mode, p) {
     var text = mode === 'walk' ? '🚶 ' + fmtMin(r.min) + ' · ' + r.km + ' km' + from + (r.min > 45 ? '. Take an Uber.' : '')
       : '🚗 ' + fmtMin(r.min) + ' (Uber) · ' + r.km + ' km' + from;
     draw({ id: p.id, mode: mode, text: text, feature: { type: 'Feature', properties: { mode: mode }, geometry: r.geom } });
+    emit('sj:map-route', { mode: mode, to: p.id, name: p.name, min: r.min, km: r.km, from: fromMe ? 'me' : 'house' });
   }, function () {
     if (S.open !== p.id) return;
     var d = !fromMe && SJ.distFor ? SJ.distFor(p.name) : null;
@@ -389,6 +426,123 @@ function setRings(on, fit) {
     SJ.toast('Rings are straight-line, about 80 m a minute. Real walks are longer.');
   }
 }
+
+/* ---------- day routes (precomputed in data/dayroutes.json by _dev/dayroutes.py, inlined as T.dayroutes) ----------
+   A day chip draws that day as a numbered path: house → each stop in time order → house. Pins on the route are replaced
+   by numbered pins (time + name label); the day's other places stay as dimmed pins. Legs are colored by mode (walk dotted
+   teal, Uber coral, van violet) with a mode/time chip at the middle of each leg. Labels and chips that collide are hidden
+   (collide(), re-run after every move). The day card (#mapDayCard) lists stops + legs; tapping a row flies there and opens
+   the place card (or a small stop card when the stop isn't one of T.places). Mirrored in 3D photo by prDay() / prLines(). */
+var MODE = { walk: { ic: '🚶', name: 'Walk' }, car: { ic: '🚗', name: 'Uber' }, van: { ic: '🚐', name: 'Van' } };
+function dayData() { return S.dr ? DR[S.dr] : null }
+function dayGeo() {
+  var d = dayData(); if (!d) return empty();
+  return { type: 'FeatureCollection', features: d.legs.map(function (l) { return { type: 'Feature', properties: { m: l.m }, geometry: { type: 'LineString', coordinates: l.g } } }) };
+}
+function legText(l, long) { var md = MODE[l.m] || MODE.car; return md.ic + ' ' + (long ? (l.lbl && l.m !== 'walk' ? l.lbl + ' · ' : '') + fmtMin(l.min) + (l.m === 'walk' ? ' walk' : '') + ' · ' + l.km + ' km' : fmtMin(l.min)) }
+function nodeTime(n) { return (n.rows[0] || {}).time || '' }
+function numHTML(n) { return '<span class="sjn-b">' + n.n + '</span><span class="sjn-l"><b>' + esc(nodeTime(n)) + '</b> ' + esc(n.name) + '</span>' }
+function mid(g) { if (g.length < 3) return [(g[0][0] + g[g.length - 1][0]) / 2, (g[0][1] + g[g.length - 1][1]) / 2]; var t = 0, seg = [], i; for (i = 1; i < g.length; i++) { var d = Math.hypot(g[i][0] - g[i - 1][0], g[i][1] - g[i - 1][1]); seg.push(d); t += d } var h = t / 2; for (i = 1; i < g.length; i++) { if (h <= seg[i - 1]) { var f = seg[i - 1] ? h / seg[i - 1] : 0; return [g[i - 1][0] + (g[i][0] - g[i - 1][0]) * f, g[i - 1][1] + (g[i][1] - g[i - 1][1]) * f] } h -= seg[i - 1] } return g[g.length - 1] }
+function setDay(id) {
+  if (S.dr === id && (id == null || dayEls.length || !S.ready)) return;
+  S.dr = id; S.drSel = null;
+  dayEls.forEach(function (x) { x.remove() }); dayEls = [];
+  var m = S.map, src = m && m.getSource && m.getSource('sj-day'); if (src) src.setData(dayGeo());
+  if (id) clearRoute();
+  var d = dayData();
+  if (d && S.ready && m) {
+    d.legs.forEach(function (l) {
+      var el = document.createElement('div'); el.className = 'sjleg m-' + l.m; el.textContent = legText(l);
+      dayEls.push(new window.maplibregl.Marker({ element: el, anchor: 'center' }).setLngLat(mid(l.g)).addTo(m));
+    });
+    d.nodes.forEach(function (n, i) {
+      if (n.k !== 'pin') return;
+      var el = document.createElement('button'); el.type = 'button'; el.className = 'sjn'; el.dataset.dn = i; el.innerHTML = numHTML(n);
+      el.addEventListener('click', function (e) { e.stopPropagation(); SJ.buzz(6); selectNode(i) });
+      var mk = new window.maplibregl.Marker({ element: el, anchor: 'center' }).setLngLat(n.ll).addTo(m);
+      el.setAttribute('aria-label', n.n + '. ' + nodeTime(n) + ', ' + n.name);
+      dayEls.push(mk);
+    });
+  }
+  dayCard(); collideSoon();
+}
+function dayCard() {
+  var c = $('#mapDayCard'); if (!c) return; var d = dayData();
+  if (!d) { c.hidden = true; c.innerHTML = ''; return }
+  var day = T.days[+S.dr.slice(1)] || {}, pins = d.nodes.filter(function (n) { return n.k === 'pin' }).length, mv = d.legs.reduce(function (a, l) { return a + l.min }, 0);
+  var h = '<button type="button" class="mdc-head tap" data-dc="tog" aria-expanded="' + (!S.drMin) + '"><span class="mdc-t"><b>' + esc(day.dow || '') + '</b> ' + esc(day.chip || day.title || '') + '</span><span class="mdc-s">' + pins + (pins === 1 ? ' stop' : ' stops') + ' · ~' + fmtMin(mv) + ' getting around</span><span class="mdc-chev" aria-hidden="true">▾</span></button><ol class="mdc-list">';
+  var byI = {}; d.legs.forEach(function (l) { byI[l.i] = l });
+  d.nodes.forEach(function (n, i) {
+    var l = byI[i];
+    if (l) h += '<li class="mdc-leg m-' + l.m + '"><span>' + esc(legText(l, true)) + '</span>' + (l.time ? '<time>' + esc(l.time) + '</time>' : '') + '</li>';
+    var rows = n.rows.length ? n.rows : [{ time: '', title: i === 0 ? 'Start at the house' : 'Back to the house' }];
+    h += '<li class="mdc-node' + (n.k === 'house' ? ' home' : '') + '"><button type="button" class="tap" data-dn="' + i + '"><span class="mdc-n">' + (n.k === 'house' ? '🏠' : n.n) + '</span><span class="mdc-rows">' +
+      rows.map(function (r) { return '<span class="mdc-r">' + (r.time ? '<time>' + esc(r.time) + '</time>' : '') + '<span>' + esc(r.title) + '</span></span>' }).join('') + '</span></button></li>';
+  });
+  c.innerHTML = h + '</ol>'; c.hidden = false; c.classList.toggle('min', S.drMin);
+  c.scrollTop = 0; paintDaySel();
+}
+function dayCardClick(e) {
+  var t = e.target.closest('[data-dc],[data-dn]'); if (!t) return; SJ.buzz(6);
+  if (t.dataset.dc === 'tog') { S.drMin = !S.drMin; LS.set('sjMapDayMin', S.drMin); $('#mapDayCard').classList.toggle('min', S.drMin); t.setAttribute('aria-expanded', !S.drMin); setTimeout(function () { frameDay(); if (PR.on) prFrame() }, 30); return }
+  selectNode(+t.dataset.dn);
+}
+function paintDaySel() {
+  $$('.sjn').forEach(function (el) { el.classList.toggle('on', +el.dataset.dn === S.drSel) });
+  $$('#mapDayCard [data-dn]').forEach(function (el) { el.classList.toggle('on', +el.dataset.dn === S.drSel) });
+}
+function dayPts() { var d = dayData(), pts = []; if (!d) return pts; d.nodes.forEach(function (n) { pts.push(n.ll) }); d.legs.forEach(function (l) { l.g.forEach(function (c) { pts.push(c) }) }); return pts }
+function frameDay() {
+  var m = S.map, pts = dayPts(); if (!m || !pts.length) return;
+  var b = new window.maplibregl.LngLatBounds(); pts.forEach(function (c) { b.extend(c) });
+  var cam = m.cameraForBounds(b, { padding: pad(), maxZoom: 16 }); if (!cam) return;
+  cam.bearing = 0; cam.padding = { top: 0, left: 0, right: 0, bottom: 0 }; cam.pitch = 0;
+  if (reduce) m.jumpTo(cam); else m.flyTo(Object.assign({ duration: 1200, essential: false }, cam));
+}
+function selectNode(i) {
+  var d = dayData(), n = d && d.nodes[i]; if (!n) return;
+  S.drSel = i; paintDaySel();
+  if (n.place && BY[n.place]) openCard(n.place, false); else openStopCard(i);
+  S.drSel = i; paintDaySel();
+  var p = n.place && BY[n.place], far = km(n.ll, HOME) > 20, z = (p && p.zoom) || (far ? 14 : 16);
+  move({ center: n.ll, zoom: z, bearing: S.map.getBearing(), offset: off() });
+  if (PR.on) prFly({ id: n.place || (S.dr + 'n' + i), lng: n.ll[0], lat: n.ll[1], zoom: z });
+}
+function openStopCard(i) {
+  var d = dayData(), n = d.nodes[i], l = d.legs.filter(function (x) { return x.i === i })[0], prev = l && d.nodes[i - 1];
+  if (S.open && markers[S.open]) markers[S.open].getElement().classList.remove('on');
+  S.open = null; S.stopCard = i;
+  var c = $('#mapCard'); c.hidden = false; c.scrollTop = 0;
+  c.innerHTML = '<button class="mc-x tap" data-r="close" aria-label="Close">×</button><div class="mc-body"><b>' + n.n + ' · ' + esc(n.name) + '</b>' +
+    n.rows.map(function (r) { return '<p class="mc-note"><b>' + esc(r.time) + '</b> · ' + esc(r.title) + '</p>' }).join('') +
+    (l ? '<p class="mc-leg m-' + l.m + '">' + esc(legText(l, true)) + ' from ' + esc(prev.k === 'house' ? 'the house' : prev.name) + '</p>' : '') +
+    '<div class="mc-links"><a class="lk tap" href="#' + S.dr + '" data-go="' + S.dr + '">See the day →</a><a class="lk tap" href="https://www.google.com/maps/dir/?api=1&destination=' + n.ll[1] + ',' + n.ll[0] + '" target="_blank" rel="noopener">Directions ↗</a></div></div>';
+  pill(); if (PR.on) prSync();
+}
+/* hide labels / leg chips that would overlap a pin, another label, or the map edge. Selected label wins. */
+var colT = null;
+function collideSoon() { clearTimeout(colT); colT = setTimeout(collide, 60) }
+function collide() {
+  var wrap = $('#mapWrap'); if (!wrap || !S.dr) return;
+  var root = PR.on ? $('#sjpr .sjpr-pins') : $('#map'); if (!root) return;
+  var W = wrap.getBoundingClientRect();
+  function vis(el) { var r = el.getBoundingClientRect(); return r.width > 0 && getComputedStyle(el).visibility !== 'hidden' && !el.closest('.off') }
+  function hit(a, b) { return a.left < b.right - 1 && a.right > b.left + 1 && a.top < b.bottom - 1 && a.bottom > b.top + 1 }
+  var placed = $$('.sjn-b, .sjpin.home .pinx, .sjpin:not(.off) .pinx', root).filter(vis).map(function (el) { return el.getBoundingClientRect() });
+  var ui = $$('#mapDayCard:not([hidden]), #mapCard:not([hidden]), .layerswitch, .maplibregl-ctrl-top-right, .sjpr-bar', wrap).map(function (el) { return el.getBoundingClientRect() });
+  var labs = $$('.sjn-l', root), sel = labs.filter(function (el) { return el.parentNode.classList.contains('on') });
+  sel.concat(labs.filter(function (el) { return sel.indexOf(el) < 0 })).concat($$('.sjleg', root)).forEach(function (el) {
+    el.classList.remove('cl', 'lf'); if (el.parentNode.style && el.parentNode.style.visibility === 'hidden') return;
+    function bad(r) {
+      return r.left < W.left + 4 || r.right > W.right - 4 || r.top < W.top + 4 || r.bottom > W.bottom - 4 ||
+        placed.some(function (o) { return hit(o, r) }) || ui.some(function (o) { return hit(o, r) });
+    }
+    var r = el.getBoundingClientRect(); if (!r.width) return;
+    if (bad(r) && el.classList.contains('sjn-l')) { el.classList.add('lf'); r = el.getBoundingClientRect() }   /* try the other side of the pin */
+    if (bad(r)) { el.classList.remove('lf'); el.classList.add('cl') } else placed.push(r);
+  });
+}
+window.addEventListener('resize', function () { if (S.dr) collideSoon() });
 
 /* ---------- toggles ---------- */
 /* The 3D button: if we're flat (zoomed out, 3D off, or on satellite), it always DOES something visible: turns 3D on,
@@ -525,7 +679,7 @@ function prPinHTML(p) {
 function prPins(rec) {
   var layer = document.createElement('div'); layer.className = 'sjpr-pins'; rec.el.appendChild(layer);
   PLACES.forEach(function (p) {
-    var el = document.createElement('button'); el.type = 'button'; el.className = 'sjpin' + (p.cat === 'home' ? ' home' : '') + (shown(p) ? '' : ' off') + (S.open === p.id ? ' on' : '');
+    var el = document.createElement('button'); el.type = 'button'; el.className = 'sjpin' + (p.cat === 'home' ? ' home' : '') + (pinVisible(p) ? '' : ' off') + (S.dr && p.cat !== 'home' ? ' dim' : '') + (S.open === p.id ? ' on' : '');
     el.setAttribute('aria-label', p.name); el.innerHTML = prPinHTML(p);
     el.addEventListener('click', function (e) { e.stopPropagation(); SJ.buzz(6); openCard(p.id, false) });
     layer.appendChild(el);
@@ -542,7 +696,7 @@ function prProject(rec) {
     var s = C.Cartesian3.dot(d, cam.directionWC) > 0 ? sc.cartesianToCanvasCoordinates(q.pos, tmp) : null;
     if (!s || s.x < -60 || s.y < -60 || s.x > W + 60 || s.y > H + 80) { q.el.style.visibility = 'hidden'; return }
     q.el.style.visibility = '';
-    q.el.style.transform = 'translate(' + Math.round(s.x - q.el.offsetWidth / 2) + 'px,' + Math.round(s.y - q.el.offsetHeight) + 'px)';
+    q.el.style.transform = 'translate(' + Math.round(s.x - q.el.offsetWidth / 2) + 'px,' + Math.round(s.y - (q.day ? q.el.offsetHeight / 2 : q.el.offsetHeight)) + 'px)';
   });
 }
 /* snap pins to the real surface at whatever detail is loaded; re-run as the camera settles and tiles arrive */
@@ -561,6 +715,13 @@ function prLines() {
   var rec = PR.rec; if (!rec || !rec.ts) return;
   var C = rec.C, v = rec.v;
   rec.lines.forEach(function (e) { v.entities.remove(e) }); rec.lines = [];
+  var dd = dayData(), LC = { walk: '#3EE6CF', car: '#E8705A', van: '#7D6FE0' };
+  if (dd) dd.legs.forEach(function (l) {
+    var f = []; l.g.forEach(function (c) { f.push(c[0], c[1]) }); if (f.length < 4) return;
+    rec.lines.push(v.entities.add({ polyline: { positions: C.Cartesian3.fromDegreesArray(f), width: l.m === 'walk' ? 7 : 6, clampToGround: true,
+      material: l.m === 'walk' ? new C.PolylineDashMaterialProperty({ color: C.Color.fromCssColorString(LC.walk), gapColor: C.Color.fromCssColorString('#0b3a40').withAlpha(0.55), dashLength: 14 })
+        : new C.PolylineOutlineMaterialProperty({ color: C.Color.fromCssColorString(LC[l.m] || LC.car), outlineColor: C.Color.WHITE, outlineWidth: 1.5 }) } }));
+  });
   if (!S.route) return;
   var walk = S.route.mode === 'walk', flat = [];
   S.route.feature.geometry.coordinates.forEach(function (c) { flat.push(c[0], c[1]) });
@@ -603,6 +764,7 @@ function prFly(p) {
   prGo(p.lng, p.lat, prHeight(p), 40, Math.max(450, 700 * Math.pow(2, 16 - (p.zoom || 15))), -35);
 }
 function prFrame() {
+  if (S.dr) { var dp = dayPts(); if (dp.length) return prFlyPts(dp, 900) }
   var pts = visiblePlaces().filter(function (p) { return S.filter === 'all' ? p.lng < -65.95 : p.cat !== 'home' });
   if (!pts.length) pts = [HOUSE];
   if (pts.length === 1) return prFly(pts[0]);
@@ -610,8 +772,24 @@ function prFrame() {
 }
 function prSync() {
   var rec = PR.rec; if (!rec) return;
-  Object.keys(rec.pins).forEach(function (id) { var q = rec.pins[id]; q.el.classList.toggle('off', !shown(q.p)); q.el.classList.toggle('on', S.open === id) });
+  Object.keys(rec.pins).forEach(function (id) { var q = rec.pins[id]; if (q.day) { q.el.classList.toggle('on', +q.el.dataset.dn === S.drSel); return } q.el.classList.toggle('off', !pinVisible(q.p)); q.el.classList.toggle('dim', !!S.dr && q.p.cat !== 'home'); q.el.classList.toggle('on', S.open === id) });
   prSampleSoon();
+}
+/* numbered day pins in 3D photo (DOM, projected per frame by prProject like the place pins) */
+function prDay() {
+  var rec = PR.rec; if (!rec || !rec.ts) return;
+  Object.keys(rec.pins).forEach(function (id) { if (rec.pins[id].day) { rec.pins[id].el.remove(); delete rec.pins[id] } });
+  var d = dayData(), layer = rec.el.querySelector('.sjpr-pins'); if (!d || !layer) return;
+  d.nodes.forEach(function (n, i) {
+    if (n.k !== 'pin') return;
+    var id = S.dr + 'n' + i, el = document.createElement('button'); el.type = 'button'; el.className = 'sjpin sjn' + (S.drSel === i ? ' on' : ''); el.dataset.dn = i; el.innerHTML = numHTML(n);
+    el.setAttribute('aria-label', n.n + '. ' + nodeTime(n) + ', ' + n.name);
+    el.addEventListener('click', function (e) { e.stopPropagation(); SJ.buzz(6); selectNode(i) });
+    layer.appendChild(el);
+    var p = { id: id, lng: n.ll[0], lat: n.ll[1] };
+    rec.pins[id] = { el: el, p: p, day: true, pos: rec.C.Cartesian3.fromDegrees(p.lng, p.lat, prHeight(p)) };
+  });
+  prSampleSoon(); collideSoon();
 }
 function prEntry() {
   var m = S.map, z = m.getZoom(), c = m.getCenter(), p = S.open ? BY[S.open] : null;
@@ -624,7 +802,7 @@ function paintLayers() {
 function openPR() {
   if (PR.on || !S.map || !S.ready) return;
   if (!prOK()) { SJ.toast('3D photo isn\'t available on this device.'); return }
-  PR.on = true; paintLayers(); paintCtl();
+  PR.on = true; paintLayers(); paintCtl(); emit('sj:map-photo', { on: true });
   var wrap = $('#mapWrap'), el = document.createElement('div');
   el.id = 'sjpr'; el.className = 'sjpr'; el.setAttribute('role', 'region'); el.setAttribute('aria-label', '3D photo map');
   el.innerHTML = '<div class="sjpr-load"><span class="sp" aria-hidden="true"></span>Loading the 3D photo map…</div>';
@@ -643,7 +821,10 @@ function openPR() {
       if (!PR.on || !ts || PR.rec !== rec) return;
       clearTimeout(PR.timer);
       prCam(rec, entry, { top: 70, left: 40, right: 40, bottom: cardPad() });
-      prPins(rec); prLines();
+      prPins(rec); prDay(); prLines(); if (S.dr) prFrame();
+      rec.v.camera.percentageChanged = 0.002;
+      rec.v.camera.changed.addEventListener(function () { if (PR.rec === rec && !rec.destroyed) emitHeading(rec.C.Math.toDegrees(rec.v.camera.heading)) });
+      rec.v.camera.moveEnd.addEventListener(function () { if (S.dr) collideSoon() });
       var shown1 = false, hide = function () { if (shown1) return; shown1 = true; var ld = el.querySelector('.sjpr-load'); if (ld) ld.remove() };
       ts.allTilesLoaded.addEventListener(function () { hide(); prSampleSoon() });
       setTimeout(hide, 9000);
@@ -663,18 +844,20 @@ function prFail(e) {
 function closePR(back) {
   if (!PR.on && !PR.rec) return;
   if (back) prBack();
+  if (PR.on) emit('sj:map-photo', { on: false });
   PR.on = false; clearTimeout(PR.timer); clearTimeout(PR.st); clearInterval(PR.watch);
   if (PR.rec) { PR.rec.destroy(); PR.rec = null }
   ['#sjpr', '.sjpr-bar'].forEach(function (s) { var x = $(s); if (x) x.remove() });
   var w = $('#mapWrap'); if (w) w.classList.remove('pr');
   if (PR.autoFs && S.fs) setFs(false); PR.autoFs = false;
   paintLayers(); paintCtl();
-  if (S.map) setTimeout(function () { S.map.resize() }, 40);
+  if (S.map) setTimeout(function () { S.map.resize(); if (S.dr) collideSoon() }, 40);
 }
 document.addEventListener('sj:tab', function () { if (PR.on && SJ.cur() !== 'map-tab') closePR(false) });
 
 window.SJMap3D = {
   open: open, fly: fly, setFilter: function (id) { setFilter(id, true) }, fullscreen: setFs, rings: setRings,
+  day: function (id) { setFilter(id || 'all', true) }, stop: selectNode, get dayRoutes() { return DR },
   photo: function (on) { on === false ? closePR(true) : openPR() },
   get failed() { return S.failed }, get map() { return S.map }, _state: S, _pr: PR
 };

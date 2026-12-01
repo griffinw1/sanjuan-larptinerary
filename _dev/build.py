@@ -180,6 +180,12 @@ def main():
     if os.path.exists(xp):
         trip["distances"] = json.load(open(xp, encoding="utf-8"))
         print("  distances: %d places" % len(trip["distances"]))
+    rtp = os.path.join(ROOT, "data", "dayroutes.json")
+    if os.path.exists(rtp):  # written by _dev/dayroutes.py; "_cache" is the router cache, not page data
+        dr = json.load(open(rtp, encoding="utf-8"))
+        dr.pop("_cache", None)
+        trip["dayroutes"] = dr
+        print("  day routes: %d days, %d legs" % (len(dr.get("days", {})), sum(len(d.get("legs", [])) for d in dr.get("days", {}).values())))
     cp = os.path.join(ROOT, "data", "compare.json")
     if os.path.exists(cp):
         trip["compare"] = json.load(open(cp, encoding="utf-8"))
