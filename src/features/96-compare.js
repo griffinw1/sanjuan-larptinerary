@@ -101,7 +101,8 @@ function cardHTML(o, k) {
   }
   var fewer = '';
   if (!o.skip) {
-    if (o.fixed && o.fixed.n) fewer = 'If fewer people come: ' + o.fixed.n + ' of us ≈ ' + money(o.fixed.pp) + ' each' + (o.fixed.note ? ' ' + esc(o.fixed.note) : '') + '.';
+    if (o.sliderNote) fewer = esc(o.sliderNote);
+    else if (o.fixed && o.fixed.n) fewer = 'If fewer people come: ' + o.fixed.n + ' of us ≈ ' + money(o.fixed.pp) + ' each' + (o.fixed.note ? ' ' + esc(o.fixed.note) : '') + '.';
     else if (o.fixed && o.fixed.note) fewer = esc(o.fixed.note);
     else if (o.flex) fewer = 'You pay for yourself. Fewer people doesn\'t change your price.';
   }
@@ -124,6 +125,42 @@ function cardHTML(o, k) {
 }
 
 var ov = null, lastFocus = null, curId = null;
+/* group-size slider (activity.people = {min,max,default}; pick.calc = {fixed, per}: pp = per + fixed / n).
+   Used where a shared cost (a boat, a van) is split by whoever goes. */
+var PEOPLE = {};
+function nFor(id) { var a = A[id]; return PEOPLE[id] || (a.people && a.people.default) || 12 }
+function picksFor(id) {
+  var a = A[id], n = nFor(id);
+  return (a.picks || []).map(function (o) {
+    if (!a.people || !o.calc) return o;
+    var pp = Math.round(o.calc.per + o.calc.fixed / n), c = {};
+    for (var k in o) c[k] = o[k];
+    c.pp = pp; c.cmp = pp; c.fixed = null;
+    if (o.calc.van) { var van = Math.round(o.calc.van / n), boat = pp - van; c.pp_note = (o.calc.per ? '$' + boat + ' boat' : 'boat $' + boat) + ' + van ~$' + van } c.total = Math.round(o.calc.per * n + o.calc.fixed);
+    c.total_note = 'for ' + n + (o.calc.per ? ', boat + van' : ', boat + van, all-in');
+    c.sliderNote = o.calc.per ? 'Boat is per person; the van is split by whoever goes.' : 'One price for the boat + van, split by whoever goes.';
+    return c;
+  });
+}
+function gridHTML(id) {
+  var picks = picksFor(id), real = picks.filter(function (o) { return !o.skip });
+  var pps = real.map(function (o) { return o.pp }), cmps = real.map(function (o) { return o.cmp != null ? o.cmp : o.pp });
+  var k = { real: real.length, minPP: pps.length ? Math.min.apply(null, pps) : null, maxPP: pps.length ? Math.max.apply(null, pps) : null,
+    minCmp: cmps.length ? Math.min.apply(null, cmps) : null };
+  return picks.map(function (o) { return cardHTML(o, k) }).join('');
+}
+function peopleHTML(id) {
+  var a = A[id]; if (!a.people) return '';
+  var n = nFor(id);
+  return '<div class="cmp-people"><label for="cmpPeople">How many are going? <b id="cmpPeopleN">' + n + '</b></label>' +
+    '<input id="cmpPeople" type="range" min="' + a.people.min + '" max="' + a.people.max + '" step="1" value="' + n + '" data-cmp-people="' + esc(id) + '" aria-label="Number of people going"></div>';
+}
+document.addEventListener('input', function (e) {
+  var r = e.target.closest && e.target.closest('[data-cmp-people]'); if (!r || !ov) return;
+  var id = r.dataset.cmpPeople; PEOPLE[id] = +r.value;
+  var nb = ov.querySelector('#cmpPeopleN'); if (nb) nb.textContent = r.value;
+  var g = ov.querySelector('.cmp-grid'); if (g) g.innerHTML = gridHTML(id);
+});
 function build(id) {
   var a = A[id], picks = a.picks || [];
   var real = picks.filter(function (o) { return !o.skip });
@@ -137,7 +174,8 @@ function build(id) {
     '<p class="cmp-intro">' + esc(C.intro || '') + '</p></div>' +
     '<button type="button" class="cmp-x tap" data-cmp-close aria-label="Close">✕</button></div>' +
     (a.note ? '<div class="cmp-note">' + esc(a.note) + '</div>' : '') +
-    '<div class="cmp-grid">' + picks.map(function (o) { return cardHTML(o, k) }).join('') + '</div>' +
+    peopleHTML(id) +
+    '<div class="cmp-grid">' + gridHTML(id) + '</div>' +
     (more.length ? '<details class="cmp-all"><summary>See everything I looked at</summary><ul>' + more.map(function (m) {
       return '<li><b>' + esc(m.name) + '</b>' + (m.pp ? ' · ~' + money(m.pp) + ' each' : '') + (m.tag ? ' <span class="cmp-mtag">' + esc(m.tag) + '</span>' : '') +
         '<div>' + esc(m.summary || '') + '</div>' + (m.url ? '<a href="' + esc(m.url) + '" target="_blank" rel="noopener">Their site ↗</a>' : '') + '</li>';

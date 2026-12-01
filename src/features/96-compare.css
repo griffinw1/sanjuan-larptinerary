@@ -87,3 +87,8 @@ html.cmp-lock,html.cmp-lock body{overflow:hidden}
 }
 @media (prefers-reduced-motion:reduce){.cmp-ov.on,.cmp-panel{animation:none}.cmp-open,.cmp-book{transition:none}}
 .cmp-gpick{display:inline-block;margin:0 8px 4px 0;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--mango) 30%,var(--card));color:var(--ink);font:700 11px/1.5 var(--sans);letter-spacing:.04em;text-transform:uppercase;vertical-align:2px}
+/* group-size slider */
+.cmp-people{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 14px;padding:10px 14px;border-radius:14px;background:var(--card2);border:1px solid var(--line)}
+.cmp-people label{font-weight:700;font-size:15px;white-space:nowrap}
+.cmp-people label b{display:inline-block;min-width:2ch;font:800 22px var(--serif);color:var(--accent);margin-left:4px}
+.cmp-people input{flex:1;min-width:160px;accent-color:var(--accent);height:32px}

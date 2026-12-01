@@ -73,18 +73,18 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:13px}
   <p style="margin:0;color:var(--soft)">Private catamaran to an uninhabited island. Lunch, open bar, snorkel gear, our music, no strangers.</p>
 
   <div class="card" style="margin-top:16px">
-    <div class="slider" style="margin-top:0"><span>If</span><input id="n" type="range" min="6" max="15" step="1" value="12" aria-label="Number of people"><span class="ppl" id="nOut">12</span><span>go</span></div>
+    <div class="slider" style="margin-top:0"><span>If</span><input id="n" type="range" min="4" max="15" step="1" value="12" aria-label="Number of people"><span class="ppl" id="nOut">12</span><span>go</span></div>
     <div class="pp" id="pp">$262 <small>each, all-in</small></div>
     <p class="note" id="ppNote">Boat $215 + van ~$46.</p>
   </div>
 
   <div class="card" style="margin-top:14px;padding:14px 16px">
-    <div class="eyebrow" style="color:var(--muted)">The shared boat, same day</div>
+    <div class="eyebrow" style="color:var(--muted)">The shared boat, same day · <span id="shN">12</span> people</div>
     <div class="row"><span>Icacos half-day tour, 1–5 PM, with strangers. Lunch buffet + drinks included.</span><span class="v">$141 each</span></div>
-    <div class="row"><span>Ubers to Fajardo and back</span><span class="v">~$35 each</span></div>
-    <div class="row"><span><b>Shared, all-in</b></span><span class="v"><b>~$176 each</b></span></div>
-    <div class="row"><span><b>Ours, all-in</b>: 6 hours, just us, our music, East Island's van from the house, Thursday rain date</span><span class="v"><b>~$262 each</b></span></div>
-    <p class="note" style="margin-top:6px"><b>+$86 each</b> buys two more hours on the water, the boat to ourselves and a van door to door.</p>
+    <div class="row"><span>Same van to Fajardo and back</span><span class="v" id="shVan">~$46 each</span></div>
+    <div class="row"><span><b>Shared, all-in</b></span><span class="v"><b id="shAll">~$187 each</b></span></div>
+    <div class="row"><span><b>Ours, all-in</b>: 6 hours, just us, our music, East Island's van from the house, Thursday rain date</span><span class="v"><b id="ourAll">~$262 each</b></span></div>
+    <p class="note" style="margin-top:6px"><b id="gap">+$75 each</b> buys two more hours on the water and the boat to ourselves.</p>
   </div>
   <ul class="incl" style="margin-top:16px">
     <li><span><b>Lunch and drinks are included</b>: Don Q rum, Medalla, piña coladas.</span></li>
@@ -97,7 +97,7 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:13px}
     <a class="btn" href="./#plans">Vote</a>
     <a class="btn alt" href="https://eastislandpr.com/charters/eco-isleno-power-catamaran/" target="_blank" rel="noopener">See the boat ↗</a>
   </div>
-  <footer style="padding:24px 0 36px">Prices from East Island's booking page (Nov 30). Van: East Island's San Juan pickup ($525 + fees, round trip). Shared-boat Ubers: Uber's average XL fare, Fajardo ⇄ San Juan (~$105/car). Miami: listed rates on Boatsetter/GetMyBoat. Photo: East Island Excursions. Nothing booked yet.</footer>
+  <footer style="padding:24px 0 36px">Prices from East Island's booking page (Nov 30). Van: East Island's San Juan pickup ($525 + fees, round trip). The shared boat uses the same van, split by whoever goes. Miami: listed rates on Boatsetter/GetMyBoat. Photo: East Island Excursions. Nothing booked yet.</footer>
 </main>
 
 <script>
@@ -109,8 +109,51 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:13px}
     out.textContent=k;
     pp.innerHTML='$'+tot+' <small>each, all-in</small>';
     note.textContent='Boat $'+Math.round(boat)+' + van ~$'+Math.round(van)+'.'+(k<12?' That\'s $'+(tot-262)+' more each than if all 12 go.':'');
+    var sh=Math.round(141+van);
+    document.getElementById('shN').textContent=k;
+    document.getElementById('shVan').textContent='~$'+Math.round(van)+' each';
+    document.getElementById('shAll').textContent='~$'+sh+' each';
+    document.getElementById('ourAll').textContent='~$'+tot+' each';
+    document.getElementById('gap').textContent='+$'+(tot-sh)+' each';
   }
   n.addEventListener('input',calc); calc();
+})();
+</script>
+<script>
+/* Modo Diamante bridge (the main site's 67-diamond.js merges sjDiamondInbox on load). Only active for someone who turned
+   Diamond mode on there. D1: slider at 15 shows a blue glass frog. S5: hold the slider at 6 for 3 s. Writes nothing shared. */
+(function(){
+  function get(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}}
+  function set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+  var who=get('sjWho',null),dev=!!get('sjDiamondDev',false),b=dev?'dev:'+(who||'guest'):(who||'guest');
+  if(!(get('sjDiamondOn',{})||{})[b])return;
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function found(id){return !!((get('sjDiamond',{})||{})[b]||{})[id]||(get('sjDiamondInbox',[])||[]).some(function(x){return x.id===id&&(x.who||'guest')===(who||'guest')&&!!x.dev===dev})}
+  function save(id,msg){if(found(id))return toast(msg);var box=get('sjDiamondInbox',[])||[];box.push({who:who,id:id,ts:Date.now(),dev:dev});set('sjDiamondInbox',box);toast(msg+' Saved. Shows up on the main site.');if(navigator.vibrate)navigator.vibrate([10,40,10,40,24])}
+  var st=document.createElement('style');
+  st.textContent='.dmb-frog{position:absolute;right:10px;top:-8px;width:44px;height:44px;border:0;padding:0;background:transparent;cursor:pointer;display:grid;place-items:center}'+
+    '.dmb-frog svg{width:22px;height:22px;filter:drop-shadow(0 0 4px rgba(127,216,240,.8))}.dmb-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);max-width:92vw;padding:12px 16px;border-radius:14px;background:linear-gradient(135deg,#0E2F57,#2A56B0);color:#EAF9FF;font:600 15px var(--sans);z-index:9;box-shadow:0 14px 30px -12px rgba(20,60,140,.8)}'+
+    '.dmb-wave{position:fixed;left:0;right:0;bottom:0;height:140px;pointer-events:none;z-index:8}.dmb-drop{position:fixed;width:8px;height:8px;border-radius:50%;background:#DDF6FF;pointer-events:none;z-index:8}';
+  document.head.appendChild(st);
+  function toast(m){var t=document.querySelector('.dmb-toast');if(!t){t=document.createElement('div');t.className='dmb-toast';document.body.appendChild(t)}t.textContent=m;t.hidden=false;clearTimeout(t._t);t._t=setTimeout(function(){t.hidden=true},4200)}
+  var n=document.getElementById('n'),card=n.closest('.card'),img=document.querySelector('main>img');card.style.position='relative';
+  var FROG='<svg viewBox="0 0 32 32"><defs><linearGradient id="dmbG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E8FBFF"/><stop offset=".4" stop-color="#8FE0F7"/><stop offset="1" stop-color="#2A56B0"/></linearGradient></defs><ellipse cx="16" cy="20" rx="9" ry="7" fill="url(#dmbG)"/><circle cx="11" cy="12" r="4" fill="url(#dmbG)"/><circle cx="21" cy="12" r="4" fill="url(#dmbG)"/><circle cx="11" cy="11.5" r="1.6" fill="#0B2547"/><circle cx="21" cy="11.5" r="1.6" fill="#0B2547"/><path d="M7.5 19L16 13.5 24.5 19 16 27z" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width=".7"/></svg>';
+  var frog=null,holdT=0;
+  function wave(){if(reduce)return;var w=document.createElement('div');w.className='dmb-wave';w.innerHTML='<svg viewBox="0 0 400 140" preserveAspectRatio="none" style="width:200%;height:100%"><path d="M0 80 Q50 40 100 70 T200 70 T300 70 T400 70 V140 H0Z" fill="rgba(127,216,240,.6)"/><path d="M0 100 Q60 70 120 95 T240 92 T400 96 V140 H0Z" fill="rgba(58,123,213,.6)"/></svg>';document.body.appendChild(w);
+    w.firstChild.animate([{transform:'translateX(-50%)'},{transform:'translateX(0)'}],{duration:2000,easing:'ease-in-out'}).onfinish=function(){w.remove()};
+    for(var i=0;i<26;i++){(function(i){var d=document.createElement('i');d.className='dmb-drop';d.style.left=(Math.random()*100)+'vw';d.style.top=(innerHeight-90)+'px';document.body.appendChild(d);var dx=(Math.random()-.5)*120,up=120+Math.random()*180;
+      d.animate([{transform:'translate(0,0)',opacity:1},{transform:'translate('+dx/2+'px,'+(-up)+'px)',opacity:1,offset:.5},{transform:'translate('+dx+'px,40px)',opacity:0}],{duration:1200,delay:i*50,easing:'cubic-bezier(.3,.6,.6,1)',fill:'both'}).onfinish=function(){d.remove()}})(i)}}
+  function check(){
+    var v=+n.value;
+    if(v===15&&!found('d1')){if(!frog){frog=document.createElement('button');frog.type='button';frog.className='dmb-frog';frog.setAttribute('aria-label','A blue glass coquí');frog.innerHTML=FROG;card.appendChild(frog);
+        frog.addEventListener('click',function(){frog.remove();frog=null;wave();save('d1','💎 Boat frog. 15 people. We\'re 12. Somebody\'s bringing friends.')})}}
+    else if(frog){frog.remove();frog=null}
+    clearTimeout(holdT);
+    if(v===6)holdT=setTimeout(function(){if(+n.value!==6)return;
+      if(img&&!reduce)img.animate([{transform:'rotate(0)'},{transform:'rotate(3deg) translateY(4px)'},{transform:'rotate(1.4deg) translateY(-3px)'},{transform:'rotate(3deg) translateY(4px)'},{transform:'rotate(0)'}],{duration:2600,easing:'ease-in-out'});
+      save('s5','💎 Party of six. That\'s not a spring break, that\'s a book club.')},3000);
+  }
+  n.addEventListener('input',check);check();
 })();
 </script>
 </body>

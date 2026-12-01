@@ -11,7 +11,7 @@
         2,
         0
       ],
-      "note": "Getting there: the private boat uses East Island's van ($525 + fees (~$557) for the group, ~$46 each, round trip from the house). The shared options use 2 Uber XLs each way, ~$35 each round trip.",
+      "note": "Getting there: both boats use East Island's van ($525 + fees, ~$557 for the group, round trip from the house). It's one price split by whoever goes, so move the slider to see the price for your group size.",
       "picks": [
         {
           "name": "Private catamaran: Eco Isleño",
@@ -47,18 +47,23 @@
           ],
           "url": "https://eastislandpr.com/charters/eco-isleno-power-catamaran/",
           "url_label": "Book Eco Isleño",
-          "verified": true
+          "verified": true,
+          "calc": {
+            "fixed": 3139.59,
+            "per": 0,
+            "van": 556.5
+          }
         },
         {
           "name": "Shared boat: East Island Icacos half-day",
           "tag": "Pay for yourself",
-          "pp": 176,
-          "pp_note": "$141 boat + ~$35 Ubers",
-          "cmp": 176,
+          "pp": 187,
+          "pp_note": "$141 boat + van ~$46",
+          "cmp": 187,
           "total": 1698,
           "total_note": "for 12, boat only (tax + fees included)",
           "time": "1:00–5:00 PM",
-          "transport": "2 Uber XLs each way to the marina (~1 hr). ~$105 per car each way (Uber's average), ~$420 round trip for the group (~$35 each). Or East Island's own round-trip transport: per-person fee, ask for a quote for 12 from Ocean Park; their driver waits if the boat runs late",
+          "transport": "East Island's van, house ⇄ Puerto del Rey (~1 hr each way). $525 + fees (~$557) for the group, split by whoever goes. Leaves the house ~11:45 for the 1 PM boat",
           "line": "Same island, same company, 4 hours, plus strangers.",
           "pros": [
             "Lunch buffet + drinks included (piña coladas, rum punch, beer)",
@@ -76,7 +81,12 @@
           ],
           "url": "https://eastislandpr.com/tours/icacos-half-day-adventure/",
           "url_label": "Book the shared half-day",
-          "verified": true
+          "verified": true,
+          "calc": {
+            "fixed": 556.5,
+            "per": 141,
+            "van": 556.5
+          }
         },
         {
           "name": "Skip it: Ocean Park beach",
@@ -117,9 +127,14 @@
         },
         {
           "name": "Gap, private vs shared",
-          "summary": "Private Eco Isleño with the van (~$262) vs the shared half-day with Ubers (~$176): +$86 each for 2 more hours, the boat to ourselves and door-to-door rides."
+          "summary": "Private Eco Isleño (~$262) vs the shared half-day (~$187), both with the van: +$75 each for 2 more hours and the boat to ourselves."
         }
-      ]
+      ],
+      "people": {
+        "min": 4,
+        "max": 12,
+        "default": 12
+      }
     },
     "atv": {
       "title": "ATV",
