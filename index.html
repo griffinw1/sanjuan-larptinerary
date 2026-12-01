@@ -5307,9 +5307,10 @@ var TRIP_DAY0 = Date.parse(T.countdown.start);
 (function () {
   var m = /[?&]diamond=([01])/.exec(location.search); if (!m) return;
   LS.set('sjDiamondDev', m[1] === '1');
-  if (m[1] === '1') setTimeout(function () { SJ.toast('💎 Dev mode: Diamond unlocked on this device. Finds stay local. ?diamond=0 to leave.', 4200) }, 1200);
+  if (m[1] === '1') setTimeout(function () { if (SJ.who() === 'griffin') SJ.toast('💎 Dev mode: Diamond unlocked on this device. Finds stay local. ?diamond=0 to leave.', 4200) }, 1200);
 })();
-function dev() { return !!LS.get('sjDiamondDev', false) }
+/* builder override only works on Griffin's profile: nobody else can skip the Golden Ticket with ?diamond=1 */
+function dev() { return SJ.who() === 'griffin' && !!LS.get('sjDiamondDev', false) }
 
 /* ---------- state ---------- */
 function who() { return SJ.who() }
@@ -5337,6 +5338,7 @@ function applyTheme() {
   document.body.classList.toggle('dm-finished', on && count() >= TOTAL);
 }
 function setOn(on) {
+  if (on && !unlocked()) return;   /* Diamond needs the Golden Ticket */
   setKey('sjDiamondOn', !!on);
   if (on && !get('sjDiamondOnAt')[bucket()]) setKey('sjDiamondOnAt', Date.now());
   applyTheme(); paintCard();
