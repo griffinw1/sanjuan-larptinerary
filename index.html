@@ -889,7 +889,7 @@ function drawFacades(){
   s.innerHTML=out;
 }
 function tickCount(){
-  var now=Date.now(),start=Date.parse(T.countdown.start),end=Date.parse(T.countdown.end),el=$('#gateCount'),nb=$('#navCount');
+  var now=Date.now(),start=Date.parse(T.countdown.start),end=Date.parse(T.countdown.end),el=$('#gateCount'),nb=$('#navCount');if(el&&el.dataset.board)el=null;/* 41-board owns the gate board */
   var lbl,val;
   if(now<start){var d=start-now,D=Math.floor(d/864e5),H=Math.floor(d%864e5/36e5),M=Math.floor(d%36e5/6e4),S=Math.floor(d%6e4/1e3);
     if(el)el.innerHTML=[[D,'Days'],[H,'Hrs'],[M,'Min'],[S,'Sec']].map(function(u){return '<div class="gc-u"><b>'+u[0]+'</b><span>'+u[1]+'</span></div>'}).join('');
@@ -1862,6 +1862,38 @@ html.sjt-lock{overscroll-behavior:none}
 /* dark theme by day: a real (dimmer) sun instead of the core's night moon */
 [data-theme="dark"] #gate.sky-day .gate-sun{width:110px;height:110px;background:radial-gradient(circle,#FFE6A8 0%,#F7B45E 50%,rgba(247,180,94,0) 72%)}
 [data-theme="dark"] #gate.sky-dawn .gate-sun,[data-theme="dark"] #gate.sky-dusk .gate-sun{width:110px;height:110px}
+
+/* 41-board.css */
+/* 41-board: split-flap departure board (gate countdown) + flap-tile nav pill. Same dark board in both themes. */
+#gateCount.fb{display:block;width:min(100%,430px);margin:18px auto 6px;padding:12px 12px 10px;border-radius:16px;background:#1A2830;color:#F3E9D2;text-align:left;
+  box-shadow:0 18px 40px -22px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.06);--fw:calc((min(100vw - 36px,430px) - 24px - 36px)/13);font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace}
+[data-theme="dark"] #gateCount.fb{background:#0B1D27;border:1px solid rgba(150,230,220,.14)}
+.fb-h,.fb-f{display:flex;justify-content:space-between;gap:8px;font:500 11px/1.2 ui-monospace,'SF Mono',Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:#9FB2AE}
+.fb-h{margin-bottom:9px}.fb-h b{color:#FFC85E;font-weight:500;white-space:nowrap}
+.fb-f{margin-top:7px;letter-spacing:.06em;align-items:flex-end}
+.fb-st{color:#FFC85E;white-space:nowrap}.fb-st.ok{color:#7BE0B8}
+.fb-row{display:flex;gap:3px;margin:0 0 5px}
+.fb .f{position:relative;flex:none;width:min(var(--fw),30px);height:calc(min(var(--fw),30px)*1.3);perspective:200px;font-size:calc(min(var(--fw),30px)*.78);line-height:calc(min(var(--fw),30px)*1.3);text-align:center;color:#F7EEDB}
+.fb .f .h{position:absolute;left:0;right:0;height:50%;overflow:hidden;background:#24343D;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.fb .f .t{top:0;border-radius:3px 3px 0 0}
+.fb .f .b{bottom:0;border-radius:0 0 3px 3px;line-height:0}
+.fb .f .b>span{display:block;transform:translateY(-50%);line-height:calc(min(var(--fw),30px)*1.3)}
+.fb .f::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.55);z-index:3}
+.fb .f .flip{transform-origin:50% 100%;z-index:2;animation:fbFlip 220ms cubic-bezier(.4,0,.6,1) forwards}
+.fb .f .flipb{top:50%;transform-origin:50% 0;transform:rotateX(90deg);z-index:2;border-radius:0 0 3px 3px;animation:fbFlipB 220ms 200ms cubic-bezier(.3,0,.5,1.4) forwards}
+@keyframes fbFlip{to{transform:rotateX(-90deg);opacity:.55}}
+@keyframes fbFlipB{to{transform:rotateX(0)}}
+.fb .f.c{color:#FFC85E}
+.fb .f.sp .h{background:transparent}.fb .f.sp::after{display:none}
+/* phones: the header already says BOS → SJU, so the route row goes (keeps the gate short) */
+@media(max-width:419px){.fb-r0{display:none}#gateCount.fb{padding:10px 10px 9px;--fw:calc((100vw - 36px - 20px - 36px)/13)}.fb-f span:first-child{letter-spacing:.02em}.fb-dep{display:none}}
+@media(min-width:560px){#gateCount.fb{--fw:30px}}
+
+/* nav pill: the number reads as one flap tile */
+.navcount>b,.navcount .sc-days{display:inline-block;padding:3px 6px;border-radius:6px;background:linear-gradient(180deg,#24343D 0 49%,#111C22 49% 51%,#24343D 51%);color:#F7EEDB;
+  font:600 12.5px/1.15 ui-monospace,'SF Mono',Menlo,monospace;letter-spacing:.02em;transform-origin:50% 50%}
+[data-theme="dark"] .navcount>b,[data-theme="dark"] .navcount .sc-days{background:linear-gradient(180deg,#14303C 0 49%,#06161F 49% 51%,#14303C 51%)}
+@media (prefers-reduced-motion:reduce){.fb .f .flip,.fb .f .flipb{animation:none}}
 
 /* 50-coqui.css */
 /* coquí chorus toggle: a row on Overview under the coquí card, dark mode only */
@@ -3484,6 +3516,61 @@ html.cmp-lock,html.cmp-lock body{overflow:hidden}
 .cmp-people label b{display:inline-block;min-width:2ch;font:800 22px var(--serif);color:var(--accent);margin-left:4px}
 .cmp-people input{flex:1;min-width:160px;accent-color:var(--accent);height:32px}
 
+/* 96s-sky.css */
+/* 96s-sky: Days-tab sky clock + genie stops. Only active while html.dsky-on (the Days tab). */
+#dsky{position:fixed;inset:0;z-index:-2;pointer-events:none;display:none;background:linear-gradient(180deg,var(--sky1,var(--bg)),var(--sky2,var(--bg)) 72%)}
+html.dsky-on #dsky{display:block}
+html.dsky-on body::before{opacity:0}
+#dsky .ds-stars{position:absolute;inset:0;opacity:0;transition:opacity var(--d-4) var(--e-out);
+  background-image:radial-gradient(1.2px 1.2px at 20% 18%,#fff 98%,#0000),radial-gradient(1px 1px at 70% 9%,#fff 98%,#0000),radial-gradient(1.4px 1.4px at 85% 60%,#fff 98%,#0000),radial-gradient(1px 1px at 40% 40%,#fff 98%,#0000),
+    radial-gradient(1px 1px at 12% 70%,#fff 98%,#0000),radial-gradient(1.3px 1.3px at 55% 85%,#fff 98%,#0000),radial-gradient(.9px .9px at 33% 52%,#fff 98%,#0000),radial-gradient(1px 1px at 78% 33%,#fff 98%,#0000);
+  background-size:190px 230px,190px 230px,190px 230px,190px 230px,270px 310px,270px 310px,270px 310px,270px 310px;
+  -webkit-mask-image:linear-gradient(180deg,#000 35%,rgba(0,0,0,.3));mask-image:linear-gradient(180deg,#000 35%,rgba(0,0,0,.3))}
+/* the sticky day bar takes the sky's lower colour */
+html.dsky-on #days .daybar{background:color-mix(in srgb,var(--skybar,var(--bg)) 84%,transparent)}
+#days .daybar.has-clock{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center}
+#days .daybar.has-clock>*{grid-column:1/-1}
+#days .daybar.has-clock>.dclock{grid-column:1;grid-row:1}
+#days .daybar.has-clock>.dchips{grid-column:2;grid-row:1;padding-left:8px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10px);mask-image:linear-gradient(90deg,transparent,#000 10px)}
+.dclock{flex:none;display:flex;flex-direction:column;align-items:center;gap:1px;width:56px;margin-left:10px;color:var(--soft)}
+.dclock svg{width:46px;height:23px;overflow:visible}
+.dclock path{fill:none;stroke:color-mix(in srgb,currentColor 45%,transparent);stroke-width:1.5;stroke-dasharray:2 3}
+.dclock .ds-orb{fill:var(--mango);stroke:color-mix(in srgb,var(--mango) 40%,transparent);stroke-width:4;paint-order:stroke}
+.dclock.moon .ds-orb{fill:#E9F2EE;stroke:rgba(233,242,238,.25)}
+.dclock b{font:600 12px/1 ui-monospace,'SF Mono',Menlo,monospace;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+/* wide: the clock sits right next to the centred chip strip instead of stranded at the far left */
+@media(min-width:760px){#days .daybar.has-clock{grid-template-columns:minmax(0,1fr) auto minmax(0,max-content) minmax(0,1fr)}
+  #days .daybar.has-clock>.dclock{grid-column:2;margin:0 4px 0 0}#days .daybar.has-clock>.dchips{grid-column:3;-webkit-mask-image:none;mask-image:none}}
+/* light mode after dark: the text that sits straight on the sky turns light (cards keep their own colours) */
+html.dsky-night #days .dayintro,html.dsky-night #days .swipehint>span,html.dsky-night #days .stop>.tm,html.dsky-night .dclock{color:#E3EEF0}
+html.dsky-night #days .dayintro a{color:#FFD27A}
+html.dsky-night #days .stop>.tm{text-shadow:0 1px 8px rgba(0,0,0,.35)}
+#days .stop>.tm{transition:color var(--d-3) var(--e-out)}
+#days .stop.ds-cur>.tm{color:var(--ink)}
+html.dsky-night #days .stop.ds-cur>.tm{color:#FFD27A}
+/* genie: stops pinch up out of the bottom edge and straighten as they rise; only in the bottom band (JS sets --e) */
+#daysRail li.stop.gn{transform-origin:50% 100%;transform:perspective(700px) translateY(calc((1 - var(--e,1)) * 38px)) rotateX(calc((1 - var(--e,1)) * -24deg)) scaleX(calc(.74 + var(--e,1) * .26)) scaleY(calc(.84 + var(--e,1) * .16));
+  opacity:calc(.3 + var(--e,1) * .7);will-change:transform}
+@media (prefers-reduced-motion:reduce){#daysRail li.stop.gn{transform:none;opacity:1}#dsky .ds-stars{transition:none}}
+
+/* 96v-flipvote.css */
+/* 96v-flipvote: the result face that a vote flips the activity card to */
+#acts>.act.vf-on{position:relative}
+.vf-face{position:absolute;inset:0;z-index:6;border-radius:inherit;overflow:hidden;color:#fff;background:var(--vf);cursor:pointer;
+  background-image:radial-gradient(120% 70% at 0% 0%,rgba(255,255,255,.22),transparent 60%),linear-gradient(160deg,color-mix(in srgb,var(--vf) 80%,#fff),var(--vf) 55%,color-mix(in srgb,var(--vf) 75%,#000))}
+.vf-face.vk-in{--vf:var(--good)}
+.vf-face.vk-maybe{--vf:var(--mango);color:#3a2600}
+.vf-face.vk-pass{--vf:var(--muted)}
+[data-theme="dark"] .vf-face.vk-in,[data-theme="dark"] .vf-face.vk-pass{color:#05201C}
+.vf-in{position:absolute;left:20px;right:20px;transform:translateY(-50%);text-align:left}
+.vf-sm{font:700 12px/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase;opacity:.85}
+.vf-big{font:800 clamp(48px,14vw,76px)/.92 var(--serif);letter-spacing:-.035em;margin:8px 0 10px}
+.vf-t{font-size:15px;font-weight:600;opacity:.95}
+.vf-st{display:inline-block;margin-top:12px;padding:5px 10px;border-radius:999px;font-size:13px;font-weight:600;background:rgba(0,0,0,.16)}
+.vf-st[hidden]{display:none}
+.vf-face.vf-fail .vf-st{background:var(--bad);color:#fff}
+.vf-shine{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.5) 50%,transparent 65%);mix-blend-mode:soft-light}
+
 /* 97-keyonly.css */
 /* 97-keyonly: Everything / Just the bookings */
 .ko-seg{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--card2);border:1px solid var(--line)}
@@ -5074,6 +5161,114 @@ function paint() {
 var iv = setInterval(paint, 30000);
 addEventListener('resize', paint);
 paint();
+
+})();
+/* 41-board.js */
+;(function(){
+/* 41-board (Phase 4, Dec 2): the countdown is a split-flap departure board.
+   - Gate: #gateCount becomes the board (the id stays: s13 "hold the countdown 3 s" long-presses it, and 99's frog
+     observer ignores it). Header = route + Boston clock (ET), rows = FRONTIER 11AM / the countdown, footer = dep time +
+     booked status from trip.json. Phones under 420 px drop the "BOS → SJU" row (the header already says it).
+   - Only cells whose character changes flip (CSS 3D on two half-tiles). Each cell owns its timer and settles instantly when
+     a new flip starts, so a stale timeout can't paint an old character. One opening scramble, then 1 tick/s.
+   - The tick stops when the gate is gone (it's removed on Enter) and while the tab is hidden. Reduced motion: no flips.
+   - Nav pill: the core still writes the text ("94d 7h"); here it just gets a flap-tile look and one flip when it changes.
+   Core tickCount() leaves #gateCount alone once data-board is set. Proto: research/proto/look/hero.html. */
+(function () {
+var SJ = window.SJ; if (!SJ) return;
+var T = SJ.T, reduce = SJ.reduce;
+var gc = document.getElementById('gateCount');
+var dep = Date.parse(T.countdown.start), end = Date.parse(T.countdown.end);
+var leg = (T.flights && T.flights.legs || [])[0] || {};
+var bos = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' });
+function pad(n) { return (n < 10 ? '0' : '') + n }
+
+/* ---------- nav pill: flap look + a flip when the value changes ---------- */
+(function () {
+  var nc = document.getElementById('navCount'); if (!nc || reduce) return;
+  var lastAnim = 0;
+  function flipEl(el) {
+    var now = performance.now(); if (now - lastAnim < 400 || !el.offsetParent) return; lastAnim = now; /* s13 spins the text 25×/s: one flip, not 25 */
+    try { el.animate([{ transform: 'perspective(120px) rotateX(0)' }, { transform: 'perspective(120px) rotateX(-80deg)', offset: .45 }, { transform: 'perspective(120px) rotateX(0)' }], { duration: 340, easing: 'cubic-bezier(.4,0,.3,1.3)' }) } catch (e) { }
+  }
+  new MutationObserver(function (ms) {
+    for (var i = 0; i < ms.length; i++) { var t = ms[i].target.nodeType === 3 ? ms[i].target.parentNode : ms[i].target; if (t && (t.tagName === 'B' && t.parentNode === nc || t.classList && t.classList.contains('sc-days'))) { flipEl(t); return } }
+  }).observe(nc, { childList: true, characterData: true, subtree: true });
+})();
+
+if (!gc) return;
+
+/* ---------- the board ---------- */
+var W = 13;
+gc.dataset.board = '1'; gc.className = 'gate-count fb'; gc.setAttribute('aria-live', 'off'); gc.setAttribute('role', 'timer');
+gc.innerHTML = '<div class="fb-h"><span>Departures · BOS → SJU</span><b class="fb-clock" title="Boston time">--:-- ET</b></div>' +
+  '<div class="fb-row fb-r0"></div><div class="fb-row"></div><div class="fb-row"></div>' +
+  '<div class="fb-f"><span>' + SJ.esc(leg.date || 'Sat Mar 6') + ' · <span class="fb-dep">dep </span>' + SJ.esc((leg.dep || '11:08 AM') + ' ET') + '</span><span class="fb-st' + (leg.booked ? ' ok' : '') + '">● ' + (leg.booked ? 'Booked' : 'Not booked') + '</span></div>';
+var rowsEl = gc.querySelectorAll('.fb-row'), clock = gc.querySelector('.fb-clock');
+function mk(el) {
+  var cells = [];
+  for (var i = 0; i < W; i++) {
+    var f = document.createElement('span'); f.className = 'f sp'; f.setAttribute('aria-hidden', 'true');
+    f.innerHTML = '<span class="h t"></span><span class="h b"><span></span></span>'; el.appendChild(f);
+    cells.push({ el: f, ch: null, t: f.firstChild, b: f.lastChild.firstChild, timer: 0, ft: null, fb: null });
+  }
+  return cells;
+}
+var rows = [mk(rowsEl[0]), mk(rowsEl[1]), mk(rowsEl[2])];
+function settle(c) { clearTimeout(c.timer); c.timer = 0; if (c.ft) { c.ft.remove(); c.fb.remove(); c.ft = c.fb = null } c.b.textContent = c.ch }
+function setCell(c, ch, cls) {
+  if (c.ch === ch && (c.cls || '') === (cls || '')) return;
+  var old = c.ch == null ? ' ' : c.ch, same = c.ch === ch;
+  if (c.timer) settle(c);
+  c.ch = ch; c.cls = cls || ''; c.el.className = 'f' + (cls ? ' ' + cls : '') + (ch === ' ' ? ' sp' : '');
+  c.t.textContent = ch;
+  if (same || reduce || document.hidden) { c.b.textContent = ch; return }
+  /* the new top shows under the falling old top; the old bottom stays until the new bottom flips down over it */
+  c.b.textContent = old;
+  c.ft = document.createElement('span'); c.ft.className = 'h t flip'; c.ft.textContent = old;
+  c.fb = document.createElement('span'); c.fb.className = 'h b flipb'; c.fb.innerHTML = '<span></span>'; c.fb.firstChild.textContent = ch;
+  c.el.appendChild(c.ft); c.el.appendChild(c.fb);
+  c.timer = setTimeout(function () { settle(c) }, 440);
+}
+function write(r, str, cls) { str = (str + '             ').slice(0, W); for (var i = 0; i < W; i++) setCell(rows[r][i], str[i], cls && cls[i]) }
+function hi(str) { return str.split('').map(function (ch) { return /[0-9]/.test(ch) ? 'c' : '' }) }
+
+var lastLabel = '';
+function tick() {
+  if (!document.contains(gc)) { stop(); return }
+  var now = Date.now(), a, b, lbl;
+  if (now < dep) {
+    var s = Math.floor((dep - now) / 1000), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), sec = s % 60;
+    a = 'FRONTIER 11AM'; b = (d > 99 ? d + 'D' : pad(d) + 'D ') + pad(h) + ':' + pad(m) + ':' + pad(sec);
+    lbl = 'Frontier, Boston to San Juan, departs ' + (leg.dep || '11:08 AM') + ' Eastern on ' + (leg.date || 'Sat Mar 6') + '. ' + d + ' days, ' + h + ' hours, ' + m + ' minutes to go.';
+  } else if (now < end) {
+    a = 'IN SAN JUAN'; b = 'DAY ' + (Math.floor((now - dep) / 864e5) + 1) + ' OF 7'; lbl = 'We\'re in San Juan.';
+  } else { a = 'UNTIL NEXT'; b = 'TIME'; lbl = 'Trip\'s over.' }
+  write(0, 'BOS  →  SJU'); write(1, a); write(2, b, hi(b));
+  clock.textContent = bos.format(new Date()) + ' ET';
+  if (lbl.slice(0, 60) !== lastLabel.slice(0, 60) || now % 60000 < 1000) { lastLabel = lbl; gc.setAttribute('aria-label', lbl) }
+}
+var iv = 0, scr = 0, hold = 0;
+/* s13 (hold the countdown 3 s) on the gate: the board rolls to zero and says it, then picks the real countdown back up */
+function wheelsUp() {
+  if (scr || !document.contains(gc)) return; stop(); clearTimeout(hold);
+  write(1, 'WHEELS UP'); write(2, '00D 00:00:00', hi('00D 00:00:00'));
+  hold = setTimeout(function () { hold = 0; if (!document.hidden) start() }, 2600);
+}
+window.SJBoard = { wheelsUp: wheelsUp, el: gc };
+function start() { if (iv || hold || !document.contains(gc)) return; tick(); iv = setInterval(tick, 1000) }
+function stop() { clearInterval(iv); iv = 0 }
+document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else if (!scr && !hold) start() });
+/* opening scramble: every cell rolls a few random characters, then the board settles */
+if (!reduce && document.contains(gc) && !document.hidden) {
+  var A = 'ABCDEFGHJKLMNPRSTUVWXYZ0123456789', n = 0;
+  scr = setInterval(function () {
+    for (var r = 0; r < 3; r++) for (var i = 0; i < W; i++) if (Math.random() < .55) setCell(rows[r][i], A[Math.random() * A.length | 0]);
+    if (++n > 3) { clearInterval(scr); scr = 0; setTimeout(start, 440) }
+  }, 440);
+  clock.textContent = bos.format(new Date()) + ' ET';
+} else start();
+})();
 
 })();
 /* 50-coqui.js */
@@ -10683,6 +10878,239 @@ document.addEventListener('click', function (e) {
 window.SJCompare = { open: open, close: close };
 
 })();
+/* 96s-sky.js */
+;(function(){
+/* 96s-sky (Phase 4, Dec 2): the Days tab's sky follows the time of the stop you're reading, and stops pinch up from the
+   bottom edge as they scroll in. Proto: research/proto/look/days.html ("Review pass" pick #1).
+   - Sky: one fixed layer (#dsky) with two CSS vars, only while the Days tab is open. The hour comes from trip.json
+     (start, else time with AM/PM picked so it falls before end), interpolated between the stop at ~45% of the screen and
+     the next one, then mapped through keyframes: peach afternoon → dusk ~7 → navy + stars ~10:30 → black late. Light and
+     dark mode have their own keyframes; dark stays in the bio-bay navy range so the sparkles and tap glows still read.
+     Own plans / unknown stops parse their .tm text. Light mode at night flips the bare text (intro, times) to light.
+   - Sun/moon: a small arc in the sticky day bar, with the stop's real time under it.
+   - Genie: li.stop gets --e (0→1) from its distance to the bottom edge (above the phone tab bar). Only the bottom ~16%
+     (min 110 px) pinches, so cards are readable at rest. Transform/opacity only, on the li (the card itself carries the
+     tilt's transform). Not in Compact mode, not with reduced motion.
+   - Work happens in one rAF per scroll/resize event while Days is open; nothing runs idle or on other tabs. */
+(function () {
+var SJ = window.SJ; if (!SJ) return;
+var T = SJ.T, reduce = SJ.reduce;
+var days = document.getElementById('days'), rail = document.getElementById('daysRail'), bar = days && days.querySelector('.daybar');
+if (!days || !rail || !bar) return;
+var root = document.documentElement;
+
+/* ---------- hours per stop ---------- */
+function hhmm(v) { var m = /^(\d{1,2}):(\d{2})$/.exec(v || ''); return m ? +m[1] + m[2] / 60 : null }
+function startHour(s) {
+  var st = hhmm(s.start); if (st != null) return st;
+  var t = hhmm(s.time), e = hhmm(s.end); if (t == null) return null; if (e == null) return t;
+  t = t % 12; var a = (e - t + 24) % 24 || 24, b = (e - t - 12 + 24) % 24 || 24; return a <= b ? t : t + 12;
+}
+var HOUR = {};
+T.days.forEach(function (d) { d.stops.forEach(function (s) { var h = startHour(s); if (h != null && s.id) HOUR[s.id] = h }) });
+function parseTm(txt, prev) {
+  var m = /(\d{1,2}):(\d{2})\s*(am|pm|a|p)?/i.exec(txt || ''); if (!m) return null;
+  var h = +m[1] % 12 + m[2] / 60;
+  if (m[3]) return h + (/p/i.test(m[3]) ? 12 : 0);
+  if (prev == null) return h < 6 ? h + 12 : h;
+  /* no AM/PM: the reading that comes right after the previous stop */
+  var c = [h, h + 12, h + 24].filter(function (x) { return x >= prev - .5 }); return c.length ? c[0] : h + 12;
+}
+/* the li.stop list for the open day, with an hour each (unwrapped past midnight so 1 AM sorts after 10 PM) */
+var cache = { day: -1, list: [], hs: [] };
+function stopsOf(di) {
+  if (cache.day === di && cache.list.length && cache.list[0].isConnected) return cache;
+  var lis = [].slice.call(document.querySelectorAll('#day' + di + ' .tl > li.stop')).filter(function (li) { return li.offsetParent !== null || li.getClientRects().length });
+  var hs = [], prev = null;
+  lis.forEach(function (li) {
+    var h = HOUR[li.id]; if (h == null) { var tm = li.querySelector('.tm'); h = parseTm(tm && tm.textContent, prev) }
+    if (h == null) h = prev == null ? 12 : prev;
+    while (prev != null && h < prev - 3) h += 24;
+    hs.push(h); prev = h;
+  });
+  cache = { day: di, list: lis, hs: hs }; return cache;
+}
+new MutationObserver(function () { cache.day = -1; kick() }).observe(rail, { childList: true, subtree: true });
+
+/* ---------- sky ---------- */
+function hex(c) { return [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)] }
+function keys(a) { return a.map(function (k) { return [k[0], hex(k[1]), hex(k[2]), k[3] || 0] }) }
+/* [hour, top, bottom, stars 0-1] */
+var LIGHT = keys([[0, '#04101A', '#0A2533', 1], [4.5, '#0B1D33', '#2A2F4F', .8], [6, '#F7A99A', '#FFE3C4'], [8, '#CDEAF2', '#FFF4E6'], [12, '#BFE6F2', '#FFF7EC'], [15.5, '#FFE2B8', '#FFF4E6'],
+  [17.4, '#FFC9A0', '#FFE6CC'], [18.5, '#F59A7A', '#FFD2A8'], [19.3, '#C45A86', '#F49A7C', .1], [20.2, '#2B3566', '#6B4F86', .5], [21.5, '#0A2034', '#16324A', .9], [24, '#04101A', '#0A2533', 1]]);
+var DARK = keys([[0, '#02080D', '#04121A', 1], [4.5, '#060F1C', '#0A1626', .8], [6, '#2A1E33', '#0B1E2A', .3], [8, '#0C2A3A', '#06161F', .05], [12, '#0E3142', '#071A24'], [16, '#13293A', '#06161F'],
+  [18.3, '#2B2240', '#0A1A26', .2], [19.4, '#1C1A3A', '#071824', .5], [21, '#050F1C', '#06141D', .9], [24, '#02080D', '#04121A', 1]]);
+function mix(a, b, k) { return a.map(function (v, i) { return Math.round(v + (b[i] - v) * k) }) }
+function at(K, h) {
+  h = ((h % 24) + 24) % 24; var i = 0; for (; i < K.length - 2; i++) if (h < K[i + 1][0]) break;
+  var a = K[i], b = K[i + 1], k = Math.max(0, Math.min(1, (h - a[0]) / (b[0] - a[0])));
+  return { top: mix(a[1], b[1], k), bot: mix(a[2], b[2], k), stars: a[3] + (b[3] - a[3]) * k };
+}
+
+/* ---------- DOM ---------- */
+var sky = document.createElement('div'); sky.id = 'dsky'; sky.setAttribute('aria-hidden', 'true'); sky.innerHTML = '<i class="ds-stars"></i>';
+document.body.insertBefore(sky, document.body.firstChild);
+var stars = sky.firstChild;
+var clk = document.createElement('div'); clk.className = 'dclock'; clk.setAttribute('aria-hidden', 'true');
+clk.innerHTML = '<svg viewBox="0 0 60 30"><path d="M4 28A26 26 0 0 1 56 28"/><circle class="ds-orb" r="5" cx="4" cy="28"/></svg><b>--:--</b>';
+bar.insertBefore(clk, bar.firstChild); bar.classList.add('has-clock');
+var orb = clk.querySelector('.ds-orb'), tmEl = clk.querySelector('b');
+
+function fmt(h) { h = ((h % 24) + 24) % 24; var hh = Math.floor(h), mm = Math.round((h - hh) * 60); if (mm === 60) { hh = (hh + 1) % 24; mm = 0 } return (hh % 12 || 12) + ':' + (mm < 10 ? '0' : '') + mm + (hh < 12 ? 'a' : 'p') }
+var lastH = -99, lastStars = '', lastDark = null, lastLabel = '', night = null;
+function paint(h, label) {
+  var dk = root.getAttribute('data-theme') === 'dark';
+  if (label !== lastLabel) { tmEl.textContent = label; lastLabel = label }
+  if (Math.abs(h - lastH) < .03 && dk === lastDark) return; lastH = h; lastDark = dk;
+  var s = at(dk ? DARK : LIGHT, h);
+  sky.style.setProperty('--sky1', 'rgb(' + s.top + ')'); sky.style.setProperty('--sky2', 'rgb(' + s.bot + ')');
+  bar.style.setProperty('--skybar', 'rgb(' + s.bot + ')'); /* on the bar, not :root: a :root custom property restyles the whole page every frame */
+  var so = (s.stars * (dk ? .55 : .85)).toFixed(2); if (so !== lastStars) { stars.style.opacity = so; lastStars = so }
+  var lum = s.bot[0] * .3 + s.bot[1] * .59 + s.bot[2] * .11, nt = !dk && lum < 150;
+  if (nt !== night) { night = nt; root.classList.toggle('dsky-night', nt) }
+  /* sun from 6 AM to 6:40 PM on the arc, moon the rest */
+  var hh = ((h % 24) + 24) % 24, day = hh >= 6 && hh <= 18.7, t = day ? (hh - 6) / 12.7 : ((hh < 6 ? hh + 24 : hh) - 18.7) / 11.3, th = Math.PI * (1 - t);
+  orb.setAttribute('cx', (30 + 26 * Math.cos(th)).toFixed(1)); orb.setAttribute('cy', (28 - 26 * Math.sin(th)).toFixed(1));
+  clk.classList.toggle('moon', !day);
+}
+
+/* ---------- the frame: genie + current stop + sky ---------- */
+var onDays = false, raf = 0, curLi = null, gen = [], compact = false;
+var bbar = document.getElementById('bottombar');
+function bottomEdge() { var r = bbar ? bbar.getBoundingClientRect() : null; return r && r.height && r.top > innerHeight * .5 ? Math.min(innerHeight, r.top) : innerHeight } /* fixed, so offsetParent is always null: use its rect */
+function frame() {
+  raf = 0; if (!onDays) return;
+  var di = SJ.curDay(), c = stopsOf(di), L = c.list; if (!L.length) return;
+  var vb = bottomEdge(), zone = Math.max(110, innerHeight * .16), mid = innerHeight * .45, best = 0, bd = 1e9, rects = [];
+  var useGenie = !reduce && !compact, keep = [];
+  /* untransformed positions (offsetTop ignores the genie's own transform, so it can't feed back on itself) */
+  var tl = L[0].offsetParent, base = tl ? tl.getBoundingClientRect().top : 0;
+  for (var i = 0; i < L.length; i++) {
+    var t0 = base + L[i].offsetTop, r = { top: t0, bottom: t0 + L[i].offsetHeight }; rects.push(r);
+    if (useGenie && r.top < vb + 40 && r.bottom > 0) {
+      var e = Math.min(1, Math.max(0, (vb - r.top) / zone));
+      if (e < 1) { L[i].style.setProperty('--e', e.toFixed(3)); L[i].classList.add('gn'); keep.push(L[i]) }
+    }
+    var d = Math.abs(r.top + 30 - mid); if (d < bd) { bd = d; best = i }
+  }
+  /* straighten anything that left the band */
+  for (var g = 0; g < gen.length; g++) if (keep.indexOf(gen[g]) < 0) { gen[g].classList.remove('gn'); gen[g].style.removeProperty('--e') }
+  gen = keep;
+  if (L[best] !== curLi) { if (curLi) curLi.classList.remove('ds-cur'); curLi = L[best]; curLi.classList.add('ds-cur') }
+  /* above the first stop (banner on screen) it's the first stop's hour; otherwise interpolate toward the next stop */
+  var h = c.hs[best], r0 = rects[best], nx = rects[best + 1];
+  if (nx && r0.top + 30 < mid) { var k = Math.min(1, (mid - (r0.top + 30)) / Math.max(1, nx.top - r0.top)); h = h + (c.hs[best + 1] - h) * k }
+  paint(h, fmt(c.hs[best]));
+}
+var paused = false;
+function kick() { if (onDays && !raf && !paused) raf = requestAnimationFrame(frame) }
+function sync() {
+  var on = SJ.cur() === 'days';
+  compact = days.classList.contains('cd-on');
+  if (on !== onDays) {
+    onDays = on; root.classList.toggle('dsky-on', on);
+    if (!on) { root.classList.remove('dsky-night'); bar.style.removeProperty('--skybar'); night = null; gen.forEach(function (li) { li.classList.remove('gn'); li.style.removeProperty('--e') }); gen = []; if (raf) { cancelAnimationFrame(raf); raf = 0 } }
+  }
+  if (onDays) { cache.day = -1; kick(); setTimeout(kick, 380) } /* again after the day slide lands */
+}
+addEventListener('scroll', kick, { passive: true });
+addEventListener('resize', kick);
+document.addEventListener('sj:tab', function () { setTimeout(sync, 0) });
+new MutationObserver(function () { lastDark = null; kick() }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+new MutationObserver(function () { var c = days.classList.contains('cd-on'); if (c !== compact) { compact = c; if (c) { gen.forEach(function (li) { li.classList.remove('gn'); li.style.removeProperty('--e') }); gen = [] } cache.day = -1; kick() } }).observe(days, { attributes: true, attributeFilter: ['class'] });
+sync();
+/* pause(true): A/B perf testing only (stops the work, hides the sky) */
+window.SJSky = { hourOf: function (id) { return HOUR[id] }, at: function (h) { paint(h, fmt(h)) }, frame: frame, pause: function (p) { paused = !!p; sky.style.visibility = p ? 'hidden' : ''; gen.forEach(function (li) { li.classList.remove('gn') }); gen = []; kick() } };
+})();
+
+})();
+/* 96v-flipvote.js */
+;(function(){
+/* 96v-flipvote (Phase 4, Dec 2): voting In / Maybe / Pass on a Vote-tab activity card flips the card to a full-colour
+   "You're in." / "Maybe." / "Pass." face mid-turn, holds it ~1.2 s, then flips back. Proto: research/proto/look/vote.html.
+   - Runs after the core's castVote (document bubble listener, the core's is on #acts), and reads the result back from
+     SJ.votes(), so tapping your current vote again (which clears it) doesn't flip. Only real taps: the swipe deck clicks the
+     same buttons programmatically (isTrusted false) and has its own animation.
+   - The face mirrors the card's honest save pill (Saving… → Saved / Didn't save) while it's up; the pill itself is untouched.
+   - Height never changes (the face is an overlay); the turn pivots at the vote buttons so it happens where your thumb is.
+     Every animation is cancelled when it lands. Tap the face to flip back early. Reduced motion: the face just appears. */
+(function () {
+var SJ = window.SJ; if (!SJ) return;
+var T = SJ.T, reduce = SJ.reduce, esc = SJ.esc;
+var WORD = { 2: ['You\'re in.', 'in'], 1: ['Maybe.', 'maybe'], 0: ['Pass.', 'pass'] };
+var live = null;
+function tally(aid) { var V = SJ.votes() || {}, y = 0, m = 0, n = 0; T.people.forEach(function (p) { var v = (V[p.slug] || {})[aid]; if (v === 2) y++; else if (v === 1) m++; else if (v === 0) n++ }); return y + ' in · ' + m + ' maybe · ' + n + ' pass' }
+function stTxt(pill) {
+  if (!pill) return ''; var st = pill._st;
+  return st === 'saved' ? '✓ Saved. Everyone sees it.' : st === 'fail' ? '! Didn\'t save yet. Kept on this phone, retrying.' : 'Saving…';
+}
+function anim(el, kf, o) { try { return el.animate(kf, o) } catch (e) { return null } }
+function finish(s) {
+  if (!s || s.done) return; s.done = true; clearTimeout(s.hold); if (s.mo) s.mo.disconnect();
+  s.anims.forEach(function (a) { try { a && a.cancel() } catch (e) { } });
+  if (s.face) s.face.remove(); s.card.classList.remove('vf-on'); s.card.style.transformOrigin = '';
+  if (live === s) live = null;
+}
+function flip(card, aid, v) {
+  finish(live);
+  var W = WORD[v], act = T.activities.filter(function (a) { return a.id === aid })[0] || {};
+  var btns = card.querySelector('.vbtns'), cr = card.getBoundingClientRect(), br = btns ? btns.getBoundingClientRect() : cr;
+  var y = Math.round(br.top - cr.top + br.height / 2);
+  /* keep the face text on screen: centre it on the buttons, clamped to the visible part of the card */
+  var visTop = Math.max(0, -cr.top + 70), visBot = Math.min(cr.height, innerHeight - cr.top - 80), cy = Math.max(visTop + 80, Math.min(visBot - 80, y));
+  var s = { card: card, anims: [], done: false, face: null, hold: 0, mo: null };
+  live = s;
+  var face = document.createElement('div'); face.className = 'vf-face vk-' + W[1]; face.setAttribute('role', 'status');
+  face.innerHTML = '<div class="vf-in" style="top:' + cy + 'px"><div class="vf-sm">' + esc((act.emoji ? act.emoji + ' ' : '') + (act.title || '')) + '</div><div class="vf-big">' + W[0] + '</div>' +
+    '<div class="vf-t">' + esc(tally(aid)) + '</div><div class="vf-st"></div></div><i class="vf-shine" aria-hidden="true"></i>';
+  s.face = face;
+  var pill = card.querySelector('.sj-save'), stEl = face.querySelector('.vf-st');
+  function paintSt() { var t = stTxt(pill); stEl.textContent = t; stEl.hidden = !t; face.classList.toggle('vf-fail', !!pill && pill._st === 'fail') }
+  paintSt();
+  if (pill) { s.mo = new MutationObserver(paintSt); s.mo.observe(pill, { attributes: true, childList: true, subtree: true }) }
+  face.addEventListener('click', function (e) { e.stopPropagation(); back() });
+  var dir = v === 0 ? -1 : 1;
+  card.style.transformOrigin = '50% ' + y + 'px';
+  function show() { card.classList.add('vf-on'); card.appendChild(face) }
+  function back() {
+    if (s.done || s.leaving) return; s.leaving = true; clearTimeout(s.hold);
+    if (reduce) { finish(s); return }
+    var o = anim(card, [{ transform: 'perspective(1400px) rotateY(0)' }, { transform: 'perspective(1400px) rotateY(' + (-90 * dir) + 'deg) scale(.96)' }], { duration: 170, easing: 'cubic-bezier(.55,0,.85,.45)', fill: 'forwards' });
+    s.anims.push(o);
+    if (!o) { finish(s); return }
+    o.onfinish = function () {
+      if (s.done) return; if (face) face.remove(); card.classList.remove('vf-on');
+      var i = anim(card, [{ transform: 'perspective(1400px) rotateY(' + (90 * dir) + 'deg) scale(.96)' }, { transform: 'perspective(1400px) rotateY(0)' }], { duration: 300, easing: 'cubic-bezier(.22,.9,.32,1)' });
+      s.anims.push(i); try { o.cancel() } catch (e) { }
+      if (i) i.onfinish = function () { finish(s) }; else finish(s);
+    };
+  }
+  if (reduce) { show(); s.hold = setTimeout(back, 1400); return }
+  var out = anim(card, [{ transform: 'perspective(1400px) rotateY(0)' }, { transform: 'perspective(1400px) rotateY(' + (90 * dir) + 'deg) scale(.96)' }], { duration: 190, easing: 'cubic-bezier(.55,0,.85,.45)', fill: 'forwards' });
+  s.anims.push(out);
+  if (!out) { show(); s.hold = setTimeout(back, 1400); return }
+  out.onfinish = function () {
+    if (s.done) return; show();
+    var inn = anim(card, [{ transform: 'perspective(1400px) rotateY(' + (-90 * dir) + 'deg) scale(.96)' }, { transform: 'perspective(1400px) rotateY(' + (6 * dir) + 'deg) scale(1.005)', offset: .72 }, { transform: 'perspective(1400px) rotateY(0)' }], { duration: 420, easing: 'cubic-bezier(.22,.9,.32,1)' });
+    s.anims.push(inn); try { out.cancel() } catch (e) { }
+    var sh = face.querySelector('.vf-shine'); if (sh) s.anims.push(anim(sh, [{ opacity: .9, transform: 'translateX(-60%)' }, { opacity: 0, transform: 'translateX(60%)' }], { duration: 560, easing: 'ease-out' }));
+    s.hold = setTimeout(back, 1250);
+  };
+}
+document.addEventListener('click', function (e) {
+  if (!e.isTrusted) return;
+  var b = e.target.closest && e.target.closest('#acts .vbtns .vb'); if (!b) return;
+  var who = SJ.who(); if (!who) return;
+  var g = b.parentNode, aid = g.dataset.act, card = document.getElementById('act-' + aid); if (!card) return;
+  var v = ((SJ.votes() || {})[who] || {})[aid];
+  if (v !== +b.dataset.v) { if (live && live.card === card) finish(live); return } /* cleared, not cast */
+  flip(card, aid, v);
+});
+document.addEventListener('sj:tab', function () { if (live && SJ.cur() !== 'plans') finish(live) });
+window.SJFlipVote = { flip: function (aid, v) { var c = document.getElementById('act-' + aid); if (c) flip(c, aid, v) } };
+})();
+
+})();
 /* 97-keyonly.js */
 ;(function(){
 /* 97-keyonly: "Just the bookings" filter for the week chart and the Days list.
@@ -11731,6 +12159,7 @@ EF.s13 = function (ctx) {
   var b = el.id === 'navCount' ? el.querySelector('b') : null, orig = b ? b.textContent : '', t0 = performance.now();
   var m = /(\d+)d/.exec(orig), d0 = m ? +m[1] : 95;
   if (b) { var iv = setInterval(function () { var k = Math.min(1, (performance.now() - t0) / 1100), d = Math.round(d0 * (1 - k * k)), h = Math.round(23 * (1 - k)); b.textContent = d + 'd ' + h + 'h'; if (k >= 1) { clearInterval(iv); b.textContent = '0d 0h'; setTimeout(function () { b.textContent = orig }, 1800) } }, 40) }
+  else if (el.id === 'gateCount' && window.SJBoard) SJBoard.wheelsUp(); /* 41-board: the split-flap rolls to zero */
   else anim(el, [{ filter: 'none' }, { filter: 'blur(2px)', offset: .5 }, { filter: 'none' }], { duration: 1100 });
   var c = center(el);
   setTimeout(function () {

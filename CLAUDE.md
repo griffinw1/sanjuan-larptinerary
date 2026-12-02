@@ -338,3 +338,25 @@ filtered.
   (cheapest low → priciest high for that night) and rewrites the "All in" money line; 89c fills `[data-dvlead]` with the current leader.
 - Food tab: night `text` renders as HTML; Sun/Thu cards say "Current plan · vote open" with a `data-dvjump` link (89c handles it anywhere).
 - 87-mappics matches a place's NAME before its note, food places never borrow a scene photo, and the bio bay / horse rules are gone.
+
+## Dec 2 2026: Phase 4 (the look), from research/proto/look/ (README "Review pass" ranking)
+- **Sky clock + genie stops** (`src/features/96s-sky.{js,css}`): while the Days tab is open, a fixed `#dsky` layer (z -2, `html.dsky-on`)
+  takes its two colours from the hour of the stop at ~45% of the screen, interpolated toward the next stop (trip.json `start`, else
+  `time` with AM/PM picked to fall before `end`; own plans parse their `.tm`). Separate LIGHT / DARK keyframes; dark stays in the navy
+  range so bio-bay glows and sparkles still read. Light mode after dark sets `html.dsky-night` (only the bare text on the sky flips light;
+  cards keep their colours). The sticky `.daybar` gets a sun/moon arc + the stop's real time (`.dclock`, grid column 1) and its
+  background follows the sky (`--skybar`, set on the bar, never on :root). Genie: `li.stop.gn` with `--e` 0→1 in the bottom ~16%
+  (min 110 px) above the phone tab bar, measured from offsetTop (untransformed); not in Compact, not with reduced motion.
+  Work happens in one rAF per scroll/resize while Days is open. API `SJSky.at(h)` (preview an hour), `SJSky.hourOf(stopId)`.
+- **Split-flap board** (`src/features/41-board.{js,css}`): `#gateCount` (id kept for s13) is now a departure board: header
+  "Departures · BOS → SJU" + live Boston clock (ET), rows `BOS → SJU` (hidden <420 px) / `FRONTIER 1108` / countdown, footer date +
+  dep time ET + booked status from `flights.legs[0].booked`. 1108 is the departure time, not a flight number (none yet). Only changed
+  cells flip; ticks stop when the gate is removed or the tab is hidden. Core `tickCount()` skips the gate once `data-board` is set.
+  Nav pill keeps the core's text but reads as a flap tile and flips once when it changes. `SJBoard.wheelsUp()` rolls the board to
+  `00D 00:00:00` (99-diamond-hunt's s13 effect calls it for the gate).
+- **Flip-to-vote** (`src/features/96v-flipvote.{js,css}`): a real tap on In / Maybe / Pass on a Vote-tab activity card flips the card to a
+  "You're in." / "Maybe." / "Pass." face (pivot at the buttons), holds ~1.25 s, flips back. Runs after castVote, reads the vote back from
+  `SJ.votes()` (clearing a vote doesn't flip), ignores untrusted clicks (the swipe deck), mirrors the save pill (Saving… / Saved /
+  Didn't save) on the face. Tap the face to flip back early. `SJFlipVote.flip(aid, v)` for testing.
+- Hunt audit Dec 2 (dev mode, KV writes stubbed): d9, s13 (gate board + nav pill), s9, s8 (keys + swipe), d12, d5, s12, c4, `cannon`,
+  iguana all fire. Not built: the days drum, letter dive, liquid reveal, crew swarm, coquí particles.

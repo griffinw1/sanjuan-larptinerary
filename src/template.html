@@ -889,7 +889,7 @@ function drawFacades(){
   s.innerHTML=out;
 }
 function tickCount(){
-  var now=Date.now(),start=Date.parse(T.countdown.start),end=Date.parse(T.countdown.end),el=$('#gateCount'),nb=$('#navCount');
+  var now=Date.now(),start=Date.parse(T.countdown.start),end=Date.parse(T.countdown.end),el=$('#gateCount'),nb=$('#navCount');if(el&&el.dataset.board)el=null;/* 41-board owns the gate board */
   var lbl,val;
   if(now<start){var d=start-now,D=Math.floor(d/864e5),H=Math.floor(d%864e5/36e5),M=Math.floor(d%36e5/6e4),S=Math.floor(d%6e4/1e3);
     if(el)el.innerHTML=[[D,'Days'],[H,'Hrs'],[M,'Min'],[S,'Sec']].map(function(u){return '<div class="gc-u"><b>'+u[0]+'</b><span>'+u[1]+'</span></div>'}).join('');

@@ -1,0 +1,16 @@
+/* 96v-flipvote: the result face that a vote flips the activity card to */
+#acts>.act.vf-on{position:relative}
+.vf-face{position:absolute;inset:0;z-index:6;border-radius:inherit;overflow:hidden;color:#fff;background:var(--vf);cursor:pointer;
+  background-image:radial-gradient(120% 70% at 0% 0%,rgba(255,255,255,.22),transparent 60%),linear-gradient(160deg,color-mix(in srgb,var(--vf) 80%,#fff),var(--vf) 55%,color-mix(in srgb,var(--vf) 75%,#000))}
+.vf-face.vk-in{--vf:var(--good)}
+.vf-face.vk-maybe{--vf:var(--mango);color:#3a2600}
+.vf-face.vk-pass{--vf:var(--muted)}
+[data-theme="dark"] .vf-face.vk-in,[data-theme="dark"] .vf-face.vk-pass{color:#05201C}
+.vf-in{position:absolute;left:20px;right:20px;transform:translateY(-50%);text-align:left}
+.vf-sm{font:700 12px/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase;opacity:.85}
+.vf-big{font:800 clamp(48px,14vw,76px)/.92 var(--serif);letter-spacing:-.035em;margin:8px 0 10px}
+.vf-t{font-size:15px;font-weight:600;opacity:.95}
+.vf-st{display:inline-block;margin-top:12px;padding:5px 10px;border-radius:999px;font-size:13px;font-weight:600;background:rgba(0,0,0,.16)}
+.vf-st[hidden]{display:none}
+.vf-face.vf-fail .vf-st{background:var(--bad);color:#fff}
+.vf-shine{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.5) 50%,transparent 65%);mix-blend-mode:soft-light}

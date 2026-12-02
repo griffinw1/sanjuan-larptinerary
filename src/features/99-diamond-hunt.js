@@ -640,6 +640,7 @@ EF.s13 = function (ctx) {
   var b = el.id === 'navCount' ? el.querySelector('b') : null, orig = b ? b.textContent : '', t0 = performance.now();
   var m = /(\d+)d/.exec(orig), d0 = m ? +m[1] : 95;
   if (b) { var iv = setInterval(function () { var k = Math.min(1, (performance.now() - t0) / 1100), d = Math.round(d0 * (1 - k * k)), h = Math.round(23 * (1 - k)); b.textContent = d + 'd ' + h + 'h'; if (k >= 1) { clearInterval(iv); b.textContent = '0d 0h'; setTimeout(function () { b.textContent = orig }, 1800) } }, 40) }
+  else if (el.id === 'gateCount' && window.SJBoard) SJBoard.wheelsUp(); /* 41-board: the split-flap rolls to zero */
   else anim(el, [{ filter: 'none' }, { filter: 'blur(2px)', offset: .5 }, { filter: 'none' }], { duration: 1100 });
   var c = center(el);
   setTimeout(function () {
