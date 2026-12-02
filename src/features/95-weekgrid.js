@@ -14,7 +14,7 @@
    week; the select views someone else's (session only). Re-renders on sj:who and sj:personal (fired by the core's
    personalize() after records / votes load). Choice in 'sjWeekGridView'.
    Phones: "⇄ Timeline" flips to rows (days) × time across, scrolling inside .wg-scroll with sticky day labels + axis.
-   Choice in 'sjWeekGridFlip' (default vertical).
+   Choice in 'sjWeekGridFlip' (default timeline).
    Read-only; writes nothing shared. API: window.SJWeekGrid.{render, free, subject}. */
 var SJ = window.SJ; if (!SJ) return;
 var T = SJ.T, esc = SJ.esc, LS = SJ.LS;
@@ -140,7 +140,7 @@ var MODEL, TOTAL, BY, SUBJ = null;
 
 /* whose week: 'me' (the picked person) or 'group'; `other` = viewing someone else (this session only) */
 var view = LS.get('sjWeekGridView', 'me'), other = null;
-var flip = !!LS.get('sjWeekGridFlip', false); /* phones: false = vertical (default), true = left-to-right timeline */
+var flip = !!LS.get('sjWeekGridFlip', true); /* phones: true = left-to-right timeline (default), false = vertical */
 function subject() { if (other && SJ.PBY[other]) return other; var w = SJ.who && SJ.who(); return view === 'me' && w && SJ.PBY[w] ? w : null }
 function rebuild() {
   SUBJ = subject(); MODEL = buildModel(SUBJ);
