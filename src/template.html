@@ -108,6 +108,29 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;op
 @media(min-width:720px){.grid.g2{grid-template-columns:1fr 1fr}.grid.g3{grid-template-columns:repeat(3,1fr)}}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:15px}
 .kv dt{color:var(--muted);font-weight:500}.kv dd{margin:0;font-weight:500}
+.info-list{list-style:none;margin:0;padding:0}
+.info-list li{padding:11px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.45}
+.info-list li:first-child{border-top:0;padding-top:2px}
+.info-list .il-h{font-weight:700;color:var(--ink)}
+.info-list .il-t{color:var(--soft);margin-top:2px}
+.info-list .il-l{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.card.sos{border-left:4px solid var(--bad)}
+.card.sos .big911{display:flex;align-items:center;gap:12px;margin:2px 0 6px}
+.card.sos .big911 a{font:800 30px/1 var(--serif);color:var(--bad);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.costs{width:100%;border-collapse:collapse;font-size:15px}
+.costs td{padding:9px 0;border-top:1px solid var(--line);vertical-align:top}
+.costs td.amt{text-align:right;white-space:nowrap;font-weight:700;padding-left:12px;font-variant-numeric:tabular-nums}
+.costs tr.grp td{border-top:0;padding:16px 0 4px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.costs tr.alt td{color:var(--muted)}.costs tr.alt td.amt{font-weight:500}
+.costs .cn{display:block;font-size:13px;color:var(--muted);margin-top:1px}
+.costtot{display:grid;gap:10px;margin-top:14px}
+@media(min-width:560px){.costtot{grid-template-columns:1fr 1fr}}
+.costtot div{border-radius:14px;padding:12px 14px;background:color-mix(in srgb,var(--accent) 10%,transparent);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent)}
+.costtot div.min{background:var(--card2);border-color:var(--line)}
+.costtot b{display:block;font:800 26px/1.1 var(--serif);color:var(--ink);margin-top:4px}
+.costtot span{font-size:13px;color:var(--soft)}
+.home-cost{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;text-align:left;width:100%;cursor:pointer;font:inherit;color:inherit}
+.home-cost b{font:800 24px/1.1 var(--serif)}
 .eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
 .sec-head{margin:28px 0 14px}
 .sec-head p{margin:.2em 0 0;color:var(--soft);max-width:60ch}
@@ -650,6 +673,7 @@ body.gated #prog{display:none}
       <div class="card youcard" id="youCard"></div>
       <div class="sec-head"><div class="eyebrow">At a glance</div><h2>The week</h2></div>
       <div class="grid g2" id="glance"></div>
+      <div id="homeExtra"></div>
       <div class="sec-head"><div class="eyebrow">The crew</div><h2>Who's coming</h2></div>
       <div class="card"><div class="crew" id="crew"></div><div class="sidenote" id="crewNote"></div></div>
       <div class="sec-head"><div class="eyebrow">Hidden around the site</div><h2>Find the coquís <span class="coqui" data-egg="c1" aria-label="a hidden coquí"></span></h2><p>Five coquí frogs are hidden on this site. Please find them or I'll touch you.</p></div>
@@ -868,8 +892,25 @@ function renderOverview(){
   $('#glance').innerHTML=T.days.map(function(d,i){return '<button class="card tap" data-go="d'+i+'" style="text-align:left;cursor:pointer;border:1px solid var(--line)"><div class="eyebrow">'+esc(d.date_short)+'</div><h3 style="margin:.2em 0 .1em">'+esc(d.title)+'</h3><div class="soft" style="font-size:15px">'+esc(d.glance)+'</div></button>'}).join('');
   $('#crew').innerHTML=T.people.map(function(p){return '<div class="p tap" data-slug="'+p.slug+'">'+avatar(p)+'<span>'+esc(p.name)+'</span></div>'}).join('');
   $('#crewNote').innerHTML=esc(T.maybe_note);
+  renderHomeExtra();
   $('#crew').addEventListener('click',function(e){var p=e.target.closest('.p');if(!p)return;buzz(8);viewAs=p.dataset.slug===who?null:p.dataset.slug;personalize();go('days');toast(viewAs?'Viewing '+PBY[viewAs].name+'\'s trip':'Your trip')});
 }
+function costTotals(c){var t={c:[0,0],p:[0,0]};(c&&c.rows||[]).forEach(function(r){if(r.g==='core'||r.g==='pick'){t.p[0]+=r.low;t.p[1]+=r.high}if(r.g==='core'){t.c[0]+=r.low;t.c[1]+=r.high}});return t}
+function money(a,b){function f(x){return (x%1?x.toFixed(2):Math.round(x).toLocaleString('en-US'))}return '$'+f(a)+(b!=null&&b!==a?'–'+f(b):'')}
+function roundRange(r){return '~'+money(Math.round(r[0]/50)*50,Math.round(r[1]/50)*50)}
+function infoCard(c,cls){if(!c)return'';return '<div class="card'+(cls?' '+cls:'')+'"'+(c.id?' id="'+esc(c.id)+'"':'')+'>'+(c.title?'<h3>'+esc(c.title)+'</h3>':'')+(c.lead?'<div class="soft" style="margin:0 0 10px">'+c.lead+'</div>':'')+
+  '<ul class="info-list">'+c.items.map(function(i){return '<li><div class="il-h">'+(i.icon?i.icon+' ':'')+i.name+'</div>'+(i.text?'<div class="il-t">'+i.text+'</div>':'')+((i.links&&i.links.length)?'<div class="il-l">'+i.links.map(function(l){return ext(l.url,l.label,l.icon||'↗')}).join('')+'</div>':'')+'</li>'}).join('')+'</ul>'+
+  (c.foot?'<p class="muted" style="font-size:13px;margin:10px 0 0">'+c.foot+'</p>':'')+'</div>'}
+function renderHomeExtra(){var el=$('#homeExtra');if(!el)return;var c=T.house.costs,h='';
+  if(c){var t=costTotals(c);h+='<div class="sec-head"><div class="eyebrow">Money</div><h2>What this costs you</h2></div><button class="card tap home-cost" data-go="lodging" data-scroll-to="costCard"><span><span class="eyebrow">If you do everything</span><br><b>'+roundRange(t.p)+'</b> <span class="soft">each</span></span><span class="soft" style="font-size:14px">Skip every paid activity: '+roundRange(t.c)+'<br><span class="muted">Itemized on the House tab →</span></span></button>'}
+  if(T.rain)h+='<div class="sec-head"><div class="eyebrow">Plan B</div><h2>'+esc(T.rain.title)+'</h2></div>'+infoCard({lead:T.rain.lead,items:T.rain.items});
+  el.innerHTML=h}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-scroll-to]');if(!b)return;var id=b.dataset.scrollTo;function to(){var t=document.getElementById(id);if(t)window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-80,behavior:'instant'})}setTimeout(to,60);setTimeout(to,700);setTimeout(to,1500)});/* re-aim: lazy photos above shift the layout */
+function costHTML(c){if(!c)return'';var t=costTotals(c),G={core:'Everyone pays this',pick:'Activities (the top picks)',alt:'Cheaper options (not in the total)'},last='';
+  var rows=c.rows.map(function(r){var g='';if(r.g!==last){g='<tr class="grp"><td colspan="2">'+G[r.g]+'</td></tr>';last=r.g}return g+'<tr class="'+(r.g==='alt'?'alt':'')+'"><td>'+r.label+(r.note?'<span class="cn">'+r.note+'</span>':'')+'</td><td class="amt">'+(r.low===0&&r.high===0?'$0':money(r.low,r.high))+'</td></tr>'}).join('');
+  return '<div class="card" id="costCard"><h3>What this costs you</h3>'+(c.lead?'<p class="soft" style="margin:0 0 4px">'+c.lead+'</p>':'')+'<table class="costs">'+rows+'</table>'+
+   '<div class="costtot"><div><span>If you do everything (top picks)</span><b>'+roundRange(t.p)+'</b><span>per person</span></div><div class="min"><span>Bare minimum (skip every paid activity)</span><b>'+roundRange(t.c)+'</b><span>per person</span></div></div>'+
+   (c.foot?'<p class="muted" style="font-size:13px;margin:12px 0 0">'+c.foot+'</p>':'')+'</div>'}
 function renderYou(){
   var p=me(),c=$('#youCard');if(!c)return;
   var todos=T.booking.filter(function(b){return !b.done&&(b.who==='all'||(p&&b.who===p.slug)||(p&&Array.isArray(b.who)&&b.who.indexOf(p.slug)>=0))}).slice(0,3);
@@ -1036,8 +1077,10 @@ function renderLodging(){var h=T.house;
    '<div class="checkio" style="margin-top:14px"><div class="card"><div class="eyebrow">Check in</div><b>'+esc(h.checkin_day)+'</b><span class="soft">'+esc(h.checkin_time)+'</span></div><div class="card"><div class="eyebrow">Check out</div><b>'+esc(h.checkout_day)+'</b><span class="soft">'+esc(h.checkout_time)+'</span></div></div>'+
    '<div class="grid g2" style="margin-top:14px"><div class="card"><h3>The place</h3><dl class="kv">'+h.facts.map(function(f){return '<dt>'+esc(f[0])+'</dt><dd>'+f[1]+'</dd>'}).join('')+'</dl><div class="links" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:12px">'+ext(h.url,'Airbnb listing','🏠')+ext(h.maps_url,'Area in Google Maps','📍')+'</div></div>'+
    '<div class="card"><h3>House notes</h3><dl class="kv">'+h.notes.filter(function(f){return f[1]}).map(function(f){return '<dt>'+esc(f[0])+'</dt><dd>'+esc(f[1])+'</dd>'}).join('')+'</dl><p class="muted" style="font-size:13px;margin-bottom:0">Door codes and Wi-Fi stay off this public page. Noah has them in the Airbnb app.</p></div></div>'+
+   ((h.emergency||h.groceries)?'<div class="sec-head"><div class="eyebrow">Near the house</div><h2>Help + supplies</h2></div><div class="grid g2">'+infoCard(h.emergency,'sos')+infoCard(h.groceries)+'</div>':'')+
    houseLayoutHTML(h)+
-   '<div class="sec-head"><div class="eyebrow">Money</div><h2>The split</h2></div><div class="card"><dl class="kv">'+h.money.map(function(f){return '<dt>'+esc(f[0])+'</dt><dd>'+esc(f[1])+'</dd>'}).join('')+'</dl>'+(h.splitwise?'<div style="margin-top:12px">'+ext(h.splitwise,'Splitwise: Spring Break 2027','💸')+'</div>':'')+'</div>';}
+   '<div class="sec-head"><div class="eyebrow">Money</div><h2>The split</h2></div><div class="card"><dl class="kv">'+h.money.map(function(f){return '<dt>'+esc(f[0])+'</dt><dd>'+esc(f[1])+'</dd>'}).join('')+'</dl>'+(h.splitwise?'<div style="margin-top:12px">'+ext(h.splitwise,'Splitwise: Spring Break 2027','💸')+'</div>':'')+'</div>'+
+   (h.costs?'<div style="margin-top:14px">'+costHTML(h.costs)+'</div>':'');}
 
 function photoStrip(list,name){var seen={};list=list||[];var uniq=list.filter(function(ph){var k=ph.credit||'source';if(seen[k])return false;seen[k]=1;return true});return '<div class="ostrip">'+list.map(function(ph){return '<figure class="oph tap" data-lb="'+esc(ph.file)+'" data-cap="'+esc(name+' · '+(ph.credit||''))+'"><img loading="lazy" src="'+esc(ph.file)+'" alt="'+esc(ph.alt||name)+'"></figure>'}).join('')+'</div><div class="ocred">Photos: '+uniq.map(function(ph){return ph.source_url?'<a href="'+esc(ph.source_url)+'" target="_blank" rel="noopener">'+esc(ph.credit||'source')+'</a>':esc(ph.credit||'')}).filter(function(v,i,a){return a.indexOf(v)===i}).join(' · ')+'</div>'}
 /* ---------- HOUSE LAYOUT (Aspen-style: walk through the house + stacked floors) ---------- */

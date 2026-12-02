@@ -22,6 +22,7 @@ function cleanArea(a) { a = String(a || '').toLowerCase(); for (var k in CLEAN) 
 function areaFromCoords(lat, lng) {
   if (lng > -65.70) return 'Fajardo';
   if (lng > -65.86) return lat < 18.345 ? 'El Yunque' : 'Luquillo';
+  if (lng > -66.0 && lat > 18.447) return 'Piñones';
   if (lng > -66.02) return lat < 18.445 ? 'Isla Verde / airport' : 'Isla Verde';
   if (lng < -66.098 && lat > 18.455) return 'Old San Juan';
   if (lat < 18.40) return 'San Juan (south)';

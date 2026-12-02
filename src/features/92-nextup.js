@@ -12,7 +12,7 @@ var DAY0 = Date.UTC(2027, 2, 6) - AST * 60000; /* Sat Mar 6, 00:00 AST, in ms */
 var TRIP_START = new Date(T.countdown.start).getTime(), TRIP_END = new Date(T.countdown.end).getTime();
 
 /* stop times have no AM/PM. First stop of a day is morning; after that, take the earliest reading that isn't
-   more than 3 h before the previous stop (handles "1:45 horses" listed before "12:30 lunch" on Monday). */
+   more than 3 h before the previous stop (handles a stop listed out of clock order). */
 function dayMins(d) {
   var prev = null;
   return d.stops.map(function (s, k) {

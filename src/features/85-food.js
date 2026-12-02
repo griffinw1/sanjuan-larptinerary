@@ -14,7 +14,7 @@ function find(name) {
 }
 /* Curated by hand from restaurant_details.json (keyword guessing got "no private room" wrong). Edit these lists to change badges. */
 var PRIVATE = ['vianda', 'mariopagan', 'maro', 'elmasalla', 'elasador'];
-var FOR12 = PRIVATE.concat(['santaella', 'casitamiramar', 'elasador', 'lacuevadelmar', 'kioskosdeluquillo', 'laplacitadesanturce', 'cocinaalfondo']);
+var FOR12 = PRIVATE.concat(['santaella', 'casitamiramar', 'elasador', 'lacuevadelmar', 'laplacitadesanturce', 'cocinaalfondo']);
 var SMALL = ['cuicuiviejosanjuan', 'manzanadejava', 'furtivospeakeasy', 'caferegina', 'spiga', 'lucia', 'luciapatisseriecafe'];
 function keyOf(d) { for (var k in D) if (D[k] === d) return base(k); return '' }
 function tags(d) {

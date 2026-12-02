@@ -51,6 +51,7 @@ STOP_MAP = {
     "s3-back": {"kind": "leg", "mode": "van", "label": "East Island van", "home": True},
     "s4-cars": {"kind": "pin", "where": "Pinky's", "title": "Coffee: Pinky's"},
     "s4-jetski": {"kind": "pin", "where": "cangrejos"},
+    "s4-pinones": {"kind": "pin", "where": "micasita", "mode": "walk", "label": "Walk"},
     "s4-beach": {"kind": "pin", "where": "barbosa"},
     "s4-dinner": {"kind": "pin", "where": "loiza"},
     "s4-bars": {"kind": "pin", "where": "placita", "title": "Going out: JungleBird / La Placita"},

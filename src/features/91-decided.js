@@ -9,7 +9,7 @@ var T = SJ.T, esc = SJ.esc, LS = SJ.LS, N = T.people.length, MAJ = Math.floor(N 
 var $ = function (s, r) { return (r || document).querySelector(s) };
 var BOOK = {}; (T.booking || []).forEach(function (b) { BOOK[b.id] = b });
 /* activity → the booking item that would lock it */
-var ACT_BOOK = { atv: 'carabali', horses: 'carabali', boat: 'fajardo', biobay: 'fajardo', jetski: 'jetski' };
+var ACT_BOOK = { atv: 'carabali', boat: 'fajardo', jetski: 'jetski', oldsj: 'oldsjguide' };
 var filter = LS.get('sjDecFilter', 'all'); if (['all', 'locked', 'leaning', 'open'].indexOf(filter) < 0) filter = 'all';
 
 function names(list, max) {

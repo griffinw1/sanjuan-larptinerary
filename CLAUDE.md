@@ -88,8 +88,8 @@ too (no fetches), but the map and fonts need internet.
   - ~$518 on Expedia with the Economy Bundle (carry-on included); ~$550 realistic.
   - Maddie + Reyna asked about a group deal; otherwise everyone buys their own seat. No flight numbers yet.
 - **Money:** Noah is tracking the house cost himself. Anna N. made a Splitwise group "Spring Break 2027" for everything else.
-- **Activities:** El Yunque + an Old San Juan day are definite. Bio bay kayak, a boat day, horses, jet ski and ATV (hyped)
-  are up for a vote on the site.
+- **Activities:** the Old San Juan forts are definite. The private Old SJ guide, ATV (PR As A Local, Mon), the catamaran (Tue) and
+  jet skis (Wed) are votes; the hike, bio bay and horses were cut. Booking items for those four have owner Griffin and hard dates.
 
 ## Media
 
@@ -189,10 +189,11 @@ filtered.
 1. **Flights:** everyone needs to buy the Frontier seats this week unless Maddie + Reyna's group-deal ask comes back. Add
    flight numbers once someone books.
 2. **Rooms:** 7 rooms, 11 beds, unassigned. Who goes where (the bunk room is the hard sell)?
-3. **Activity vote:** bio bay / boat / horses / jet ski / ATV. Book the winners (Carabalí needs the physical card + ID; 2 vans
-   for 12).
-4. **Cars for Mon/Tue:** Uber can't pick up in El Yunque. Rent 2 cars or a van? Who drives?
-5. **Dinners for 12:** Santaella's group menu is ~$125pp prepaid and non-refundable. Keep it, or swap for something cheaper?
+3. **Activity vote:** guide / boat / jet ski / ATV. Book-by dates are on the Booking tab (ATV + boat by Dec 18, guide by Jan 15,
+   jet skis: call now, online ~Feb 8; boat full refund until Feb 23).
+4. **Cars:** resolved. No rentals: the ATV tour and East Island both pick up at the house.
+5. **Dinners for 12:** Vianda (Sun, private room, ~$145–160 pp all-in incl. 20% service) and Mario Pagán (Thu, private room,
+   ~$140–170 pp all-in, estimate). Santaella is only a backup.
 6. **Vote store reliability:** keyvalue.immanuel.co throws 503s/CORS errors at times (retries are in). Move to Firebase like
    Aspen if it keeps flaking.
 7. **Shared booking ticks:** they're per-device right now. Make them shared (Firebase)?
@@ -281,3 +282,18 @@ filtered.
 - **Clues:** tier 1 riddle always; tier 2 "where" after 5 more finds since first shown, or someone else found it, or 72 h on;
   tier 3 "exactly" when 6+ people have it or from Mar 6. The last 3 unfound are blind until someone else finds them.
 - **Where everything is (spoilers):** see `research/diamond_mode.md` → "As built".
+
+## Dec 2 2026: practical pass (`_dev/patches/dec2_practical.py`)
+- **Alcohol cutoff** (San Juan Public Order Code): no sales after 1 AM Sun–Thu, 2 AM Fri–Sat; hotel/casino bars *may* be exempt for
+  their own guests only. Going-out stops now end at the cutoff (Sat 2:00, Sun/Wed/Thu 1:00) and each has a "What's good tonight" line.
+  There's an "Alcohol hours" card in Getting around.
+- **Sunday:** 4 cruise ships in port (CruiseMapper, a tracker, unverified), so Kasalta 7:45 → Ubers 8:30 → El Morro at 9 (NPS: 9 AM–5 PM).
+- **Monday ATV** follows the operator: 7:30 AM–2:30 PM door to door; the Luquillo stop is the tour's beach hour (lunch extra), not a second lunch.
+- **Wednesday:** new stop `s4-pinones` after jet skis = **Mi Casita Seafood** (place `micasita`, open daily). Kiosko El Boricua and La Comay are
+  closed Mon–Wed per Google Maps (El Boricua Thu–Sun 10–6), so they're only mentioned. The jet ski pin is now `jetskis` at Boca de Cangrejos.
+- Verified in Chrome/Google Maps Dec 2: El Morro 9 AM–5 PM daily; Walgreens Calle Loíza pharmacy 9–1:30 + 2–8 daily (store 24 h).
+- **House tab:** "Help + supplies" (`house.emergency`, `house.groceries`, rendered by `infoCard()`), and "What this costs you" (`house.costs.rows`,
+  g = core / pick / alt; totals are computed in `costTotals()`, so edit the rows, not the totals). Home shows the same totals + the rain card (`T.rain`).
+- **Booking:** the guide / ATV / boat / jet ski / house-cancellation items are owned by Griffin (`who: griffin`) with hard dates; `cars` was merged away.
+- House coords (18.44955, -66.04692) match OSM's 2157 Calle Loíza; research/groceries.md used a different listing's pin.
+- Spanish strings for the new copy are NOT in data/es.json (lang lock is off; it shows in English).

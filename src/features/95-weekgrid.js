@@ -35,11 +35,11 @@ var LAB = {
   's0-pregame': [['Pool + games', 'Games'], '🍻'], 's0-out': [['Going out', 'Out'], '🪩'],
   's1-kasalta': ['Kasalta', '☕'], 's1-morro': ['El Morro', '🏰'], 's1-walk': ['Guided walk', '🧭'], 's1-lunch': [['Lunch', 'Lunch'], '🍛'],
   's1-sancris': [['San Cristóbal', 'San Cris'], '🏰'], 's1-pool': [['Pool, nap, pregame', 'Pool + pre'], '🏊'], 's1-dinner': ['Vianda', '🍽️'], 's1-factoria': [['La Factoría', 'Factoría'], '💃'],
-  's2-leave': ['Van', '🚐'], 's2-atv': ['ATV', '🏍️'], 's2-yunque': [['El Yunque hike', 'Hike'], '🥾'], 's2-kiosks': [['Luquillo kiosks', 'Kiosks'], '🌮'],
+  's2-leave': ['Van', '🚐'], 's2-atv': ['ATV', '🏍️'], 's2-kiosks': [['Luquillo Beach', 'Luquillo'], '🏖️'],
   's2-home': ['Van back', '🚐'], 's2-dinner': ['Dinner in', '🍝'],
   's3-leave': [['Van to the marina', 'Van'], '🚐'], 's3-back': [['Van back', 'Van'], '🚐'], 's3-boat': [['Catamaran to Icacos', 'Catamaran', 'Boat'], '⛵'], 's3-home': [['Pool, nap, dinner', 'Pool + dinner'], '🏊'], 's3-dinner': ['Dinner in', '🍔'],
   's3-chill': [['Pool + games', 'Games'], '🍻'], 's2-games': [['Pool + games', 'Games'], '🍻'], 's1-pre': [['Pool + games', 'Games'], '🍻'],
-  's4-cars': ['Coffee', '☕'], 's4-jetski': ['Jet skis', '🌊'], 's4-beach': [['Beach + pool', 'Beach'], '🏖️'], 's4-dinner': ['Dinner', '🌮'],
+  's4-cars': ['Coffee', '☕'], 's4-jetski': ['Jet skis', '🌊'], 's4-pinones': [['Piñones lunch', 'Lunch'], '🌮'], 's4-beach': [['Beach + pool', 'Beach'], '🏖️'], 's4-dinner': ['Dinner', '🌮'],
   's4-bars': [['Going out', 'Out'], '🍹'],
   's5-beach': ['Beach', '🏖️'], 's5-pack': ['Pack', '🧳'], 's5-sunset': ['Drinks', '🍸'], 's5-dinner': [['Mario Pagán', 'Pagán'], '🍽️'],
   's5-bed': [['Last night out', 'Out'], '🪩'],
@@ -114,7 +114,7 @@ function buildModel(subj) {
     o.skip = !!subj && !SJ.isIn(subj, b.stop); delete o.l; delete o.n; return o;
   });
   if (OWN) blocks = blocks.concat(OWN[di]);
-  /* lanes for overlapping blocks (Mon: ATV or the hike, same slot) */
+  /* lanes for overlapping blocks (own plans on top of group stops) */
   var sorted = blocks.slice().sort(function (x, y) { return x.a - y.a || y.b - x.b }), lanes = [], cluster = [], cEnd = -1;
   function close() { var n = 0; cluster.forEach(function (x) { n = Math.max(n, x.l + 1) }); cluster.forEach(function (x) { x.n = n }); cluster = []; lanes = [] }
   sorted.forEach(function (x) {
