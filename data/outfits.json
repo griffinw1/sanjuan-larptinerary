@@ -278,7 +278,7 @@
     },
     {
       "id": "spf",
-      "name": "Reef-safe sunscreen, travel size",
+      "name": "Reef-safe sunscreen, travel size (≤3.4 oz)",
       "slot": "none",
       "v": 0.2,
       "start": 1
@@ -347,7 +347,7 @@
     },
     {
       "id": "spf",
-      "label": "Reef-safe sunscreen",
+      "label": "Reef-safe sunscreen, travel size",
       "why": "Mineral, no oxybenzone. The boat expects it. 3.4 oz max in your bag; buy a big one there.",
       "any": [
         "spf"
@@ -596,17 +596,17 @@
     },
     {
       "id": "pong",
-      "name": "Beer pong balls",
+      "name": "Beer pong balls + solo cups",
       "need": 1,
       "emoji": "🏓",
-      "note": "Balls only. Buy cups there."
+      "buy": "Order on Amazon to the house for Sat Mar 6. Ask the host first; Prime ships to Puerto Rico but can take ~4–7 days."
     },
     {
       "id": "cards",
       "name": "Card games",
-      "need": 2,
+      "need": 1,
       "emoji": "🃏",
-      "note": "Cards, Uno, whatever works for 12."
+      "note": "One deck or one game. Uno works for 12."
     },
     {
       "id": "strip",
@@ -647,7 +647,7 @@
       "name": "Big reef-safe sunscreen",
       "need": 2,
       "emoji": "🧴",
-      "buy": "Buy on day one at Walgreens on Calle Loíza. Too big for a carry-on."
+      "buy": "Big bottles for the group: buy on day one at Walgreens on Calle Loíza. Everyone else just packs a travel size."
     },
     {
       "id": "aloe",
@@ -655,13 +655,6 @@
       "need": 1,
       "emoji": "🌿",
       "buy": "Buy there with the sunscreen."
-    },
-    {
-      "id": "cups",
-      "name": "Red cups",
-      "need": 1,
-      "emoji": "🥤",
-      "buy": "Buy there."
     },
     {
       "id": "towel",
