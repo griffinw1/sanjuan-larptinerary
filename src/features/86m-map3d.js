@@ -137,6 +137,7 @@ function build() {
       m.on('pitchend', function (e) { if (e.originalEvent) S.userPitched = true; paintCtl() });
       m.on('zoomend', autoPitch);
       m.on('rotate', function () { if (!PR.on) emitHeading(m.getBearing()) });
+      twistCenter(m);
       m.on('moveend', function () { if (S.dr && !PR.on) collideSoon() });
       frame('metro', true);
       SJ.map = m; SJ.markers = shim;
@@ -146,6 +147,32 @@ function build() {
       res(m);
     });
   });
+}
+
+/* Two-finger twist turns the flat map around the CENTRE of the screen. MapLibre's own touch rotate turns around the
+   fingers' midpoint, so a twist away from the centre slid the map sideways. Its rotation is switched off and replaced
+   here; its pinch zoom (toward the fingers), two-finger move and tilt are untouched. The bearing is written straight
+   into the transform (what jumpTo does, minus jumpTo's stop(), which would cancel the pinch that's running alongside). */
+function twistCenter(m) {
+  try { m.touchZoomRotate.disableRotation() } catch (e) { return }
+  var box = m.getCanvasContainer(), g = null;
+  function two(ts) { if (!g) return null; var a = null, b = null; for (var i = 0; i < ts.length; i++) { if (ts[i].identifier === g.ia) a = ts[i]; else if (ts[i].identifier === g.ib) b = ts[i] } return a && b ? Math.atan2(b.clientY - a.clientY, b.clientX - a.clientX) * 180 / Math.PI : null }
+  box.addEventListener('touchstart', function (e) {
+    if (e.touches.length !== 2) { g = null; return }
+    g = { ia: e.touches[0].identifier, ib: e.touches[1].identifier, on: false }; g.a0 = two(e.touches);
+  }, { passive: true });
+  box.addEventListener('touchmove', function (e) {
+    if (!g || e.touches.length !== 2) return; var a = two(e.touches); if (a == null) return;
+    var da = ((a - g.a0 + 540) % 360) - 180;
+    if (!g.on) { if (Math.abs(da) < 12) return; g.on = true; g.a0 = a; g.b0 = m.getBearing(); return }   /* threshold, then no jump */
+    var b = g.b0 - da;
+    if (m._getTransformForUpdate && m._applyUpdatedTransform) {
+      var tr = m._getTransformForUpdate(); tr.bearing = b; m._applyUpdatedTransform(tr);
+      m.fire('move', { originalEvent: e }); m.fire('rotate', { originalEvent: e });
+    } else m.setBearing(b, { originalEvent: e });
+  }, { passive: true });
+  function end(e) { if (e.touches.length < 2) g = null }
+  box.addEventListener('touchend', end, { passive: true }); box.addEventListener('touchcancel', end, { passive: true });
 }
 
 /* custom control: 2D/3D, walk rings, full screen */
@@ -736,11 +763,139 @@ function prClamp(rec) {
   var C = rec.C, v = rec.v, sc = v.scene.screenSpaceCameraController, busy = false;
   sc.minimumZoomDistance = 60; sc.maximumZoomDistance = 90000; sc.inertiaZoom = 0.82; sc.inertiaSpin = 0.85; sc.inertiaTranslate = 0.85;
   v.scene.postRender.addEventListener(function () {
-    if (busy || rec.destroyed) return;
+    if (busy || rec.destroyed || rec.orbiting) return;
     var cam = v.camera, c = cam.positionCartographic;
     if (cam.pitch <= -C.Math.toRadians(12) && c.height < 120000) return;
     busy = true; cam.setView({ destination: C.Cartesian3.fromRadians(c.longitude, c.latitude, Math.min(c.height, 120000)), orientation: { heading: cam.heading, pitch: Math.min(cam.pitch, -C.Math.toRadians(12)), roll: 0 } }); busy = false;
   });
+}
+/* Turn / tilt in 3D photo. Cesium's own tilt (Ctrl+drag, middle-drag, two-finger drag) orbits around whatever its pick under
+   the CURSOR hits; with globe:false that's often a coarse tile or nothing (then the ellipsoid, ~40 m above the real ground
+   here), so turning swung the camera sideways by hundreds of metres. Cesium's tilt / look / right-drag zoom / pinch are off,
+   and these handlers orbit around the ground point at the CENTRE of the screen at a constant range instead:
+   - mouse: Ctrl/⌘ + drag, right-drag or middle-drag. Left/right = heading, up/down = pitch (−89° … −12°, same limit as prClamp).
+   - touch: one finger still pans (Cesium). Two fingers are ours: pinch = zoom toward the midpoint, twist = turn around the
+     centre, both fingers up/down together = tilt. Thresholds pick tilt OR pinch/twist so they don't fight.
+   Events are caught in the capture phase on #sjpr, so Cesium never sees them. */
+var ORB = { pMin: -89, pMax: -12, kH: 0.35, kP: 0.3, twist: 12, pinch: 0.08, tilt: 14 };
+function prHit(rec, x, y, h) {   /* view ray ∩ ellipsoid raised to height h (a ground plane that follows the earth's curve) */
+  var C = rec.C, ray = rec.v.camera.getPickRay(new C.Cartesian2(x, y)); if (!ray) return null;
+  var R = C.Ellipsoid.WGS84.radii, iv = C.IntersectionTests.rayEllipsoid(ray, new C.Ellipsoid(R.x + h, R.y + h, R.z + h));
+  return iv ? C.Ray.getPoint(ray, iv.start > 0 ? iv.start : iv.stop) : null;
+}
+function prPick(rec, x, y) {     /* depth pick on the tileset, sanity-checked; else street level */
+  var C = rec.C, sc = rec.v.scene, p = null;
+  if (sc.pickPositionSupported) { try { p = sc.pickPosition(new C.Cartesian2(x, y)) } catch (e) { p = null } }
+  if (p) { var g = C.Cartographic.fromCartesian(p); if (!g || !isFinite(g.height) || g.height < -80 || g.height > 1400 || C.Cartesian3.distance(p, rec.v.camera.positionWC) > 100000) p = null }
+  return p || prHit(rec, x, y, PR_BASE);
+}
+function prCenter(rec) { var cv = rec.v.scene.canvas; return [cv.clientWidth / 2, cv.clientHeight / 2] }
+function prOrbitTo(rec, tgt, h, p, range) {
+  var C = rec.C, cam = rec.v.camera;
+  p = Math.max(ORB.pMin, Math.min(ORB.pMax, p));
+  cam.lookAt(tgt, new C.HeadingPitchRange(C.Math.toRadians(h), C.Math.toRadians(p), range));
+  cam.lookAtTransform(C.Matrix4.IDENTITY);
+}
+function prOrbit(rec) {
+  var C = rec.C, v = rec.v, el = rec.el, sc = v.scene.screenSpaceCameraController, T = C.CameraEventType;
+  sc.tiltEventTypes = undefined; sc.lookEventTypes = undefined; sc.zoomEventTypes = [T.WHEEL];
+  var mo = null, pts = {}, eat = {}, two = null, passing = false;
+  function xy(e) { var r = v.scene.canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top] }
+  function deg(r) { return r * 180 / Math.PI }
+  function start() {   /* the orbit centre: the ground under the middle of the screen, kept for the whole gesture */
+    var c = prCenter(rec), t = prPick(rec, c[0], c[1]); if (!t) return null;
+    var g = C.Cartographic.fromCartesian(t);
+    return { t: t, th: g ? g.height : PR_BASE, h: deg(v.camera.heading), p: deg(v.camera.pitch), r: C.Cartesian3.distance(v.camera.positionWC, t) };
+  }
+  function swallow(e) { e.stopPropagation(); if (e.cancelable) e.preventDefault() }
+  el.addEventListener('contextmenu', function (e) { e.preventDefault() });
+  el.addEventListener('pointerdown', function (e) {
+    if (passing || rec.destroyed || !e.target.closest('canvas')) return;
+    if (e.pointerType !== 'touch') {
+      if (!((e.button === 0 && (e.ctrlKey || e.metaKey)) || e.button === 1 || e.button === 2)) return;
+      swallow(e); var o = start(); if (!o) return;
+      o.id = e.pointerId; o.x = e.clientX; o.y = e.clientY; mo = o; rec.orbiting = true;
+      try { el.setPointerCapture(e.pointerId) } catch (x) { }
+      return;
+    }
+    pts[e.pointerId] = xy(e);
+    var ids = Object.keys(pts);
+    if (eat[e.pointerId] || two) { eat[e.pointerId] = 1; swallow(e); return }
+    if (ids.length < 2) return;   /* first finger: Cesium pans */
+    swallow(e);
+    /* second finger: end Cesium's one-finger pan for the first finger, then the gesture is ours until every finger is up */
+    ids.forEach(function (id) {
+      if (+id !== e.pointerId && !eat[id]) {
+        passing = true;
+        try { v.scene.canvas.dispatchEvent(new PointerEvent('pointercancel', { bubbles: true, pointerId: +id, pointerType: 'touch', clientX: pts[id][0] + v.scene.canvas.getBoundingClientRect().left, clientY: pts[id][1] + v.scene.canvas.getBoundingClientRect().top })) } catch (x) { }
+        passing = false;
+      }
+      eat[id] = 1;
+    });
+    var a = pts[ids[0]], b = pts[ids[1]], o2 = start();
+    two = { a: ids[0], b: ids[1], d0: Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, a0: Math.atan2(b[1] - a[1], b[0] - a[0]), m0: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], a00: a.slice(), b00: b.slice(),
+      mode: null, s: 1, rot: 0, my: 0, o: o2 };
+    rec.orbiting = true; v.camera.cancelFlight && v.camera.cancelFlight();
+  }, true);
+  el.addEventListener('pointermove', function (e) {
+    if (passing) return;
+    if (mo && e.pointerId === mo.id) {
+      swallow(e);
+      prOrbitTo(rec, mo.t, mo.h + (e.clientX - mo.x) * ORB.kH, mo.p - (e.clientY - mo.y) * ORB.kP, mo.r);
+      return;
+    }
+    if (e.pointerType !== 'touch' || !eat[e.pointerId]) return;
+    swallow(e); pts[e.pointerId] = xy(e);
+    if (two && pts[two.a] && pts[two.b]) twoMove();
+  }, true);
+  function up(e) {
+    if (passing) return;
+    if (mo && e.pointerId === mo.id) { swallow(e); mo = null; rec.orbiting = false; try { el.releasePointerCapture(e.pointerId) } catch (x) { } prSampleSoon(); return }
+    if (e.pointerType !== 'touch') return;
+    var was = eat[e.pointerId]; delete pts[e.pointerId];
+    if (!was) return;
+    swallow(e); delete eat[e.pointerId];
+    if (two && (+two.a === e.pointerId || +two.b === e.pointerId)) { two = null; prSampleSoon() }
+    if (!Object.keys(eat).length) rec.orbiting = false;
+  }
+  el.addEventListener('pointerup', up, true);
+  el.addEventListener('pointercancel', up, true);
+  function twoMove() {
+    var g = two, a = pts[g.a], b = pts[g.b], o = g.o; if (!o) return;
+    var d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, ang = Math.atan2(b[1] - a[1], b[0] - a[0]);
+    var s = d / g.d0, da = deg(ang - g.a0); da = ((da + 540) % 360) - 180;
+    var m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], dya = a[1] - g.a00[1], dyb = b[1] - g.b00[1], dy = m[1] - g.m0[1], dx = m[0] - g.m0[0];
+    if (!g.mode) {
+      if (Math.abs(dy) > ORB.tilt && dya * dyb > 0 && Math.abs(dx) < Math.abs(dy) && Math.abs(Math.log(s)) < ORB.pinch && Math.abs(da) < ORB.twist) { g.mode = 'tilt'; g.my = m[1] }
+      else if (Math.abs(da) > ORB.twist || Math.abs(Math.log(s)) > ORB.pinch) g.mode = 'zr';
+      else return;
+    }
+    var C2 = rec.C, cam = v.camera, c = prCenter(rec);
+    if (g.mode === 'tilt') {
+      var t = prHit(rec, c[0], c[1], o.th) || o.t, r = C2.Cartesian3.distance(cam.positionWC, t);
+      prOrbitTo(rec, t, deg(cam.heading), deg(cam.pitch) - (m[1] - g.my) * ORB.kP, r);
+      g.my = m[1]; return;
+    }
+    /* pinch: scale the camera's distance to the ground point under the fingers' midpoint; that point stays under them */
+    if (g.zs == null && Math.abs(Math.log(s)) > ORB.pinch) g.zs = s;
+    if (g.zs != null && s !== g.zs) {
+      var P = prHit(rec, m[0], m[1], o.th);
+      if (P) {
+        var f = g.zs / s, off = C2.Cartesian3.subtract(cam.positionWC, P, new C2.Cartesian3()), len = C2.Cartesian3.magnitude(off);
+        f = Math.max(60 / len, Math.min(90000 / len, f));
+        var np = C2.Cartesian3.add(P, C2.Cartesian3.multiplyByScalar(off, f, off), new C2.Cartesian3());
+        cam.setView({ destination: np, orientation: { heading: cam.heading, pitch: cam.pitch, roll: 0 } });
+      }
+      g.zs = s;
+    }
+    /* twist: turn around the centre point (only once past the threshold, measured from there so it doesn't jump) */
+    if (g.za == null && Math.abs(da) > ORB.twist) g.za = da;
+    if (g.za != null && da !== g.za) {
+      var t2 = prHit(rec, c[0], c[1], o.th);
+      if (t2) prOrbitTo(rec, t2, deg(cam.heading) - (da - g.za), deg(cam.pitch), C2.Cartesian3.distance(cam.positionWC, t2));
+      g.za = da;
+    }
+  }
 }
 /* fly so the target lands in the part of the map the card doesn't cover (same idea as prCam's padding) */
 function prGo(lng, lat, h, radius, range, pitchDeg) {
@@ -815,7 +970,7 @@ function openPR() {
   PR.timer = setTimeout(function () { if (PR.on && !(PR.rec && PR.rec.ts)) prFail(new Error('3D tiles timed out')) }, 25000);
   makePR(el).then(function (rec) {
     if (!PR.on) { rec.destroy(); return }
-    PR.rec = rec; prClamp(rec);
+    PR.rec = rec; prClamp(rec); prOrbit(rec);
     prCam(rec, entry, { top: 70, left: 40, right: 40, bottom: cardPad() });
     return rec.ready.then(function (ts) {
       if (!PR.on || !ts || PR.rec !== rec) return;
@@ -831,7 +986,7 @@ function openPR() {
       rec.v.camera.moveEnd.addEventListener(prSampleSoon);
       PR.watch = setInterval(function () { if (rec.bad && !rec.loadedOnce) prFail(new Error('3D tiles keep failing')) }, 2000);
       ts.allTilesLoaded.addEventListener(function () { if (!rec.loadedOnce) { rec.loadedOnce = true; rec.v.scene.screenSpaceCameraController.enableCollisionDetection = true } });
-      if (!PR.hinted) { PR.hinted = true; SJ.toast(COARSE ? 'Drag to move. Pinch to zoom. Two fingers up or down to tilt.' : 'Drag to move. Scroll to zoom. Ctrl + drag to tilt and turn.') }
+      if (!PR.hinted) { PR.hinted = true; SJ.toast(COARSE ? 'Drag to move. Pinch to zoom. Twist to turn, two fingers up or down to tilt.' : 'Drag to move. Scroll to zoom. Ctrl/⌘ + drag (or right-drag) to turn and tilt.') }
     });
   }).catch(prFail);
 }
@@ -868,12 +1023,12 @@ window.SJMap3D = {
   var touch = matchMedia('(pointer: coarse)').matches, dev = touch ? 'phone' : 'computer';
   var ROWS = {
     flat: {
-      computer: [['Move', 'Click and drag'], ['Zoom', 'Hold Ctrl/⌘ + scroll, or + / −'], ['Tilt', 'Right-click + drag up/down'], ['Rotate', 'Right-click + drag left/right'], ['Face north', 'Compass ▲'], ['3D', 'Tap 3D to fly in and tilt; again for flat']],
-      phone: [['Move', 'Two fingers (or ⛶ full screen for one)'], ['Zoom', 'Pinch, or + / −'], ['Tilt', 'Two-finger drag up/down'], ['Rotate', 'Two-finger twist'], ['Face north', 'Compass ▲'], ['3D', 'Tap 3D to fly in and tilt; again for flat']]
+      computer: [['Move', 'Click and drag'], ['Zoom', 'Hold Ctrl/⌘ + scroll, or + / −'], ['Tilt', 'Right-click or Ctrl + drag up/down'], ['Rotate', 'Right-click or Ctrl + drag left/right'], ['Face north', 'Compass ▲'], ['3D', 'Tap 3D to fly in and tilt; again for flat']],
+      phone: [['Move', 'Two fingers (or ⛶ full screen for one)'], ['Zoom', 'Pinch, or + / −'], ['Tilt', 'Two-finger drag up/down in ⛶ full screen, or tap 3D'], ['Rotate', 'Two-finger twist (turns around the middle)'], ['Face north', 'Compass ▲'], ['3D', 'Tap 3D to fly in and tilt; again for flat']]
     },
     photo: {
-      computer: [['Move', 'Click and drag'], ['Zoom', 'Scroll wheel'], ['Tilt', 'Ctrl + drag up/down (or middle-click drag)'], ['Rotate', 'Ctrl + drag left/right (or right-click drag)'], ['Leave', '✕ Flat map, top right']],
-      phone: [['Move', 'One finger'], ['Zoom', 'Pinch'], ['Tilt', 'Two-finger drag up/down'], ['Rotate', 'Two-finger twist'], ['Leave', '✕ Flat map, top right']]
+      computer: [['Move', 'Click and drag'], ['Zoom', 'Scroll wheel'], ['Tilt', 'Ctrl/⌘ + drag up/down (or right- / middle-click drag)'], ['Rotate', 'Ctrl/⌘ + drag left/right (or right- / middle-click drag)'], ['Leave', '✕ Flat map, top right']],
+      phone: [['Move', 'One finger'], ['Zoom', 'Pinch'], ['Tilt', 'Two fingers up/down together'], ['Rotate', 'Two-finger twist (turns around the middle)'], ['Leave', '✕ Flat map, top right']]
     }
   };
   var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'sj-help'; btn.setAttribute('aria-expanded', 'false');
