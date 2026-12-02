@@ -756,5 +756,28 @@
    "alt": "El Más Allá's listening room with red curtains and lamp-lit tables",
    "kind": "room"
   }
+ ],
+ "Havana Bar & Grill": [
+  {
+   "file": "media/food/havana_1.webp",
+   "credit": "Havana Bar & Grill (official site)",
+   "source_url": "https://static.wixstatic.com/media/5ea19a_7328e4defe5d486eb058ab608b820dde~mv2.jpg",
+   "alt": "Havana Bar & Grill's dining room with an ocean view",
+   "kind": "room"
+  },
+  {
+   "file": "media/food/havana_2.webp",
+   "credit": "Havana Bar & Grill (official site)",
+   "source_url": "https://static.wixstatic.com/media/5ea19a_4f509ac0f759461dab9a5339e824b15b~mv2.jpg",
+   "alt": "Whole fried snapper over a seafood salad",
+   "kind": "dish"
+  },
+  {
+   "file": "media/food/havana_3.webp",
+   "credit": "Havana Bar & Grill (official site)",
+   "source_url": "https://static.wixstatic.com/media/5ea19a_3c5671ff51cf401ca8778a7502fc6ad1~mv2.jpg",
+   "alt": "Seafood risotto with shrimp, mussels and clams",
+   "kind": "dish"
+  }
  ]
 }

@@ -60,19 +60,26 @@ function tile(o, nid, mine, t) {
     '<button class="dv-pick tap" data-dv="' + nid + ':' + o.n + '" aria-pressed="' + on + '" aria-label="' + esc(o.name + ', ' + f(o, nid, 'place') + ', ' + f(o, nid, 'price') + ' per person') + '">' +
     '<img loading="lazy" src="' + esc(ph.file || '') + '" alt="">' +
     '<span class="dv-shade"></span>' +
-    /* one flag, top-left: your pick wins, then leading/tied, then the option's tag (the gold ring still marks the leader) */
-    (on ? '<span class="dv-flag me">✓ Your pick</span>' : lead ? '<span class="dv-flag">' + (t.lead.length > 1 ? 'Tied' : 'Leading') + '</span>' : (o.tag ? '<span class="dv-flag soft">' + esc(o.tag) + '</span>' : '')) +
+    /* flags, top-left: your pick, then leading/tied. The option's tag ("Current plan") always stays, stacked under them */
+    '<span class="dv-flags">' + (on ? '<span class="dv-flag me">✓ Your pick</span>' : lead ? '<span class="dv-flag">' + (t.lead.length > 1 ? 'Tied' : 'Leading') + '</span>' : '') +
+    (o.tag ? '<span class="dv-flag soft">' + esc(o.tag) + '</span>' : '') + '</span>' +
     '<span class="dv-txt"><span class="dv-nm">' + o.emoji + ' ' + esc(o.name) + '</span><span class="dv-pl">' + esc(f(o, nid, 'place')) + '</span>' + beliTag(f(o, nid, 'beli')) +
-    '<span class="dv-pr">' + esc(f(o, nid, 'price')) + '<small> pp</small>' + (cnt ? '<span class="dv-cnt">' + cnt + '</span>' : '') + '</span></span>' +
+    '<span class="dv-pr">' + esc(f(o, nid, 'price')) + '<small> pp</small>' + (cnt ? '<span class="dv-cnt">' + cnt + '</span>' : '') + '</span>' +
+    (f(o, nid, 'when') ? '<span class="dv-wh">' + esc(f(o, nid, 'when')) + '</span>' : '') +
+    (f(o, nid, 'dr') ? '<span class="dv-dr">' + esc(f(o, nid, 'dr')) + '</span>' : '') + '</span>' +
     '</button>' +
+    (f(o, nid, 'food') ? '<button class="dv-see tap" data-dvfood="' + esc(f(o, nid, 'food')) + '">See ' + esc(shortName(f(o, nid, 'food'))) + ' →</button>' : '') +
     '<button class="dv-i tap' + (openInfo[nid] === o.n ? ' on' : '') + '" data-dvi="' + nid + ':' + o.n + '" aria-label="Details: ' + esc(o.name) + '" aria-expanded="' + (openInfo[nid] === o.n) + '">i</button>' +
     '</div>';
 }
+function shortName(n) { return String(n).replace(/ Bar & Grill$/, '') }
 function info(o, nid) {
   var ph = f(o, nid, 'photo') || {}, catches = f(o, nid, 'catch') || [];
   return '<div class="dv-info" role="region" aria-label="' + esc(o.name) + ' details">' +
     '<button class="dv-x tap" data-dvi="' + nid + ':' + o.n + '" aria-label="Close details">✕</button>' +
-    '<div class="dv-ih"><b>' + o.emoji + ' ' + esc(o.name) + '</b><span>' + esc(f(o, nid, 'place')) + ' · <b>' + esc(f(o, nid, 'price')) + ' pp all-in</b></span></div>' +
+    '<div class="dv-ih"><b>' + o.emoji + ' ' + esc(o.name) + '</b><span>' + esc(f(o, nid, 'place')) + ' · <b>' + esc(f(o, nid, 'price')) + ' pp all-in</b>' + (f(o, nid, 'dr') ? ', ' + esc(f(o, nid, 'dr')) : '') + '</span>' +
+    (f(o, nid, 'when') ? '<span>' + esc(f(o, nid, 'when')) + '</span>' : '') + '</div>' +
+    (f(o, nid, 'food') ? '<button class="dv-rest tap" data-dvfood="' + esc(f(o, nid, 'food')) + '">See the restaurant →<small>' + esc(f(o, nid, 'food')) + ' on the Food tab: menu, hours, what to order</small></button>' : '') +
     '<p class="dv-what">' + esc(f(o, nid, 'what')) + '</p>' +
     (f(o, nid, 'beli') ? '<p class="dv-inc"><b>Beli:</b> ' + f(o, nid, 'beli').avg.toFixed(1) + '/10 average from ' + esc(f(o, nid, 'beli').n) + ' ratings.</p>' : '') +
     '<p class="dv-inc"><b>Includes:</b> ' + esc(f(o, nid, 'includes')) + '</p>' +
@@ -90,7 +97,7 @@ function night(n) {
     if (oo && oo.group === g.id) h += info(oo, n.id);
     return h + '</div>';
   }).join('') + '</div>';
-  var rows = OPTS.slice().sort(function (a, b) { return t[b.n].length - t[a.n].length || a.n - b.n }).map(function (o) {
+  var rows = OPTS.filter(function (o) { return t[o.n].length }).sort(function (a, b) { return t[b.n].length - t[a.n].length || a.n - b.n }).map(function (o) {
     var c = t[o.n].length, lead = c && t.lead.indexOf(o.n) >= 0;
     return '<div class="dv-row' + (lead ? ' lead' : '') + (c ? '' : ' zero') + '"><span class="dv-rn">' + o.emoji + ' ' + esc(o.name) + '</span><span class="dv-rc">' + c + '</span>' +
       '<div class="tbar"><i class="y" style="width:' + (c / people().length * 100) + '%"></i></div><span class="faces">' + faces(t[o.n]) + '</span></div>';
@@ -98,7 +105,7 @@ function night(n) {
   var leadTxt = t.lead.map(function (n) { var o = opt(n); return o.emoji + ' ' + esc(o.name) }).join(' / ');
   return '<section class="dv-night" id="dv-' + n.id + '" aria-label="' + esc(n.date) + ' dinner">' +
     '<div class="dv-nh"><h4>' + esc(n.label) + ' <span>' + esc(n.date) + '</span></h4>' +
-    '<button class="dv-any tap' + (mine === 'a' ? ' on' : '') + '" data-dv="' + n.id + ':a" aria-pressed="' + (mine === 'a') + '">🤷 Fine with anything</button></div>' +
+    '<button class="dv-any tap' + (mine === 'a' ? ' on' : '') + '" data-dv="' + n.id + ':a" aria-pressed="' + (mine === 'a') + '">' + (mine === 'a' ? '✓ ' : '🤷 ') + 'Fine with anything</button></div>' +
     grid +
     '<div class="dv-tally">' + rows +
     (t.any.length ? '<div class="dv-row any"><span class="dv-rn">🤷 Fine with anything</span><span class="dv-rc">' + t.any.length + '</span><span class="faces">' + faces(t.any) + '</span></div>' : '') +
@@ -108,7 +115,9 @@ function night(n) {
 function render() {
   var me = SJ.who(), pend = me && dirty[me];
   var html = '<div class="eyebrow">Dinner vote</div><h3 class="dv-h">Dinner: how fancy?</h3>' +
-    '<p class="soft dv-lead">Two nights, one pick each. Tap a photo to vote, tap again to take it back. <b>i</b> = details. Prices are per person, all-in.</p>' +
+    '<p class="soft dv-lead">Already voted on how many nights? This picks what those two nights actually are. Tap a photo to vote, tap again to take it back. <b>i</b> = details.</p>' +
+    '<p class="dv-lead2">Pick what you\'d actually want to spend. Nobody\'s judging, and the group goes with whatever wins.</p>' +
+    '<p class="dv-lead3">Per person, food + tax + tip. Drinks included where it says so.</p>' +
     (me ? '' : '<button class="btn sm tap dv-who" data-dvwho>Pick who you are to vote</button>') +
     NIGHTS.map(night).join('') +
     '<div class="dv-sync">' + (pend ? '<span class="dv-pend">Saved on this phone, syncing…</span>' : (loadedAt ? '' : (loading ? 'Loading everyone\'s picks…' : ''))) + '</div>';
@@ -125,7 +134,7 @@ function paintStops() {
     var t = tally(n.id), me = SJ.who(), mine = me ? (all[me] || {})[n.id] : null, mo = mine && mine !== 'a' ? opt(mine) : null;
     var lt = t.lead.length === 1 ? opt(t.lead[0]) : null;
     var html = '<button class="dv-jump tap" data-dvjump="' + n.id + '">Vote on this dinner →</button>' +
-      '<span class="dv-sum">' + (t.voted ? t.voted + ' voted' + (lt ? ' · leading: ' + lt.emoji + ' ' + esc(lt.name) : t.lead.length ? ' · tied' : '') : 'Not decided: it\'s a vote') +
+      '<span class="dv-sum"><b class="dv-nd">Not decided yet</b> · ' + (t.voted ? t.voted + ' voted' + (lt ? ' · leading: ' + lt.emoji + ' ' + esc(lt.name) : t.lead.length ? ' · tied' : '') : 'nobody\'s voted') +
       (mine ? ' · you: ' + (mo ? mo.emoji : '🤷') : '') + '</span>';
     if (el._h !== html) { el._h = html; el.innerHTML = html }
   });
@@ -136,9 +145,11 @@ document.addEventListener('click', function (e) {
   var j = e.target.closest('[data-dvjump]');
   if (j) {
     e.preventDefault(); var nid = j.dataset.dvjump; SJ.go('plans'); place(); render(); loadAll();
-    setTimeout(function () { var s = document.getElementById('dv-' + nid); if (s) { var y = s.getBoundingClientRect().top + scrollY - 76; window.scrollTo({ top: y, behavior: SJ.reduce === true ? 'instant' : 'smooth' }) } }, 80);
+    setTimeout(function () { var s = document.getElementById('dv-' + nid); if (s) { var y = s.getBoundingClientRect().top + scrollY - 76; window.scrollTo({ top: y, behavior: 'instant' }) } }, 80);
     return;
   }
+  var fd = e.target.closest('[data-dvfood]');
+  if (fd) { e.preventDefault(); goFood(fd.dataset.dvfood); return }
   if (!card.contains(e.target)) return;
   if (e.target.closest('[data-dvwho]')) { SJ.openPicker(); return }
   var i = e.target.closest('[data-dvi]');
@@ -148,8 +159,26 @@ document.addEventListener('click', function (e) {
   var q = b.dataset.dv.split(':'), nid = q[0], v = q[1], o = all[me] = all[me] || {};
   if (o[nid] === v) delete o[nid]; else o[nid] = v;
   dirty[me] = true; LS.set('sjDinnerVote', all); LS.set('sjDinnerVoteDirty', dirty); SJ.buzz(o[nid] ? [8, 30, 8] : 10); render();
-  clearTimeout(render._s); render._s = setTimeout(function () { put(me).then(render).catch(function () { SJ.toast("Couldn't sync. Saved on this phone, will retry."); render() }) }, 500);
+  if (o[nid]) render._t = 1;
+  clearTimeout(render._s); render._s = setTimeout(function () { put(me).then(function () { if (render._t) { render._t = 0; SJ.toast('Got it. Everyone can see your pick.') } render() }).catch(function () { SJ.toast("Couldn't sync. Saved on this phone, will retry."); render() }) }, 500);
 });
+
+/* ---------- "See the restaurant": the Food tab card with that exact h4 (the private-room summary cards are skipped) ---------- */
+function nrm(x) { return String(x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '') }
+function foodCard(name) {
+  var want = nrm(name), hit = null;
+  document.querySelectorAll('#foodWrap .fitem:not(.rd-pvcard) > h4').forEach(function (h) { if (!hit && nrm(h.textContent) === want) hit = h.closest('.fitem') });
+  if (!hit) return null;
+  var box = hit.closest('.night') || hit; /* a Food filter chip could be hiding it */
+  if (box.style.display === 'none') { var all = document.querySelector('#foodWrap [data-rf="all"]'); if (all) all.click() }
+  return hit;
+}
+function goFood(name) {
+  SJ.buzz(6);
+  if (window.SJSearch && SJSearch.jump) { SJSearch.jump('food', function () { return foodCard(name) }); return }
+  SJ.go('food');
+  setTimeout(function () { var c = foodCard(name); if (c) window.scrollTo({ top: Math.max(0, c.getBoundingClientRect().top + scrollY - 90), behavior: 'instant' }) }, 120);
+}
 
 /* ---------- loading: one sweep at a time, lazy ---------- */
 var loading = null, loadedAt = 0;

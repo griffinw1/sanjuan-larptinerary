@@ -25,3 +25,7 @@
 .rd-mis{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
 .rd-mi{flex:none;width:72px;height:96px;padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card2)}
 .rd-mi img{width:100%;height:100%;object-fit:cover}
+/* Beli score row (restaurant_details.json → beli {avg, n}) */
+.rd-beli{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--soft);margin-bottom:6px}
+.rd-beli b{display:inline-grid;place-items:center;min-width:30px;height:22px;padding:0 5px;border-radius:99px;font:800 12.5px var(--sans);color:#fff;background:#7D8A8F}
+.rd-beli b.hi{background:#2E9D6A}.rd-beli b.mid{background:#C98A1B}

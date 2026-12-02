@@ -45,6 +45,7 @@ function block(d, compact) {
   if (d.address) links += '<a class="lk tap" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(d.address) + '" target="_blank" rel="noopener">📍 Map</a>';
   return '<div class="rd' + (compact ? ' rd-c' : '') + '">' +
     (t.length ? '<div class="rd-tags">' + t.map(function (x) { return '<span class="rd-tag rd-' + x[0] + '">' + x[1] + '</span>' }).join('') + '</div>' : '') +
+    (d.beli ? '<div class="rd-beli"><b class="' + (d.beli.avg >= 8.5 ? 'hi' : d.beli.avg >= 7.5 ? 'mid' : 'lo') + '">' + Number(d.beli.avg).toFixed(1) + '</b> Beli · ' + esc(d.beli.n) + ' ratings</div>' : '') +
     (d.price ? '<div class="rd-price">' + esc(d.price) + (d.verified === false ? ' <span class="rd-unv">unconfirmed</span>' : '') + '</div>' : '') +
     (links ? '<div class="rd-links">' + links + '</div>' : '') +
     (rows.length ? '<details class="rd-more"><summary>Hours, groups, what to order</summary>' + rows.map(function (r) { var v = String(r[1]), raw = v.indexOf('<menu>') === 0; return '<div class="rd-row"><span>' + r[0] + '</span><span' + (raw ? ' class="rd-mis"' : '') + '>' + (raw ? v.replace(/^<menu>|<\/menu>$/g, '') : esc(v)) + '</span></div>' }).join('') + '</details>' : '') +

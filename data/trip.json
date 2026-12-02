@@ -345,8 +345,8 @@
      "time": "7:30",
      "end": "21:30",
      "cat": "meal",
-     "title": "Nice dinner #1: Vianda (private room)",
-     "text": "Our own room for 12 (it seats up to 14) with a set menu from the chef. Puerto Rican produce, European cooking. Sunday dinner after the forts; Uber to La Factoría after (~10 min). <b>~$145–160 pp all-in</b> with wine: their 2026 private-dining menu is $75–95 pp, then 7% tax on food, 11.5% on alcohol and a 20% service charge. <b>The 20% service charge is already on the bill: don't tip again.</b> The room is booked through their private-events form, not Resy.",
+     "title": "Sunday dinner (vote open): Vianda is the current plan",
+     "text": "Not decided: the dinner vote picks this night. If Vianda stays: our own room for 12 (it seats up to 14) with a set menu from the chef. Puerto Rican produce, European cooking. Sunday dinner after the forts; Uber to La Factoría after (~10 min). <b>~$145–160 pp all-in</b> with wine: their 2026 private-dining menu is $75–95 pp, then 7% tax on food, 11.5% on alcohol and a 20% service charge. <b>The 20% service charge is already on the bill: don't tip again.</b> The room is booked through their private-events form, not Resy.",
      "chips": [
       "Private room",
       "~$145–160 pp all-in",
@@ -367,7 +367,6 @@
        "icon": "🚪"
       }
      ],
-     "kind": "reserved",
      "key": true
     },
     {
@@ -793,8 +792,8 @@
      "time": "8:00",
      "end": "22:00",
      "cat": "meal",
-     "title": "Nice dinner #2: Mario Pagán (private room)",
-     "text": "Farewell dinner. Puerto Rican chef Mario Pagán, private dining room in Condado. <b>~$140–170 pp all-in</b> with drinks (an estimate: they don't publish room prices or their large-party service charge, so ask when booking). Expect ~20% service on a bill for 12: <b>if it's already on the bill, don't tip again.</b> Book the room by phone or their contact form, not online. 8 PM, then the last night out.",
+     "title": "Thursday dinner (vote open): Mario Pagán is the current plan",
+     "text": "Not decided: the dinner vote picks this night. If Mario Pagán stays: farewell dinner. Puerto Rican chef Mario Pagán, private dining room in Condado. <b>~$140–170 pp all-in</b> with drinks (an estimate: they don't publish room prices or their large-party service charge, so ask when booking). Expect ~20% service on a bill for 12: <b>if it's already on the bill, don't tip again.</b> Book the room by phone or their contact form, not online. 8 PM, then the last night out.",
      "chips": [
       "Private room",
       "~$140–170 pp all-in",
@@ -817,7 +816,6 @@
        "icon": "✉️"
       }
      ],
-     "kind": "reserved",
      "key": true
     },
     {
@@ -1845,7 +1843,7 @@
   }
  ],
  "food": {
-  "lead": "Only two real reservations, both private rooms: Vianda (Sun) and Mario Pagán (Thu). One of us doesn't eat fish or shellfish, so every pick has a non-seafood option. Expect an automatic service charge on every 12-person bill; check before tipping.",
+  "lead": "Current plan, not booked yet: private rooms at Vianda (Sun) and Mario Pagán (Thu). Both nights are still on the dinner vote (Vote tab). One of us doesn't eat fish or shellfish, so every pick has a non-seafood option. Expect an automatic service charge on every 12-person bill; check before tipping.",
   "nights": [
    {
     "dow": "Sat",
@@ -2010,6 +2008,30 @@
     "book_url": "",
     "book_label": "",
     "phone": "(939) 204-6350"
+   },
+   {
+    "name": "Casita Miramar",
+    "area": "Miramar (Santurce)",
+    "cuisine": "Puerto Rican home cooking",
+    "price": "~$65–80 pp all-in",
+    "text": "The casual option on the Sunday dinner vote. Comida criolla in an old Miramar house, roughly half of Vianda. No private room: Resy stops at 10, so call for 12. Last seating 9 PM. Closed Tuesday.",
+    "order": "Cabrito al vino, churrasco, empanada del jefe; queso frito, alcapurrias and a pitcher of sangria for the table",
+    "url": "https://www.casita-miramar.com",
+    "book_url": "https://resy.com/cities/sjn/casita-miramar",
+    "book_label": "Resy (call for 12)",
+    "phone": "(787) 631-8265"
+   },
+   {
+    "name": "Havana Bar & Grill",
+    "area": "Condado",
+    "cuisine": "Cuban–Puerto Rican",
+    "price": "~$65–80 pp all-in",
+    "text": "The casual option on the Thursday dinner vote. On Ashford, a 2-minute walk from La Concha sunset drinks. No private room; confirm they seat 12 together. Kitchen closes at 10.",
+    "order": "Mar y tierra al ajillo, arroz con mariscos, mofongo con camarones; empanadillas for the table",
+    "url": "https://www.havanabarandgrill.com",
+    "book_url": "https://www.opentable.com/r/havana-bar-and-grill-san-juan",
+    "book_label": "OpenTable",
+    "phone": "(787) 646-0003"
    }
   ],
   "nightlife": [

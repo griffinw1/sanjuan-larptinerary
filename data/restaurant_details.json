@@ -94,7 +94,11 @@
   "sources": [
    "https://casita-miramar.com",
    "https://casita-miramar.com/ourmenu"
-  ]
+  ],
+  "beli": {
+   "avg": 8.3,
+   "n": "2k"
+  }
  },
  "Kioskos de Luquillo": {
   "address": "PR-3 (Carr. 3), by Balneario La Monserrate, Luquillo, PR 00773",
@@ -769,7 +773,11 @@
    "https://www.viandapr.com/menu",
    "https://www.viandapr.com/private-events",
    "Google Business panel (seen 2026-11-30)"
-  ]
+  ],
+  "beli": {
+   "avg": 8.7,
+   "n": "996"
+  }
  },
  "Cholo's Bistro": {
   "address": "177 Av. Winston Churchill, San Juan, PR 00926",
@@ -830,7 +838,11 @@
    "https://www.mariopagan.com/mprestaurants",
    "https://www.opentable.com/r/mario-pagan-restaurant-reservations-san-juan",
    "Google Business panel (seen 2026-11-30)"
-  ]
+  ],
+  "beli": {
+   "avg": 8.6,
+   "n": "552"
+  }
  },
  "MĀRO (San Juan sushi)": {
   "address": "1311 Av. Juan Ponce de León, Santurce, San Juan, PR 00907",
@@ -1111,6 +1123,41 @@
    "https://fabula-corp.com/el-mas-alla",
    "Google Business panel (seen 2026-11-30)",
    "https://www.diffordsguide.com/bars/7VQmpz/el-mas-alla"
+  ]
+ },
+ "Havana Bar & Grill (Condado)": {
+  "address": "1025 Ashford Ave, San Juan, PR 00907",
+  "area": "Condado",
+  "hours": "Mon–Tue 5–10 PM; Wed–Thu 2–10 PM; Fri–Sun 12–10 PM. Kitchen closes at 10.",
+  "menu_url": "https://drive.google.com/file/d/1WnRZ-iesEjaFUreZMVudGj_psmzRqGmB/view",
+  "book": {
+   "method": "OpenTable",
+   "url": "https://www.opentable.com/r/havana-bar-and-grill-san-juan"
+  },
+  "phone": "(787) 646-0003",
+  "price": "$$ · ~$65–80 pp all-in with one cocktail (starters ~$15, mains $24–36)",
+  "dress": "Business casual (OpenTable)",
+  "groups": "No private room. OpenTable's party picker goes to 20 (not test-booked); for 12, call (787) 646-0003 or email havanabarandgrillpr@gmail.com and confirm one table.",
+  "order": [
+   "Mar y tierra al ajillo (filet + jumbo shrimp, garlic sauce)",
+   "Arroz con mariscos",
+   "Mofongo con camarones al ajillo",
+   "Beef empanadillas + minutas de pescado for the table"
+  ],
+  "good_to_know": "Cuban–Puerto Rican on Ashford, 2–3 min walk from La Concha. Service charge for 12 isn't posted: ask before tipping.",
+  "rating": {
+   "google": 4.8,
+   "count": 3646
+  },
+  "beli": {
+   "avg": 7.3,
+   "n": "289"
+  },
+  "verified": true,
+  "sources": [
+   "https://www.havanabarandgrill.com",
+   "https://www.opentable.com/r/havana-bar-and-grill-san-juan",
+   "research/cheaper_dinners.md (Dec 2)"
   ]
  }
 }

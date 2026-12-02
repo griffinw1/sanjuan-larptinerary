@@ -1,5 +1,5 @@
 {
-  "_note": "Dinner vote (src/features/89c-dinnervote.*). KV key lpe_<slug>, value like s2t3 (night letter + option number 1-6, or a = fine with anything), '-' = nothing. Option numbers are PERMANENT: append new ones, never renumber.",
+  "_note": "Dinner vote (src/features/89c-dinnervote.*). KV key lpe_<slug>, value like s2t3 (night letter + option number 1-6, or a = fine with anything), '-' = nothing. Option numbers are PERMANENT: append new ones, never renumber. Tile fields: place (short, one line), when (time · area, under the price), dr (what drinks the price includes), food (exact Food-tab card name for the 'See the restaurant' link).",
   "nights": [
     {
       "id": "s",
@@ -35,19 +35,19 @@
       "n": 1,
       "group": "out",
       "emoji": "✨",
-      "name": "Nice dinner out",
+      "name": "Fancy dinner out",
       "tag": "Current plan",
       "includes": "Set menu, wine, tax and the 20% service",
       "night": {
         "s": {
-          "place": "Vianda (private room)",
+          "place": "Vianda · private room",
           "price": "~$145–160",
           "what": "Our own room for 12, chef's set menu. Santurce.",
           "photo": {
-            "file": "media/food/vianda_1.webp",
+            "file": "media/food/vianda_2.webp",
             "credit": "Vianda (official site)",
-            "source_url": "https://images.squarespace-cdn.com/content/v1/69d41ded00e90e495717dea3/e2e1f567-283d-46c0-a975-dd538a776d0c/Viandapr_3.jpg?format=1500w",
-            "alt": "Vianda's bar and dining room"
+            "source_url": "https://images.squarespace-cdn.com/content/v1/69d41ded00e90e495717dea3/53f9a9d7-40d5-46c5-806f-430377ad094c/MAIN.jpg?format=1500w",
+            "alt": "A Vianda main course on a speckled ceramic plate"
           },
           "catch": [
             "20% service is already on the bill. Don't tip again."
@@ -59,10 +59,12 @@
           "beli": {
             "avg": 8.7,
             "n": "996"
-          }
+          },
+          "when": "7:30 PM · Santurce",
+          "food": "Vianda"
         },
         "t": {
-          "place": "Mario Pagán (private room)",
+          "place": "Mario Pagán · private room",
           "price": "~$140–170",
           "what": "Private room in Condado, Puerto Rican chef. Price is an estimate.",
           "photo": {
@@ -82,21 +84,24 @@
           "beli": {
             "avg": 8.6,
             "n": "552"
-          }
+          },
+          "when": "8 PM · Condado",
+          "food": "Mario Pagán"
         }
-      }
+      },
+      "dr": "incl. wine"
     },
     {
       "n": 2,
       "group": "out",
       "emoji": "🍽️",
-      "name": "Cheap dinner out",
+      "name": "Casual dinner out",
       "includes": "Starter share, a main, one cocktail, tax, tip",
       "night": {
         "s": {
           "place": "Casita Miramar",
           "price": "~$65–80",
-          "what": "Comida criolla in an old Miramar house. 4.5 on Google (3.7k).",
+          "what": "Puerto Rican home cooking in an old Miramar house. 4.5 on Google (3.7k).",
           "photo": {
             "file": "media/food/casita-miramar_1.webp",
             "credit": "Casita Miramar (official site)",
@@ -115,17 +120,19 @@
           "beli": {
             "avg": 8.3,
             "n": "2k"
-          }
+          },
+          "when": "7:30 PM · Santurce",
+          "food": "Casita Miramar"
         },
         "t": {
-          "place": "Havana Bar & Grill (Condado)",
+          "place": "Havana · Condado",
           "price": "~$65–80",
           "what": "Cuban–Puerto Rican on Ashford, 2 min from La Concha. 4.8 on Google (3.6k).",
           "photo": {
-            "file": "media/dinnervote/havana.webp",
+            "file": "media/food/havana_1.webp",
             "credit": "Havana Bar & Grill (official site)",
-            "source_url": "https://www.havanabarandgrill.com",
-            "alt": "Havana Bar & Grill's lit sign and terrace at night"
+            "source_url": "https://static.wixstatic.com/media/5ea19a_7328e4defe5d486eb058ab608b820dde~mv2.jpg",
+            "alt": "Havana Bar & Grill's dining room, tables by the ocean windows"
           },
           "catch": [
             "No private room. Confirm they'll seat 12 together.",
@@ -139,9 +146,12 @@
           "beli": {
             "avg": 7.3,
             "n": "289"
-          }
+          },
+          "when": "8 PM · Condado",
+          "food": "Havana Bar & Grill"
         }
-      }
+      },
+      "dr": "incl. 1 cocktail"
     },
     {
       "n": 3,
@@ -149,52 +159,61 @@
       "emoji": "🍲",
       "name": "Caterer at the house",
       "place": "Chef Piñeiro · Mesa 364",
-      "price": "~$95–110",
+      "price": "~$100–115",
       "what": "A caterer brings dinner to the house, with servers, setup and cleanup.",
-      "includes": "Food, servers, plates, cleanup. Drinks from the store.",
+      "includes": "Food, servers, plates, cleanup, plus ~$15 pp of drinks from the store.",
       "photo": {
         "file": "media/dinnervote/caterer.webp",
-        "credit": "Pauloleong2002",
-        "license": "CC BY-SA 4.0",
-        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-        "source_url": "https://commons.wikimedia.org/wiki/File:Catering_(in_Macau).jpg",
-        "alt": "A catered spread of dishes laid out on a table"
+        "credit": "rawpixel",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source_url": "https://www.rawpixel.com/image/5922831/food-catering-free-public-domain-cc0-photo",
+        "alt": "Servers at a catered buffet with plated dishes"
       },
       "catch": [
-        "Price is from their wedding averages: ask for a quote for 12.",
+        "Price is a guess. We'd ask for a real quote for 12.",
         "Host has to OK outside staff (\"no parties or events\").",
         "Eat ~6 PM: quiet hours start 8:30 outside."
       ],
       "link": {
         "url": "https://www.weddingwire.com/biz/chef-pineiro-mesa-364-san-juan/1c276aba36af78d2.html",
-        "label": "Mesa 364 (reviews)"
-      }
+        "label": "Reviews (WeddingWire)"
+      },
+      "when": "~6 PM · at the house",
+      "dr": "incl. ~$15 store drinks"
     },
     {
       "n": 4,
       "group": "cater",
       "emoji": "👨‍🍳",
       "name": "Private chef at the house",
-      "place": "Private chef: Chef Viviana",
-      "price": "~$170–180",
-      "what": "Puerto Rican home-style dinner cooked and served at the house. 5.0 from 40 reviews.",
-      "includes": "$135 pp + 4% fee + tip. Drinks from the store (BYOB).",
+      "place": "In House Chef",
+      "price": "~$115–120",
+      "what": "A chef and a cook make a Puerto Rican dinner at the house, then clean up. 4.9 on Google (89), 4.8 on Yelp (32).",
+      "includes": "Puerto Rican family-style dinner + appetizer & dessert. Chef + cook shop, cook, serve and clean up. 11.5% IVU, 18% tip and ~$12 pp of store drinks.",
       "photo": {
         "file": "media/dinnervote/chef.webp",
-        "credit": "stu_spivack",
-        "license": "CC BY-SA 2.0",
-        "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-        "source_url": "https://commons.wikimedia.org/wiki/File:Chef_plating.jpg",
-        "alt": "A chef plating dishes"
+        "credit": "Sarin Chhuon",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Chef-nak-preparing-desserts-for-private-dining-guests.jpg",
+        "alt": "A chef finishing desserts for private dining guests"
       },
       "catch": [
-        "Host has to OK outside staff (\"no parties or events\").",
-        "Early: her slot is 5–7 PM, which suits quiet hours.",
-        "Non-refundable inside 7 days."
+        "Price is from their online estimate: we'd get the real quote for 12.",
+        "Host has to OK outside staff.",
+        "Eat ~6 PM: quiet hours.",
+        "Book 2+ weeks ahead."
       ],
       "link": {
-        "url": "https://www.travelingspoon.com/hosts/24591-puerto-rican-cooking-class-with-a-personal-chef-in-your-san-juan-home",
-        "label": "Chef Viviana"
+        "url": "http://inhousechefpr.com/",
+        "label": "In House Chef"
+      },
+      "when": "~6 PM · at the house",
+      "dr": "incl. ~$12 store drinks",
+      "link2": {
+        "url": "https://ihcplanner.netlify.app/",
+        "label": "Their price estimator"
       }
     },
     {
@@ -205,14 +224,14 @@
       "place": "Groceries, no cleaner",
       "price": "~$25–40",
       "what": "We shop, we cook, we eat at the house.",
-      "includes": "Groceries and store-bought drinks",
+      "includes": "Groceries, plus ~$15 pp of drinks from the store.",
       "photo": {
         "file": "media/dinnervote/cook.webp",
-        "credit": "Shixart1985",
-        "license": "CC BY 2.0",
-        "license_url": "https://creativecommons.org/licenses/by/2.0/",
-        "source_url": "https://commons.wikimedia.org/wiki/File:Man_chopping_vegetables_in_a_cozy_kitchen_cabin_surrounded_by_friends_cooking_together.jpg",
-        "alt": "Friends cooking together in a kitchen"
+        "credit": "Direct Media (StockSnap)",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source_url": "https://stocksnap.io/photo/couple-cooking-DXR171USKL",
+        "alt": "Two people cooking in a bright open kitchen"
       },
       "catch": [
         "We cook AND clean. For 12."
@@ -220,27 +239,29 @@
       "link": {
         "url": "https://www.supermaxonline.com/",
         "label": "SuperMax Online"
-      }
+      },
+      "when": "~6 PM · at the house",
+      "dr": "incl. ~$15 store drinks"
     },
     {
       "n": 6,
       "group": "cook",
       "emoji": "🧽",
       "name": "Cook it ourselves + a cleaner",
-      "place": "Groceries + a cleanup crew",
+      "place": "+ ~$10–15 pp so nobody does dishes",
       "price": "~$35–55",
       "what": "Same as cooking, plus 2 cleaners for ~3 hours after dinner.",
-      "includes": "Groceries, store drinks, ~$120–200 crew for the group (2 × ~3 h at ~$18–24/h + tip)",
+      "includes": "Groceries, ~$15 pp of store drinks, and a ~$120–200 crew for the group (2 × ~3 h at ~$18–24/h + tip).",
       "photo": {
         "file": "media/dinnervote/cleaner.webp",
-        "credit": "Shixart1985",
-        "license": "CC BY 2.0",
-        "license_url": "https://creativecommons.org/licenses/by/2.0/",
-        "source_url": "https://commons.wikimedia.org/wiki/File:Woman_cleaning_kitchen_cabinets_in_a_bright_home.jpg",
-        "alt": "Someone cleaning kitchen cabinets"
+        "credit": "Mysid",
+        "license": "Public domain",
+        "license_url": "",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Dirty_dishes.jpg",
+        "alt": "A sink piled with dirty dishes"
       },
       "catch": [
-        "Ask the host first. She may have her own cleaner for a mid-stay clean.",
+        "The host may have her own cleaner. Ask her first.",
         "Eat early: quiet hours start 8:30 outside."
       ],
       "link": {
@@ -250,7 +271,9 @@
       "link2": {
         "url": "https://www.care.com/cost/housekeeping/san-juan-pr",
         "label": "Housekeeping rates"
-      }
+      },
+      "when": "~6 PM · at the house",
+      "dr": "incl. ~$15 store drinks"
     }
   ]
 }
