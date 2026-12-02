@@ -14,13 +14,13 @@
 #days.cd-on li.stop[id]:not(.cd-open) .mine{margin-top:8px;padding-top:8px}
 #days.cd-on li.stop[id]:not(.cd-open) .mine .seg button{min-height:44px}
 #days.cd-on li.stop[id] .cd-tg{display:grid;place-items:center;position:absolute;top:4px;right:4px;width:44px;height:44px;border:0;border-radius:12px;background:transparent;color:var(--muted);font-size:22px;z-index:2}
-#days.cd-on li.stop[id] .cd-tg span{display:block;line-height:1;transition:transform .2s var(--spring)}
+#days.cd-on li.stop[id] .cd-tg span{display:block;line-height:1;transition:transform var(--d-2) var(--spring)}
 #days.cd-on li.stop[id].cd-open .cd-tg span{transform:rotate(180deg)}
 #days.cd-on li.stop[id] .cd-tg:active{background:var(--card2)}
 #days.cd-on li.stop[id].cd-open > .bd > h4{padding-right:40px}
 .cd-chip{font-size:12.5px;font-weight:600;color:var(--soft);padding:2px 8px;border-radius:999px;background:var(--card2);border:1px solid var(--line)}
 .cd-in{font-size:12.5px;font-weight:700;color:var(--muted)}
 #days.cd-on li.stop.skipped[id]:not(.cd-open) > .bd{opacity:.8}
-#days.cd-on li.stop[id].cd-open > .bd{animation:cdopen .22s var(--ease)}
+#days.cd-on li.stop[id].cd-open > .bd{animation:cdopen var(--d-2) var(--ease)}
 @keyframes cdopen{from{opacity:.6;transform:translateY(-3px)}}
 @media(prefers-reduced-motion:reduce){#days.cd-on li.stop[id].cd-open > .bd{animation:none}#days.cd-on li.stop[id] .cd-tg span{transition:none}}

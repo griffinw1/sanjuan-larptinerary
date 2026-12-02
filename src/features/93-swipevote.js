@@ -128,7 +128,7 @@ function up(e) {
   var vx = d.dx / Math.max(1, Date.now() - d.t), v = -1;
   if (d.dx > 110 || (vx > .6 && d.dx > 40)) v = 2; else if (d.dx < -110 || (vx < -.6 && d.dx < -40)) v = 0; else if (d.dy < -110) v = 1;
   if (v >= 0 && SJ.who()) { commit(v, true); return }
-  d.c.style.transition = 'transform .35s cubic-bezier(.34,1.56,.64,1)'; d.c.style.transform = '';
+  d.c.style.transition = 'transform var(--d-3) var(--e-spring)'; d.c.style.transform = '';
   [0, 1, 2].forEach(function (k) { var s = d.c.querySelector('.sv-s' + k); if (s) s.style.opacity = 0 });
   if (v >= 0) { SJ.openPicker(); SJ.toast('Pick who you are first') }
 }
@@ -150,7 +150,7 @@ function open() {
   setTimeout(function () { var b = $('.sv-x', ov); if (b) b.focus({ preventScroll: true }) }, 50);
 }
 function close() {
-  if (!ov) return; ov.classList.remove('on'); document.documentElement.classList.remove('sv-lock');
+  if (!ov) return; if (SJ.motionClose) SJ.motionClose(ov); else ov.classList.remove('on'); document.documentElement.classList.remove('sv-lock');
   document.removeEventListener('keydown', key); SJ.buzz(6); paintLaunch();
 }
 

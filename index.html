@@ -43,7 +43,13 @@
   --press:0 0 0 rgba(0,0,0,0);
   --r:18px; --r-sm:12px;
   --serif:'Fraunces',Georgia,serif; --sans:'Outfit',system-ui,-apple-system,sans-serif;
-  --ease:cubic-bezier(.2,.8,.2,1); --spring:cubic-bezier(.34,1.56,.64,1);
+  /* MOTION (Dec 2, from research/proto/feel): four durations, a few curves, nothing else.
+     --d-1 press/toggle/color · --d-2 small things moving (chips, pills, counters) · --d-3 panels, sheets, cards · --d-4 hero moments.
+     --e-spring is a real spring (damping 0.72, ~4% overshoot: it lands, it doesn't wobble) where linear() works, else a soft bezier.
+     --ease / --spring are the old names; they now point at the same curves so every existing rule speaks the same language. */
+  --d-1:110ms; --d-2:200ms; --d-3:340ms; --d-4:560ms; --stagger:28ms;
+  --e-out:cubic-bezier(.2,.8,.2,1); --e-inout:cubic-bezier(.65,0,.35,1); --e-spring:cubic-bezier(.3,1.25,.5,1); --e-settle:cubic-bezier(.2,.9,.25,1);
+  --ease:var(--e-out); --spring:var(--e-spring);
   --tabh:68px; --toph:60px;
   --safe-b:env(safe-area-inset-bottom,0px);
   color-scheme:light;
@@ -57,9 +63,14 @@
   --shadow:0 1px 0 rgba(255,255,255,.04),0 10px 30px -14px rgba(0,0,0,.8);
   color-scheme:dark;
 }
+@supports (transition-timing-function:linear(0,1)){:root{
+  --e-spring:linear(0,.028,.098,.193,.302,.415,.524,.624,.714,.792,.857,.91,.951,.983,1.006,1.022,1.031,1.037,1.038,1.038,1.035,1.032,1.027,1.023,1.019,1.015,1.011,1.008,1.006,1.004,1);
+  --e-settle:linear(0,.057,.184,.335,.483,.614,.724,.81,.875,.922,.955,.977,.991,.999,1.004,1.006,1.006,1.006,1.005,1.004,1.003,1.002,1)}}
+/* reduced motion: things still change state (opacity), but nothing travels */
+@media(prefers-reduced-motion:reduce){:root{--d-3:1ms;--d-4:1ms;--stagger:0ms}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:hidden;transition:background .3s var(--ease),color .3s var(--ease)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:hidden;transition:background var(--d-3) var(--ease),color var(--d-3) var(--ease)}
 body.gated{overflow:hidden;height:100vh}
 img{max-width:100%;display:block}
 a{color:var(--sea)} [data-theme="dark"] a{color:var(--turq)}
@@ -80,8 +91,9 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;op
    radial-gradient(70% 50% at 100% 100%,rgba(79,182,224,.12),transparent 60%);}
 
 /* ================= TACTILE PRIMITIVES ================= */
-.tap{cursor:pointer;user-select:none;-webkit-user-select:none;transition:transform .14s var(--spring),box-shadow .14s var(--ease),background .2s var(--ease),filter .2s}
-.tap:active,.tap.pressed{transform:scale(.96);filter:brightness(.97)}
+.tap{cursor:pointer;user-select:none;-webkit-user-select:none;transition:transform var(--d-3) var(--e-spring),box-shadow var(--d-2) var(--e-out),background var(--d-2) var(--e-out),filter var(--d-2) var(--e-out)}
+/* press in fast, release with the spring so it lands */
+.tap:active,.tap.pressed{transform:scale(.96);filter:brightness(.97);transition-duration:var(--d-1);transition-timing-function:var(--e-out)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border:0;border-radius:999px;background:var(--accent);color:#fff;font-weight:600;font-size:16px;box-shadow:0 4px 0 color-mix(in srgb,var(--accent) 70%,#000),0 10px 20px -10px color-mix(in srgb,var(--accent) 70%,#000);text-decoration:none}
 [data-theme="dark"] .btn{color:#05201C}
 .btn:active,.btn.pressed{transform:translateY(3px) scale(.98);box-shadow:0 1px 0 color-mix(in srgb,var(--accent) 70%,#000),0 4px 10px -8px #000}
@@ -136,7 +148,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;op
 .sec-head p{margin:.2em 0 0;color:var(--soft);max-width:60ch}
 
 /* ================= GATE ================= */
-#gate{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;overflow:auto;overscroll-behavior:contain;background:linear-gradient(180deg,#FFE3C4 0%,#FFF4E6 55%,#FFF4E6 100%);transition:opacity .45s var(--ease),transform .45s var(--ease)}
+#gate{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;overflow:auto;overscroll-behavior:contain;background:linear-gradient(180deg,#FFE3C4 0%,#FFF4E6 55%,#FFF4E6 100%);transition:opacity var(--d-4) var(--ease),transform var(--d-4) var(--ease)}
 [data-theme="dark"] #gate{background:linear-gradient(180deg,#0A2635 0%,#06161F 60%)}
 #gate.gone{opacity:0;transform:scale(1.04);pointer-events:none}
 .gate-sky{position:absolute;inset:0 0 auto 0;height:max(34vh,210px);overflow:hidden}
@@ -202,17 +214,18 @@ html,body{max-width:100%;overflow-x:clip}
 /* ================= BOTTOM TAB BAR (phones) ================= */
 .bottombar{position:fixed;left:0;right:0;bottom:0;z-index:45;display:grid;grid-template-columns:repeat(5,1fr);padding:6px 6px calc(6px + var(--safe-b));background:color-mix(in srgb,var(--card) 90%,transparent);backdrop-filter:saturate(1.5) blur(16px);-webkit-backdrop-filter:saturate(1.5) blur(16px);border-top:1px solid var(--line)}
 .bt{border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;border-radius:14px;font-size:11px;font-weight:600;color:var(--muted);position:relative}
-.bt svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s var(--spring)}
+.bt svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform var(--d-2) var(--spring)}
 .bt.on{color:var(--accent)}
 .bt.on svg{transform:translateY(-2px) scale(1.08)}
 .bt.on::after{content:"";position:absolute;top:2px;width:22px;height:4px;border-radius:4px;background:var(--accent)}
 .bt:active{background:color-mix(in srgb,var(--accent) 10%,transparent)}
 .bt .badge{position:absolute;top:6px;right:calc(50% - 20px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--pink);color:#fff;font-size:11px;line-height:18px}
 /* "More" sheet */
-.sheet-bg{position:fixed;inset:0;z-index:60;background:rgba(10,20,26,.4);opacity:0;pointer-events:none;transition:opacity .25s}
+.sheet-bg{position:fixed;inset:0;z-index:60;background:rgba(10,20,26,.4);opacity:0;pointer-events:none;transition:opacity var(--d-3) var(--e-out)}
 .sheet-bg.on{opacity:1;pointer-events:auto}
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:61;background:var(--card);border-radius:22px 22px 0 0;padding:10px 16px calc(18px + var(--safe-b));transform:translateY(105%);transition:transform .32s var(--ease);box-shadow:0 -10px 40px -10px rgba(0,0,0,.4);max-height:85vh;overflow:auto}
-.sheet.on{transform:none}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:61;background:var(--card);border-radius:22px 22px 0 0;padding:10px 16px calc(18px + var(--safe-b));transform:translateY(105%);transition:transform var(--d-3) var(--e-out);box-shadow:0 -10px 40px -10px rgba(0,0,0,.4);max-height:85vh;overflow:auto}
+.sheet.on{transform:none;transition-timing-function:var(--e-spring)}
+.sheet.drag,.tg-panel.drag{transition:none!important}
 .sheet .grab{width:44px;height:5px;border-radius:3px;background:var(--line);margin:4px auto 12px}
 .sheet-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .sheet-b{border:1px solid var(--line);background:var(--card2);border-radius:16px;min-height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-weight:600;font-size:14px}
@@ -220,9 +233,19 @@ html,body{max-width:100%;overflow-x:clip}
 
 /* ================= PANELS ================= */
 main{padding-bottom:calc(var(--tabh) + 28px + var(--safe-b))}
-.panel{display:none;animation:fadein .28s var(--ease)}
+.panel{display:none;animation:fadein var(--d-3) var(--ease)}
 .panel.on{display:block}
 @keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+::view-transition-group(sj-day){animation-duration:var(--d-4);animation-timing-function:var(--e-out)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:var(--d-3)}
+::view-transition-old(sj-day),::view-transition-new(sj-day){height:100%;width:100%;object-fit:cover;overflow:hidden}
+/* First-open freeze (Dec 2): every panel is rendered up front and display:none, so the first time you show one the browser
+   lays out and paints all of it. content-visibility:auto lets it skip everything below the fold until you scroll near it
+   (6× CPU, 375 px: Home ~250 → ~125 ms, Days ~230 → ~75 ms). Sizes are remembered after the first render ("auto").
+   Not on the Map tab (full screen there is position:fixed, which containment would trap). li.stop gets a clip margin so the
+   timeline cards' shadows aren't cut off by the paint containment. */
+.panel:not(#map-tab)>.wrap>*,#acts>.act{content-visibility:auto;contain-intrinsic-size:auto 420px}
+#daysRail li.stop{content-visibility:auto;contain-intrinsic-size:auto 220px;overflow-clip-margin:28px}
 
 /* ================= HERO (overview) ================= */
 .hero{position:relative;min-height:min(78vh,620px);display:flex;align-items:flex-end;overflow:hidden;border-radius:0 0 28px 28px;color:#fff}
@@ -262,7 +285,7 @@ main{padding-bottom:calc(var(--tabh) + 28px + var(--safe-b))}
 .dchip.on span{color:color-mix(in srgb,var(--bg) 75%,transparent)}
 .dchip:active{transform:translateY(2px) scale(.97);box-shadow:0 1px 0 var(--line)}
 .days-track{overflow:hidden;touch-action:pan-y}
-.days-rail{display:flex;transition:transform .38s var(--ease);will-change:transform}
+.days-rail{display:flex;transition:transform var(--d-3) var(--ease);will-change:transform}
 .days-rail.drag{transition:none}
 .day{flex:0 0 100%;min-width:0}
 .daybanner{position:relative;height:clamp(220px,42vw,360px);overflow:hidden;color:#fff;background:linear-gradient(160deg,#3F6E8F,#0F6F8A 55%,#1B9AA0)}
@@ -300,7 +323,7 @@ main{padding-bottom:calc(var(--tabh) + 28px + var(--safe-b))}
 .plate::before{content:"";position:absolute;inset:4px;border-radius:15px;pointer-events:none;border:2px dashed color-mix(in srgb,var(--mango) 55%,transparent)}
 .plate figure{margin:0}
 .plate .frame{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:4/3;background:var(--bg2)}
-.plate .frame img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.plate .frame img{width:100%;height:100%;object-fit:cover;transition:transform var(--d-4) var(--ease)}
 .plate .frame:active img{transform:scale(1.03)}
 .plate figcaption{padding:8px 4px 2px;font-family:var(--serif);font-style:italic;font-size:15px;color:var(--soft)}
 .plate figcaption small{display:block;font:400 11px var(--sans);font-style:normal;color:var(--muted);margin-top:2px}
@@ -308,9 +331,9 @@ main{padding-bottom:calc(var(--tabh) + 28px + var(--safe-b))}
 .plate.tile::before{border-style:solid;border-width:6px;border-image:repeating-linear-gradient(45deg,var(--turq) 0 6px,var(--mango) 6px 12px,var(--coral) 12px 18px) 6;border-radius:0;inset:0}
 
 /* lightbox */
-#lb{position:fixed;inset:0;z-index:120;background:rgba(5,12,16,.92);display:none;align-items:center;justify-content:center;padding:16px}
-#lb.on{display:flex}
-#lb img{max-height:82vh;border-radius:12px}
+#lb{position:fixed;inset:0;z-index:120;background:rgba(5,12,16,.92);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;visibility:hidden;pointer-events:none;touch-action:none;transition:opacity var(--d-3) var(--e-out),visibility 0s linear var(--d-3)}
+#lb.on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity var(--d-3) var(--e-out),visibility 0s}
+#lb img{max-height:82vh;border-radius:12px;transform-origin:50% 50%;user-select:none;-webkit-user-drag:none}
 #lb .cap{position:absolute;left:16px;right:16px;bottom:calc(16px + var(--safe-b));color:#fff;text-align:center;font-size:14px;opacity:.85}
 #lb button{position:absolute;top:12px;right:12px;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:22px}
 
@@ -458,13 +481,13 @@ main{padding-bottom:calc(var(--tabh) + 28px + var(--safe-b))}
 [data-theme="dark"] .leaflet-popup-content-wrapper,[data-theme="dark"] .leaflet-popup-tip{background:var(--card);color:var(--ink)}
 
 /* ================= EGGS / TOAST ================= */
-.coqui{display:inline-block;width:30px;height:30px;cursor:pointer;vertical-align:middle;opacity:.55;transition:opacity .2s,transform .2s var(--spring)}
+.coqui{display:inline-block;width:30px;height:30px;cursor:pointer;vertical-align:middle;opacity:.55;transition:opacity .2s,transform var(--d-2) var(--spring)}
 .coqui:hover{opacity:1}
 .coqui:active{transform:scale(1.3) rotate(-8deg)}
 .coqui.found{opacity:.2;filter:grayscale(1)}
 .coqui svg{width:100%;height:100%}
-#toast{position:fixed;left:50%;bottom:calc(var(--tabh) + 22px + var(--safe-b));transform:translateX(-50%) translateY(20px);z-index:130;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:600;font-size:15px;opacity:0;pointer-events:none;transition:all .3s var(--spring);max-width:min(92vw,420px);text-align:center;box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
-#toast.on{opacity:1;transform:translateX(-50%)}
+#toast{position:fixed;left:50%;bottom:calc(var(--tabh) + 22px + var(--safe-b));transform:translateX(-50%) translateY(20px);z-index:130;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:600;font-size:15px;opacity:0;pointer-events:none;transition:opacity var(--d-2) var(--e-out),transform var(--d-3) var(--e-spring),visibility 0s linear var(--d-3);visibility:hidden;max-width:min(92vw,420px);text-align:center;box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
+#toast.on{opacity:1;visibility:visible;transform:translateX(-50%);transition:opacity var(--d-2) var(--e-out),transform var(--d-3) var(--e-spring),visibility 0s}
 @media(min-width:1000px){#toast{bottom:28px}}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:110}
 .eggs-card{display:flex;align-items:center;gap:12px}
@@ -564,6 +587,14 @@ body.gated #prog{display:none}
 .whoin{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:12px;color:var(--muted);min-width:0;flex:1 1 180px}
 .whoin .wl{min-width:0;overflow-wrap:anywhere;white-space:normal;font-weight:600}
 .whoin .faces .av.more{background:var(--card2);color:var(--soft);font-weight:700;font-size:9px;width:auto;min-width:22px;padding:0 4px;border-radius:11px}
+.sj-save{display:flex;align-items:center;gap:7px;max-height:0;margin:0;overflow:hidden;font-size:13px;font-weight:700;color:var(--soft);opacity:0;transition:opacity var(--d-2) var(--e-out),max-height var(--d-3) var(--e-out),margin var(--d-3) var(--e-out)}
+.sj-save.on{opacity:1;max-height:44px;margin-top:8px}
+.sj-save b{display:inline-grid;place-items:center;flex:none;width:18px;height:18px;border-radius:50%;font-size:11px;color:#fff;background:var(--good)}
+.sj-save.saved{color:var(--good)}
+.sj-save.fail{color:var(--bad)} .sj-save.fail b{background:var(--bad)}
+.sj-sp{flex:none;width:14px;height:14px;border-radius:50%;border:2px solid color-mix(in srgb,var(--soft) 30%,transparent);border-top-color:var(--accent);animation:sjspin .8s linear infinite}
+@keyframes sjspin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.sj-sp{animation-duration:2.4s}}
 .unsync{display:inline-flex;align-items:center;gap:5px;margin-top:6px;font-size:12px;font-weight:700;color:var(--warn);flex-basis:100%}
 .unsync::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--warn)}
 [data-theme="light"] .unsync{color:#9A5B0B}
@@ -599,7 +630,7 @@ body.gated #prog{display:none}
 .gate-tip{font-size:13px;color:var(--muted);margin:12px auto 0;max-width:44ch}
 
 /* ================= CARD TILT (follows cursor on desktop, leans toward your thumb on press) ================= */
-.tilt{position:relative;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--ts,1));transition:transform .5s var(--ease),box-shadow .3s var(--ease)}
+.tilt{position:relative;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--ts,1));transition:transform var(--d-4) var(--ease),box-shadow var(--d-3) var(--ease)}
 .tilt.live{transition:transform .08s linear,box-shadow .2s}
 .tilt.tap:active,.tilt.tap.pressed,.tilt.pressed{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(.975);filter:none}
 .tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;
@@ -785,6 +816,21 @@ var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){ret
 var esc=function(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
 var LS={get:function(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 var buzz=function(ms){try{if(navigator.vibrate)navigator.vibrate(ms||8)}catch(e){}};
+/* haptic (Dec 2): Android vibrates; iOS 18+ plays the system selection tick when a hidden <input type=checkbox switch> toggles
+   (undocumented, harmless where it doesn't fire). Only for the moments that matter (votes, day snaps), not every tap. */
+var hapEl=null;function haptic(ms){if(navigator.vibrate){buzz(ms||10);return}try{if(!hapEl){hapEl=document.createElement('label');hapEl.setAttribute('aria-hidden','true');hapEl.style.cssText='position:fixed;left:-200px;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none';hapEl.innerHTML='<input type="checkbox" switch tabindex="-1">';hapEl.addEventListener('click',function(e){e.stopPropagation()});document.body.appendChild(hapEl)}hapEl.click()}catch(e){}}
+/* the vote tap: the button you pressed pops (spring), In gets a small confetti puff from the button, Pass gets nothing */
+function popTap(b,kind){if(!b)return;haptic(kind==='in'?[8,30,8]:10);if(reduce)return;try{b.animate([{transform:'scale(.9)'},{transform:'scale(1.06)',offset:.45},{transform:'none'}],{duration:340,easing:'cubic-bezier(.3,1.25,.5,1)'})}catch(e){}
+  if(kind==='in'){var r=b.getBoundingClientRect();confetti(10,r.left+r.width/2,r.top+r.height/2)}}
+/* honest save state for a vote: Saving… → Saved (fades) or Didn't save (shakes, stays until a retry lands). el = a .sj-save pill */
+function savePill(after){if(!after)return null;var n=after.nextElementSibling;if(n&&n.classList.contains('sj-save'))return n;n=document.createElement('div');n.className='sj-save';n.setAttribute('role','status');n.setAttribute('aria-live','polite');after.parentNode.insertBefore(n,after.nextSibling);return n}
+function saveState(el,st){if(!el)return;clearTimeout(el._t);if(el._st===st&&st!=='saving')return;el._st=st;el.className='sj-save on '+st;
+  el.innerHTML=st==='saving'?'<i class="sj-sp" aria-hidden="true"></i>Saving…':st==='saved'?'<b aria-hidden="true">✓</b>Saved. Everyone sees it.':st==='fail'?'<b aria-hidden="true">!</b>Didn\'t save. Kept on this phone, retrying.':'';
+  if(st==='fail'&&!reduce)try{el.animate([{transform:'translateX(0)'},{transform:'translateX(-6px)'},{transform:'translateX(5px)'},{transform:'translateX(-3px)'},{transform:'none'}],{duration:340,easing:'ease-out'})}catch(e){}
+  if(st==='saved')el._t=setTimeout(function(){el.classList.toggle('on',false);el._st=null},2400)}
+/* close an overlay that hides with display:none: play its .sj-out exit first (CSS in the module), then drop .on */
+function motionClose(el,done){if(!el)return;if(reduce||!el.classList.contains('on')){el.classList.toggle('on',false);el.classList.toggle('sj-out',false);if(done)done();return}
+  el.classList.add('sj-out');el.classList.toggle('on',false);clearTimeout(el._mc);el._mc=setTimeout(function(){el.classList.toggle('sj-out',false);if(done)done()},210)}
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function toast(msg,ms){var t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove('on')},ms||2600)}
 function ext(url,label,icon){if(!url)return'';return '<a class="lk tap" href="'+esc(url)+'" target="_blank" rel="noopener">'+(icon?icon+' ':'')+esc(label)+'</a>'}
@@ -864,11 +910,22 @@ function buildNav(){
   $('#moreBtn').addEventListener('click',function(){buzz(6);buildNav2();$('#sheet').classList.add('on');$('#sheetBg').classList.add('on')});
   $('#sheetBg').addEventListener('click',closeSheet);
   $('#sheetTheme').addEventListener('click',function(){toggleTheme();closeSheet()});
-  /* swipe the sheet down to close */
-  var sy=null;$('#sheet').addEventListener('touchstart',function(e){sy=e.touches[0].clientY},{passive:true});
-  $('#sheet').addEventListener('touchend',function(e){if(sy!=null&&e.changedTouches[0].clientY-sy>60)closeSheet();sy=null});
+  /* drag the sheet down to close: it follows the finger, a flick closes it, a short drag springs back */
+  dragSheet($('#sheet'),closeSheet);
   window.addEventListener('hashchange',function(){var h=location.hash.slice(1);if(h&&(document.getElementById(h)||/^d\d$/.test(h))&&h!==cur)go(h,true)});
 }
+/* Bottom sheets follow the finger (Dec 2). Starts only when whatever you touched is scrolled to the top, so lists still scroll;
+   once it owns the drag it cancels the page scroll. Let go past 30% of the height or with a flick (>0.5 px/ms) and it closes;
+   otherwise the CSS spring puts it back. Touch only: a mouse uses the scrim, ✕ or Esc. */
+function dragSheet(el,close){if(!el)return;var y0=null,x0=0,dy=0,on=false,ly=0,lt=0,v=0;
+  function scrolled(t){for(var n=t;n&&n!==el.parentNode;n=n.parentNode){if(n.nodeType===1&&n.scrollHeight>n.clientHeight+2&&n.scrollTop>0&&/(auto|scroll)/.test(getComputedStyle(n).overflowY))return true;if(n===el)break}return false}
+  el.addEventListener('touchstart',function(e){var t=e.target;if(e.touches.length>1||t.closest('input,textarea,select,.ostrip,.hwalk')||scrolled(t)){y0=null;return}
+    y0=ly=e.touches[0].clientY;x0=e.touches[0].clientX;lt=performance.now();dy=0;v=0;on=false},{passive:true});
+  el.addEventListener('touchmove',function(e){if(y0==null)return;var y=e.touches[0].clientY,d=y-y0,dx=Math.abs(e.touches[0].clientX-x0);
+    if(!on){if(d<-6||dx>Math.abs(d)+4){y0=null;return}if(d<8)return;on=true;el.classList.add('drag')}
+    if(e.cancelable)e.preventDefault();var now=performance.now();v=(y-ly)/Math.max(1,now-lt);ly=y;lt=now;dy=Math.max(0,d-8);el.style.transform='translateY('+dy+'px)'},{passive:false});
+  function end(){if(y0==null)return;y0=null;if(!on)return;on=false;el.classList.remove('drag');var shut=dy>el.offsetHeight*.3||v>.5;el.style.transform='';if(shut){buzz(6);close()}}
+  el.addEventListener('touchend',end);el.addEventListener('touchcancel',end)}
 function closeSheet(){$('#sheet').classList.remove('on');$('#sheetBg').classList.remove('on')}
 var cur='overview';
 function go(id,fromHash){
@@ -917,18 +974,14 @@ function costHTML(c){if(!c)return'';var t=costTotals(c),G={core:'Everyone pays t
    '<div class="costtot"><div><span>If you do everything (top picks)</span><b>'+roundRange(t.p)+'</b><span>per person</span></div><div class="min"><span>Bare minimum (skip every paid activity)</span><b>'+roundRange(t.c)+'</b><span>per person</span></div></div>'+
    (c.foot?'<p class="muted" style="font-size:13px;margin:12px 0 0">'+c.foot+'</p>':'')+'</div>'}
 function renderYou(){
+  /* Slim (Dec 2): the Now card at the top of Home owns your to-dos, the vote count and the flight. This card keeps only what's
+     yours and nowhere else: your color (90-home), "Your version" of the week (renderYouPersonal) and Tell Griffin (80-inbox).
+     Guests get nothing here; the Now card already asks who they are. */
   var p=me(),c=$('#youCard');if(!c)return;
-  /* your list = personal jobs (who:'all' = everyone does their own: flights, ID, paying Noah) + whatever you own (Griffin's bookings), minus what you ticked */
-  var tk=LS.get('sjTicks',{})||{};
-  var myv=p?(votes[p.slug]||{}):{};var left=T.activities.filter(function(a){return a.status==='vote'&&myv[a.id]==null}).length;
-  var URG={now:0,soon:1,later:2};
-  var todos=T.booking.filter(function(b){return !b.done&&!tk[b.id]&&!(b.id==='vote'&&p)/* the vote line above covers it */&&(b.who==='all'||(p&&b.who===p.slug)||(p&&Array.isArray(b.who)&&b.who.indexOf(p.slug)>=0))})
-    .map(function(b,k){return [b,k]}).sort(function(a,z){return (URG[a[0].urgency]-URG[z[0].urgency])||(a[1]-z[1])}).map(function(x){return x[0]}).slice(0,3);
-  c.innerHTML='<div class="row">'+(p?avatar(p):'<span class="av" style="background:var(--muted)">?</span>')+'<div><div class="eyebrow">'+(p?'Your trip':'Hi there')+'</div><h3 style="margin:0">'+(p?'Hey '+esc(p.name)+' 👋':'Pick yourself to personalise this')+'</h3></div></div>'+
-   '<div class="todo-mini">'+(p&&left?'<button class="it tap" data-go="plans" style="text-align:left;cursor:pointer">🗳️ <span><b>'+left+'</b> plan'+(left>1?'s':'')+' still need your vote</span></button>':'')+
-   todos.map(function(b){return '<button class="it tap" data-go="'+esc(b.go||'booking')+'" style="text-align:left;cursor:pointer">'+(b.urgency==='now'?'🔴':'🟡')+' <span>'+esc(b.title)+(b.when?' <span class="muted">· '+esc(b.when)+'</span>':'')+'</span></button>'}).join('')+
-   (!p?'<button class="it tap" id="pickMe" style="cursor:pointer">👤 <span>Tell the site who you are</span></button>':'')+'</div>';
-  var pm=$('#pickMe');if(pm)pm.addEventListener('click',openPicker);
+  c.style.display=p?'':'none';
+  if(!p){c.innerHTML='';return}
+  c.innerHTML='<div class="row">'+avatar(p)+'<div><div class="eyebrow">Your trip</div><h3 style="margin:0">'+esc(p.name)+'\'s version</h3></div></div><div class="todo-mini"></div>';
+  renderYouPersonal();
 }
 function openPicker(){
   var names=T.people.map(function(p){return '<button class="sheet-b tap" data-who="'+p.slug+'">'+avatar(p)+esc(p.name)+'</button>'}).join('');
@@ -959,15 +1012,47 @@ function renderDays(){
     '<p class="dayintro">'+d.intro+(i===4?' <span class="coqui" data-egg="c4" aria-label="a hidden coquí"></span>':'')+'</p><ol class="tl">'+d.stops.map(stopHTML).join('')+'</ol></div></article>'}).join('');
   $('#dchips').addEventListener('click',function(e){var b=e.target.closest('.dchip');if(!b)return;buzz(6);showDay(+b.dataset.day)});
   $('#daysRail').addEventListener('click',function(e){var b=e.target.closest('[data-step]');if(!b||b.disabled)return;buzz(6);showDay(curDay+(+b.dataset.step))});
-  /* swipe */
-  var tr=$('#daysTrack'),rail=$('#daysRail'),sx=0,sy=0,dx=0,dragging=false,locked=null;
-  tr.addEventListener('touchstart',function(e){if(e.target.closest('.plate,.lk,a,button'))return;sx=e.touches[0].clientX;sy=e.touches[0].clientY;dx=0;dragging=true;locked=null},{passive:true});
-  tr.addEventListener('touchmove',function(e){if(!dragging)return;var x=e.touches[0].clientX-sx,y=e.touches[0].clientY-sy;if(locked===null&&(Math.abs(x)>8||Math.abs(y)>8))locked=Math.abs(x)>Math.abs(y)*1.2?'x':'y';if(locked!=='x')return;if(!rail.classList.contains('drag'))[curDay-1,curDay+1].forEach(function(k){var d=document.getElementById('day'+k);if(d){d.style.height='auto';d.style.overflow='visible'}});dx=x;
-    if((curDay===0&&dx>0)||(curDay===T.days.length-1&&dx<0))dx*=.3;rail.classList.add('drag');rail.style.transform='translateX(calc('+(-curDay*100)+'% + '+dx+'px))'},{passive:true});
-  tr.addEventListener('touchend',function(){if(!dragging)return;dragging=false;rail.classList.remove('drag');if(locked==='x'&&Math.abs(dx)>60){var n=curDay+(dx<0?1:-1);if(n>=0&&n<T.days.length){buzz(10);showDay(n);return;}}showDay(curDay,true)});
+  /* swipe between days (Dec 2): the rail follows your finger, a flick carries (velocity projected ~220 ms ahead; any flick over
+     0.35 px/ms turns the page), the ends rubber-band, and a spring settles it while keeping your finger's speed. The axis locks
+     after 10 px (sideways needs 1.2× more x than y); once it's sideways the page scroll is cancelled, so a diagonal drag never
+     scrolls and slides at the same time. Neighbour days are shown (not blank) while you drag. Starts anywhere except things that
+     scroll sideways themselves. On iOS the left-edge swipe stays the browser's Back, which closes the day (pushState): fine. */
+  var tr=$('#daysTrack'),rail=$('#daysRail'),drag=null,spr=null,N=T.days.length;
+  function railX(px){rail.style.transform='translateX(calc('+(-curDay*100)+'% + '+px.toFixed(1)+'px))'}
+  function rubber(d){var W=tr.clientWidth||375,a=Math.abs(d);return (d<0?-1:1)*W*.32*(1-1/(a/W*1.6+1))}
+  function neighbours(){[curDay-1,curDay+1].forEach(function(k){var d=document.getElementById('day'+k);if(d){d.style.height='auto';d.style.overflow='visible'}})}
+  function stopSpring(){if(spr){cancelAnimationFrame(spr.raf);var x=spr.x;spr=null;return x}return null}
+  function settle(from,to,v,done){stopSpring();if(reduce){railX(to);done();return}
+    var o={x:from,v:v*1000,raf:0,last:0};spr=o;
+    function f(t){if(spr!==o)return;var dt=o.last?Math.min(.064,(t-o.last)/1000):1/60;o.last=t;var n=Math.ceil(dt*120),h=dt/n;
+      for(var i=0;i<n;i++){var acc=-430*(o.x-to)-40*o.v;o.v+=acc*h;o.x+=o.v*h}
+      if(Math.abs(o.v)<4&&Math.abs(o.x-to)<.4){spr=null;railX(to);done();return}railX(o.x);o.raf=requestAnimationFrame(f)}
+    o.raf=requestAnimationFrame(f)}
+  tr.addEventListener('touchstart',function(e){if(e.touches.length>1||e.target.closest('.ostrip,.hwalk,.ag-scroll,input,textarea,select,.mapstage,[data-noswipe]')){drag=null;return}
+    var t=e.touches[0],x=stopSpring();drag={x0:t.clientX-(x||0),y0:t.clientY,dx:x||0,lock:x!=null?'x':null,pts:[[performance.now(),t.clientX]]};if(x!=null){rail.classList.add('drag')}},{passive:true});
+  tr.addEventListener('touchmove',function(e){if(!drag)return;var t=e.touches[0],x=t.clientX-drag.x0,y=t.clientY-drag.y0;
+    if(drag.lock===null){if(Math.abs(x)<10&&Math.abs(y)<10)return;drag.lock=Math.abs(x)>Math.abs(y)*1.2?'x':'y';if(drag.lock==='x'){rail.classList.add('drag');neighbours()}}
+    if(drag.lock!=='x')return;if(e.cancelable)e.preventDefault();
+    var now=performance.now();drag.pts.push([now,t.clientX]);while(drag.pts.length>2&&now-drag.pts[0][0]>100)drag.pts.shift();
+    drag.dx=((curDay===0&&x>0)||(curDay===N-1&&x<0))?rubber(x):x;railX(drag.dx)},{passive:false});
+  function end(){if(!drag)return;var d=drag;drag=null;if(d.lock!=='x')return;
+    var W=tr.clientWidth||375,p=d.pts,a=p[0],z=p[p.length-1],v=p.length>1?(z[1]-a[1])/Math.max(1,z[0]-a[0]):0,proj=d.dx+v*220,n=curDay;
+    if(Math.abs(v)>.35&&(v<0)===(d.dx<0||d.dx===0&&v<0))n=curDay+(v<0?1:-1);else if(Math.abs(proj)>W/2)n=curDay+(proj<0?1:-1);
+    n=Math.max(0,Math.min(N-1,n));var to=(curDay-n)*W;
+    if(n!==curDay)haptic(8);
+    settle(d.dx,to,(n===curDay&&((curDay===0&&d.dx>0)||(curDay===N-1&&d.dx<0)))?0:v,function(){if(n!==curDay)showDay(n);else showDay(curDay,true);requestAnimationFrame(function(){rail.classList.remove('drag')})})}
+  tr.addEventListener('touchend',end);tr.addEventListener('touchcancel',end);
   /* keyboard arrows on desktop */
   document.addEventListener('keydown',function(e){if(cur!=='days'||e.target.closest('input,textarea'))return;if(e.key==='ArrowRight')showDay(Math.min(T.days.length-1,curDay+1));if(e.key==='ArrowLeft')showDay(Math.max(0,curDay-1))});
 }
+/* Card → day (Dec 2): the card's photo grows into the day's banner (View Transitions: Chrome/Edge, Safari 18+). The update waits
+   for the banner image to decode (max 300 ms) so it never morphs into an empty box. Elsewhere, or with reduced motion: plain go(). */
+function openDay(src,i){var ph=src&&(src.querySelector('.hm-pc-ph')||src.querySelector('img'));
+  if(reduce||!document.startViewTransition||!ph||cur==='days'){go('d'+i);return}
+  ph.style.viewTransitionName='sj-day';var ban=null;
+  try{var vt=document.startViewTransition(function(){ph.style.viewTransitionName='';go('d'+i);ban=document.querySelector('#day'+i+' .daybanner');if(!ban)return;ban.style.viewTransitionName='sj-day';var im=ban.querySelector('img');if(!im)return;if(im.loading==='lazy')im.loading='eager';
+      return Promise.race([im.decode?im.decode().catch(function(){}):Promise.resolve(),new Promise(function(r){setTimeout(r,300)})])});
+    vt.finished.then(null,function(){}).then(function(){if(ban)ban.style.viewTransitionName=''})}catch(e){ph.style.viewTransitionName='';go('d'+i)}}
 function showDay(i,noscroll){if(curDay!==i)document.dispatchEvent(new Event('sj:tab'));curDay=i;var rail=$('#daysRail');rail.style.transform='translateX('+(-i*100)+'%)';
   $$('.dchip').forEach(function(b,k){b.classList.toggle('on',k===i);b.setAttribute('aria-selected',k===i)});
   /* scroll only the chip strip sideways; scrollIntoView({block:'nearest'}) dragged the whole page ~500px down */
@@ -1028,6 +1113,8 @@ function pushVotes(){if(vBusy){vAgain=true;return vBusy}
 function anyDirty(){return Object.keys(vDirty).length>0||!!pDirtySlug()}
 function schedRetry(){clearTimeout(retryT);var d=Math.min(60000,3000*Math.pow(2,retryN++));retryT=setTimeout(function(){syncAll()},d)}
 function outcome(ok){
+  /* vote pills: anything still saving resolves honestly; a failed one flips to Saved once a retry lands */
+  $$('.sj-save').forEach(function(el){if(el.closest('#acts')){if(!ok&&el._st==='saving')saveState(el,'fail');else if(ok&&!vDirty[who]&&(el._st==='saving'||el._st==='fail'))saveState(el,'saved')}});
   if(!ok){if(!syncFail){syncFail=true;toast('Couldn\'t sync. Saved on this phone, will retry.',3600)}schedRetry()}
   else if(!anyDirty()){clearTimeout(retryT);retryN=0;if(syncFail){syncFail=false;toast('Synced.')}}
   var vs=$('#vstatus');if(vs&&who){if(vDirty[who]&&!ok)vs.textContent='Saved on this phone · will retry';else if(!vDirty[who]&&/Saving|retry/.test(vs.textContent))vs.textContent='Saved ✓ everyone can see it'}
@@ -1056,10 +1143,11 @@ function castVote(aid,v){
   if(!who){openPicker();toast('Pick who you are first');return}
   var o=Object.assign({},votes[who]||{});if(o[aid]===v){delete o[aid]}else{o[aid]=v}
   setTimeout(function(){try{personalize()}catch(e){}},0); /* a Pass vote skips the matching stop right away */
-  votes[who]=o;mine[who]=o;vDirty[who]=true;LS.set('sjVotesDirty',vDirty);LS.set('sjMyVotes',mine);LS.set('sjVotesCache',votes);buzz(v===2?[10,30,10]:10);renderVotes();renderYou();
+  votes[who]=o;mine[who]=o;vDirty[who]=true;LS.set('sjVotesDirty',vDirty);LS.set('sjMyVotes',mine);LS.set('sjVotesCache',votes);renderVotes();renderYou();
   $('#vstatus').textContent='Saving…';
+  var g=document.querySelector('.vbtns[data-act="'+aid+'"]'),b=g&&g.querySelector('.vb[data-v="'+v+'"]'),tl=g&&g.parentNode.querySelector('[data-tally="'+aid+'"]'),pl=savePill(tl||g);
+  popTap(b,o[aid]===2?'in':'other');saveState(pl,'saving');
   pushVotes().then(function(ok){if(ok&&!vDirty[who])$('#vstatus').textContent='Saved ✓ everyone can see it';outcome(ok)});
-  if(v===2&&aid)confetti(14);
 }
 function tallyOf(aid){var y=[],m=[],n=[];T.people.forEach(function(p){var v=(votes[p.slug]||{})[aid];if(v===2)y.push(p);else if(v===1)m.push(p);else if(v===0)n.push(p)});return {y:y,m:m,n:n}}
 function renderActs(){
@@ -1228,9 +1316,33 @@ function buildMap(){if(map)return map;
 }
 
 /* ---------- LIGHTBOX ---------- */
-document.addEventListener('click',function(e){var f=e.target.closest('[data-lb]');if(!f)return;var lb=$('#lb');$('img',lb).src=f.dataset.lb;$('.cap',lb).textContent=f.dataset.cap||'';lb.classList.add('on');buzz(6)});
-$('#lb').addEventListener('click',function(e){if(e.target.tagName!=='IMG')this.classList.remove('on')});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'){$('#lb').classList.remove('on');closeSheet()}});
+/* Lightbox (Dec 2): grows out of the thumbnail you tapped (FLIP), shrinks back into it, and drags down to dismiss
+   (the backdrop fades with the distance; let go early and it springs back). Reduced motion: plain fade. */
+var LBE='cubic-bezier(.2,.8,.2,1)',LBS='cubic-bezier(.3,1.25,.5,1)',lbThumb=null,lbAnim=null;
+function lbRect(el){var r=el&&el.getBoundingClientRect();return r&&r.width&&r.bottom>0&&r.top<innerHeight?r:null}
+function lbFlip(im,r,out){var e=im.getBoundingClientRect();if(!e.width||!r)return null;var s=Math.max(r.width/e.width,r.height/e.height),dx=r.left+r.width/2-(e.left+e.width/2),dy=r.top+r.height/2-(e.top+e.height/2);
+  var from='translate('+dx+'px,'+dy+'px) scale('+s+')';if(lbAnim)lbAnim.cancel();
+  lbAnim=im.animate(out?[{transform:im.style.transform||'none',opacity:1},{transform:from,opacity:.4}]:[{transform:from,opacity:.4},{transform:'none',opacity:1}],{duration:out?280:380,easing:out?LBE:LBS,fill:'both'});
+  lbAnim.onfinish=function(){if(!out&&lbAnim){lbAnim.cancel();lbAnim=null}};return lbAnim}
+function lbOpen(f){var lb=$('#lb'),im=$('img',lb);lbThumb=f.querySelector('img')||f;im.style.transform='';lb.style.backgroundColor='';
+  im.src=f.dataset.lb;$('.cap',lb).textContent=f.dataset.cap||'';lb.classList.add('on');buzz(6);lb.focus&&lb.setAttribute('tabindex','-1');try{lb.focus({preventScroll:true})}catch(x){}
+  if(reduce)return;var r=lbRect(lbThumb);if(!r)return;im.style.opacity='0';
+  var go=function(){if(!lb.classList.contains('on'))return;im.style.opacity='';lbFlip(im,r,false)},done=false,once=function(){if(!done){done=true;go()}};
+  (im.decode?im.decode():Promise.resolve()).then(once,once);setTimeout(once,450)}
+function lbClose(){var lb=$('#lb'),im=$('img',lb);if(!lb.classList.contains('on'))return;var r=!reduce&&lbRect(lbThumb),a=r&&lbFlip(im,r,true);
+  lb.classList.remove('on');lb.style.backgroundColor='';var fin=function(){if(lbAnim){lbAnim.cancel();lbAnim=null}im.style.transform='';im.style.opacity=''};if(a)a.onfinish=fin;else setTimeout(fin,350);
+  if(lbThumb&&lbThumb.closest){var t=lbThumb.closest('[data-lb]');if(t&&t.focus)try{t.focus({preventScroll:true})}catch(x){}}}
+document.addEventListener('click',function(e){var f=e.target.closest('[data-lb]');if(!f)return;lbOpen(f)});
+(function(){var lb=$('#lb'),im=$('img',lb),y0=null,dy=0,t0=0,moved=false;
+  lb.addEventListener('pointerdown',function(e){if(e.target.closest('button'))return;y0=e.clientY;dy=0;t0=performance.now();moved=false},{passive:true});
+  lb.addEventListener('pointermove',function(e){if(y0==null)return;dy=Math.max(0,e.clientY-y0);if(dy>6)moved=true;if(!moved||reduce)return;if(lbAnim){lbAnim.cancel();lbAnim=null}
+    im.style.transform='translateY('+dy+'px) scale('+Math.max(.8,1-dy/1600)+')';lb.style.backgroundColor='rgba(5,12,16,'+(.92*Math.max(.2,1-dy/420)).toFixed(3)+')'},{passive:true});
+  function up(){if(y0==null)return;var v=dy/Math.max(1,performance.now()-t0);y0=null;if(!moved)return;
+    if(dy>110||v>.6){lbClose();return}
+    lb.style.backgroundColor='';var a=im.animate([{transform:im.style.transform},{transform:'none'}],{duration:340,easing:LBS});im.style.transform='';}
+  lb.addEventListener('pointerup',up);lb.addEventListener('pointercancel',up);
+  lb.addEventListener('click',function(e){if(moved){moved=false;return}if(e.target.tagName!=='IMG')lbClose()});})();
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){lbClose();closeSheet()}});
 
 /* ---------- FX canvas: confetti + bio-bay glow (sprite-based; no per-frame shadowBlur/fillText) ---------- */
 var fx=$('#fx'),ctx=fx.getContext('2d'),parts=[],running=false,DPR=Math.min(2,window.devicePixelRatio||1);
@@ -1498,7 +1610,7 @@ tickCount();setInterval(tickCount,1000);
 personalize();
 /* API for feature modules in src/features/*.js (inlined by the build after this script) */
 window.SJ={T:T,PBY:PBY,MEDIA:MEDIA,go:go,showDay:showDay,cur:function(){return cur},curDay:function(){return curDay},who:function(){return who},
-  setWho:setWho,openPicker:openPicker,mapFallback:function(){return initLeaflet()},toast:toast,buzz:buzz,confetti:confetti,esc:esc,avatar:avatar,reduce:reduce,
+  setWho:setWho,openPicker:openPicker,mapFallback:function(){return initLeaflet()},toast:toast,buzz:buzz,openDay:openDay,haptic:haptic,popTap:popTap,savePill:savePill,saveState:saveState,motionClose:motionClose,dragSheet:dragSheet,confetti:confetti,esc:esc,avatar:avatar,reduce:reduce,
   personalize:personalize,isIn:isIn,votes:function(){return votes},LS:LS,
   /* shared KV read queue + idle scheduler (see kvFetch): modules use these for every GET to the store */
   kvFetch:kvFetch,whenIdle:whenIdle,
@@ -1546,7 +1658,7 @@ document.addEventListener('sj:gate-closed',startSync);setTimeout(startSync,1500)
 /* the keys: small, a bit faded, findable; a slow wiggle so a careful eye catches them */
 .lang-key{display:inline-grid;place-items:center;width:44px;height:44px;min-width:44px;margin:-8px 0 -8px 6px;padding:0;border:0;border-radius:50%;
   background:transparent;font-size:19px;line-height:1;cursor:pointer;opacity:.55;vertical-align:middle;
-  transition:opacity .2s,transform .2s var(--spring);animation:lpWiggle 6s ease-in-out infinite}
+  transition:opacity .2s,transform var(--d-2) var(--spring);animation:lpWiggle 6s ease-in-out infinite}
 .lang-key:hover,.lang-key:focus-visible{opacity:1;transform:scale(1.15)}
 .lang-key:active{transform:scale(.9)}
 .lang-key.lk-abs{position:absolute;margin:0;z-index:3}
@@ -1559,7 +1671,7 @@ document.addEventListener('sj:gate-closed',startSync);setTimeout(startSync,1500)
   opacity:0;pointer-events:none;transition:opacity .2s}
 #lpHow.on{opacity:1;pointer-events:auto}
 #lpHow .lp-how-card{position:relative;width:100%;max-width:520px;margin:0;border-radius:var(--r) var(--r) 0 0;padding:22px 20px calc(18px + var(--safe-b));
-  transform:translateY(30px);transition:transform .25s var(--ease)}
+  transform:translateY(30px);transition:transform var(--d-3) var(--ease)}
 #lpHow.on .lp-how-card{transform:none}
 #lpHow h3{margin:.2em 0 .4em}
 #lpHow ul{padding-left:20px;margin:.4em 0 .8em;display:grid;gap:6px}
@@ -1590,9 +1702,9 @@ html[lang="es"] .talkbtn .tl-lbl{white-space:nowrap}
 
 /* ---------- the sheet ---------- */
 html.sjs-lock,html.sjs-lock body{overflow:hidden}
-#sjSearch{position:fixed;inset:0;z-index:125;display:flex;justify-content:center;align-items:flex-start;padding:0;background:rgba(10,20,26,.45);opacity:0;pointer-events:none;transition:opacity .2s var(--ease)}
+#sjSearch{position:fixed;inset:0;z-index:125;display:flex;justify-content:center;align-items:flex-start;padding:0;background:rgba(10,20,26,.45);opacity:0;pointer-events:none;transition:opacity var(--d-2) var(--ease)}
 #sjSearch.on{opacity:1;pointer-events:auto}
-.sjs-panel{position:relative;display:flex;flex-direction:column;width:100%;height:100%;background:var(--bg);transform:translateY(16px);transition:transform .28s var(--ease)}
+.sjs-panel{position:relative;display:flex;flex-direction:column;width:100%;height:100%;background:var(--bg);transform:translateY(16px);transition:transform var(--d-3) var(--ease)}
 #sjSearch.on .sjs-panel{transform:none}
 @media(min-width:760px){
   #sjSearch{padding:9vh 16px 16px}
@@ -1648,13 +1760,13 @@ html.sjt-lock{overscroll-behavior:none}
 #sjTour{position:fixed;inset:0;z-index:140;display:none}
 #sjTour.on{display:block}
 .sjt-block{position:absolute;inset:0;background:transparent}
-.sjt-hole{position:fixed;border-radius:16px;box-shadow:0 0 0 200vmax rgba(8,18,24,.62),0 0 0 3px color-mix(in srgb,var(--mango) 90%,transparent) inset;pointer-events:none;transition:top .32s var(--ease),left .32s var(--ease),width .32s var(--ease),height .32s var(--ease)}
+.sjt-hole{position:fixed;border-radius:16px;box-shadow:0 0 0 200vmax rgba(8,18,24,.62),0 0 0 3px color-mix(in srgb,var(--mango) 90%,transparent) inset;pointer-events:none;transition:top var(--d-3) var(--ease),left var(--d-3) var(--ease),width var(--d-3) var(--ease),height var(--d-3) var(--ease)}
 .sjt-hole.none{top:50%!important;left:50%!important;width:0!important;height:0!important;box-shadow:0 0 0 200vmax rgba(8,18,24,.62)}
 [data-theme="dark"] .sjt-hole{box-shadow:0 0 0 200vmax rgba(2,8,12,.72),0 0 0 3px color-mix(in srgb,var(--turq) 85%,transparent) inset,0 0 24px 2px color-mix(in srgb,var(--turq) 40%,transparent)}
 
 /* ---------- the card ---------- */
-.sjt-card{position:fixed;width:min(360px,calc(100vw - 32px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:16px 18px 16px;box-shadow:0 24px 60px -18px rgba(0,0,0,.55);transition:top .32s var(--ease),left .32s var(--ease)}
-#sjTour.in .sjt-card{animation:sjtIn .3s var(--spring)}
+.sjt-card{position:fixed;width:min(360px,calc(100vw - 32px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:16px 18px 16px;box-shadow:0 24px 60px -18px rgba(0,0,0,.55);transition:top var(--d-3) var(--ease),left var(--d-3) var(--ease)}
+#sjTour.in .sjt-card{animation:sjtIn var(--d-3) var(--spring)}
 @keyframes sjtIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
 .sjt-grab{display:none}
 .sjt-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:-4px -6px 4px 0}
@@ -1664,7 +1776,7 @@ html.sjt-lock{overscroll-behavior:none}
 .sjt-text{margin:0;color:var(--soft);font-size:16px;line-height:1.45}
 .sjt-text b{color:var(--ink)}
 .sjt-dots{display:flex;gap:5px;margin:14px 0 12px;flex-wrap:wrap}
-.sjt-dots i{width:7px;height:7px;border-radius:99px;background:var(--line);transition:width .25s var(--ease),background .25s}
+.sjt-dots i{width:7px;height:7px;border-radius:99px;background:var(--line);transition:width var(--d-3) var(--ease),background .25s}
 .sjt-dots i.done{background:color-mix(in srgb,var(--accent) 45%,transparent)}
 .sjt-dots i.on{width:20px;background:var(--accent)}
 .sjt-nav{display:flex;gap:10px}
@@ -1674,7 +1786,7 @@ html.sjt-lock{overscroll-behavior:none}
 /* phones: the card is a bottom sheet */
 @media(max-width:759px){
   .sjt-card{left:0!important;right:0;bottom:0;top:auto!important;width:100%;border-radius:22px 22px 0 0;border-bottom:0;padding:8px 18px calc(16px + var(--safe-b))}
-  #sjTour.in .sjt-card{animation:sjtUp .32s var(--ease)}
+  #sjTour.in .sjt-card{animation:sjtUp var(--d-3) var(--ease)}
   @keyframes sjtUp{from{transform:translateY(40%);opacity:.4}to{transform:none;opacity:1}}
   .sjt-grab{display:block;width:40px;height:5px;border-radius:9px;background:var(--line);margin:2px auto 6px}
   .sjt-title{font-size:20px}
@@ -1694,7 +1806,7 @@ html.sjt-lock{overscroll-behavior:none}
 .dchips{padding-top:9px!important;padding-right:20px!important} /* room for the overhanging stamps inside the scroll strip */
 .sjp.land{animation:sjpLand .55s cubic-bezier(.2,1.6,.4,1) both}
 @keyframes sjpLand{0%{transform:rotate(calc(var(--rot) - 25deg)) scale(2.6);opacity:0}55%{transform:rotate(var(--rot)) scale(.86);opacity:1}75%{transform:rotate(var(--rot)) scale(1.08)}100%{transform:rotate(var(--rot)) scale(1)}}
-.dchip.stamped:has(.sjp.land){animation:sjpThunk .35s .22s var(--ease)}
+.dchip.stamped:has(.sjp.land){animation:sjpThunk .35s var(--d-2) var(--ease)}
 @keyframes sjpThunk{30%{transform:translateY(3px) scale(.96)}100%{transform:none}}
 @media(prefers-reduced-motion:reduce){.sjp.land,.dchip.stamped:has(.sjp.land){animation:none}}
 
@@ -1748,7 +1860,7 @@ html.sjt-lock{overscroll-behavior:none}
 .cq-txt span{font-size:13px;color:var(--soft)}
 #coquiBtn{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:0 14px 0 10px;border-radius:999px;
   border:1px solid var(--line);background:var(--card2);color:var(--soft);font:600 13px var(--sans);cursor:pointer}
-#coquiBtn .cq-frog{font-size:18px;filter:grayscale(.7);transition:filter .3s,transform .3s var(--spring)}
+#coquiBtn .cq-frog{font-size:18px;filter:grayscale(.7);transition:filter .3s,transform var(--d-3) var(--spring)}
 #coquiBtn .cq-st{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:2px 7px;border-radius:99px;border:1px solid var(--line)}
 #coquiBtn.on{color:var(--turq);border-color:color-mix(in srgb,var(--turq) 45%,transparent);box-shadow:0 0 18px -4px color-mix(in srgb,var(--turq) 60%,transparent)}
 #coquiBtn.on .cq-frog{filter:none;animation:cqHop 2.6s ease-in-out infinite}
@@ -1763,12 +1875,12 @@ html.sjt-lock{overscroll-behavior:none}
 .sje-head{display:flex;align-items:center;justify-content:space-between;gap:14px}
 .sje-head h3{margin:0}
 .sje-meter{flex:1;max-width:220px;height:10px;border-radius:99px;background:var(--line);overflow:hidden}
-.sje-meter i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--coral),var(--mango),var(--turq));transition:width .6s var(--ease)}
+.sje-meter i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--coral),var(--mango),var(--turq));transition:width var(--d-4) var(--ease)}
 .sje-lead{font-size:14px;margin:8px 0 10px}
 .sje-perm{margin:0 0 10px;min-height:44px}
 .sje-list summary{cursor:pointer;font-weight:700;min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 14px 0 10px;border-radius:12px;border:1px solid var(--line);background:var(--card2);list-style:none}
 .sje-list summary::-webkit-details-marker{display:none}
-.sje-chev{display:inline-block;transition:transform .2s var(--ease)}
+.sje-chev{display:inline-block;transition:transform var(--d-2) var(--ease)}
 .sje-list[open] .sje-chev{transform:rotate(90deg)}
 .sje-hide,.sje-list[open] .sje-show{display:none}
 .sje-list[open] .sje-hide{display:inline}
@@ -1785,7 +1897,7 @@ html.sjt-lock{overscroll-behavior:none}
 [data-theme="dark"] .sje-tick{color:var(--turq)}
 
 /* found-it badge */
-.sje-badge{position:fixed;right:12px;top:calc(var(--toph) + 12px);z-index:131;padding:10px 14px;border-radius:14px;background:var(--ink);color:var(--bg);font:700 14px var(--sans);box-shadow:var(--shadow);opacity:0;transform:translateY(-10px);pointer-events:none;transition:opacity .25s,transform .3s var(--spring)}
+.sje-badge{position:fixed;right:12px;top:calc(var(--toph) + 12px);z-index:131;padding:10px 14px;border-radius:14px;background:var(--ink);color:var(--bg);font:700 14px var(--sans);box-shadow:var(--shadow);opacity:0;transform:translateY(-10px);pointer-events:none;transition:opacity .25s,transform var(--d-3) var(--spring)}
 .sje-badge.on{opacity:1;transform:none}
 
 /* ---------- Golden Ticket ---------- */
@@ -1820,7 +1932,7 @@ body.sje-drawing{touch-action:none;-webkit-user-select:none;user-select:none}
 .sje-island.out{opacity:0}
 .sje-island svg{width:100%;display:block}
 .sje-island .land{fill:rgba(255,255,255,.22);stroke:rgba(255,255,255,.7);stroke-width:1.5}
-.sje-island circle{fill:#FFD27A;stroke:#fff;stroke-width:1;animation:sjeDot .35s var(--spring)}
+.sje-island circle{fill:#FFD27A;stroke:#fff;stroke-width:1;animation:sjeDot var(--d-3) var(--spring)}
 @keyframes sjeDot{from{r:0}}
 .sje-balloon{position:fixed;z-index:112;width:26px;height:26px;border-radius:50% 50% 48% 52%/55% 55% 45% 45%;pointer-events:none;
   background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.95) 0 9%,rgba(255,255,255,.35) 18%,transparent 34%),radial-gradient(circle at 50% 55%,var(--c) 55%,color-mix(in srgb,var(--c) 70%,#000) 100%);
@@ -1844,7 +1956,7 @@ body.sje-drawing{touch-action:none;-webkit-user-select:none;user-select:none}
 /* ---------- secrets chip: subtle, ~28px visual, 44px tap area ---------- */
 .sc-chip{position:relative;display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 10px 0 8px;border-radius:999px;border:1px solid var(--line);
   background:color-mix(in srgb,var(--card) 55%,transparent);color:var(--soft);font:700 12px var(--sans);font-variant-numeric:tabular-nums;cursor:pointer;
-  opacity:.72;transition:opacity .18s,background .18s,transform .12s var(--ease);flex:none}
+  opacity:.72;transition:opacity .18s,background .18s,transform var(--d-1) var(--ease);flex:none}
 .sc-chip::before{content:"";position:absolute;inset:-8px -2px}
 .sc-chip:hover,.sc-chip:focus-visible,.sc-chip[aria-expanded="true"]{opacity:1;background:var(--card)}
 .sc-chip:active{transform:scale(.95)}
@@ -1872,7 +1984,7 @@ body.gated .sc-chip{display:none}
 .sc-bg.on{background:rgba(10,20,26,.18)}
 .sc-bg[hidden],.sc-drop[hidden]{display:none}
 .sc-drop{position:fixed;z-index:119;width:min(330px,calc(100vw - 24px));padding:16px 16px 14px;border-radius:18px;background:var(--card);color:var(--ink);border:1px solid var(--line);
-  box-shadow:0 24px 50px -18px rgba(0,0,0,.45);opacity:0;transform:translateY(-6px);transition:opacity .2s var(--ease),transform .2s var(--ease)}
+  box-shadow:0 24px 50px -18px rgba(0,0,0,.45);opacity:0;transform:translateY(-6px);transition:opacity var(--d-2) var(--ease),transform var(--d-2) var(--ease)}
 .sc-drop.on{opacity:1;transform:none}
 .sc-drop.sheet{left:0;right:0;bottom:0;top:auto;width:100%;border-radius:22px 22px 0 0;padding:8px 18px calc(18px + var(--safe-b));transform:translateY(30px)}
 .sc-drop.sheet.on{transform:none}
@@ -1938,7 +2050,7 @@ html.sj-diamond[data-theme="dark"] .eyebrow{color:#9FE4F7}
 
 /* the frog: small blue glass coquí, 44px tap area, ~20px visual */
 .dfrog{position:relative;display:inline-grid;place-items:center;width:44px;height:44px;padding:0;margin:0;border:0;background:transparent;cursor:pointer;vertical-align:middle;-webkit-touch-callout:none;flex:none}
-.dfrog svg{width:22px;height:22px;filter:drop-shadow(0 1px 2px rgba(20,60,120,.45)) drop-shadow(0 0 4px rgba(127,216,240,.55));transition:transform .2s var(--spring)}
+.dfrog svg{width:22px;height:22px;filter:drop-shadow(0 1px 2px rgba(20,60,120,.45)) drop-shadow(0 0 4px rgba(127,216,240,.55));transition:transform var(--d-2) var(--spring)}
 .dfrog:hover svg,.dfrog:focus-visible svg{transform:scale(1.25) rotate(-6deg)}
 .dfrog:active svg{transform:scale(1.4)}
 .dfrog.dm-gone,.dfrog-g.dm-gone{display:none}
@@ -1953,7 +2065,7 @@ body:not(.dm-on) .dfrog,body:not(.dm-on) .dfrog-g{display:none}
 /* found badge */
 .dm-badge{position:fixed;right:12px;top:calc(var(--toph) + 12px);z-index:143;display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:14px;
   background:linear-gradient(135deg,#0E2F57,#2A56B0);color:#EAF9FF;font:600 14px var(--sans);border:1px solid rgba(191,240,255,.5);box-shadow:0 14px 30px -12px rgba(20,60,140,.8);
-  opacity:0;transform:translateY(-10px) scale(.96);pointer-events:none;transition:opacity .25s,transform .35s var(--spring)}
+  opacity:0;transform:translateY(-10px) scale(.96);pointer-events:none;transition:opacity .25s,transform var(--d-3) var(--spring)}
 .dm-badge.on{opacity:1;transform:none}
 .dm-badge b{font-weight:800}
 .dm-bd-i{font-size:18px}
@@ -1987,7 +2099,7 @@ body:not(.dm-on) .dfrog,body:not(.dm-on) .dfrog-g{display:none}
 .dm-head{display:flex;align-items:center;justify-content:space-between;gap:14px}
 .dm-head h3{margin:0}
 .dm-meter{flex:1;max-width:220px;height:10px;border-radius:99px;background:var(--line);overflow:hidden}
-.dm-meter i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#2A56B0,#7FD8F0,#E8FBFF);transition:width .6s var(--ease)}
+.dm-meter i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#2A56B0,#7FD8F0,#E8FBFF);transition:width var(--d-4) var(--ease)}
 .dm-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0 4px}
 .dm-stats div{display:flex;flex-direction:column;align-items:center;padding:8px 4px;border-radius:12px;background:var(--card2);border:1px solid var(--line);min-width:0}
 .dm-stats div.dia{background:linear-gradient(160deg,#F2FCFF,#9FDDF5);color:#0E2F57;border-color:#7FD8F0}
@@ -2067,7 +2179,7 @@ html.sj-diamond[data-theme="dark"] .sc-k,html.sj-diamond[data-theme="dark"] .sc-
 .fp-segb:focus-visible{outline:2px solid var(--turq);outline-offset:-2px}
 .fp-thumb{position:absolute;z-index:0;top:5px;bottom:5px;left:5px;width:calc((100% - 10px)/3);border-radius:14px;background:var(--card);
   box-shadow:0 3px 0 color-mix(in srgb,var(--coral) 55%,transparent),0 8px 18px -10px rgba(0,0,0,.45);border:1.5px solid color-mix(in srgb,var(--coral) 45%,transparent);
-  transform:translateX(calc(var(--i) * 100%));transition:transform .38s var(--spring)}
+  transform:translateX(calc(var(--i) * 100%));transition:transform var(--d-3) var(--spring)}
 
 /* stage: panels stacked in one grid cell */
 .fp-body{display:grid;gap:12px}
@@ -2075,8 +2187,8 @@ html.sj-diamond[data-theme="dark"] .sc-k,html.sj-diamond[data-theme="dark"] .sc-
 .fp-stage{display:grid;max-width:470px;width:100%;margin:0 auto;perspective:1200px}
 .fp-panel{grid-area:1/1;visibility:hidden;opacity:0;pointer-events:none}
 .fp-panel.on{visibility:visible;opacity:1;pointer-events:auto}
-.fp-panel.out{visibility:visible;animation:fpOut .34s var(--ease) both}
-.fp-panel.in{animation:fpIn .42s var(--ease) both}
+.fp-panel.out{visibility:visible;animation:fpOut var(--d-3) var(--ease) both}
+.fp-panel.in{animation:fpIn var(--d-3) var(--ease) both}
 .fp-panel.in.down{--fy:-28px;--fs:1.04}.fp-panel.in.up{--fy:28px;--fs:.96}
 .fp-panel.out.up{--fy:28px;--fs:.96}.fp-panel.out.down{--fy:-28px;--fs:1.04}
 @keyframes fpIn{from{opacity:0;transform:translateY(var(--fy)) scale(var(--fs)) rotateX(8deg)}to{opacity:1;transform:none}}
@@ -2085,7 +2197,7 @@ html.sj-diamond[data-theme="dark"] .sc-k,html.sj-diamond[data-theme="dark"] .sc-
 
 /* drawing */
 .fp-floor{fill:var(--card2)}
-.fp-room{fill:var(--card);stroke:var(--ink);stroke-width:2.2;stroke-opacity:.72;transition:fill .2s var(--ease)}
+.fp-room{fill:var(--card);stroke:var(--ink);stroke-width:2.2;stroke-opacity:.72;transition:fill var(--d-2) var(--ease)}
 .k-bed .fp-room{fill:color-mix(in srgb,var(--coral) 12%,var(--card))}
 [data-fpp="f2"] .k-bed .fp-room{fill:color-mix(in srgb,var(--lilac) 15%,var(--card))}
 .k-living .fp-room{fill:color-mix(in srgb,var(--turq) 12%,var(--card))}
@@ -2168,8 +2280,8 @@ html.sj-diamond[data-theme="dark"] .sc-k,html.sj-diamond[data-theme="dark"] .sc-
 
 /* tactile */
 .fp-tap{cursor:pointer;outline:none}
-.fp-tap>.fp-room,.fp-tap>.fp-turf{transition:fill .2s var(--ease),stroke .2s var(--ease)}
-.fp-tap{transform-box:fill-box;transform-origin:center;transition:transform .16s var(--spring)}
+.fp-tap>.fp-room,.fp-tap>.fp-turf{transition:fill var(--d-2) var(--ease),stroke var(--d-2) var(--ease)}
+.fp-tap{transform-box:fill-box;transform-origin:center;transition:transform var(--d-2) var(--spring)}
 .fp-tap.press{transform:scale(.97)}
 @media(hover:hover){.fp-tap:hover>.fp-room{stroke:var(--coral);stroke-opacity:1}}
 .fp-tap:focus-visible>.fp-room{stroke:var(--turq);stroke-width:3.5;stroke-opacity:1}
@@ -2177,7 +2289,7 @@ html.sj-diamond[data-theme="dark"] .sc-k,html.sj-diamond[data-theme="dark"] .sc-
 .fp-item.sel.k-pool>.fp-turf,.fp-item.sel.k-yard>.fp-turf{fill:color-mix(in srgb,var(--coral) 22%,color-mix(in srgb,var(--lime) 34%,var(--card)))}
 .fp-item.sel.k-mural>.fp-mural{stroke:var(--coral);stroke-width:3;stroke-opacity:1}
 .fp-item.sel text{stroke:color-mix(in srgb,var(--coral) 30%,var(--card))}
-.fp-item.pop{animation:fpPop .42s var(--spring)}
+.fp-item.pop{animation:fpPop var(--d-3) var(--spring)}
 @keyframes fpPop{0%{transform:scale(.95)}60%{transform:scale(1.025)}100%{transform:none}}
 
 /* info card */
@@ -2186,7 +2298,7 @@ html.sj-diamond[data-theme="dark"] .sc-k,html.sj-diamond[data-theme="dark"] .sc-
 .fp-empty b{display:block;color:var(--ink);font:700 16px var(--serif)}
 .fp-hand{font-size:26px;animation:fpNudge 2.4s var(--ease) infinite}
 @keyframes fpNudge{0%,70%,100%{transform:none}80%{transform:translateY(-4px)}90%{transform:translateY(1px)}}
-.fp-pick{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;align-items:start;padding:10px;border-radius:16px;background:color-mix(in srgb,var(--coral) 7%,var(--card2));border:1.5px solid color-mix(in srgb,var(--coral) 35%,transparent);animation:fpCard .3s var(--ease)}
+.fp-pick{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;align-items:start;padding:10px;border-radius:16px;background:color-mix(in srgb,var(--coral) 7%,var(--card2));border:1.5px solid color-mix(in srgb,var(--coral) 35%,transparent);animation:fpCard var(--d-3) var(--ease)}
 @keyframes fpCard{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .fp-ph{margin:0;width:104px;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--bg2);display:grid;place-items:center;font-size:28px;color:var(--muted)}
 .fp-ph img{width:100%;height:100%;object-fit:cover;display:block}
@@ -2201,10 +2313,10 @@ html.sj-diamond[data-theme="dark"] .sc-k,html.sj-diamond[data-theme="dark"] .sc-
 /* 80-inbox.css */
 /* ---------- 80-inbox: Tell Griffin ---------- */
 html.tg-lock,html.tg-lock body{overflow:hidden}
-#tgInbox{position:fixed;inset:0;z-index:124;display:flex;align-items:flex-end;justify-content:center;background:rgba(10,20,26,.45);opacity:0;pointer-events:none;transition:opacity .22s var(--ease)}
+#tgInbox{position:fixed;inset:0;z-index:124;display:flex;align-items:flex-end;justify-content:center;background:rgba(10,20,26,.45);opacity:0;pointer-events:none;transition:opacity var(--d-2) var(--ease)}
 #tgInbox.on{opacity:1;pointer-events:auto}
-.tg-panel{position:relative;display:flex;flex-direction:column;width:100%;height:94vh;height:94dvh;background:var(--bg);border-radius:22px 22px 0 0;box-shadow:0 -12px 40px -10px rgba(0,0,0,.45);transform:translateY(40px);transition:transform .3s var(--ease);overflow:hidden}
-#tgInbox.on .tg-panel{transform:none}
+.tg-panel{position:relative;display:flex;flex-direction:column;width:100%;height:94vh;height:94dvh;background:var(--bg);border-radius:22px 22px 0 0;box-shadow:0 -12px 40px -10px rgba(0,0,0,.45);transform:translateY(40px);transition:transform var(--d-3) var(--ease);overflow:hidden}
+#tgInbox.on .tg-panel{transform:none;transition-timing-function:var(--e-spring)}
 @media(min-width:760px){#tgInbox{align-items:center}.tg-panel{width:560px;height:min(84vh,760px);border-radius:24px;border:1px solid var(--line)}}
 
 .tg-head{position:relative;display:flex;align-items:center;gap:12px;padding:16px 14px 12px;background:var(--card);border-bottom:1px solid var(--line)}
@@ -2254,7 +2366,7 @@ html.tg-lock,html.tg-lock body{overflow:hidden}
 .tg-ar .av{width:32px;height:32px;font-size:12px}
 
 /* composer */
-.tg-compose{flex:none;max-height:0;overflow:auto;background:var(--card);transition:max-height .28s var(--ease)}
+.tg-compose{flex:none;max-height:0;overflow:auto;background:var(--card);transition:max-height var(--d-3) var(--ease)}
 .tg-compose.on{max-height:58vh;max-height:58dvh;border-top:1px solid var(--line)}
 .tg-form{padding:12px 14px 14px;display:flex;flex-direction:column;gap:10px}
 .tg-fh{display:flex;align-items:center;justify-content:space-between}
@@ -2292,7 +2404,7 @@ html.tg-lock,html.tg-lock body{overflow:hidden}
 .tg-tog small{display:block;font-weight:500;font-size:12px;color:var(--muted)}
 .tg-tog input{position:absolute;opacity:0;pointer-events:none}
 .tg-sw{flex:none;width:46px;height:28px;border-radius:14px;background:var(--line);position:relative;transition:background .2s}
-.tg-sw::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s var(--spring)}
+.tg-sw::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform var(--d-2) var(--spring)}
 .tg-tog input:checked+.tg-sw{background:var(--accent)}
 .tg-tog input:checked+.tg-sw::after{transform:translateX(18px)}
 .tg-tog input:focus-visible+.tg-sw{outline:2px solid var(--accent);outline-offset:2px}
@@ -2428,7 +2540,7 @@ html.tg-lock,html.tg-lock body{overflow:hidden}
 .sjpin{background:none;border:0;padding:0;cursor:pointer;width:34px;height:40px;display:flex;align-items:flex-start;justify-content:center}
 .sjpin.home{width:56px;height:56px;z-index:3}
 .sjpin.off{display:none}
-.sjpin .pinx{transition:transform .18s var(--spring)}
+.sjpin .pinx{transition:transform var(--d-2) var(--spring)}
 .sjpin:not(.home).on .pinx{transform:rotate(-45deg) scale(1.22)}
 .sjpin:not(.home).on{z-index:2}
 .sjme{width:18px;height:18px;border-radius:50%;background:#2F7CF6;border:3px solid #fff;box-shadow:0 0 0 7px rgba(47,124,246,.25),0 2px 6px rgba(0,0,0,.3)}
@@ -2521,7 +2633,7 @@ html.sj-mapfs main{z-index:57}
 .sjpin.dim .pinx{transform:scale(.78)}
 .sjn{position:relative;width:30px;height:30px;padding:0;border:0;background:none;cursor:pointer;z-index:5}
 .sjn.on{z-index:6}
-.sjn-b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--dr-num);color:var(--dr-numt);border:2.5px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.35);font:800 14px/1 var(--sans);transition:transform .18s var(--spring),background .18s}
+.sjn-b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--dr-num);color:var(--dr-numt);border:2.5px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.35);font:800 14px/1 var(--sans);transition:transform var(--d-2) var(--spring),background .18s}
 [data-theme="dark"] .sjn-b{border-color:#06161F}
 .sjn.on .sjn-b{background:var(--dr-car);color:#fff;transform:scale(1.18)}
 .sjn-l{position:absolute;left:34px;top:50%;transform:translateY(-50%);white-space:nowrap;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:3px 8px;font:600 12.5px/1.25 var(--sans);box-shadow:0 2px 8px rgba(0,0,0,.18);pointer-events:none}
@@ -2617,7 +2729,7 @@ html.sj-mapfs main{z-index:57}
 @media (min-width:900px){.dv-pick{aspect-ratio:3/4}.dv-groups{grid-template-columns:repeat(3,1fr);align-items:start}.dv-grp .dv-info{grid-column:auto}}
 .dv-tile{position:relative;border-radius:16px}
 .dv-pick{position:relative;display:block;width:100%;aspect-ratio:3/4;padding:0;border:0;border-radius:16px;overflow:hidden;background:var(--bg2);color:#fff;text-align:left;cursor:pointer;
-  box-shadow:0 3px 0 var(--line);transition:transform .15s var(--ease),box-shadow .15s var(--ease)}
+  box-shadow:0 3px 0 var(--line);transition:transform var(--d-2) var(--ease),box-shadow var(--d-2) var(--ease)}
 .dv-pick:active{transform:translateY(2px) scale(.98)}
 .dv-pick img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .dv-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 28%,rgba(6,14,20,.86) 100%)}
@@ -2631,7 +2743,7 @@ html.sj-mapfs main{z-index:57}
 .dv-flags{position:absolute;top:8px;left:8px;right:48px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;pointer-events:none}
 .dv-flag{white-space:nowrap;padding:3px 8px;border-radius:999px;background:var(--mango);color:#1E2B33;font:800 10.5px var(--sans);letter-spacing:.06em;text-transform:uppercase;text-shadow:none}
 .dv-flag.soft{background:rgba(255,255,255,.88)}
-.dv-flag.me{background:var(--coral);color:#fff;animation:dvpop .22s var(--spring)}
+.dv-flag.me{background:var(--coral);color:#fff;animation:dvpop var(--d-2) var(--spring)}
 @keyframes dvpop{from{transform:scale(.6)}to{transform:none}}
 .dv-tile.on .dv-pick{box-shadow:0 0 0 3px var(--coral),0 3px 0 color-mix(in srgb,var(--coral) 60%,#000)}
 .dv-tile.lead .dv-pick{box-shadow:0 0 0 3px var(--mango),0 3px 0 var(--line)}
@@ -2641,7 +2753,7 @@ html.sj-mapfs main{z-index:57}
 .dv-i::before{content:"";position:absolute;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:0 1px 3px rgba(0,0,0,.25);z-index:-1}
 .dv-i{isolation:isolate}
 .dv-i.on::before{background:var(--mango)}
-.dv-info{position:relative;margin-top:8px;padding:12px 14px;border-radius:14px;background:var(--card2);border:1.5px solid var(--line);font-size:14px;animation:dvin .2s var(--ease)}
+.dv-info{position:relative;margin-top:8px;padding:12px 14px;border-radius:14px;background:var(--card2);border:1.5px solid var(--line);font-size:14px;animation:dvin var(--d-2) var(--ease)}
 @keyframes dvin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 .dv-ih{display:flex;flex-direction:column;gap:2px;padding-right:40px}
 .dv-ih b:first-child{font:800 16px var(--serif)}
@@ -2716,7 +2828,7 @@ html.sj-mapfs main{z-index:57}
 @keyframes hmKen2{from{transform:scale(1.14) translate(2%,1%)}to{transform:scale(1.04) translate(0,0)}}
 .hm-dots{display:flex;gap:2px;margin:0 0 6px -8px}
 .hm-dots button{width:28px;height:28px;border:0;background:none;display:grid;place-items:center;padding:0;cursor:pointer}
-.hm-dots button::before{content:"";width:8px;height:8px;border-radius:99px;background:rgba(255,255,255,.55);transition:width .25s var(--ease),background .25s}
+.hm-dots button::before{content:"";width:8px;height:8px;border-radius:99px;background:rgba(255,255,255,.55);transition:width var(--d-3) var(--ease),background .25s}
 .hm-dots button.on::before{width:20px;background:#fff}
 
 /* ================= Right now in San Juan ================= */
@@ -2728,7 +2840,7 @@ html.sj-mapfs main{z-index:57}
 .hm-tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 @media(min-width:760px){.hm-tiles{grid-template-columns:repeat(5,1fr)}}
 .hm-tile{display:flex;flex-direction:column;gap:2px;min-height:96px;padding:12px 14px;border-radius:18px;background:var(--card);border:1px solid var(--line);
-  box-shadow:0 4px 0 var(--line),var(--shadow);cursor:pointer;transition:transform .12s var(--ease),box-shadow .12s var(--ease);text-align:left;min-width:0}
+  box-shadow:0 4px 0 var(--line),var(--shadow);cursor:pointer;transition:transform var(--d-1) var(--ease),box-shadow var(--d-1) var(--ease);text-align:left;min-width:0}
 .hm-tile:active,.hm-tile.pressed{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
 .hm-tile .k{font:700 11px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .hm-tile b{font:800 28px/1.05 var(--serif);font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
@@ -2743,7 +2855,7 @@ html.sj-mapfs main{z-index:57}
 .hm-cards{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 16px 18px;margin:0 -16px;scrollbar-width:none;overscroll-behavior-x:contain}
 .hm-cards::-webkit-scrollbar{display:none}
 .hm-pc{position:relative;flex:none;width:min(250px,72vw);scroll-snap-align:center;border:0;padding:8px 8px 12px;border-radius:6px;text-align:left;cursor:pointer;color:var(--ink);
-  background:#FFFDF8;box-shadow:0 2px 0 rgba(0,0,0,.06),0 12px 24px -12px rgba(30,43,51,.45);transform:rotate(var(--r));transition:transform .2s var(--spring),box-shadow .2s var(--ease)}
+  background:#FFFDF8;box-shadow:0 2px 0 rgba(0,0,0,.06),0 12px 24px -12px rgba(30,43,51,.45);transform:rotate(var(--r));transition:transform var(--d-2) var(--spring),box-shadow var(--d-2) var(--ease)}
 [data-theme="dark"] .hm-pc{background:#F4EFE3;color:#1E2B33}
 .hm-pc:hover{transform:rotate(0) translateY(-4px)}
 .hm-pc:active,.hm-pc.pressed{transform:rotate(0) translateY(-6px) scale(1.02);box-shadow:0 2px 0 rgba(0,0,0,.06),0 20px 30px -12px rgba(30,43,51,.55)}
@@ -2842,7 +2954,7 @@ html.sj-mapfs main{z-index:57}
 .hm-tour{margin:14px 0 0}
 .hm-tour-big{position:relative;display:flex;align-items:center;gap:14px;width:100%;min-height:84px;padding:14px 16px;border-radius:20px;cursor:pointer;text-align:left;color:var(--ink);
   background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(90deg,var(--turq),var(--mango),var(--coral),var(--pink),var(--lilac),var(--turq)) border-box;
-  border:2.5px solid transparent;background-size:100% 100%,200% 100%;animation:sjtBorder 5s linear infinite;box-shadow:0 5px 0 var(--line),var(--shadow);transition:transform .12s var(--ease),box-shadow .12s var(--ease)}
+  border:2.5px solid transparent;background-size:100% 100%,200% 100%;animation:sjtBorder 5s linear infinite;box-shadow:0 5px 0 var(--line),var(--shadow);transition:transform var(--d-1) var(--ease),box-shadow var(--d-1) var(--ease)}
 .hm-tour-big:active,.hm-tour-big.pressed{transform:translateY(4px);box-shadow:0 1px 0 var(--line)}
 .hm-tour-ic{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:28px;background:color-mix(in srgb,var(--mango) 22%,var(--card))}
 .hm-tour-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
@@ -2904,7 +3016,7 @@ html.sj-mapfs main{z-index:57}
 @media(prefers-reduced-motion:reduce){.dc-row.dc-win{animation:none;outline:3px solid var(--mango)}}
 
 /* 92-nextup.css */
-/* 92-nextup: Next up / live "now" card (Home) */
+/* 92-nextup: "Scrub the week" card (Home) */
 .nu-card{padding:16px;margin-top:14px;overflow:hidden}
 .nu-card[hidden]{display:none}
 .nu-h,.nu-sh{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -2912,10 +3024,6 @@ html.sj-mapfs main{z-index:57}
 .nu-live-b i,.nu-dot{width:8px;height:8px;border-radius:50%;background:var(--good);display:inline-block;animation:nupulse 1.6s ease-in-out infinite}
 .nu-dot{margin-right:6px;vertical-align:1px}
 @keyframes nupulse{50%{opacity:.35;transform:scale(.8)}}
-.nu-first{display:flex;flex-direction:column;gap:2px;margin:6px 0 14px}
-.nu-first b{font-family:var(--serif);font-size:21px;line-height:1.2}
-.nu-first span{font-size:14px;color:var(--soft)}
-.nu-scrub{border-top:1px dashed var(--line);padding-top:12px}
 .nu-hint{font-size:12px;color:var(--muted)}
 .nu-body{display:flex;flex-direction:column;gap:8px;margin-top:10px}
 .nu-stop{border-radius:14px;padding:12px 14px;background:var(--card2);border:1px solid var(--line)}
@@ -2939,7 +3047,7 @@ html.sj-mapfs main{z-index:57}
 .nu-range input{width:100%;height:44px;margin:0;background:transparent;-webkit-appearance:none;appearance:none;touch-action:pan-y}
 .nu-range input::-webkit-slider-runnable-track{height:10px;border-radius:999px;background:linear-gradient(90deg,var(--coral),var(--mango),var(--turq),var(--sea),var(--lilac),var(--pink),var(--coral))}
 .nu-range input::-moz-range-track{height:10px;border-radius:999px;background:linear-gradient(90deg,var(--coral),var(--mango),var(--turq),var(--sea),var(--lilac),var(--pink),var(--coral))}
-.nu-range input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-10px;border-radius:50%;background:var(--card);border:3px solid var(--ink);box-shadow:0 3px 8px rgba(0,0,0,.25);transition:transform .12s var(--spring)}
+.nu-range input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-10px;border-radius:50%;background:var(--card);border:3px solid var(--ink);box-shadow:0 3px 8px rgba(0,0,0,.25);transition:transform var(--d-1) var(--spring)}
 .nu-range input::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--card);border:3px solid var(--ink);box-shadow:0 3px 8px rgba(0,0,0,.25)}
 .nu-range input:active::-webkit-slider-thumb{transform:scale(1.18)}
 .nu-range input:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:999px}
@@ -3018,8 +3126,11 @@ html.sj-mapfs main{z-index:57}
 .sv-l-go{font-size:22px;font-weight:700}
 html.sv-lock,html.sv-lock body{overflow:hidden}
 .sv-ov{position:fixed;inset:0;z-index:90;display:none;flex-direction:column;align-items:center;padding:calc(10px + env(safe-area-inset-top,0px)) 16px calc(14px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3)}
-.sv-ov.on{display:flex;animation:svin .22s var(--ease)}
+.sv-ov.on{display:flex;animation:svin var(--d-2) var(--ease)}
 @keyframes svin{from{opacity:0}}
+/* close: fade out on the shared motion tokens (SJ.motionClose adds .sj-out, then drops it) */
+.sv-ov.sj-out{display:flex;pointer-events:none;animation:svout var(--d-2) var(--e-out) both}
+@keyframes svout{to{opacity:0}}
 .sv-top{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;max-width:440px}
 .sv-x,.sv-undo{min-width:48px;min-height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;font-size:16px;padding:0 14px;box-shadow:0 3px 0 var(--line)}
 .sv-undo[disabled]{opacity:.4}
@@ -3057,7 +3168,7 @@ html.sv-lock,html.sv-lock body{overflow:hidden}
 .sv-end-b{display:flex;flex-direction:column;gap:10px;width:100%;max-width:300px}
 @media(min-width:700px){.sv-stack{max-height:620px}}
 @media(max-height:620px){.sv-ph{flex-basis:40%}.sv-bd p{font-size:13.5px}}
-@media(prefers-reduced-motion:reduce){.sv-ov.on{animation:none}.sv-launch:not(.done) .sv-l-ic i:nth-child(3){animation:none}}
+@media(prefers-reduced-motion:reduce){.sv-ov.on,.sv-ov.sj-out{animation:none}.sv-launch:not(.done) .sv-l-ic i:nth-child(3){animation:none}}
 
 /* 94-compactdays.css */
 /* 94-compactdays: Full / Compact switch for the Days timelines */
@@ -3076,14 +3187,14 @@ html.sv-lock,html.sv-lock body{overflow:hidden}
 #days.cd-on li.stop[id]:not(.cd-open) .mine{margin-top:8px;padding-top:8px}
 #days.cd-on li.stop[id]:not(.cd-open) .mine .seg button{min-height:44px}
 #days.cd-on li.stop[id] .cd-tg{display:grid;place-items:center;position:absolute;top:4px;right:4px;width:44px;height:44px;border:0;border-radius:12px;background:transparent;color:var(--muted);font-size:22px;z-index:2}
-#days.cd-on li.stop[id] .cd-tg span{display:block;line-height:1;transition:transform .2s var(--spring)}
+#days.cd-on li.stop[id] .cd-tg span{display:block;line-height:1;transition:transform var(--d-2) var(--spring)}
 #days.cd-on li.stop[id].cd-open .cd-tg span{transform:rotate(180deg)}
 #days.cd-on li.stop[id] .cd-tg:active{background:var(--card2)}
 #days.cd-on li.stop[id].cd-open > .bd > h4{padding-right:40px}
 .cd-chip{font-size:12.5px;font-weight:600;color:var(--soft);padding:2px 8px;border-radius:999px;background:var(--card2);border:1px solid var(--line)}
 .cd-in{font-size:12.5px;font-weight:700;color:var(--muted)}
 #days.cd-on li.stop.skipped[id]:not(.cd-open) > .bd{opacity:.8}
-#days.cd-on li.stop[id].cd-open > .bd{animation:cdopen .22s var(--ease)}
+#days.cd-on li.stop[id].cd-open > .bd{animation:cdopen var(--d-2) var(--ease)}
 @keyframes cdopen{from{opacity:.6;transform:translateY(-3px)}}
 @media(prefers-reduced-motion:reduce){#days.cd-on li.stop[id].cd-open > .bd{animation:none}#days.cd-on li.stop[id] .cd-tg span{transition:none}}
 
@@ -3098,7 +3209,7 @@ html.sv-lock,html.sv-lock body{overflow:hidden}
 .wg-h b{font:700 19px/1.15 var(--serif);color:var(--ink)}
 .wg-tot{flex:none;font-size:13px;font-weight:600;color:var(--soft);padding:5px 11px;border-radius:999px;background:color-mix(in srgb,var(--turq) 12%,var(--card2));border:1px solid var(--line);white-space:nowrap}
 .wg-tot b{color:color-mix(in srgb,var(--turq) 70%,var(--ink));font-variant-numeric:tabular-nums}
-.wg-car{flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:10px;color:var(--muted);font-size:18px;transition:transform .25s var(--ease)}
+.wg-car{flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:10px;color:var(--muted);font-size:18px;transition:transform var(--d-3) var(--ease)}
 .wg[open] .wg-car{transform:rotate(180deg)}
 .wg-in{padding:0 16px 14px}
 
@@ -3145,7 +3256,7 @@ html.sv-lock,html.sv-lock body{overflow:hidden}
   top:calc(var(--l) / var(--n) * (100% - 6px) + 3px);height:calc((100% - 6px) / var(--n) - (var(--n) - 1) * 2px);
   background:color-mix(in srgb,var(--wc) 30%,var(--card));box-shadow:inset 3px 0 0 var(--wc);
   color:color-mix(in srgb,var(--wc) 45%,var(--ink));display:flex;align-items:center;justify-content:center;
-  transition:transform .15s var(--ease),filter .15s var(--ease),box-shadow .15s var(--ease)}
+  transition:transform var(--d-2) var(--ease),filter var(--d-2) var(--ease),box-shadow var(--d-2) var(--ease)}
 .wg-b.c-loose{background:color-mix(in srgb,var(--wc) 10%,var(--card));box-shadow:none;border:1.5px dashed color-mix(in srgb,var(--wc) 80%,transparent)}
 .wg-b.c-travel{color:var(--soft)}
 .wg-b.cut{border-top-left-radius:0;border-bottom-left-radius:0}
@@ -3285,7 +3396,7 @@ html.sv-lock,html.sv-lock body{overflow:hidden}
 
 /* 96-compare.css */
 /* 96-compare: Griffin's picks popout + Vote-tab option digest */
-.cmp-open{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;width:100%;min-height:52px;margin:10px 0 4px;padding:10px 14px;border-radius:14px;border:2px solid color-mix(in srgb,var(--turq) 55%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--turq) 14%,var(--card)),color-mix(in srgb,var(--mango) 12%,var(--card)));color:var(--ink);font:700 16px/1.2 var(--sans);text-align:left;cursor:pointer;box-shadow:0 3px 0 color-mix(in srgb,var(--turq) 35%,transparent);transition:transform .12s var(--ease),box-shadow .12s var(--ease)}
+.cmp-open{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;width:100%;min-height:52px;margin:10px 0 4px;padding:10px 14px;border-radius:14px;border:2px solid color-mix(in srgb,var(--turq) 55%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--turq) 14%,var(--card)),color-mix(in srgb,var(--mango) 12%,var(--card)));color:var(--ink);font:700 16px/1.2 var(--sans);text-align:left;cursor:pointer;box-shadow:0 3px 0 color-mix(in srgb,var(--turq) 35%,transparent);transition:transform var(--d-1) var(--ease),box-shadow var(--d-1) var(--ease)}
 .cmp-open:hover{border-color:var(--turq)}
 .cmp-open:active{transform:translateY(2px) scale(.99);box-shadow:0 1px 0 color-mix(in srgb,var(--turq) 35%,transparent)}
 .cmp-open-sub{margin-left:auto;font-weight:500;font-size:13px;color:var(--soft)}
@@ -3300,10 +3411,14 @@ html.sv-lock,html.sv-lock body{overflow:hidden}
 html.cmp-lock,html.cmp-lock body{overflow:hidden}
 .cmp-ov{position:fixed;inset:0;z-index:95;display:none;align-items:flex-start;justify-content:center;overflow-y:auto;overscroll-behavior:contain;padding:calc(18px + env(safe-area-inset-top,0px)) 16px calc(24px + var(--safe-b));background:color-mix(in srgb,var(--ink) 45%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 [data-theme="dark"] .cmp-ov{background:rgba(2,10,15,.72)}
-.cmp-ov.on{display:flex;animation:cmpFade .18s var(--ease)}
-.cmp-panel{position:relative;width:100%;max-width:1040px;margin:auto 0;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:22px;box-shadow:0 24px 60px -20px rgba(0,0,0,.55);padding:20px 20px 18px;outline:none;animation:cmpUp .24s var(--ease)}
+.cmp-ov.on{display:flex;animation:cmpFade var(--d-2) var(--ease)}
+.cmp-panel{position:relative;width:100%;max-width:1040px;margin:auto 0;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:22px;box-shadow:0 24px 60px -20px rgba(0,0,0,.55);padding:20px 20px 18px;outline:none;animation:cmpUp var(--d-3) var(--e-spring)}
 @keyframes cmpFade{from{opacity:0}to{opacity:1}}
 @keyframes cmpUp{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
+.cmp-ov.sj-out{display:flex;pointer-events:none;animation:cmpOut var(--d-2) var(--e-out) both}
+.cmp-ov.sj-out .cmp-panel{animation:cmpDown var(--d-2) var(--e-out) both}
+@keyframes cmpOut{to{opacity:0}}
+@keyframes cmpDown{to{transform:translateY(12px) scale(.985);opacity:0}}
 .cmp-head{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
 .cmp-eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:color-mix(in srgb,var(--coral) 80%,var(--ink))}
 [data-theme="dark"] .cmp-eyebrow{color:var(--coral)}
@@ -3371,7 +3486,7 @@ html.cmp-lock,html.cmp-lock body{overflow:hidden}
   .cmp-pp b{font-size:36px}
   .cmp-open-sub{margin-left:0;width:100%}
 }
-@media (prefers-reduced-motion:reduce){.cmp-ov.on,.cmp-panel{animation:none}.cmp-open,.cmp-book{transition:none}}
+@media (prefers-reduced-motion:reduce){.cmp-ov.on,.cmp-panel,.cmp-ov.sj-out,.cmp-ov.sj-out .cmp-panel{animation:none}.cmp-open,.cmp-book{transition:none}}
 .cmp-gpick{display:inline-block;margin:0 8px 4px 0;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--mango) 30%,var(--card));color:var(--ink);font:700 11px/1.5 var(--sans);letter-spacing:.04em;text-transform:uppercase;vertical-align:2px}
 /* group-size slider */
 .cmp-people{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 14px;padding:10px 14px;border-radius:14px;background:var(--card2);border:1px solid var(--line)}
@@ -5742,10 +5857,10 @@ var ITEMS = [
   ['d12', 'f', '💌', 'Postcard frog', 'The last postcard has a back. Hold it.', 'Home → the week as postcards.', 'Long-press Friday\'s postcard until it flips over.'],
   ['d13', 'f', '🧳', 'Suitcase frog', 'Actually pack one bag. The frog\'s in the last thing.', 'Packing tab.', 'Tick every item in one packing list (ticks are per device). A frog climbs out of its heading.'],
   ['d14', 'f', '👻', 'Maybe frog', 'Unconfirmed. Like this frog.', 'Home → The squad → the maybes.', 'Tap Xander\'s dashed ghost 3 times.'],
-  ['d15', 'f', '🛫', 'Wheels-up frog', 'Scrub to the end of the trip. Sorry.', 'Home → Next up → Scrub the week.', 'Drag the scrub slider all the way to the right end.'],
+  ['d15', 'f', '🛫', 'Wheels-up frog', 'Scrub to the end of the trip. Sorry.', 'Home → Scrub the week.', 'Drag the scrub slider all the way to the right end.'],
   ['s1', 's', '🧭', 'Full 360', 'One full lap around the island. On the map. Calm down.', 'Map tab, rotated.', 'Turn the map one full circle. Phone: full screen ⛶, then a two-finger twist. Computer: right-click + drag sideways.'],
   ['s2', 's', '🥾', 'Walk to the airport', 'Get to the flight home without an Uber.', 'Map → Fri → the airport.', 'Map → Fri chip → SJU airport pin → 🚶 Walk.'],
-  ['s3', 's', '⏰', '4 AM', 'Sit on the worst stop of the week until it rings.', 'Home → Next up → Scrub the week.', 'Drag the scrub slider to Fri 4:00 AM ("Alarm. Lock up.") and keep your finger on it there for 4 seconds.'],
+  ['s3', 's', '⏰', '4 AM', 'Sit on the worst stop of the week until it rings.', 'Home → Scrub the week.', 'Drag the scrub slider to Fri 4:00 AM ("Alarm. Lock up.") and keep your finger on it there for 4 seconds.'],
   ['s4', 's', '🌅', 'Sunset', 'Tap the sunset while it\'s happening. In San Juan.', 'Home → Right now in San Juan → Sunset.', 'Tap the Sunset tile between sunset and 30 minutes after, San Juan time.'],
   ['s5', 's', '📖', 'Party of six', 'Find out what the boat costs if half of us bail. Stay there.', 'The boat page.', '"Why the boat" → slide to 6 and keep your finger on the slider there for 3 seconds.'],
   ['s6', 's', '🧾', 'Splitwise', 'Change your mind about who\'s paying. A lot.', 'Money → Add a payment → Split between.', 'Flip Everyone ⇄ Just some people 6 times in 4 seconds. Don\'t press Add.'],
@@ -7029,6 +7144,8 @@ function closePanel() {
   root.classList.remove('on'); document.documentElement.classList.remove('tg-lock'); closeForm();
   if (lastFocus && lastFocus.focus) try { lastFocus.focus({ preventScroll: true }) } catch (e) {}
 }
+/* phones: the panel follows a downward drag and closes on a flick (shared with the More sheet) */
+if (SJ.dragSheet) SJ.dragSheet($('.tg-panel', root), closePanel);
 window.SJInbox = { open: openPanel, close: closePanel, all: function () { return ALL }, refresh: function () { return loadAll(true) }, sync: syncMine };
 
 root.addEventListener('click', function (e) {
@@ -7680,6 +7797,7 @@ function openCard(id, nudge) {
   var c = $('#mapCard'); c.hidden = false;
   c.innerHTML = '<button class="mc-x tap" data-r="close" aria-label="Close">×</button><div class="mc-body"></div><div class="mc-route"></div>';
   c.scrollTop = 0; paintBody(); paintRoute(); pill(); if (PR.on) prSync();
+  autoRoute(p);
   if (nudge && S.map) { var pt = S.map.project([p.lng, p.lat]), h = $('#mapWrap').offsetHeight; if (pt.y > h - cardPad() || pt.y < 60) S.map.easeTo({ center: [p.lng, p.lat], offset: off(), duration: reduce ? 0 : 500 }) }
 }
 function closeCard() {
@@ -7724,9 +7842,25 @@ function fetchRoute(mode, o, d) {
     return { geom: x.geometry, min: Math.max(1, Math.round(x.duration / 60)), km: Math.round(x.distance / 100) / 10 };
   }, function (e) { clearTimeout(t); throw e });
 }
-function route(mode, p) {
+/* Dec 2: opening a place card shows how to get there from the house straight away. data/distances.json (real routed minutes,
+   via SJ.distFor) decides instantly: a walk of 20 min or less → the walking route + "🚶 N min"; longer → the driving route +
+   "🚗 N min (Uber)". Places missing from distances.json fall back to straight line × 1.3 at 80 m/min. The saved numbers show at
+   once; the live line (and live minutes) replace them when the route server answers. Walk / Drive still switch it.
+   Not for the house itself (it has the walking rings) or the airport. */
+var AUTO_WALK_MAX = 20;
+function autoRoute(p) {
+  if (!p || p.cat === 'home' || p.id === 'sju' || p.cat === 'travel') return;
+  if (S.route && S.route.id === p.id) return;
+  var fromMe = origin() !== HOME, d = SJ.distFor ? SJ.distFor(p.name) : null;
+  var walkMin = d && d.walk_min != null ? d.walk_min : Math.round(km(HOME, [p.lng, p.lat]) * 1.3 * 1000 / 80);
+  var mode = walkMin <= AUTO_WALK_MAX ? 'walk' : 'drive', pre = null;
+  if (d && !fromMe) pre = mode === 'walk' ? '🚶 ' + fmtMin(d.walk_min) + ' · ' + d.walk_km + ' km from the house' : '🚗 ' + fmtMin(d.car_min) + ' (Uber) · ' + d.car_km + ' km from the house';
+  route(mode, p, pre);
+}
+function route(mode, p, pre) {
   var o = origin(), fromMe = o !== HOME, key = mode + '|' + o[0].toFixed(4) + ',' + o[1].toFixed(4) + '|' + p.id;
-  res(mode === 'walk' ? 'Finding the walk…' : 'Finding the drive…');
+  res(pre || (mode === 'walk' ? 'Finding the walk…' : 'Finding the drive…'));
+  $$('#mapCard .mbtn[data-r]').forEach(function (b) { if (b.dataset.r === 'walk' || b.dataset.r === 'drive') b.classList.toggle('on', b.dataset.r === mode) });
   var pr = cache[key] || (cache[key] = fetchRoute(mode, o, [p.lng, p.lat]).catch(function (e) { delete cache[key]; throw e }));
   pr.then(function (r) {
     if (S.open !== p.id) return;
@@ -8548,6 +8682,14 @@ function setState(slug, aid, i, c) {
   if (!o[aid]) delete o[aid];
 }
 function tally(aid, i) { var u = [], d = []; SJ.T.people.forEach(function (p) { var c = state(p.slug, aid, i); if (c === 'U') u.push(p); else if (c === 'D') d.push(p) }); return { u: u, d: d } }
+var pend = [];
+/* the "retrying" on a failed pill is real: try again after 5 / 10 / 20 s (and on load / online, as before) */
+function retry(me, ps, n) {
+  setTimeout(function () {
+    if (!dirty[me] || SJ.who() !== me) return;
+    put(me).then(function () { paint(); ps.forEach(function (x) { SJ.saveState(x, 'saved') }) }).catch(function () { if (n < 3) retry(me, ps, n + 1) });
+  }, 5000 * Math.pow(2, n - 1));
+}
 function paint() {
   var me = SJ.who();
   document.querySelectorAll('#acts article.act').forEach(function (art) {
@@ -8559,7 +8701,7 @@ function paint() {
       bar.innerHTML = '<button class="ov-b tap' + (mine === 'U' ? ' on up' : '') + '" data-ov="' + aid + ':' + i + ':U" aria-label="Thumbs up">👍 <b>' + t.u.length + '</b></button>' +
         '<button class="ov-b tap' + (mine === 'D' ? ' on down' : '') + '" data-ov="' + aid + ':' + i + ':D" aria-label="Thumbs down">👎 <b>' + t.d.length + '</b></button>' +
         '<span class="ov-faces">' + t.u.map(function (p) { return SJ.avatar(p) }).join('') + '</span>' +
-        (me && dirty[me] ? '<span class="ov-pend">saving…</span>' : '');
+        '';
     });
   });
 }
@@ -8568,8 +8710,16 @@ document.addEventListener('click', function (e) {
   var me = SJ.who(); if (!me) { SJ.openPicker(); SJ.toast('Pick who you are first'); return }
   var p = b.dataset.ov.split(':'), aid = p[0], i = +p[1], c = p[2];
   setState(me, aid, i, state(me, aid, i) === c ? 'N' : c);
-  dirty[me] = true; LS.set('sjOptVotes', all); LS.set('sjOptVotesDirty', dirty); SJ.buzz(c === 'U' ? [8, 30, 8] : 10); paint();
-  clearTimeout(paint._s); paint._s = setTimeout(function () { put(me).then(paint).catch(function () { SJ.toast("Couldn't sync. Saved on this phone, will retry."); paint() }) }, 500);
+  dirty[me] = true; LS.set('sjOptVotes', all); LS.set('sjOptVotesDirty', dirty); paint();
+  /* feel: the thumb pops (up = a small confetti puff), then an honest Saving… → Saved / Didn't save line under the row */
+  var nb = document.querySelector('[data-ov="' + b.dataset.ov + '"]') || b, bar = nb.closest('.ov'), pill = SJ.savePill ? SJ.savePill(bar) : null;
+  if (SJ.popTap) SJ.popTap(nb, state(me, aid, i) === 'U' ? 'in' : 'other'); else SJ.buzz(c === 'U' ? [8, 30, 8] : 10);
+  if (pill) { SJ.saveState(pill, 'saving'); pend.push(pill) }
+  clearTimeout(paint._s); paint._s = setTimeout(function () {
+    var ps = pend.splice(0);
+    put(me).then(function () { paint(); ps.forEach(function (x) { SJ.saveState(x, 'saved') }) })
+      .catch(function () { if (!SJ.saveState) SJ.toast("Couldn't sync. Saved on this phone, will retry."); ps.forEach(function (x) { SJ.saveState(x, 'fail') }); paint(); retry(me, ps, 1) });
+  }, 500);
 }, true);
 /* one read of everyone at a time: a tab open during the boot read joins it instead of starting a second sweep */
 var loading = null, loadedAt = 0;
@@ -8580,7 +8730,7 @@ function loadAll() {
   return loading = Promise.all([w(), w(), w()]).then(function () {
     loading = null; loadedAt = Date.now();
     LS.set('sjOptVotes', all); paint();
-    var me = SJ.who(); if (me && dirty[me]) put(me).then(paint).catch(function () { });
+    var me = SJ.who(); if (me && dirty[me]) put(me).then(function () { paint(); document.querySelectorAll('#acts .ov + .sj-save.fail').forEach(function (x) { SJ.saveState(x, 'saved') }) }).catch(function () { });
   });
 }
 paint();
@@ -8755,6 +8905,25 @@ function info(o, nid) {
     '<div class="dv-links">' + lnk(f(o, nid, 'link')) + lnk(f(o, nid, 'link2')) + '</div>' +
     '<div class="dv-cred">' + credit(ph) + '</div></div>';
 }
+/* honest save state per night (feel pass, Dec 2): Saving… → Saved. Everyone sees it. (fades) / Didn't save (stays, retrying) */
+var SV = {};
+function saveLine(nid) {
+  var st = SV[nid]; if (!st) return '<div class="sj-save" role="status" aria-live="polite"></div>';
+  return '<div class="sj-save on ' + st + '" role="status" aria-live="polite">' + (st === 'saving' ? '<i class="sj-sp" aria-hidden="true"></i>Saving…' : st === 'saved' ? '<b aria-hidden="true">✓</b>Saved. Everyone sees it.' : '<b aria-hidden="true">!</b>Didn\'t save. Kept on this phone, retrying.') + '</div>';
+}
+function setSV(nids, st) {
+  nids.forEach(function (nid) { SV[nid] = st; clearTimeout(SV['_' + nid]); if (st === 'saved') SV['_' + nid] = setTimeout(function () { SV[nid] = null; render() }, 2400) });
+  render();
+  if (st === 'fail' && !SJ.reduce) nids.forEach(function (nid) { var el = document.querySelector('#dv-' + nid + ' .sj-save'); if (el) try { el.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(5px)' }, { transform: 'translateX(-3px)' }, { transform: 'none' }], { duration: 340, easing: 'ease-out' }) } catch (x) { } });
+}
+var svPend = [];
+/* "retrying" is real: again after 5 / 10 / 20 s (and on load / online, as before) */
+function retrySV(me, n) {
+  setTimeout(function () {
+    if (!dirty[me] || SJ.who() !== me) return;
+    put(me).then(function () { var f = Object.keys(SV).filter(function (k) { return SV[k] === 'fail' }); if (f.length) setSV(f, 'saved'); else render() }).catch(function () { if (n < 3) retrySV(me, n + 1) });
+  }, 5000 * Math.pow(2, n - 1));
+}
 function night(n) {
   var me = SJ.who(), mine = me ? (all[me] || {})[n.id] : null, t = tally(n.id), oi = openInfo[n.id], oo = oi ? opt(oi) : null;
   var grid = '<div class="dv-groups">' + GROUPS.map(function (g) {
@@ -8773,6 +8942,7 @@ function night(n) {
   return '<section class="dv-night" id="dv-' + n.id + '" aria-label="' + esc(n.date) + ' dinner">' +
     '<div class="dv-nh"><h4>' + esc(n.label) + ' <span>' + esc(n.date) + '</span></h4>' +
     '<button class="dv-any tap' + (mine === 'a' ? ' on' : '') + '" data-dv="' + n.id + ':a" aria-pressed="' + (mine === 'a') + '">' + (mine === 'a' ? '✓ ' : '🤷 ') + 'Fine with anything</button></div>' +
+    saveLine(n.id) +
     grid +
     '<div class="dv-tally">' + rows +
     (t.any.length ? '<div class="dv-row any"><span class="dv-rn">🤷 Fine with anything</span><span class="dv-rc">' + t.any.length + '</span><span class="faces">' + faces(t.any) + '</span></div>' : '') +
@@ -8787,7 +8957,7 @@ function render() {
     '<p class="dv-lead3">Per person, food + tax + tip. Drinks included where it says so.</p>' +
     (me ? '' : '<button class="btn sm tap dv-who" data-dvwho>Pick who you are to vote</button>') +
     NIGHTS.map(night).join('') +
-    '<div class="dv-sync">' + (pend ? '<span class="dv-pend">Saved on this phone, syncing…</span>' : (loadedAt ? '' : (loading ? 'Loading everyone\'s picks…' : ''))) + '</div>';
+    '<div class="dv-sync">' + (pend && !Object.keys(SV).some(function (k) { return k.charAt(0) !== '_' && SV[k] }) ? '<span class="dv-pend">Saved on this phone, syncing…</span>' : (loadedAt ? '' : (loading ? 'Loading everyone\'s picks…' : ''))) + '</div>';
   if (card._h !== html) { card._h = html; card.innerHTML = html }
   paintStops();
 }
@@ -8825,9 +8995,16 @@ document.addEventListener('click', function (e) {
   var me = SJ.who(); if (!me) { SJ.openPicker(); SJ.toast('Pick who you are first'); return }
   var q = b.dataset.dv.split(':'), nid = q[0], v = q[1], o = all[me] = all[me] || {};
   if (o[nid] === v) delete o[nid]; else o[nid] = v;
-  dirty[me] = true; LS.set('sjDinnerVote', all); LS.set('sjDinnerVoteDirty', dirty); SJ.buzz(o[nid] ? [8, 30, 8] : 10); render();
+  dirty[me] = true; LS.set('sjDinnerVote', all); LS.set('sjDinnerVoteDirty', dirty);
   if (o[nid]) render._t = 1;
-  clearTimeout(render._s); render._s = setTimeout(function () { put(me).then(function () { if (render._t) { render._t = 0; SJ.toast('Got it. Everyone can see your pick.') } render() }).catch(function () { SJ.toast("Couldn't sync. Saved on this phone, will retry."); render() }) }, 500);
+  if (svPend.indexOf(nid) < 0) svPend.push(nid); SV[nid] = 'saving'; render();
+  var nb = card.querySelector('[data-dv="' + b.dataset.dv + '"]');
+  if (SJ.popTap) SJ.popTap(nb, o[nid] && v !== 'a' ? 'in' : 'other'); else SJ.buzz(o[nid] ? [8, 30, 8] : 10);
+  clearTimeout(render._s); render._s = setTimeout(function () {
+    var ns = svPend.splice(0);
+    put(me).then(function () { if (render._t) { render._t = 0; SJ.toast('Got it. Everyone can see your pick.') } setSV(ns, 'saved') })
+      .catch(function () { SJ.toast("Couldn't sync. Saved on this phone, will retry."); setSV(ns, 'fail'); retrySV(me, 1) });
+  }, 500);
 });
 
 /* ---------- "See the restaurant": the Food tab card with that exact h4 (the private-room summary cards are skipped) ---------- */
@@ -8857,7 +9034,7 @@ function loadAll() {
   render();
   return loading = Promise.all([w(), w(), w(), w()]).then(function () {
     loading = null; loadedAt = Date.now(); LS.set('sjDinnerVote', all); render();
-    var me = SJ.who(); if (me && dirty[me]) put(me).then(render).catch(function () { });
+    var me = SJ.who(); if (me && dirty[me]) put(me).then(function () { var f = Object.keys(SV).filter(function (k) { return SV[k] === 'fail' }); if (f.length) setSV(f, 'saved'); else render() }).catch(function () { });
   });
 }
 function onTab() {
@@ -9029,7 +9206,7 @@ if (glance) {
   glance.parentNode.insertBefore(cards, glance.nextSibling);
   var gh = glance.previousElementSibling; if (gh && gh.classList.contains('sec-head')) { var p = gh.querySelector('p') || document.createElement('p'); p.textContent = 'Swipe the postcards. Tap one to open the day.'; gh.appendChild(p) }
   paintCards();
-  cards.addEventListener('click', function (e) { var c = e.target.closest('.hm-pc'); if (!c) return; SJ.buzz(10); SJ.go('d' + c.dataset.day) });
+  cards.addEventListener('click', function (e) { var c = e.target.closest('.hm-pc'); if (!c) return; SJ.buzz(10); if (SJ.openDay) SJ.openDay(c, +c.dataset.day); else SJ.go('d' + c.dataset.day) });
   document.addEventListener('sj:tab', function () { if (SJ.cur() === 'overview') paintCards() });
 }
 
@@ -9376,12 +9553,11 @@ window.SJDecided = { render: function () { return render(true) }, items: items }
 })();
 /* 92-nextup.js */
 ;(function(){
-/* 92-nextup: "Next up" card at the top of Home.
-   During the trip (Mar 6–12, San Juan time) it shows what's on now and what's next, live, for whoever you are
-   (stops you skipped are left out; your own + joined plans from the core's 'sjPersonal' cache are in).
-   Before the trip it shows the first thing (the flight) and a "Scrub the week" slider: drag through the trip and
-   the card shows what you'd be doing at that moment, with a haptic tick on every new stop.
-   Testing: ?now=2027-03-08T10:00 (read as San Juan time) forces live mode. Read-only; writes nothing. */
+/* 92-nextup: the "Scrub the week" card on Home (id stays #nextUp: the hunt's d15 / s3 look for it).
+   Dec 2: the Now card (92n-now) owns "what's next" (the flight before the trip, now/next live during it), so this card no
+   longer repeats it. What's left is the slider: drag through the trip and the card shows what you'd be doing at that moment,
+   with a haptic tick on every new stop. Shown before and during the trip (during, it starts at the current moment); hidden after.
+   SJNextUp.at / .timeline stay: the Now card reads them. ?now=2027-03-08T10:00 (San Juan time) fakes the clock. Read-only. */
 var SJ = window.SJ; if (!SJ) return;
 var T = SJ.T, esc = SJ.esc, LS = SJ.LS;
 var $ = function (s, r) { return (r || document).querySelector(s) };
@@ -9449,13 +9625,12 @@ function forced() { var m = /[?&]now=([0-9T:\-]+)/.exec(location.search); if (!m
 var SKEW = forced();
 function nowMs() { return Date.now() + (SKEW || 0) }
 
-var card = document.createElement('section'); card.className = 'card nu-card'; card.id = 'nextUp'; card.setAttribute('aria-label', 'Next up');
+var card = document.createElement('section'); card.className = 'card nu-card'; card.id = 'nextUp'; card.setAttribute('aria-label', 'Scrub the week');
 function place() {
   if (document.getElementById('nextUp')) return;
   var wrap = $('#overview .wrap'); if (!wrap) return;
   var you = $('#youCard', wrap);
-  /* live mode leads the page; before the trip it sits under the your-trip card */
-  if (mode() === 'live') wrap.insertBefore(card, wrap.firstChild); else wrap.insertBefore(card, you ? you.nextSibling : wrap.firstChild);
+  wrap.insertBefore(card, you ? you.nextSibling : wrap.firstChild);
 }
 function mode() { var n = nowMs(); return n < TRIP_START - 6 * 3600000 ? 'before' : n > TRIP_END + 12 * 3600000 ? 'after' : 'live' }
 
@@ -9483,18 +9658,10 @@ function render() {
   LIST = timeline(); var m = mode(), t = nowMs();
   card.hidden = m === 'after';
   if (m === 'after') return;
-  if (m === 'live') {
-    card.classList.add('nu-live'); card.classList.remove('nu-pre');
-    card.innerHTML = '<div class="nu-h"><span class="eyebrow">' + esc(T.days[Math.max(0, Math.min(6, dayIdx(t)))].date_long) + '</span><span class="nu-live-b"><i></i>Live</span></div>' + '<div class="nu-body">' + body(t) + '</div>';
-    return;
-  }
-  card.classList.add('nu-pre'); card.classList.remove('nu-live');
   var first = LIST[0], lo = DAY0 + 6 * 3600000, hi = DAY0 + 6 * 86400000 + 9 * 3600000;
-  if (scrub == null) scrub = LIST[1] ? LIST[1].at : first ? first.at : lo; /* the flight is already in the header */
+  if (scrub == null) scrub = m === 'live' ? Math.max(lo, Math.min(hi, t)) : LIST[1] ? LIST[1].at : first ? first.at : lo;
   var ticks = T.days.map(function (d, i) { return '<span style="left:' + ((DAY0 + i * 86400000 + 12 * 3600000 - lo) / (hi - lo) * 100).toFixed(2) + '%">' + esc(d.dow) + '</span>' }).join('');
-  card.innerHTML = '<div class="nu-h"><span class="eyebrow">Next up</span></div>' +
-    (first ? '<div class="nu-first"><b>' + esc(first.title) + '</b><span>' + esc(T.days[first.day].date_short) + ', ' + esc(fmt(first.at)) + ' San Juan time · ' + esc(rel(first.at - t)) + '</span></div>' : '') +
-    '<div class="nu-scrub"><div class="nu-sh"><span class="eyebrow">Scrub the week</span><span class="nu-hint">' + (SJ.who() ? 'Your version' : 'The group plan') + '</span></div>' +
+  card.innerHTML = '<div class="nu-scrub"><div class="nu-sh"><span class="eyebrow">Scrub the week</span><span class="nu-hint">' + (SJ.who() ? 'Your version' : 'The group plan') + '</span></div>' +
     '<div class="nu-ctl"><button class="nu-step tap" data-nustep="-1" aria-label="Previous stop">‹</button>' +
     '<div class="nu-range"><input type="range" min="' + lo + '" max="' + hi + '" step="900000" value="' + scrub + '" aria-label="Pick a moment in the trip"><div class="nu-ticks">' + ticks + '</div></div>' +
     '<button class="nu-step tap" data-nustep="1" aria-label="Next stop">›</button></div>' +
@@ -9526,10 +9693,9 @@ card.addEventListener('click', function (e) {
 
 place(); render();
 document.addEventListener('sj:who', function () { scrub = null; render() });
-document.addEventListener('sj:tab', function () { place(); if (SJ.cur() === 'overview' && mode() === 'live') render() });
-setInterval(function () { if (SJ.cur() === 'overview' && document.visibilityState === 'visible' && mode() === 'live') render() }, 30000);
+document.addEventListener('sj:tab', function () { place() });
 /* personal plans load from the store a moment after boot */
-setTimeout(function () { if (mode() !== 'live') { var keep = scrub; render(); scrub = keep; paintScrub() } else render() }, 4000);
+setTimeout(function () { var keep = scrub; render(); scrub = keep; paintScrub() }, 4000);
 window.SJNextUp = { render: render, timeline: timeline, at: function (t) { return at(timeline(), t) } };
 
 })();
@@ -9894,7 +10060,7 @@ function up(e) {
   var vx = d.dx / Math.max(1, Date.now() - d.t), v = -1;
   if (d.dx > 110 || (vx > .6 && d.dx > 40)) v = 2; else if (d.dx < -110 || (vx < -.6 && d.dx < -40)) v = 0; else if (d.dy < -110) v = 1;
   if (v >= 0 && SJ.who()) { commit(v, true); return }
-  d.c.style.transition = 'transform .35s cubic-bezier(.34,1.56,.64,1)'; d.c.style.transform = '';
+  d.c.style.transition = 'transform var(--d-3) var(--e-spring)'; d.c.style.transform = '';
   [0, 1, 2].forEach(function (k) { var s = d.c.querySelector('.sv-s' + k); if (s) s.style.opacity = 0 });
   if (v >= 0) { SJ.openPicker(); SJ.toast('Pick who you are first') }
 }
@@ -9916,7 +10082,7 @@ function open() {
   setTimeout(function () { var b = $('.sv-x', ov); if (b) b.focus({ preventScroll: true }) }, 50);
 }
 function close() {
-  if (!ov) return; ov.classList.remove('on'); document.documentElement.classList.remove('sv-lock');
+  if (!ov) return; if (SJ.motionClose) SJ.motionClose(ov); else ov.classList.remove('on'); document.documentElement.classList.remove('sv-lock');
   document.removeEventListener('keydown', key); SJ.buzz(6); paintLaunch();
 }
 
@@ -10565,7 +10731,7 @@ function open(id) {
 }
 function close() {
   if (!ov || !ov.classList.contains('on')) return;
-  ov.classList.remove('on'); document.documentElement.classList.remove('cmp-lock'); curId = null;
+  if (SJ.motionClose) SJ.motionClose(ov); else ov.classList.remove('on'); document.documentElement.classList.remove('cmp-lock'); curId = null;
   if (lastFocus && lastFocus.focus) try { lastFocus.focus({ preventScroll: true }) } catch (e) { }
 }
 document.addEventListener('keydown', function (e) {
@@ -11118,7 +11284,7 @@ function placeD13() {
     }
   });
 }
-/* d15: Next up → scrub slider at the very end */
+/* d15: Home → Scrub the week → slider at the very end */
 function placeD15() {
   var inp = $('#nextUp .nu-range input'), box = inp && inp.parentNode;
   var at = !!(inp && +inp.value >= +inp.max);

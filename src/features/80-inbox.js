@@ -320,6 +320,8 @@ function closePanel() {
   root.classList.remove('on'); document.documentElement.classList.remove('tg-lock'); closeForm();
   if (lastFocus && lastFocus.focus) try { lastFocus.focus({ preventScroll: true }) } catch (e) {}
 }
+/* phones: the panel follows a downward drag and closes on a flick (shared with the More sheet) */
+if (SJ.dragSheet) SJ.dragSheet($('.tg-panel', root), closePanel);
 window.SJInbox = { open: openPanel, close: closePanel, all: function () { return ALL }, refresh: function () { return loadAll(true) }, sync: syncMine };
 
 root.addEventListener('click', function (e) {

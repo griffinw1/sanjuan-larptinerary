@@ -136,7 +136,7 @@ if (glance) {
   glance.parentNode.insertBefore(cards, glance.nextSibling);
   var gh = glance.previousElementSibling; if (gh && gh.classList.contains('sec-head')) { var p = gh.querySelector('p') || document.createElement('p'); p.textContent = 'Swipe the postcards. Tap one to open the day.'; gh.appendChild(p) }
   paintCards();
-  cards.addEventListener('click', function (e) { var c = e.target.closest('.hm-pc'); if (!c) return; SJ.buzz(10); SJ.go('d' + c.dataset.day) });
+  cards.addEventListener('click', function (e) { var c = e.target.closest('.hm-pc'); if (!c) return; SJ.buzz(10); if (SJ.openDay) SJ.openDay(c, +c.dataset.day); else SJ.go('d' + c.dataset.day) });
   document.addEventListener('sj:tab', function () { if (SJ.cur() === 'overview') paintCards() });
 }
 

@@ -26,6 +26,14 @@ function setState(slug, aid, i, c) {
   if (!o[aid]) delete o[aid];
 }
 function tally(aid, i) { var u = [], d = []; SJ.T.people.forEach(function (p) { var c = state(p.slug, aid, i); if (c === 'U') u.push(p); else if (c === 'D') d.push(p) }); return { u: u, d: d } }
+var pend = [];
+/* the "retrying" on a failed pill is real: try again after 5 / 10 / 20 s (and on load / online, as before) */
+function retry(me, ps, n) {
+  setTimeout(function () {
+    if (!dirty[me] || SJ.who() !== me) return;
+    put(me).then(function () { paint(); ps.forEach(function (x) { SJ.saveState(x, 'saved') }) }).catch(function () { if (n < 3) retry(me, ps, n + 1) });
+  }, 5000 * Math.pow(2, n - 1));
+}
 function paint() {
   var me = SJ.who();
   document.querySelectorAll('#acts article.act').forEach(function (art) {
@@ -37,7 +45,7 @@ function paint() {
       bar.innerHTML = '<button class="ov-b tap' + (mine === 'U' ? ' on up' : '') + '" data-ov="' + aid + ':' + i + ':U" aria-label="Thumbs up">👍 <b>' + t.u.length + '</b></button>' +
         '<button class="ov-b tap' + (mine === 'D' ? ' on down' : '') + '" data-ov="' + aid + ':' + i + ':D" aria-label="Thumbs down">👎 <b>' + t.d.length + '</b></button>' +
         '<span class="ov-faces">' + t.u.map(function (p) { return SJ.avatar(p) }).join('') + '</span>' +
-        (me && dirty[me] ? '<span class="ov-pend">saving…</span>' : '');
+        '';
     });
   });
 }
@@ -46,8 +54,16 @@ document.addEventListener('click', function (e) {
   var me = SJ.who(); if (!me) { SJ.openPicker(); SJ.toast('Pick who you are first'); return }
   var p = b.dataset.ov.split(':'), aid = p[0], i = +p[1], c = p[2];
   setState(me, aid, i, state(me, aid, i) === c ? 'N' : c);
-  dirty[me] = true; LS.set('sjOptVotes', all); LS.set('sjOptVotesDirty', dirty); SJ.buzz(c === 'U' ? [8, 30, 8] : 10); paint();
-  clearTimeout(paint._s); paint._s = setTimeout(function () { put(me).then(paint).catch(function () { SJ.toast("Couldn't sync. Saved on this phone, will retry."); paint() }) }, 500);
+  dirty[me] = true; LS.set('sjOptVotes', all); LS.set('sjOptVotesDirty', dirty); paint();
+  /* feel: the thumb pops (up = a small confetti puff), then an honest Saving… → Saved / Didn't save line under the row */
+  var nb = document.querySelector('[data-ov="' + b.dataset.ov + '"]') || b, bar = nb.closest('.ov'), pill = SJ.savePill ? SJ.savePill(bar) : null;
+  if (SJ.popTap) SJ.popTap(nb, state(me, aid, i) === 'U' ? 'in' : 'other'); else SJ.buzz(c === 'U' ? [8, 30, 8] : 10);
+  if (pill) { SJ.saveState(pill, 'saving'); pend.push(pill) }
+  clearTimeout(paint._s); paint._s = setTimeout(function () {
+    var ps = pend.splice(0);
+    put(me).then(function () { paint(); ps.forEach(function (x) { SJ.saveState(x, 'saved') }) })
+      .catch(function () { if (!SJ.saveState) SJ.toast("Couldn't sync. Saved on this phone, will retry."); ps.forEach(function (x) { SJ.saveState(x, 'fail') }); paint(); retry(me, ps, 1) });
+  }, 500);
 }, true);
 /* one read of everyone at a time: a tab open during the boot read joins it instead of starting a second sweep */
 var loading = null, loadedAt = 0;
@@ -58,7 +74,7 @@ function loadAll() {
   return loading = Promise.all([w(), w(), w()]).then(function () {
     loading = null; loadedAt = Date.now();
     LS.set('sjOptVotes', all); paint();
-    var me = SJ.who(); if (me && dirty[me]) put(me).then(paint).catch(function () { });
+    var me = SJ.who(); if (me && dirty[me]) put(me).then(function () { paint(); document.querySelectorAll('#acts .ov + .sj-save.fail').forEach(function (x) { SJ.saveState(x, 'saved') }) }).catch(function () { });
   });
 }
 paint();

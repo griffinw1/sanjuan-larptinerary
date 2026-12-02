@@ -88,6 +88,25 @@ function info(o, nid) {
     '<div class="dv-links">' + lnk(f(o, nid, 'link')) + lnk(f(o, nid, 'link2')) + '</div>' +
     '<div class="dv-cred">' + credit(ph) + '</div></div>';
 }
+/* honest save state per night (feel pass, Dec 2): Saving… → Saved. Everyone sees it. (fades) / Didn't save (stays, retrying) */
+var SV = {};
+function saveLine(nid) {
+  var st = SV[nid]; if (!st) return '<div class="sj-save" role="status" aria-live="polite"></div>';
+  return '<div class="sj-save on ' + st + '" role="status" aria-live="polite">' + (st === 'saving' ? '<i class="sj-sp" aria-hidden="true"></i>Saving…' : st === 'saved' ? '<b aria-hidden="true">✓</b>Saved. Everyone sees it.' : '<b aria-hidden="true">!</b>Didn\'t save. Kept on this phone, retrying.') + '</div>';
+}
+function setSV(nids, st) {
+  nids.forEach(function (nid) { SV[nid] = st; clearTimeout(SV['_' + nid]); if (st === 'saved') SV['_' + nid] = setTimeout(function () { SV[nid] = null; render() }, 2400) });
+  render();
+  if (st === 'fail' && !SJ.reduce) nids.forEach(function (nid) { var el = document.querySelector('#dv-' + nid + ' .sj-save'); if (el) try { el.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(5px)' }, { transform: 'translateX(-3px)' }, { transform: 'none' }], { duration: 340, easing: 'ease-out' }) } catch (x) { } });
+}
+var svPend = [];
+/* "retrying" is real: again after 5 / 10 / 20 s (and on load / online, as before) */
+function retrySV(me, n) {
+  setTimeout(function () {
+    if (!dirty[me] || SJ.who() !== me) return;
+    put(me).then(function () { var f = Object.keys(SV).filter(function (k) { return SV[k] === 'fail' }); if (f.length) setSV(f, 'saved'); else render() }).catch(function () { if (n < 3) retrySV(me, n + 1) });
+  }, 5000 * Math.pow(2, n - 1));
+}
 function night(n) {
   var me = SJ.who(), mine = me ? (all[me] || {})[n.id] : null, t = tally(n.id), oi = openInfo[n.id], oo = oi ? opt(oi) : null;
   var grid = '<div class="dv-groups">' + GROUPS.map(function (g) {
@@ -106,6 +125,7 @@ function night(n) {
   return '<section class="dv-night" id="dv-' + n.id + '" aria-label="' + esc(n.date) + ' dinner">' +
     '<div class="dv-nh"><h4>' + esc(n.label) + ' <span>' + esc(n.date) + '</span></h4>' +
     '<button class="dv-any tap' + (mine === 'a' ? ' on' : '') + '" data-dv="' + n.id + ':a" aria-pressed="' + (mine === 'a') + '">' + (mine === 'a' ? '✓ ' : '🤷 ') + 'Fine with anything</button></div>' +
+    saveLine(n.id) +
     grid +
     '<div class="dv-tally">' + rows +
     (t.any.length ? '<div class="dv-row any"><span class="dv-rn">🤷 Fine with anything</span><span class="dv-rc">' + t.any.length + '</span><span class="faces">' + faces(t.any) + '</span></div>' : '') +
@@ -120,7 +140,7 @@ function render() {
     '<p class="dv-lead3">Per person, food + tax + tip. Drinks included where it says so.</p>' +
     (me ? '' : '<button class="btn sm tap dv-who" data-dvwho>Pick who you are to vote</button>') +
     NIGHTS.map(night).join('') +
-    '<div class="dv-sync">' + (pend ? '<span class="dv-pend">Saved on this phone, syncing…</span>' : (loadedAt ? '' : (loading ? 'Loading everyone\'s picks…' : ''))) + '</div>';
+    '<div class="dv-sync">' + (pend && !Object.keys(SV).some(function (k) { return k.charAt(0) !== '_' && SV[k] }) ? '<span class="dv-pend">Saved on this phone, syncing…</span>' : (loadedAt ? '' : (loading ? 'Loading everyone\'s picks…' : ''))) + '</div>';
   if (card._h !== html) { card._h = html; card.innerHTML = html }
   paintStops();
 }
@@ -158,9 +178,16 @@ document.addEventListener('click', function (e) {
   var me = SJ.who(); if (!me) { SJ.openPicker(); SJ.toast('Pick who you are first'); return }
   var q = b.dataset.dv.split(':'), nid = q[0], v = q[1], o = all[me] = all[me] || {};
   if (o[nid] === v) delete o[nid]; else o[nid] = v;
-  dirty[me] = true; LS.set('sjDinnerVote', all); LS.set('sjDinnerVoteDirty', dirty); SJ.buzz(o[nid] ? [8, 30, 8] : 10); render();
+  dirty[me] = true; LS.set('sjDinnerVote', all); LS.set('sjDinnerVoteDirty', dirty);
   if (o[nid]) render._t = 1;
-  clearTimeout(render._s); render._s = setTimeout(function () { put(me).then(function () { if (render._t) { render._t = 0; SJ.toast('Got it. Everyone can see your pick.') } render() }).catch(function () { SJ.toast("Couldn't sync. Saved on this phone, will retry."); render() }) }, 500);
+  if (svPend.indexOf(nid) < 0) svPend.push(nid); SV[nid] = 'saving'; render();
+  var nb = card.querySelector('[data-dv="' + b.dataset.dv + '"]');
+  if (SJ.popTap) SJ.popTap(nb, o[nid] && v !== 'a' ? 'in' : 'other'); else SJ.buzz(o[nid] ? [8, 30, 8] : 10);
+  clearTimeout(render._s); render._s = setTimeout(function () {
+    var ns = svPend.splice(0);
+    put(me).then(function () { if (render._t) { render._t = 0; SJ.toast('Got it. Everyone can see your pick.') } setSV(ns, 'saved') })
+      .catch(function () { SJ.toast("Couldn't sync. Saved on this phone, will retry."); setSV(ns, 'fail'); retrySV(me, 1) });
+  }, 500);
 });
 
 /* ---------- "See the restaurant": the Food tab card with that exact h4 (the private-room summary cards are skipped) ---------- */
@@ -190,7 +217,7 @@ function loadAll() {
   render();
   return loading = Promise.all([w(), w(), w(), w()]).then(function () {
     loading = null; loadedAt = Date.now(); LS.set('sjDinnerVote', all); render();
-    var me = SJ.who(); if (me && dirty[me]) put(me).then(render).catch(function () { });
+    var me = SJ.who(); if (me && dirty[me]) put(me).then(function () { var f = Object.keys(SV).filter(function (k) { return SV[k] === 'fail' }); if (f.length) setSV(f, 'saved'); else render() }).catch(function () { });
   });
 }
 function onTab() {

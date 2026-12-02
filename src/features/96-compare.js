@@ -200,7 +200,7 @@ function open(id) {
 }
 function close() {
   if (!ov || !ov.classList.contains('on')) return;
-  ov.classList.remove('on'); document.documentElement.classList.remove('cmp-lock'); curId = null;
+  if (SJ.motionClose) SJ.motionClose(ov); else ov.classList.remove('on'); document.documentElement.classList.remove('cmp-lock'); curId = null;
   if (lastFocus && lastFocus.focus) try { lastFocus.focus({ preventScroll: true }) } catch (e) { }
 }
 document.addEventListener('keydown', function (e) {

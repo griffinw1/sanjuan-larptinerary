@@ -1,5 +1,5 @@
 /* 96-compare: Griffin's picks popout + Vote-tab option digest */
-.cmp-open{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;width:100%;min-height:52px;margin:10px 0 4px;padding:10px 14px;border-radius:14px;border:2px solid color-mix(in srgb,var(--turq) 55%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--turq) 14%,var(--card)),color-mix(in srgb,var(--mango) 12%,var(--card)));color:var(--ink);font:700 16px/1.2 var(--sans);text-align:left;cursor:pointer;box-shadow:0 3px 0 color-mix(in srgb,var(--turq) 35%,transparent);transition:transform .12s var(--ease),box-shadow .12s var(--ease)}
+.cmp-open{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;width:100%;min-height:52px;margin:10px 0 4px;padding:10px 14px;border-radius:14px;border:2px solid color-mix(in srgb,var(--turq) 55%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--turq) 14%,var(--card)),color-mix(in srgb,var(--mango) 12%,var(--card)));color:var(--ink);font:700 16px/1.2 var(--sans);text-align:left;cursor:pointer;box-shadow:0 3px 0 color-mix(in srgb,var(--turq) 35%,transparent);transition:transform var(--d-1) var(--ease),box-shadow var(--d-1) var(--ease)}
 .cmp-open:hover{border-color:var(--turq)}
 .cmp-open:active{transform:translateY(2px) scale(.99);box-shadow:0 1px 0 color-mix(in srgb,var(--turq) 35%,transparent)}
 .cmp-open-sub{margin-left:auto;font-weight:500;font-size:13px;color:var(--soft)}
@@ -14,10 +14,14 @@
 html.cmp-lock,html.cmp-lock body{overflow:hidden}
 .cmp-ov{position:fixed;inset:0;z-index:95;display:none;align-items:flex-start;justify-content:center;overflow-y:auto;overscroll-behavior:contain;padding:calc(18px + env(safe-area-inset-top,0px)) 16px calc(24px + var(--safe-b));background:color-mix(in srgb,var(--ink) 45%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 [data-theme="dark"] .cmp-ov{background:rgba(2,10,15,.72)}
-.cmp-ov.on{display:flex;animation:cmpFade .18s var(--ease)}
-.cmp-panel{position:relative;width:100%;max-width:1040px;margin:auto 0;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:22px;box-shadow:0 24px 60px -20px rgba(0,0,0,.55);padding:20px 20px 18px;outline:none;animation:cmpUp .24s var(--ease)}
+.cmp-ov.on{display:flex;animation:cmpFade var(--d-2) var(--ease)}
+.cmp-panel{position:relative;width:100%;max-width:1040px;margin:auto 0;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:22px;box-shadow:0 24px 60px -20px rgba(0,0,0,.55);padding:20px 20px 18px;outline:none;animation:cmpUp var(--d-3) var(--e-spring)}
 @keyframes cmpFade{from{opacity:0}to{opacity:1}}
 @keyframes cmpUp{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
+.cmp-ov.sj-out{display:flex;pointer-events:none;animation:cmpOut var(--d-2) var(--e-out) both}
+.cmp-ov.sj-out .cmp-panel{animation:cmpDown var(--d-2) var(--e-out) both}
+@keyframes cmpOut{to{opacity:0}}
+@keyframes cmpDown{to{transform:translateY(12px) scale(.985);opacity:0}}
 .cmp-head{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
 .cmp-eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:color-mix(in srgb,var(--coral) 80%,var(--ink))}
 [data-theme="dark"] .cmp-eyebrow{color:var(--coral)}
@@ -85,7 +89,7 @@ html.cmp-lock,html.cmp-lock body{overflow:hidden}
   .cmp-pp b{font-size:36px}
   .cmp-open-sub{margin-left:0;width:100%}
 }
-@media (prefers-reduced-motion:reduce){.cmp-ov.on,.cmp-panel{animation:none}.cmp-open,.cmp-book{transition:none}}
+@media (prefers-reduced-motion:reduce){.cmp-ov.on,.cmp-panel,.cmp-ov.sj-out,.cmp-ov.sj-out .cmp-panel{animation:none}.cmp-open,.cmp-book{transition:none}}
 .cmp-gpick{display:inline-block;margin:0 8px 4px 0;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--mango) 30%,var(--card));color:var(--ink);font:700 11px/1.5 var(--sans);letter-spacing:.04em;text-transform:uppercase;vertical-align:2px}
 /* group-size slider */
 .cmp-people{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 14px;padding:10px 14px;border-radius:14px;background:var(--card2);border:1px solid var(--line)}

@@ -8,7 +8,7 @@
 .wg-h b{font:700 19px/1.15 var(--serif);color:var(--ink)}
 .wg-tot{flex:none;font-size:13px;font-weight:600;color:var(--soft);padding:5px 11px;border-radius:999px;background:color-mix(in srgb,var(--turq) 12%,var(--card2));border:1px solid var(--line);white-space:nowrap}
 .wg-tot b{color:color-mix(in srgb,var(--turq) 70%,var(--ink));font-variant-numeric:tabular-nums}
-.wg-car{flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:10px;color:var(--muted);font-size:18px;transition:transform .25s var(--ease)}
+.wg-car{flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:10px;color:var(--muted);font-size:18px;transition:transform var(--d-3) var(--ease)}
 .wg[open] .wg-car{transform:rotate(180deg)}
 .wg-in{padding:0 16px 14px}
 
@@ -55,7 +55,7 @@
   top:calc(var(--l) / var(--n) * (100% - 6px) + 3px);height:calc((100% - 6px) / var(--n) - (var(--n) - 1) * 2px);
   background:color-mix(in srgb,var(--wc) 30%,var(--card));box-shadow:inset 3px 0 0 var(--wc);
   color:color-mix(in srgb,var(--wc) 45%,var(--ink));display:flex;align-items:center;justify-content:center;
-  transition:transform .15s var(--ease),filter .15s var(--ease),box-shadow .15s var(--ease)}
+  transition:transform var(--d-2) var(--ease),filter var(--d-2) var(--ease),box-shadow var(--d-2) var(--ease)}
 .wg-b.c-loose{background:color-mix(in srgb,var(--wc) 10%,var(--card));box-shadow:none;border:1.5px dashed color-mix(in srgb,var(--wc) 80%,transparent)}
 .wg-b.c-travel{color:var(--soft)}
 .wg-b.cut{border-top-left-radius:0;border-bottom-left-radius:0}

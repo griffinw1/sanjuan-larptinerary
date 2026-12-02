@@ -9,6 +9,6 @@
 .dchips{padding-top:9px!important;padding-right:20px!important} /* room for the overhanging stamps inside the scroll strip */
 .sjp.land{animation:sjpLand .55s cubic-bezier(.2,1.6,.4,1) both}
 @keyframes sjpLand{0%{transform:rotate(calc(var(--rot) - 25deg)) scale(2.6);opacity:0}55%{transform:rotate(var(--rot)) scale(.86);opacity:1}75%{transform:rotate(var(--rot)) scale(1.08)}100%{transform:rotate(var(--rot)) scale(1)}}
-.dchip.stamped:has(.sjp.land){animation:sjpThunk .35s .22s var(--ease)}
+.dchip.stamped:has(.sjp.land){animation:sjpThunk .35s var(--d-2) var(--ease)}
 @keyframes sjpThunk{30%{transform:translateY(3px) scale(.96)}100%{transform:none}}
 @media(prefers-reduced-motion:reduce){.sjp.land,.dchip.stamped:has(.sjp.land){animation:none}}

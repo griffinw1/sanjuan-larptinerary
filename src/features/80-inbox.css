@@ -1,9 +1,9 @@
 /* ---------- 80-inbox: Tell Griffin ---------- */
 html.tg-lock,html.tg-lock body{overflow:hidden}
-#tgInbox{position:fixed;inset:0;z-index:124;display:flex;align-items:flex-end;justify-content:center;background:rgba(10,20,26,.45);opacity:0;pointer-events:none;transition:opacity .22s var(--ease)}
+#tgInbox{position:fixed;inset:0;z-index:124;display:flex;align-items:flex-end;justify-content:center;background:rgba(10,20,26,.45);opacity:0;pointer-events:none;transition:opacity var(--d-2) var(--ease)}
 #tgInbox.on{opacity:1;pointer-events:auto}
-.tg-panel{position:relative;display:flex;flex-direction:column;width:100%;height:94vh;height:94dvh;background:var(--bg);border-radius:22px 22px 0 0;box-shadow:0 -12px 40px -10px rgba(0,0,0,.45);transform:translateY(40px);transition:transform .3s var(--ease);overflow:hidden}
-#tgInbox.on .tg-panel{transform:none}
+.tg-panel{position:relative;display:flex;flex-direction:column;width:100%;height:94vh;height:94dvh;background:var(--bg);border-radius:22px 22px 0 0;box-shadow:0 -12px 40px -10px rgba(0,0,0,.45);transform:translateY(40px);transition:transform var(--d-3) var(--ease);overflow:hidden}
+#tgInbox.on .tg-panel{transform:none;transition-timing-function:var(--e-spring)}
 @media(min-width:760px){#tgInbox{align-items:center}.tg-panel{width:560px;height:min(84vh,760px);border-radius:24px;border:1px solid var(--line)}}
 
 .tg-head{position:relative;display:flex;align-items:center;gap:12px;padding:16px 14px 12px;background:var(--card);border-bottom:1px solid var(--line)}
@@ -53,7 +53,7 @@ html.tg-lock,html.tg-lock body{overflow:hidden}
 .tg-ar .av{width:32px;height:32px;font-size:12px}
 
 /* composer */
-.tg-compose{flex:none;max-height:0;overflow:auto;background:var(--card);transition:max-height .28s var(--ease)}
+.tg-compose{flex:none;max-height:0;overflow:auto;background:var(--card);transition:max-height var(--d-3) var(--ease)}
 .tg-compose.on{max-height:58vh;max-height:58dvh;border-top:1px solid var(--line)}
 .tg-form{padding:12px 14px 14px;display:flex;flex-direction:column;gap:10px}
 .tg-fh{display:flex;align-items:center;justify-content:space-between}
@@ -91,7 +91,7 @@ html.tg-lock,html.tg-lock body{overflow:hidden}
 .tg-tog small{display:block;font-weight:500;font-size:12px;color:var(--muted)}
 .tg-tog input{position:absolute;opacity:0;pointer-events:none}
 .tg-sw{flex:none;width:46px;height:28px;border-radius:14px;background:var(--line);position:relative;transition:background .2s}
-.tg-sw::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s var(--spring)}
+.tg-sw::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform var(--d-2) var(--spring)}
 .tg-tog input:checked+.tg-sw{background:var(--accent)}
 .tg-tog input:checked+.tg-sw::after{transform:translateX(18px)}
 .tg-tog input:focus-visible+.tg-sw{outline:2px solid var(--accent);outline-offset:2px}

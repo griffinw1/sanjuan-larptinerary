@@ -29,7 +29,7 @@
 .sjpin{background:none;border:0;padding:0;cursor:pointer;width:34px;height:40px;display:flex;align-items:flex-start;justify-content:center}
 .sjpin.home{width:56px;height:56px;z-index:3}
 .sjpin.off{display:none}
-.sjpin .pinx{transition:transform .18s var(--spring)}
+.sjpin .pinx{transition:transform var(--d-2) var(--spring)}
 .sjpin:not(.home).on .pinx{transform:rotate(-45deg) scale(1.22)}
 .sjpin:not(.home).on{z-index:2}
 .sjme{width:18px;height:18px;border-radius:50%;background:#2F7CF6;border:3px solid #fff;box-shadow:0 0 0 7px rgba(47,124,246,.25),0 2px 6px rgba(0,0,0,.3)}
@@ -122,7 +122,7 @@ html.sj-mapfs main{z-index:57}
 .sjpin.dim .pinx{transform:scale(.78)}
 .sjn{position:relative;width:30px;height:30px;padding:0;border:0;background:none;cursor:pointer;z-index:5}
 .sjn.on{z-index:6}
-.sjn-b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--dr-num);color:var(--dr-numt);border:2.5px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.35);font:800 14px/1 var(--sans);transition:transform .18s var(--spring),background .18s}
+.sjn-b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--dr-num);color:var(--dr-numt);border:2.5px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.35);font:800 14px/1 var(--sans);transition:transform var(--d-2) var(--spring),background .18s}
 [data-theme="dark"] .sjn-b{border-color:#06161F}
 .sjn.on .sjn-b{background:var(--dr-car);color:#fff;transform:scale(1.18)}
 .sjn-l{position:absolute;left:34px;top:50%;transform:translateY(-50%);white-space:nowrap;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:3px 8px;font:600 12.5px/1.25 var(--sans);box-shadow:0 2px 8px rgba(0,0,0,.18);pointer-events:none}

@@ -19,7 +19,7 @@
 @media (min-width:900px){.dv-pick{aspect-ratio:3/4}.dv-groups{grid-template-columns:repeat(3,1fr);align-items:start}.dv-grp .dv-info{grid-column:auto}}
 .dv-tile{position:relative;border-radius:16px}
 .dv-pick{position:relative;display:block;width:100%;aspect-ratio:3/4;padding:0;border:0;border-radius:16px;overflow:hidden;background:var(--bg2);color:#fff;text-align:left;cursor:pointer;
-  box-shadow:0 3px 0 var(--line);transition:transform .15s var(--ease),box-shadow .15s var(--ease)}
+  box-shadow:0 3px 0 var(--line);transition:transform var(--d-2) var(--ease),box-shadow var(--d-2) var(--ease)}
 .dv-pick:active{transform:translateY(2px) scale(.98)}
 .dv-pick img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .dv-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 28%,rgba(6,14,20,.86) 100%)}
@@ -33,7 +33,7 @@
 .dv-flags{position:absolute;top:8px;left:8px;right:48px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;pointer-events:none}
 .dv-flag{white-space:nowrap;padding:3px 8px;border-radius:999px;background:var(--mango);color:#1E2B33;font:800 10.5px var(--sans);letter-spacing:.06em;text-transform:uppercase;text-shadow:none}
 .dv-flag.soft{background:rgba(255,255,255,.88)}
-.dv-flag.me{background:var(--coral);color:#fff;animation:dvpop .22s var(--spring)}
+.dv-flag.me{background:var(--coral);color:#fff;animation:dvpop var(--d-2) var(--spring)}
 @keyframes dvpop{from{transform:scale(.6)}to{transform:none}}
 .dv-tile.on .dv-pick{box-shadow:0 0 0 3px var(--coral),0 3px 0 color-mix(in srgb,var(--coral) 60%,#000)}
 .dv-tile.lead .dv-pick{box-shadow:0 0 0 3px var(--mango),0 3px 0 var(--line)}
@@ -43,7 +43,7 @@
 .dv-i::before{content:"";position:absolute;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:0 1px 3px rgba(0,0,0,.25);z-index:-1}
 .dv-i{isolation:isolate}
 .dv-i.on::before{background:var(--mango)}
-.dv-info{position:relative;margin-top:8px;padding:12px 14px;border-radius:14px;background:var(--card2);border:1.5px solid var(--line);font-size:14px;animation:dvin .2s var(--ease)}
+.dv-info{position:relative;margin-top:8px;padding:12px 14px;border-radius:14px;background:var(--card2);border:1.5px solid var(--line);font-size:14px;animation:dvin var(--d-2) var(--ease)}
 @keyframes dvin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 .dv-ih{display:flex;flex-direction:column;gap:2px;padding-right:40px}
 .dv-ih b:first-child{font:800 16px var(--serif)}

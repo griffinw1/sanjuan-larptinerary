@@ -1,9 +1,8 @@
-/* 92-nextup: "Next up" card at the top of Home.
-   During the trip (Mar 6–12, San Juan time) it shows what's on now and what's next, live, for whoever you are
-   (stops you skipped are left out; your own + joined plans from the core's 'sjPersonal' cache are in).
-   Before the trip it shows the first thing (the flight) and a "Scrub the week" slider: drag through the trip and
-   the card shows what you'd be doing at that moment, with a haptic tick on every new stop.
-   Testing: ?now=2027-03-08T10:00 (read as San Juan time) forces live mode. Read-only; writes nothing. */
+/* 92-nextup: the "Scrub the week" card on Home (id stays #nextUp: the hunt's d15 / s3 look for it).
+   Dec 2: the Now card (92n-now) owns "what's next" (the flight before the trip, now/next live during it), so this card no
+   longer repeats it. What's left is the slider: drag through the trip and the card shows what you'd be doing at that moment,
+   with a haptic tick on every new stop. Shown before and during the trip (during, it starts at the current moment); hidden after.
+   SJNextUp.at / .timeline stay: the Now card reads them. ?now=2027-03-08T10:00 (San Juan time) fakes the clock. Read-only. */
 var SJ = window.SJ; if (!SJ) return;
 var T = SJ.T, esc = SJ.esc, LS = SJ.LS;
 var $ = function (s, r) { return (r || document).querySelector(s) };
@@ -71,13 +70,12 @@ function forced() { var m = /[?&]now=([0-9T:\-]+)/.exec(location.search); if (!m
 var SKEW = forced();
 function nowMs() { return Date.now() + (SKEW || 0) }
 
-var card = document.createElement('section'); card.className = 'card nu-card'; card.id = 'nextUp'; card.setAttribute('aria-label', 'Next up');
+var card = document.createElement('section'); card.className = 'card nu-card'; card.id = 'nextUp'; card.setAttribute('aria-label', 'Scrub the week');
 function place() {
   if (document.getElementById('nextUp')) return;
   var wrap = $('#overview .wrap'); if (!wrap) return;
   var you = $('#youCard', wrap);
-  /* live mode leads the page; before the trip it sits under the your-trip card */
-  if (mode() === 'live') wrap.insertBefore(card, wrap.firstChild); else wrap.insertBefore(card, you ? you.nextSibling : wrap.firstChild);
+  wrap.insertBefore(card, you ? you.nextSibling : wrap.firstChild);
 }
 function mode() { var n = nowMs(); return n < TRIP_START - 6 * 3600000 ? 'before' : n > TRIP_END + 12 * 3600000 ? 'after' : 'live' }
 
@@ -105,18 +103,10 @@ function render() {
   LIST = timeline(); var m = mode(), t = nowMs();
   card.hidden = m === 'after';
   if (m === 'after') return;
-  if (m === 'live') {
-    card.classList.add('nu-live'); card.classList.remove('nu-pre');
-    card.innerHTML = '<div class="nu-h"><span class="eyebrow">' + esc(T.days[Math.max(0, Math.min(6, dayIdx(t)))].date_long) + '</span><span class="nu-live-b"><i></i>Live</span></div>' + '<div class="nu-body">' + body(t) + '</div>';
-    return;
-  }
-  card.classList.add('nu-pre'); card.classList.remove('nu-live');
   var first = LIST[0], lo = DAY0 + 6 * 3600000, hi = DAY0 + 6 * 86400000 + 9 * 3600000;
-  if (scrub == null) scrub = LIST[1] ? LIST[1].at : first ? first.at : lo; /* the flight is already in the header */
+  if (scrub == null) scrub = m === 'live' ? Math.max(lo, Math.min(hi, t)) : LIST[1] ? LIST[1].at : first ? first.at : lo;
   var ticks = T.days.map(function (d, i) { return '<span style="left:' + ((DAY0 + i * 86400000 + 12 * 3600000 - lo) / (hi - lo) * 100).toFixed(2) + '%">' + esc(d.dow) + '</span>' }).join('');
-  card.innerHTML = '<div class="nu-h"><span class="eyebrow">Next up</span></div>' +
-    (first ? '<div class="nu-first"><b>' + esc(first.title) + '</b><span>' + esc(T.days[first.day].date_short) + ', ' + esc(fmt(first.at)) + ' San Juan time · ' + esc(rel(first.at - t)) + '</span></div>' : '') +
-    '<div class="nu-scrub"><div class="nu-sh"><span class="eyebrow">Scrub the week</span><span class="nu-hint">' + (SJ.who() ? 'Your version' : 'The group plan') + '</span></div>' +
+  card.innerHTML = '<div class="nu-scrub"><div class="nu-sh"><span class="eyebrow">Scrub the week</span><span class="nu-hint">' + (SJ.who() ? 'Your version' : 'The group plan') + '</span></div>' +
     '<div class="nu-ctl"><button class="nu-step tap" data-nustep="-1" aria-label="Previous stop">‹</button>' +
     '<div class="nu-range"><input type="range" min="' + lo + '" max="' + hi + '" step="900000" value="' + scrub + '" aria-label="Pick a moment in the trip"><div class="nu-ticks">' + ticks + '</div></div>' +
     '<button class="nu-step tap" data-nustep="1" aria-label="Next stop">›</button></div>' +
@@ -148,8 +138,7 @@ card.addEventListener('click', function (e) {
 
 place(); render();
 document.addEventListener('sj:who', function () { scrub = null; render() });
-document.addEventListener('sj:tab', function () { place(); if (SJ.cur() === 'overview' && mode() === 'live') render() });
-setInterval(function () { if (SJ.cur() === 'overview' && document.visibilityState === 'visible' && mode() === 'live') render() }, 30000);
+document.addEventListener('sj:tab', function () { place() });
 /* personal plans load from the store a moment after boot */
-setTimeout(function () { if (mode() !== 'live') { var keep = scrub; render(); scrub = keep; paintScrub() } else render() }, 4000);
+setTimeout(function () { var keep = scrub; render(); scrub = keep; paintScrub() }, 4000);
 window.SJNextUp = { render: render, timeline: timeline, at: function (t) { return at(timeline(), t) } };

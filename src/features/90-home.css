@@ -8,7 +8,7 @@
 @keyframes hmKen2{from{transform:scale(1.14) translate(2%,1%)}to{transform:scale(1.04) translate(0,0)}}
 .hm-dots{display:flex;gap:2px;margin:0 0 6px -8px}
 .hm-dots button{width:28px;height:28px;border:0;background:none;display:grid;place-items:center;padding:0;cursor:pointer}
-.hm-dots button::before{content:"";width:8px;height:8px;border-radius:99px;background:rgba(255,255,255,.55);transition:width .25s var(--ease),background .25s}
+.hm-dots button::before{content:"";width:8px;height:8px;border-radius:99px;background:rgba(255,255,255,.55);transition:width var(--d-3) var(--ease),background .25s}
 .hm-dots button.on::before{width:20px;background:#fff}
 
 /* ================= Right now in San Juan ================= */
@@ -20,7 +20,7 @@
 .hm-tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 @media(min-width:760px){.hm-tiles{grid-template-columns:repeat(5,1fr)}}
 .hm-tile{display:flex;flex-direction:column;gap:2px;min-height:96px;padding:12px 14px;border-radius:18px;background:var(--card);border:1px solid var(--line);
-  box-shadow:0 4px 0 var(--line),var(--shadow);cursor:pointer;transition:transform .12s var(--ease),box-shadow .12s var(--ease);text-align:left;min-width:0}
+  box-shadow:0 4px 0 var(--line),var(--shadow);cursor:pointer;transition:transform var(--d-1) var(--ease),box-shadow var(--d-1) var(--ease);text-align:left;min-width:0}
 .hm-tile:active,.hm-tile.pressed{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
 .hm-tile .k{font:700 11px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .hm-tile b{font:800 28px/1.05 var(--serif);font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
@@ -35,7 +35,7 @@
 .hm-cards{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 16px 18px;margin:0 -16px;scrollbar-width:none;overscroll-behavior-x:contain}
 .hm-cards::-webkit-scrollbar{display:none}
 .hm-pc{position:relative;flex:none;width:min(250px,72vw);scroll-snap-align:center;border:0;padding:8px 8px 12px;border-radius:6px;text-align:left;cursor:pointer;color:var(--ink);
-  background:#FFFDF8;box-shadow:0 2px 0 rgba(0,0,0,.06),0 12px 24px -12px rgba(30,43,51,.45);transform:rotate(var(--r));transition:transform .2s var(--spring),box-shadow .2s var(--ease)}
+  background:#FFFDF8;box-shadow:0 2px 0 rgba(0,0,0,.06),0 12px 24px -12px rgba(30,43,51,.45);transform:rotate(var(--r));transition:transform var(--d-2) var(--spring),box-shadow var(--d-2) var(--ease)}
 [data-theme="dark"] .hm-pc{background:#F4EFE3;color:#1E2B33}
 .hm-pc:hover{transform:rotate(0) translateY(-4px)}
 .hm-pc:active,.hm-pc.pressed{transform:rotate(0) translateY(-6px) scale(1.02);box-shadow:0 2px 0 rgba(0,0,0,.06),0 20px 30px -12px rgba(30,43,51,.55)}
@@ -134,7 +134,7 @@
 .hm-tour{margin:14px 0 0}
 .hm-tour-big{position:relative;display:flex;align-items:center;gap:14px;width:100%;min-height:84px;padding:14px 16px;border-radius:20px;cursor:pointer;text-align:left;color:var(--ink);
   background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(90deg,var(--turq),var(--mango),var(--coral),var(--pink),var(--lilac),var(--turq)) border-box;
-  border:2.5px solid transparent;background-size:100% 100%,200% 100%;animation:sjtBorder 5s linear infinite;box-shadow:0 5px 0 var(--line),var(--shadow);transition:transform .12s var(--ease),box-shadow .12s var(--ease)}
+  border:2.5px solid transparent;background-size:100% 100%,200% 100%;animation:sjtBorder 5s linear infinite;box-shadow:0 5px 0 var(--line),var(--shadow);transition:transform var(--d-1) var(--ease),box-shadow var(--d-1) var(--ease)}
 .hm-tour-big:active,.hm-tour-big.pressed{transform:translateY(4px);box-shadow:0 1px 0 var(--line)}
 .hm-tour-ic{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:28px;background:color-mix(in srgb,var(--mango) 22%,var(--card))}
 .hm-tour-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}

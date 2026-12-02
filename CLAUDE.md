@@ -306,3 +306,25 @@ filtered.
 - **Booking:** the guide / ATV / boat / jet ski / house-cancellation items are owned by Griffin (`who: griffin`) with hard dates; `cars` was merged away.
 - House coords (18.44955, -66.04692) match OSM's 2157 Calle Loíza; research/groceries.md used a different listing's pin.
 - Spanish strings for the new copy are NOT in data/es.json (lang lock is off; it shows in English).
+
+## Dec 2 2026: Phase 3 (feel + Home cleanup + map auto-route)
+- **Home, no repeats:** the Now card (92n-now) owns your to-dos, the vote count and the flight. `#youCard` (renderYou) is now slim:
+  your color, "Your version" of the week, Tell Griffin; hidden for guests. `#nextUp` (92-nextup) is only the **Scrub the week**
+  slider (no flight header, no live now/next); it shows before AND during the trip (during, it starts at the current moment).
+  `SJNextUp.at/timeline` stay for the Now card. Hunt hosts kept: d15/s3 still `#nextUp .nu-range input` (clue text now
+  "Home → Scrub the week"), s10 `.hm-voters i`, kneecaps = any `[data-tick="payback"]` (the Booking tab tick), c1 in the coquí heading.
+- **Motion tokens** in `:root`: `--d-1..4` (110/200/340/560 ms), `--e-out`, `--e-inout`, `--e-spring` (linear() spring, ζ 0.72),
+  `--e-settle`, `--stagger`. `--ease`/`--spring` alias them. Reduced motion → d-3/d-4 = 1 ms. Durations in the template and feature
+  CSS were bucketed onto the tokens (not 99d-outfits). Use the tokens for anything new.
+- **Shared helpers on SJ:** `haptic(ms)` (vibrate, or the iOS 18 switch-checkbox tick), `popTap(btn, 'in'|'other')`,
+  `savePill(afterEl)` + `saveState(pill, 'saving'|'saved'|'fail')`, `motionClose(el)` (plays `.sj-out` before dropping `.on`),
+  `dragSheet(panel, close)` (follow-the-finger bottom sheet; used by #sheet and the inbox), `openDay(cardEl, i)` (View Transition
+  from a card's photo into the day banner; plain go() elsewhere).
+- **Votes:** core In/Maybe/Pass, 89-optvotes thumbs and 89c dinner vote show Saving… → Saved. Everyone sees it. / Didn't save.
+  Kept on this phone, retrying (real retries: core uses the existing backoff; 89/89c retry at 5/10/20 s).
+- **Days swipe:** momentum + axis lock + rubber band + spring settle (template `renderDays`). Lightbox grows from the thumb and drags
+  down to close. `content-visibility:auto` on panel blocks / activity cards / stops (not the Map tab) for the first-open cost.
+- **Map:** opening a place card auto-routes from the house (walk if distances.json says ≤ 20 min, else drive "(Uber)"); not for the
+  house or SJU. Walk / Drive still switch.
+- Testing without touching the live store: inject a fetch stub that swallows `UpdateValue` and serves written keys back (Phase 3
+  used one in a throwaway `_p3test.html`, deleted after).

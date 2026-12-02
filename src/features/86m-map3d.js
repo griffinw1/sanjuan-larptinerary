@@ -351,6 +351,7 @@ function openCard(id, nudge) {
   var c = $('#mapCard'); c.hidden = false;
   c.innerHTML = '<button class="mc-x tap" data-r="close" aria-label="Close">×</button><div class="mc-body"></div><div class="mc-route"></div>';
   c.scrollTop = 0; paintBody(); paintRoute(); pill(); if (PR.on) prSync();
+  autoRoute(p);
   if (nudge && S.map) { var pt = S.map.project([p.lng, p.lat]), h = $('#mapWrap').offsetHeight; if (pt.y > h - cardPad() || pt.y < 60) S.map.easeTo({ center: [p.lng, p.lat], offset: off(), duration: reduce ? 0 : 500 }) }
 }
 function closeCard() {
@@ -395,9 +396,25 @@ function fetchRoute(mode, o, d) {
     return { geom: x.geometry, min: Math.max(1, Math.round(x.duration / 60)), km: Math.round(x.distance / 100) / 10 };
   }, function (e) { clearTimeout(t); throw e });
 }
-function route(mode, p) {
+/* Dec 2: opening a place card shows how to get there from the house straight away. data/distances.json (real routed minutes,
+   via SJ.distFor) decides instantly: a walk of 20 min or less → the walking route + "🚶 N min"; longer → the driving route +
+   "🚗 N min (Uber)". Places missing from distances.json fall back to straight line × 1.3 at 80 m/min. The saved numbers show at
+   once; the live line (and live minutes) replace them when the route server answers. Walk / Drive still switch it.
+   Not for the house itself (it has the walking rings) or the airport. */
+var AUTO_WALK_MAX = 20;
+function autoRoute(p) {
+  if (!p || p.cat === 'home' || p.id === 'sju' || p.cat === 'travel') return;
+  if (S.route && S.route.id === p.id) return;
+  var fromMe = origin() !== HOME, d = SJ.distFor ? SJ.distFor(p.name) : null;
+  var walkMin = d && d.walk_min != null ? d.walk_min : Math.round(km(HOME, [p.lng, p.lat]) * 1.3 * 1000 / 80);
+  var mode = walkMin <= AUTO_WALK_MAX ? 'walk' : 'drive', pre = null;
+  if (d && !fromMe) pre = mode === 'walk' ? '🚶 ' + fmtMin(d.walk_min) + ' · ' + d.walk_km + ' km from the house' : '🚗 ' + fmtMin(d.car_min) + ' (Uber) · ' + d.car_km + ' km from the house';
+  route(mode, p, pre);
+}
+function route(mode, p, pre) {
   var o = origin(), fromMe = o !== HOME, key = mode + '|' + o[0].toFixed(4) + ',' + o[1].toFixed(4) + '|' + p.id;
-  res(mode === 'walk' ? 'Finding the walk…' : 'Finding the drive…');
+  res(pre || (mode === 'walk' ? 'Finding the walk…' : 'Finding the drive…'));
+  $$('#mapCard .mbtn[data-r]').forEach(function (b) { if (b.dataset.r === 'walk' || b.dataset.r === 'drive') b.classList.toggle('on', b.dataset.r === mode) });
   var pr = cache[key] || (cache[key] = fetchRoute(mode, o, [p.lng, p.lat]).catch(function (e) { delete cache[key]; throw e }));
   pr.then(function (r) {
     if (S.open !== p.id) return;

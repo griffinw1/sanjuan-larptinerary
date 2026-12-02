@@ -122,7 +122,7 @@ function placeD13() {
     }
   });
 }
-/* d15: Next up → scrub slider at the very end */
+/* d15: Home → Scrub the week → slider at the very end */
 function placeD15() {
   var inp = $('#nextUp .nu-range input'), box = inp && inp.parentNode;
   var at = !!(inp && +inp.value >= +inp.max);

@@ -3,12 +3,12 @@
 .sje-head{display:flex;align-items:center;justify-content:space-between;gap:14px}
 .sje-head h3{margin:0}
 .sje-meter{flex:1;max-width:220px;height:10px;border-radius:99px;background:var(--line);overflow:hidden}
-.sje-meter i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--coral),var(--mango),var(--turq));transition:width .6s var(--ease)}
+.sje-meter i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--coral),var(--mango),var(--turq));transition:width var(--d-4) var(--ease)}
 .sje-lead{font-size:14px;margin:8px 0 10px}
 .sje-perm{margin:0 0 10px;min-height:44px}
 .sje-list summary{cursor:pointer;font-weight:700;min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 14px 0 10px;border-radius:12px;border:1px solid var(--line);background:var(--card2);list-style:none}
 .sje-list summary::-webkit-details-marker{display:none}
-.sje-chev{display:inline-block;transition:transform .2s var(--ease)}
+.sje-chev{display:inline-block;transition:transform var(--d-2) var(--ease)}
 .sje-list[open] .sje-chev{transform:rotate(90deg)}
 .sje-hide,.sje-list[open] .sje-show{display:none}
 .sje-list[open] .sje-hide{display:inline}
@@ -25,7 +25,7 @@
 [data-theme="dark"] .sje-tick{color:var(--turq)}
 
 /* found-it badge */
-.sje-badge{position:fixed;right:12px;top:calc(var(--toph) + 12px);z-index:131;padding:10px 14px;border-radius:14px;background:var(--ink);color:var(--bg);font:700 14px var(--sans);box-shadow:var(--shadow);opacity:0;transform:translateY(-10px);pointer-events:none;transition:opacity .25s,transform .3s var(--spring)}
+.sje-badge{position:fixed;right:12px;top:calc(var(--toph) + 12px);z-index:131;padding:10px 14px;border-radius:14px;background:var(--ink);color:var(--bg);font:700 14px var(--sans);box-shadow:var(--shadow);opacity:0;transform:translateY(-10px);pointer-events:none;transition:opacity .25s,transform var(--d-3) var(--spring)}
 .sje-badge.on{opacity:1;transform:none}
 
 /* ---------- Golden Ticket ---------- */
@@ -60,7 +60,7 @@ body.sje-drawing{touch-action:none;-webkit-user-select:none;user-select:none}
 .sje-island.out{opacity:0}
 .sje-island svg{width:100%;display:block}
 .sje-island .land{fill:rgba(255,255,255,.22);stroke:rgba(255,255,255,.7);stroke-width:1.5}
-.sje-island circle{fill:#FFD27A;stroke:#fff;stroke-width:1;animation:sjeDot .35s var(--spring)}
+.sje-island circle{fill:#FFD27A;stroke:#fff;stroke-width:1;animation:sjeDot var(--d-3) var(--spring)}
 @keyframes sjeDot{from{r:0}}
 .sje-balloon{position:fixed;z-index:112;width:26px;height:26px;border-radius:50% 50% 48% 52%/55% 55% 45% 45%;pointer-events:none;
   background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.95) 0 9%,rgba(255,255,255,.35) 18%,transparent 34%),radial-gradient(circle at 50% 55%,var(--c) 55%,color-mix(in srgb,var(--c) 70%,#000) 100%);
