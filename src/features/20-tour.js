@@ -36,11 +36,11 @@ function steps(fromGate) {
     text: function () { var q = me(); return q ? 'You\'re <b>' + esc(q.name) + '</b>. The whole site now rearranges itself around you. Wrong name? Tap the right one.' : 'Tap your name. The site rearranges itself around you. Or don\'t, and browse as a guest like a cop.' }
   });
   S.push({
-    tab: 'overview', el: ['#youCard'],
-    title: name ? 'Your trip, ' + esc(name) : 'Your trip',
+    tab: 'overview', el: ['#sjNow', '#youCard'],
+    title: name ? 'Now, ' + esc(name) : 'Now',
     text: function () {
       var q = me();
-      if (!q) return 'Pick a name (top right) and this card turns into your to-do list: votes you owe, things to book.';
+      if (!q) return 'Pick a name (top right) and this card turns into your to-do list: what you owe, what to book, what\'s next. On the trip it shows what\'s on now and how to get to the next thing.';
       var extra = {
         noah: ' You booked the house, so you\'re also the one collecting the money. Godspeed.',
         'anna-n': ' You made the Splitwise, so you\'re the one chasing people for it.',
@@ -48,7 +48,7 @@ function steps(fromGate) {
         reyna: ' You and Maddie asked Frontier about a group rate. Everyone is waiting on that answer.',
         griffin: ' You built this. Nobody will read the rest.'
       }[q.slug] || '';
-      return 'Stuff you owe the group shows up here first: votes, bookings, deadlines.' + extra;
+      return 'First thing after the gate: your top 3 jobs, each with its button, then what\'s next. Done stuff disappears. On the trip it turns into Now / Next with directions.' + extra;
     }
   });
   S.push({
