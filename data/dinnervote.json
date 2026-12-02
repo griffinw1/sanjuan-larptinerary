@@ -55,6 +55,10 @@
           "link": {
             "url": "https://viandapr.com/private-events",
             "label": "Vianda private room"
+          },
+          "beli": {
+            "avg": 8.7,
+            "n": "996"
           }
         },
         "t": {
@@ -74,6 +78,10 @@
           "link": {
             "url": "https://www.mariopagan.com/mprestaurants",
             "label": "Mario Pagán"
+          },
+          "beli": {
+            "avg": 8.6,
+            "n": "552"
           }
         }
       }
@@ -103,6 +111,10 @@
           "link": {
             "url": "https://www.casita-miramar.com",
             "label": "Casita Miramar"
+          },
+          "beli": {
+            "avg": 8.3,
+            "n": "2k"
           }
         },
         "t": {
@@ -123,6 +135,10 @@
           "link": {
             "url": "https://www.havanabarandgrill.com",
             "label": "Havana Bar & Grill"
+          },
+          "beli": {
+            "avg": 7.3,
+            "n": "289"
           }
         }
       }

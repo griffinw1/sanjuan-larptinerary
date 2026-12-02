@@ -52,6 +52,8 @@ function place() {
   var after = document.getElementById('nightsPoll') || wrap.querySelector('.draftnote') || wrap.querySelector('.sec-head');
   if (after && after.parentNode === wrap) wrap.insertBefore(card, after.nextSibling); else wrap.insertBefore(card, wrap.children[1] || null);
 }
+/* Beli average (out of 10, from the Beli app) + rating count. Green 8.5+, gold 7.5+, grey below. */
+function beliTag(b) { if (!b) return ''; var c = b.avg >= 8.5 ? 'hi' : b.avg >= 7.5 ? 'mid' : 'lo'; return '<span class="dv-beli ' + c + '"><b>' + b.avg.toFixed(1) + '</b> Beli · ' + esc(b.n) + '</span>' }
 function tile(o, nid, mine, t) {
   var ph = f(o, nid, 'photo') || {}, on = mine === String(o.n), lead = t.lead.indexOf(o.n) >= 0 && t.lead.length < OPTS.length, cnt = t[o.n].length;
   return '<div class="dv-tile' + (on ? ' on' : '') + (lead ? ' lead' : '') + '">' +
@@ -60,7 +62,7 @@ function tile(o, nid, mine, t) {
     '<span class="dv-shade"></span>' +
     /* one flag, top-left: your pick wins, then leading/tied, then the option's tag (the gold ring still marks the leader) */
     (on ? '<span class="dv-flag me">✓ Your pick</span>' : lead ? '<span class="dv-flag">' + (t.lead.length > 1 ? 'Tied' : 'Leading') + '</span>' : (o.tag ? '<span class="dv-flag soft">' + esc(o.tag) + '</span>' : '')) +
-    '<span class="dv-txt"><span class="dv-nm">' + o.emoji + ' ' + esc(o.name) + '</span><span class="dv-pl">' + esc(f(o, nid, 'place')) + '</span>' +
+    '<span class="dv-txt"><span class="dv-nm">' + o.emoji + ' ' + esc(o.name) + '</span><span class="dv-pl">' + esc(f(o, nid, 'place')) + '</span>' + beliTag(f(o, nid, 'beli')) +
     '<span class="dv-pr">' + esc(f(o, nid, 'price')) + '<small> pp</small>' + (cnt ? '<span class="dv-cnt">' + cnt + '</span>' : '') + '</span></span>' +
     '</button>' +
     '<button class="dv-i tap' + (openInfo[nid] === o.n ? ' on' : '') + '" data-dvi="' + nid + ':' + o.n + '" aria-label="Details: ' + esc(o.name) + '" aria-expanded="' + (openInfo[nid] === o.n) + '">i</button>' +
@@ -72,6 +74,7 @@ function info(o, nid) {
     '<button class="dv-x tap" data-dvi="' + nid + ':' + o.n + '" aria-label="Close details">✕</button>' +
     '<div class="dv-ih"><b>' + o.emoji + ' ' + esc(o.name) + '</b><span>' + esc(f(o, nid, 'place')) + ' · <b>' + esc(f(o, nid, 'price')) + ' pp all-in</b></span></div>' +
     '<p class="dv-what">' + esc(f(o, nid, 'what')) + '</p>' +
+    (f(o, nid, 'beli') ? '<p class="dv-inc"><b>Beli:</b> ' + f(o, nid, 'beli').avg.toFixed(1) + '/10 average from ' + esc(f(o, nid, 'beli').n) + ' ratings.</p>' : '') +
     '<p class="dv-inc"><b>Includes:</b> ' + esc(f(o, nid, 'includes')) + '</p>' +
     (catches.length ? '<ul class="dv-catch">' + catches.map(function (c) { return '<li>' + esc(c) + '</li>' }).join('') + '</ul>' : '') +
     (f(o, nid, 'more') ? '<p class="dv-alt">' + esc(f(o, nid, 'more')) + '</p>' : '') +
