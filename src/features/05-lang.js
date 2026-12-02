@@ -11,6 +11,8 @@ var LANG_LOCK_ON = false;
 var SJ = window.SJ; if (!SJ) return;
 var ES = window.ES || {}, EX = ES.exact || {}, LSG = SJ.LS;
 var KVB = 'https://keyvalue.immanuel.co/api/KeyVal', KVA = 'va3p6x28';
+/* reads go through the shared KV queue (template kvFetch: max 4 in flight, dedupes queued GETs) */
+function kvf(u, o) { return (window.SJ && window.SJ.kvFetch || fetch)(u, o) }
 var K_ON = 'lpl_on', K_UNLOCK = 'lpl_unlock';
 var rawLS = function (k) { try { return localStorage.getItem(k) } catch (e) { return null } };
 var setLS = function (k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v) } catch (e) { } };
@@ -142,7 +144,7 @@ function apply() {
 
 /* ---------- KV store ---------- */
 function kvGet(k) {
-  return fetch(KVB + '/GetValue/' + KVA + '/' + k, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw r.status; return r.text() })
+  return kvf(KVB + '/GetValue/' + KVA + '/' + k, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw r.status; return r.text() })
     .then(function (t) { try { var v = JSON.parse(t); return v == null ? '' : String(v) } catch (e) { return String(t || '') } });
 }
 function kvPut(k, v) { return fetch(KVB + '/UpdateValue/' + KVA + '/' + k + '/' + encodeURIComponent(v), { method: 'POST', mode: 'no-cors' }) }

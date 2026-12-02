@@ -4,6 +4,8 @@
    The same place shows the same tally wherever it appears (Food card, private-room card, day stop). */
 var SJ = window.SJ; if (!SJ) return;
 var KV = SJ.T.votes_store, LS = SJ.LS;
+/* reads go through the shared KV queue (template kvFetch: max 4 in flight, dedupes queued GETs) */
+function kvf(u, o) { return (window.SJ && window.SJ.kvFetch || fetch)(u, o) }
 var all = LS.get('sjRestVotes', {}), dirty = LS.get('sjRestVotesDirty', {});
 var norm = function (s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]/g, '') };
 var base = function (s) { return norm(String(s || '').split('(')[0].replace(/^(nice dinner #\d|dinner|lunch|breakfast|brunch|drinks|coffee|dessert|big dinner|early dinner|farewell dinner)\s*:\s*/i, '').replace(/\s*\(private room\)\s*$/i, '')) };
@@ -13,7 +15,7 @@ function dec(v) { var o = {}; String(v || '').split('~').forEach(function (p) { 
 function url(op, slug, v) { return KV.base + '/' + op + '/' + KV.app + '/' + encodeURIComponent('lpr_' + slug) + (v != null ? '/' + encodeURIComponent(v) : '') }
 function get(slug, tries) {
   tries = tries || 3;
-  return fetch(url('GetValue', slug), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json() }).then(function (v) { return dec(typeof v === 'string' ? v : '') })
+  return kvf(url('GetValue', slug), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json() }).then(function (v) { return dec(typeof v === 'string' ? v : '') })
     .catch(function (e) { if (tries > 1) return new Promise(function (r) { setTimeout(r, 400) }).then(function () { return get(slug, tries - 1) }); throw e });
 }
 function put(slug) {
@@ -49,13 +51,17 @@ document.addEventListener('click', function (e) {
   dirty[me] = true; LS.set('sjRestVotes', all); LS.set('sjRestVotesDirty', dirty); SJ.buzz(c === 'U' ? [8, 30, 8] : 10); paint();
   clearTimeout(paint._s); paint._s = setTimeout(function () { put(me).then(paint).catch(function () { SJ.toast("Couldn't sync. Saved on this phone, will retry."); paint() }) }, 500);
 }, true);
+/* one read of everyone at a time: a tab open during the boot read joins it instead of starting a second sweep */
+var loading = null, loadedAt = 0;
 function loadAll() {
+  if (loading) return loading;
   var q = SJ.T.people.map(function (p) { return p.slug });
   function w() { if (!q.length) return Promise.resolve(); var s = q.shift(); return get(s).then(function (v) { if (!dirty[s]) all[s] = v }).catch(function () { }).then(w) }
-  return Promise.all([w(), w(), w()]).then(function () { LS.set('sjRestVotes', all); paint(); var me = SJ.who(); if (me && dirty[me]) put(me).then(paint).catch(function () { }) });
+  return loading = Promise.all([w(), w(), w()]).then(function () { loading = null; loadedAt = Date.now(); LS.set('sjRestVotes', all); paint(); var me = SJ.who(); if (me && dirty[me]) put(me).then(paint).catch(function () { }) });
 }
 setTimeout(paint, 300);
-setTimeout(loadAll, 2600);
+/* only shown on Food / Days: load when idle, or when one of those opens */
+SJ.whenIdle(function () { if (!loadedAt) loadAll() }, 7000);
 document.addEventListener('sj:who', paint);
 document.addEventListener('sj:tab', function () { setTimeout(paint, 120); var c = SJ.cur(); if (c === 'food' || c === 'days') loadAll() });
 new MutationObserver(function () { clearTimeout(paint._t); paint._t = setTimeout(paint, 200) }).observe(document.getElementById('main'), { childList: true, subtree: true });

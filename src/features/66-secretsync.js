@@ -4,13 +4,15 @@
    find on one device is never wiped by another. Writes are no-cors with a read-back, retried while unconfirmed. */
 var SJ = window.SJ, E = window.SJEggs2; if (!SJ || !E) return;
 var KV = SJ.T.votes_store, LS = SJ.LS, esc = SJ.esc;
+/* reads go through the shared KV queue (template kvFetch: max 4 in flight, dedupes queued GETs) */
+function kvf(u, o) { return (window.SJ && window.SJ.kvFetch || fetch)(u, o) }
 var COQ = ['c1', 'c2', 'c3', 'c4', 'c5'];
 var IDS = COQ.concat(E.meta().map(function (m) { return m.id }));
 var all = LS.get('sjSecretsAll', {}), dirty = LS.get('sjSecretsDirty', false), lastPut = LS.get('sjSecretsPut', '');
 function url(op, slug, v) { return KV.base + '/' + op + '/' + KV.app + '/' + encodeURIComponent('lps_' + slug) + (v != null ? '/' + encodeURIComponent(v) : '') }
 function get(slug, tries) {
   tries = tries || 3;
-  return fetch(url('GetValue', slug), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json() })
+  return kvf(url('GetValue', slug), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json() })
     .then(function (v) { var n = parseInt(typeof v === 'string' ? v : '', 36); return isNaN(n) ? 0 : n })
     .catch(function (e) { if (tries > 1) return new Promise(function (r) { setTimeout(r, 500) }).then(function () { return get(slug, tries - 1) }); throw e });
 }

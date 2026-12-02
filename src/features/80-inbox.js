@@ -8,6 +8,8 @@
 var SJ = window.SJ; if (!SJ) return;
 var T = SJ.T, PBY = SJ.PBY, esc = SJ.esc, LS = SJ.LS;
 var KV = T.votes_store, PREFIX = 'lpm_', MAXMSG = 15;
+/* reads go through the shared KV queue (template kvFetch: max 4 in flight, dedupes queued GETs) */
+function kvf(u, o) { return (window.SJ && window.SJ.kvFetch || fetch)(u, o) }
 var $ = function (s, r) { return (r || document).querySelector(s) };
 var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)) };
 
@@ -28,7 +30,7 @@ var CH = 190, MAXCH = 14;
 function fnv(s) { var h = 0x811c9dc5; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0 } return h.toString(36) }
 function rawGet(key, tries) {
   tries = tries || 3;
-  return fetch(KV.base + '/GetValue/' + KV.app + '/' + encodeURIComponent(key), { cache: 'no-store' })
+  return kvf(KV.base + '/GetValue/' + KV.app + '/' + encodeURIComponent(key), { cache: 'no-store' })
     .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json() })
     .then(function (v) { return typeof v === 'string' ? v : '' })
     .catch(function (e) { if (tries > 1) return wait(450 * (4 - tries)).then(function () { return rawGet(key, tries - 1) }); throw e });
@@ -433,5 +435,5 @@ function paintAll() {
 });
 document.addEventListener('sj:tab', function () { paintFab(); var t = SJ.cur(); if (t === 'lodging' || t === 'travel' || t === 'overview') loadAll(false) });
 paintAll();
-setTimeout(function () { loadAll(true).then(function () { syncMine() }) }, 1200);
+SJ.whenIdle(function () { loadAll(true).then(function () { syncMine() }) }, 2500); /* after the votes/plans boot read; pending items paint from the cache meanwhile */
 document.addEventListener('visibilitychange', function () { if (!document.hidden) loadAll(false) });

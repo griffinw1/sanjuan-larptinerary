@@ -114,6 +114,8 @@ def validate(t, media):
         for k in BOOK_KEYS:
             if k not in b:
                 errs.append("booking %s missing %s" % (b.get("id"), k))
+        if b.get("go") and b["go"] not in panel_ids | {"money"}:
+            errs.append("booking %s go '%s' is not a tab" % (b.get("id"), b["go"]))
         if b.get("urgency") not in ("now", "soon", "later"):
             errs.append("booking %s bad urgency" % b.get("id"))
         w = b.get("who")
@@ -190,6 +192,10 @@ def main():
     if os.path.exists(cp):
         trip["compare"] = json.load(open(cp, encoding="utf-8"))
         print("  compare: %d activities" % len(trip["compare"].get("activities", {})))
+    dvp = os.path.join(ROOT, "data", "dinnervote.json")
+    if os.path.exists(dvp):  # 89c-dinnervote: the two "how fancy" dinner nights
+        trip["dinnervote"] = json.load(open(dvp, encoding="utf-8"))
+        print("  dinner vote: %d options" % len(trip["dinnervote"].get("options", [])))
     dp = os.path.join(ROOT, "data", "restaurant_details.json")
     if os.path.exists(dp):
         trip["restaurant_details"] = json.load(open(dp, encoding="utf-8"))

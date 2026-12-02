@@ -3,11 +3,13 @@
    localStorage-first; writes are blind (no-cors) then read back to confirm; retried on load if unconfirmed. */
 var SJ = window.SJ; if (!SJ) return;
 var KV = SJ.T.votes_store, BASE = KV.base, APP = KV.app, LS = SJ.LS;
+/* reads go through the shared KV queue (template kvFetch: max 4 in flight, dedupes queued GETs) */
+function kvf(u, o) { return (window.SJ && window.SJ.kvFetch || fetch)(u, o) }
 var ans = LS.get('sjNights', {}), dirty = LS.get('sjNightsDirty', {});
 function url(op, slug, v) { return BASE + '/' + op + '/' + APP + '/' + encodeURIComponent('lpq_' + slug) + (v != null ? '/' + encodeURIComponent(v) : '') }
 function get(slug, tries) {
   tries = tries || 3;
-  return fetch(url('GetValue', slug), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json() })
+  return kvf(url('GetValue', slug), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json() })
     .then(function (v) { v = typeof v === 'string' ? v : ''; return /^[012]$/.test(v) ? +v : null })
     .catch(function (e) { if (tries > 1) return new Promise(function (r) { setTimeout(r, 400) }).then(function () { return get(slug, tries - 1) }); throw e });
 }
@@ -48,16 +50,21 @@ card.addEventListener('click', function (e) {
   dirty[me] = true; LS.set('sjNights', ans); LS.set('sjNightsDirty', dirty); SJ.buzz(n === 2 ? [10, 30, 10] : 10); render();
   put(me, ans[me] == null ? null : ans[me]).then(function () { render() }).catch(function () { SJ.toast("Couldn't sync. Saved on this phone, will retry."); render() });
 });
+/* one read of everyone at a time: a tab open during the boot read joins it instead of starting a second sweep */
+var loading = null, loadedAt = 0;
 function loadAll() {
+  if (loading) return loading;
   var q = SJ.T.people.map(function (p) { return p.slug });
   function w() { if (!q.length) return Promise.resolve(); var s = q.shift(); return get(s).then(function (v) { if (!dirty[s]) { if (v == null) delete ans[s]; else ans[s] = v } }).catch(function () { }).then(w) }
-  return Promise.all([w(), w(), w()]).then(function () {
+  return loading = Promise.all([w(), w(), w()]).then(function () {
+    loading = null; loadedAt = Date.now();
     LS.set('sjNights', ans); render();
     var me = SJ.who(); if (me && dirty[me]) put(me, ans[me] == null ? null : ans[me]).then(render).catch(function () { });
   });
 }
 place(); render();
-setTimeout(loadAll, 1600);
+/* nothing on Home waits for this (the Decided board reads the sjNights cache): load when idle, or when Plans opens */
+SJ.whenIdle(function () { if (!loadedAt) loadAll() }, 6000);
 document.addEventListener('sj:who', render);
 document.addEventListener('sj:tab', function () { place(); if (SJ.cur() === 'plans') { render(); loadAll() } });
 window.addEventListener('online', loadAll);

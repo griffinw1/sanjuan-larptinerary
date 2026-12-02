@@ -4,13 +4,15 @@
    retried on load/online if unconfirmed. Options are addressed by index, so reordering options in trip.json resets them. */
 var SJ = window.SJ; if (!SJ) return;
 var KV = SJ.T.votes_store, LS = SJ.LS, esc = SJ.esc;
+/* reads go through the shared KV queue (template kvFetch: max 4 in flight, dedupes queued GETs) */
+function kvf(u, o) { return (window.SJ && window.SJ.kvFetch || fetch)(u, o) }
 var all = LS.get('sjOptVotes', {}), dirty = LS.get('sjOptVotesDirty', {});
 function enc(o) { var s = Object.keys(o).filter(function (k) { return /^[a-z]+$/.test(k) && /[UD]/.test(o[k] || '') }).map(function (k) { return k + o[k].replace(/N+$/, '') }).join('~'); return s || '-' }
 function dec(v) { var o = {}; String(v || '').split('~').forEach(function (p) { var m = /^([a-z]+)([UDN]+)$/.exec(p); if (m) o[m[1]] = m[2] }); return o }
 function url(op, slug, v) { return KV.base + '/' + op + '/' + KV.app + '/' + encodeURIComponent('lpo_' + slug) + (v != null ? '/' + encodeURIComponent(v) : '') }
 function get(slug, tries) {
   tries = tries || 3;
-  return fetch(url('GetValue', slug), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json() }).then(function (v) { return dec(typeof v === 'string' ? v : '') })
+  return kvf(url('GetValue', slug), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json() }).then(function (v) { return dec(typeof v === 'string' ? v : '') })
     .catch(function (e) { if (tries > 1) return new Promise(function (r) { setTimeout(r, 400) }).then(function () { return get(slug, tries - 1) }); throw e });
 }
 function put(slug) {
@@ -47,16 +49,21 @@ document.addEventListener('click', function (e) {
   dirty[me] = true; LS.set('sjOptVotes', all); LS.set('sjOptVotesDirty', dirty); SJ.buzz(c === 'U' ? [8, 30, 8] : 10); paint();
   clearTimeout(paint._s); paint._s = setTimeout(function () { put(me).then(paint).catch(function () { SJ.toast("Couldn't sync. Saved on this phone, will retry."); paint() }) }, 500);
 }, true);
+/* one read of everyone at a time: a tab open during the boot read joins it instead of starting a second sweep */
+var loading = null, loadedAt = 0;
 function loadAll() {
+  if (loading) return loading;
   var q = SJ.T.people.map(function (p) { return p.slug });
   function w() { if (!q.length) return Promise.resolve(); var s = q.shift(); return get(s).then(function (v) { if (!dirty[s]) all[s] = v }).catch(function () { }).then(w) }
-  return Promise.all([w(), w(), w()]).then(function () {
+  return loading = Promise.all([w(), w(), w()]).then(function () {
+    loading = null; loadedAt = Date.now();
     LS.set('sjOptVotes', all); paint();
     var me = SJ.who(); if (me && dirty[me]) put(me).then(paint).catch(function () { });
   });
 }
 paint();
-setTimeout(loadAll, 2200);
+/* only shown on Plans: load when idle, or when Plans opens */
+SJ.whenIdle(function () { if (!loadedAt) loadAll() }, 6500);
 document.addEventListener('sj:who', paint);
 document.addEventListener('sj:tab', function () { if (SJ.cur() === 'plans') { paint(); loadAll() } });
 window.addEventListener('online', loadAll);

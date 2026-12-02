@@ -258,6 +258,15 @@ filtered.
 - Heights: Google tiles are WGS84 ellipsoid heights. The geoid here is ~-42 m, so street level ≈ -38 (`PR_BASE`); pins then snap to
   `scene.sampleHeight` as tiles load (El Yunque needs it). Collision detection only turns on after the first full load (the coarse root
   tile otherwise shoves the camera km up), and there's deliberately no sampled-height camera clamp for the same reason.
+- **Turn / tilt (Dec 2):** both modes orbit around the ground point at the CENTRE of the screen, no sideways drift.
+  - 3D photo: Cesium's own tilt/look/right-drag-zoom/pinch are off (they orbited around a pick under the cursor, often a
+    coarse tile or the ellipsoid ~40 m up, so turning slid the camera hundreds of metres). `prOrbit()` catches the events in
+    the capture phase on `#sjpr`: Ctrl/⌘ + drag, right-drag or middle-drag; two fingers = pinch toward the midpoint, twist
+    around the centre, both fingers up/down = tilt (thresholds in `ORB`). One finger still pans (Cesium). Pitch −89…−12°.
+  - Flat map: MapLibre's touch rotation (around the fingers) is off; `twistCenter()` turns around the centre instead and
+    writes the transform directly (jumpTo would cancel the running pinch). Pinch, two-finger move and tilt are MapLibre's.
+  - Testing: synthetic touch pointer events can't drive Cesium's own handlers (its setPointerCapture throws), but they do
+    drive `prOrbit`; desktop drags can be dispatched as PointerEvent+MouseEvent with ctrlKey.
 - Fail-safe: no WebGL, Cesium/script failure, token rejected (any origin but the two above, e.g. `localhost`), 25 s timeout, or >25
   tile failures before the first load → toast "3D photo couldn't load here", the button is removed, and it stays on MapLibre. Leaving the
   Map tab destroys the viewer. API: `SJMap3D.photo()` / `photo(false)`, state `SJMap3D._pr`. Walking rings don't draw in 3D photo.

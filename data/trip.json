@@ -2127,14 +2127,16 @@
   {
    "id": "payback",
    "title": "Pay Noah back for the house",
-   "text": "~$399.50 each (÷ 12), through the Splitwise from the chat. Noah is keeping track of kneecaps.",
+   "text": "Pay Noah <b>$399.50</b> (your twelfth of $4,794), then tap <b>I paid</b> on the Money tab so Griffin can confirm it. Noah is keeping track of kneecaps.",
    "urgency": "now",
    "when": "ASAP",
    "done": false,
    "who": "all",
    "owner": "",
    "url": "",
-   "url_label": ""
+   "url_label": "",
+   "go": "money",
+   "go_label": "💸 Open Money"
   },
   {
    "id": "flights",
@@ -2144,7 +2146,7 @@
    "when": "Book by Fri Dec 11",
    "done": false,
    "who": "all",
-   "owner": "Griffin",
+   "owner": "",
    "url": "https://www.flyfrontier.com/",
    "url_label": "Frontier"
   },
@@ -2239,8 +2241,8 @@
    "urgency": "soon",
    "when": "4–6 weeks ahead",
    "done": false,
-   "who": "all",
-   "owner": "",
+   "who": "griffin",
+   "owner": "Griffin",
    "url": "https://viandapr.com/private-events",
    "url_label": "Vianda private room"
   },

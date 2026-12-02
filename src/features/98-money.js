@@ -10,6 +10,8 @@
    Only the author can delete an entry (it lives in their record). Cached in localStorage (sjMoney) so it paints instantly. */
 var SJ = window.SJ; if (!SJ) return;
 var T = SJ.T, PBY = SJ.PBY, esc = SJ.esc, LS = SJ.LS, KV = T.votes_store, PREFIX = 'lpy_';
+/* reads go through the shared KV queue (template kvFetch: max 4 in flight, dedupes queued GETs) */
+function kvf(u, o) { return (window.SJ && window.SJ.kvFetch || fetch)(u, o) }
 var wrap = document.getElementById('moneyWrap'); if (!wrap) return;
 var $ = function (s, r) { return (r || document).querySelector(s) };
 var SLUGS = T.people.map(function (p) { return p.slug });
@@ -25,7 +27,7 @@ function b64d(s) { try { s = String(s || '').replace(/-/g, '+').replace(/_/g, '/
 function fnv(s) { var h = 0x811c9dc5; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0 } return h.toString(36) }
 function rawGet(key, tries) {
   tries = tries || 3;
-  return fetch(KV.base + '/GetValue/' + KV.app + '/' + encodeURIComponent(key), { cache: 'no-store' })
+  return kvf(KV.base + '/GetValue/' + KV.app + '/' + encodeURIComponent(key), { cache: 'no-store' })
     .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json() })
     .then(function (v) { return typeof v === 'string' ? v : '' })
     .catch(function (e) { if (tries > 1) return wait(450 * (4 - tries)).then(function () { return rawGet(key, tries - 1) }); throw e });
@@ -362,5 +364,5 @@ document.addEventListener('sj:tab', function () { if (SJ.cur() === 'money') { an
 if (SJ.cur() === 'money') animOnce();
 setInterval(function () { if (SJ.cur() === 'money' && !document.hidden) loadAll() }, 45000);
 paint();
-if (SJ.cur() === 'money') loadAll(true); else setTimeout(function () { loadAll(true) }, 5000);
+if (SJ.cur() === 'money') loadAll(true); else SJ.whenIdle(function () { if (!lastLoad) loadAll(true) }, 8000); /* opening Money loads it sooner */
 window.SJMoney = { entries: entries, balances: function () { return balances(entries()) }, plan: function () { return plan(balances(entries())) }, loadAll: loadAll, sync: syncMine };

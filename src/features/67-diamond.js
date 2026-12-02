@@ -13,6 +13,8 @@
    API: window.SJDiamond (see bottom). Events: 'sj:diamond' {id} on a find, 'sj:diamond-mode' {on} on toggle. */
 var SJ = window.SJ, E = window.SJEggs2; if (!SJ || !E) return;
 var T = SJ.T, LS = SJ.LS, esc = SJ.esc, reduce = !!SJ.reduce, KV = T.votes_store;
+/* reads go through the shared KV queue (template kvFetch: max 4 in flight, dedupes queued GETs) */
+function kvf(u, o) { return (window.SJ && window.SJ.kvFetch || fetch)(u, o) }
 var $ = function (s, r) { return (r || document).querySelector(s) };
 var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)) };
 var root = document.documentElement;
@@ -347,7 +349,7 @@ var dirty = LS.get('sjDiamondDirty', false), busy = false;
 function kurl(op, key, v) { return KV.base + '/' + op + '/' + KV.app + '/' + encodeURIComponent(key) + (v != null ? '/' + encodeURIComponent(v) : '') }
 function kget(key, tries) {
   tries = tries || 3;
-  return fetch(kurl('GetValue', key), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json() })
+  return kvf(kurl('GetValue', key), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json() })
     .then(function (v) { return typeof v === 'string' ? v : '' })
     .catch(function (e) { if (tries > 1) return new Promise(function (r) { setTimeout(r, 500) }).then(function () { return kget(key, tries - 1) }); throw e });
 }

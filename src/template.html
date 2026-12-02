@@ -265,7 +265,8 @@ main{padding-bottom:calc(var(--tabh) + 28px + var(--safe-b))}
 .days-rail{display:flex;transition:transform .38s var(--ease);will-change:transform}
 .days-rail.drag{transition:none}
 .day{flex:0 0 100%;min-width:0}
-.daybanner{position:relative;height:clamp(220px,42vw,360px);overflow:hidden;color:#fff}
+.daybanner{position:relative;height:clamp(220px,42vw,360px);overflow:hidden;color:#fff;background:linear-gradient(160deg,#3F6E8F,#0F6F8A 55%,#1B9AA0)}
+[data-theme="dark"] .daybanner{background:linear-gradient(160deg,#0B2533,#06161F 60%,#0D3B3F)}
 .daybanner img{width:100%;height:100%;object-fit:cover}
 .daybanner::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 20%,rgba(8,22,30,.82) 100%)}
 .daybanner .t{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:16px 18px;max-width:1080px;margin:0 auto}
@@ -760,7 +761,7 @@ body.gated #prog{display:none}
   <button class="bt tap on" data-go="overview"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
   <button class="bt tap" data-go="days"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Days</button>
   <button class="bt tap" data-go="plans"><svg viewBox="0 0 24 24"><path d="M7 11l3 3 7-7"/><path d="M20 12v6a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h9"/></svg>Vote<span class="badge" id="voteBadge" hidden></span></button>
-  <button class="bt tap" data-go="map-tab"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Map</button>
+  <button class="bt tap" data-go="money"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg>Money</button>
   <button class="bt tap" id="moreBtn"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>More</button>
 </nav>
 <div class="sheet-bg" id="sheetBg"></div>
@@ -851,11 +852,14 @@ function tickCount(){
 }
 
 /* ---------- NAV ---------- */
+/* phone bottom bar: Money replaced Map (Map moved into More). Five tabs keeps every target ≥60px wide at 320px, and Money is
+   something you act on (pay Noah, "I paid", split a dinner); the Map is browsing, and each stop already links to directions. */
+var PHONE_BAR=['overview','days','plans','money'];
 var TABS=[['overview','Home','🏠'],['days','Days','📅'],['plans','Vote','🗳️'],['lodging','The House','🏡'],['travel','Flights','✈️'],['map-tab','Map','🗺️'],['food','Food','🍽️'],['booking','Booking','✅'],['money','Money','💸'],['packing','Packing','🧳']];
 function buildNav(){
   $('#dtabs').innerHTML=TABS.map(function(t){return '<button class="dtab tap" data-go="'+t[0]+'">'+t[1]+'</button>'}).join('')+'<button class="dtab tap dmore" id="dMore">More ▾</button>';
   $('#dMore').addEventListener('click',function(){$('#moreBtn').click()});
-  $('#sheetGrid').innerHTML=TABS.filter(function(t){return ['overview','days','plans','map-tab'].indexOf(t[0])<0}).map(function(t){return '<button class="sheet-b tap" data-go="'+t[0]+'"><span>'+t[2]+'</span>'+t[1]+'</button>'}).join('')+'<button class="sheet-b tap" id="sheetTheme"><span>🌗</span>Light / dark</button>';
+  $('#sheetGrid').innerHTML=TABS.filter(function(t){return PHONE_BAR.indexOf(t[0])<0}).map(function(t){return '<button class="sheet-b tap" data-go="'+t[0]+'"><span>'+t[2]+'</span>'+t[1]+'</button>'}).join('')+'<button class="sheet-b tap" id="sheetTheme"><span>🌗</span>Light / dark</button>';
   document.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(!b)return;e.preventDefault();buzz(6);go(b.dataset.go);closeSheet();});
   $('#moreBtn').addEventListener('click',function(){buzz(6);buildNav2();$('#sheet').classList.add('on');$('#sheetBg').classList.add('on')});
   $('#sheetBg').addEventListener('click',closeSheet);
@@ -872,7 +876,8 @@ function go(id,fromHash){
   if(!document.getElementById(id))return;
   cur=id;$$('.panel').forEach(function(p){p.classList.toggle('on',p.id===id)});
   $$('[data-go]').forEach(function(b){if(b.classList.contains('bt')||b.classList.contains('dtab'))b.classList.toggle('on',b.dataset.go===id)});
-  var more=['lodging','travel','food','booking','money','packing'].indexOf(id)>=0;$('#moreBtn').classList.toggle('on',more);var dm=$('#dMore');if(dm)dm.classList.toggle('on',more&&id!=='money');
+  /* phone: everything not on the bottom bar lives in the More sheet; desktop 1000–1399px: only these five hide behind More ▾ */
+  $('#moreBtn').classList.toggle('on',PHONE_BAR.indexOf(id)<0);var dm=$('#dMore');if(dm)dm.classList.toggle('on',['lodging','travel','food','booking','packing'].indexOf(id)>=0);
   /* real history entries, so the browser Back button goes to the previous tab instead of leaving the site */
   if(!fromHash&&location.hash!=='#'+id)history.pushState(null,'','#'+id);
   window.scrollTo({top:0,behavior:'instant'});
@@ -913,11 +918,15 @@ function costHTML(c){if(!c)return'';var t=costTotals(c),G={core:'Everyone pays t
    (c.foot?'<p class="muted" style="font-size:13px;margin:12px 0 0">'+c.foot+'</p>':'')+'</div>'}
 function renderYou(){
   var p=me(),c=$('#youCard');if(!c)return;
-  var todos=T.booking.filter(function(b){return !b.done&&(b.who==='all'||(p&&b.who===p.slug)||(p&&Array.isArray(b.who)&&b.who.indexOf(p.slug)>=0))}).slice(0,3);
+  /* your list = personal jobs (who:'all' = everyone does their own: flights, ID, paying Noah) + whatever you own (Griffin's bookings), minus what you ticked */
+  var tk=LS.get('sjTicks',{})||{};
   var myv=p?(votes[p.slug]||{}):{};var left=T.activities.filter(function(a){return a.status==='vote'&&myv[a.id]==null}).length;
+  var URG={now:0,soon:1,later:2};
+  var todos=T.booking.filter(function(b){return !b.done&&!tk[b.id]&&!(b.id==='vote'&&p)/* the vote line above covers it */&&(b.who==='all'||(p&&b.who===p.slug)||(p&&Array.isArray(b.who)&&b.who.indexOf(p.slug)>=0))})
+    .map(function(b,k){return [b,k]}).sort(function(a,z){return (URG[a[0].urgency]-URG[z[0].urgency])||(a[1]-z[1])}).map(function(x){return x[0]}).slice(0,3);
   c.innerHTML='<div class="row">'+(p?avatar(p):'<span class="av" style="background:var(--muted)">?</span>')+'<div><div class="eyebrow">'+(p?'Your trip':'Hi there')+'</div><h3 style="margin:0">'+(p?'Hey '+esc(p.name)+' 👋':'Pick yourself to personalise this')+'</h3></div></div>'+
    '<div class="todo-mini">'+(p&&left?'<button class="it tap" data-go="plans" style="text-align:left;cursor:pointer">🗳️ <span><b>'+left+'</b> plan'+(left>1?'s':'')+' still need your vote</span></button>':'')+
-   todos.map(function(b){return '<button class="it tap" data-go="booking" style="text-align:left;cursor:pointer">'+(b.urgency==='now'?'🔴':'🟡')+' <span>'+esc(b.title)+(b.when?' <span class="muted">· '+esc(b.when)+'</span>':'')+'</span></button>'}).join('')+
+   todos.map(function(b){return '<button class="it tap" data-go="'+esc(b.go||'booking')+'" style="text-align:left;cursor:pointer">'+(b.urgency==='now'?'🔴':'🟡')+' <span>'+esc(b.title)+(b.when?' <span class="muted">· '+esc(b.when)+'</span>':'')+'</span></button>'}).join('')+
    (!p?'<button class="it tap" id="pickMe" style="cursor:pointer">👤 <span>Tell the site who you are</span></button>':'')+'</div>';
   var pm=$('#pickMe');if(pm)pm.addEventListener('click',openPicker);
 }
@@ -927,7 +936,7 @@ function openPicker(){
   $('#sheet').classList.add('on');$('#sheetBg').classList.add('on');
 }
 document.addEventListener('click',function(e){var b=e.target.closest('[data-who]');if(!b)return;buzz(10);setWho(b.dataset.who||null);closeSheet();buildNav2();toast(b.dataset.who?'Hi '+PBY[b.dataset.who].name+'!':'Browsing as a guest')});
-function buildNav2(){var g=$('#sheetGrid');delete g.dataset.mode;g.innerHTML=TABS.filter(function(t){return ['overview','days','plans','map-tab'].indexOf(t[0])<0}).map(function(t){return '<button class="sheet-b tap" data-go="'+t[0]+'"><span>'+t[2]+'</span>'+t[1]+'</button>'}).join('')+'<button class="sheet-b tap" id="sheetTheme"><span>🌗</span>Light / dark</button><button class="sheet-b tap" id="sheetWelcome"><span>🌅</span>Welcome screen</button>';$('#sheetTheme').addEventListener('click',function(){toggleTheme();closeSheet()});$('#sheetWelcome').addEventListener('click',function(){location.href=location.pathname})}
+function buildNav2(){var g=$('#sheetGrid');delete g.dataset.mode;g.innerHTML=TABS.filter(function(t){return PHONE_BAR.indexOf(t[0])<0}).map(function(t){return '<button class="sheet-b tap" data-go="'+t[0]+'"><span>'+t[2]+'</span>'+t[1]+'</button>'}).join('')+'<button class="sheet-b tap" id="sheetTheme"><span>🌗</span>Light / dark</button><button class="sheet-b tap" id="sheetWelcome"><span>🌅</span>Welcome screen</button>';$('#sheetTheme').addEventListener('click',function(){toggleTheme();closeSheet()});$('#sheetWelcome').addEventListener('click',function(){location.href=location.pathname})}
 
 /* ---------- DAYS (tabs + swipe) ---------- */
 var curDay=0;
@@ -961,7 +970,10 @@ function renderDays(){
 }
 function showDay(i,noscroll){if(curDay!==i)document.dispatchEvent(new Event('sj:tab'));curDay=i;var rail=$('#daysRail');rail.style.transform='translateX('+(-i*100)+'%)';
   $$('.dchip').forEach(function(b,k){b.classList.toggle('on',k===i);b.setAttribute('aria-selected',k===i)});
-  var c=$$('.dchip')[i];if(c)c.scrollIntoView({inline:'center',block:'nearest',behavior:reduce?'auto':'smooth'});
+  /* scroll only the chip strip sideways; scrollIntoView({block:'nearest'}) dragged the whole page ~500px down */
+  var c=$$('.dchip')[i],strip=$('#dchips');if(c&&strip&&strip.scrollWidth>strip.clientWidth){var sr=strip.getBoundingClientRect(),cr=c.getBoundingClientRect();strip.scrollTo({left:Math.max(0,strip.scrollLeft+(cr.left-sr.left)-(strip.clientWidth-cr.width)/2),behavior:reduce?'auto':'smooth'})}
+  /* warm this day's and the neighbours' banners so a swipe never lands on a blank photo */
+  [i-1,i,i+1].forEach(function(k){var im=document.querySelector('#day'+k+' .daybanner img');if(!im||im.complete)return;if(im.loading==='lazy')im.loading='eager';if(k===i)im.fetchPriority='high';var pre=new Image();pre.decoding='async';pre.src=im.getAttribute('src')});
   /* height follows the active day so the page doesn't scroll into empty space */
   $$('.day').forEach(function(d,k){d.style.height=k===i?'auto':'0px';d.style.overflow=k===i?'visible':'hidden'});
   if(!noscroll)window.scrollTo({top:0,behavior:'instant'});
@@ -975,7 +987,21 @@ if(!vDirty||typeof vDirty!=='object')vDirty={};
    extension), which silently ate every "biobay.2" vote. dec() still reads the old dotted form. */
 function enc(o){return Object.keys(o).sort().filter(function(k){return /^[a-z]+$/.test(k)&&(o[k]===0||o[k]===1||o[k]===2)}).map(function(k){return k+o[k]}).join('~')||'-'}
 function dec(s){var o={};String(s||'').split('~').forEach(function(p){var m=/^([a-z]+)\.?([012])$/.exec(p);if(m)o[m[1]]=+m[2]});return o}
-function kvGet(slug){return fetch(KV.base+'/GetValue/'+KV.app+'/'+encodeURIComponent(KV.prefix+slug),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(v){return dec(typeof v==='string'?v:'')})}
+/* Shared read queue for the KV store. Every module's GETs go through SJ.kvFetch: at most KV_MAX in flight (before this, each module ran
+   its own 3 workers and boot peaked at 16–18 reads in flight), FIFO, and an identical GET that hasn't left yet is shared
+   (each caller gets its own clone of the Response). Writes don't go through here. A request that hangs frees its slot after 8 s.
+   No backoff on errors: on Dec 2 the store 503'd ~50% of reads even one at a time from curl, so slowing down didn't help;
+   the modules keep their own retries. */
+var kvQ=[],kvN=0,KV_MAX=6,kvWait={};
+function kvFetch(url,opts){var e=kvWait[url];
+  if(!e){e={url:url,opts:opts};e.p=new Promise(function(res,rej){e.res=res;e.rej=rej});kvWait[url]=e;kvQ.push(e);kvPump()}
+  return e.p.then(function(r){return r.clone()})}
+function kvPump(){while(kvN<KV_MAX&&kvQ.length)kvRun(kvQ.shift())}
+function kvRun(e){delete kvWait[e.url];kvN++;var freed=false;function free(){if(freed)return;freed=true;kvN--;kvPump()}var t=setTimeout(free,8000);
+  fetch(e.url,e.opts).then(function(r){clearTimeout(t);free();e.res(r)},function(x){clearTimeout(t);free();e.rej(x)})}
+/* run fn once the page is idle, but not before `ms` (background syncs that nothing on screen is waiting for) */
+function whenIdle(fn,ms){setTimeout(function(){if(window.requestIdleCallback)requestIdleCallback(function(){fn()},{timeout:2500});else fn()},ms||0)}
+function kvGet(slug){return kvFetch(KV.base+'/GetValue/'+KV.app+'/'+encodeURIComponent(KV.prefix+slug),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(v){return dec(typeof v==='string'?v:'')})}
 function kvPut(slug,o){return fetch(KV.base+'/UpdateValue/'+KV.app+'/'+encodeURIComponent(KV.prefix+slug)+'/'+encodeURIComponent(enc(o)),{method:'POST',mode:'no-cors'})}
 function loadVotes(){
   $('#vstatus').textContent='Loading everyone\'s votes…';
@@ -1137,12 +1163,12 @@ function renderBooking(){var W=$('#bookingWrap');if(!W)return;var p=me();
   W.innerHTML='<div class="sec-head"><div class="eyebrow">Checklist</div><h2>Booking</h2><p>Big ticks save on this phone. Booked items show done for everyone.</p></div>'+
    '<div class="card"><b>'+done+' of '+items.length+' done</b><div class="prog"><i id="progBar" data-w="'+(done/items.length*100)+'"></i></div><span class="muted" style="font-size:13px">'+(p?'Showing everything; yours are tagged.':'')+'</span></div>'+
    groups.map(function(g){var list=items.filter(function(b){return g[0]==='done'?isDone(b):(!isDone(b)&&b.urgency===g[0])});if(!list.length)return'';
-    return '<div class="sec-head" style="margin-top:22px"><h3>'+g[1]+'</h3></div><div class="bk">'+list.map(function(b){var mineTag=p&&(b.who==='all'||b.who===p.slug||(Array.isArray(b.who)&&b.who.indexOf(p.slug)>=0));
-      return '<div class="card bk-item'+(isDone(b)?' isdone':'')+'"><button class="tick tap'+(isDone(b)?' on':'')+'" data-tick="'+b.id+'" '+(b.done?'disabled':'')+' aria-label="Mark done">✓</button><div><h4>'+esc(b.title)+'</h4>'+(b.text?'<p>'+b.text+'</p>':'')+'<div class="meta">'+(b.done?'<span class="pill done">Booked</span>':'<span class="pill '+b.urgency+'">'+esc(b.when||'')+'</span>')+(b.owner?'<span class="chip">👤 '+esc(b.owner)+'</span>':'')+(mineTag?'<span class="chip" style="border-color:var(--accent);color:var(--accent)">You</span>':'')+'</div>'+(b.url?'<div style="margin-top:8px">'+ext(b.url,b.url_label||'Open','↗')+'</div>':'')+'</div></div>'}).join('')+'</div>'}).join('');
+    return '<div class="sec-head" style="margin-top:22px"><h3>'+g[1]+'</h3></div><div class="bk">'+list.map(function(b){var mineTag=p&&!b.done&&(b.who==='all'||b.who===p.slug||(Array.isArray(b.who)&&b.who.indexOf(p.slug)>=0));
+      return '<div class="card bk-item'+(isDone(b)?' isdone':'')+'"><button class="tick tap'+(isDone(b)?' on':'')+'" data-tick="'+b.id+'" '+(b.done?'disabled':'')+' aria-label="Mark done">✓</button><div><h4>'+esc(b.title)+'</h4>'+(b.text?'<p>'+b.text+'</p>':'')+'<div class="meta">'+(b.done?'<span class="pill done">Booked</span>':'<span class="pill '+b.urgency+'">'+esc(b.when||'')+'</span>')+(b.owner&&!(mineTag&&b.who!=='all')?'<span class="chip">👤 '+esc(b.owner)+'</span>':'')+(mineTag?'<span class="chip" style="border-color:var(--accent);color:var(--accent)">You</span>':'')+'</div>'+((b.url||b.go)?'<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:8px">'+(b.go?'<button class="lk tap" data-go="'+esc(b.go)+'">'+esc(b.go_label||'Open')+'</button>':'')+(b.url?ext(b.url,b.url_label||'Open','↗'):'')+'</div>':'')+'</div></div>'}).join('')+'</div>'}).join('');
   if(cur==='booking')animProg();
 }
 function animProg(){var b=$('#progBar');if(!b)return;b.style.width='0';requestAnimationFrame(function(){requestAnimationFrame(function(){b.style.width=b.dataset.w+'%'})})}
-document.addEventListener('click',function(e){var t=e.target.closest('[data-tick]');if(!t||t.disabled)return;var id=t.dataset.tick;ticks[id]=!ticks[id];LS.set('sjTicks',ticks);buzz(ticks[id]?[8,40,8]:8);renderBooking();if(ticks[id])confetti(10)});
+document.addEventListener('click',function(e){var t=e.target.closest('[data-tick]');if(!t||t.disabled)return;var id=t.dataset.tick;ticks[id]=!ticks[id];LS.set('sjTicks',ticks);buzz(ticks[id]?[8,40,8]:8);renderBooking();renderYou();if(ticks[id])confetti(10)});
 
 /* ---------- PACKING ---------- */
 var packed=LS.get('sjPacked',{});
@@ -1357,7 +1383,7 @@ function pKey(slug){return KV.base+'/GetValue/'+KV.app+'/'+encodeURIComponent('l
    last; a read reassembles, checks the hash and parses. A header that is itself a base64url record is the old one-key format. */
 var PCH=190;
 function fnv(s){var h=0x811c9dc5;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h.toString(36)}
-function rawGet(key){return fetch(KV.base+'/GetValue/'+KV.app+'/'+encodeURIComponent(key),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(v){return typeof v==='string'?v:''})}
+function rawGet(key){return kvFetch(KV.base+'/GetValue/'+KV.app+'/'+encodeURIComponent(key),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(v){return typeof v==='string'?v:''})}
 function rawPut(key,val){return fetch(KV.base+'/UpdateValue/'+KV.app+'/'+encodeURIComponent(key)+'/'+encodeURIComponent(val),{method:'POST',mode:'no-cors'})}
 function pGetOnce(slug){return rawGet('lpi_'+slug).then(function(h){var m=/^(\d{1,2})-([0-9a-z]{1,8})$/.exec(h||'');
   if(!m)return h&&h.length>2?b64d(h):null;
@@ -1474,6 +1500,8 @@ personalize();
 window.SJ={T:T,PBY:PBY,MEDIA:MEDIA,go:go,showDay:showDay,cur:function(){return cur},curDay:function(){return curDay},who:function(){return who},
   setWho:setWho,openPicker:openPicker,mapFallback:function(){return initLeaflet()},toast:toast,buzz:buzz,confetti:confetti,esc:esc,avatar:avatar,reduce:reduce,
   personalize:personalize,isIn:isIn,votes:function(){return votes},LS:LS,
+  /* shared KV read queue + idle scheduler (see kvFetch): modules use these for every GET to the store */
+  kvFetch:kvFetch,whenIdle:whenIdle,
   /* read-only copy of a person's personal record {s,c,j} (95-weekgrid) */
   planOf:function(slug){return JSON.parse(JSON.stringify(pRec(slug)))},
   /* own plans for the current person (used by the inbox's "My plan"): addPlan({d:dayIndex,t:"HH:MM",n,x}) → id or null */
