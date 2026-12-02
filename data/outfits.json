@@ -1,0 +1,710 @@
+{
+  "_note": "Outfits + suitcase planner (src/features/99d-outfits.*). Item and group ids are PERMANENT (letters only, they go into the KV value lpp_<slug>): append new ones, never rename. v = rough packed volume in litres (rolled). Bag capacities are usable litres, not the box volume.",
+  "bags": [
+    {
+      "id": "p",
+      "name": "Personal item only",
+      "short": "Free bag",
+      "dims": "18 × 14 × 8 in, under the seat",
+      "cap": 26,
+      "note": "Free on every Frontier fare. Think a normal backpack."
+    },
+    {
+      "id": "c",
+      "name": "Personal item + carry-on",
+      "short": "+ Carry-on",
+      "dims": "adds 24 × 16 × 10 in, overhead",
+      "cap": 76,
+      "note": "Included in the Economy Bundle. Extra on a base fare."
+    },
+    {
+      "id": "k",
+      "name": "+ Checked bag",
+      "short": "+ Checked",
+      "dims": "62 linear in, 40 lb",
+      "cap": 156,
+      "note": "Extra. Cheapest when added at booking."
+    }
+  ],
+  "bag_link": {
+    "url": "https://www.flyfrontier.com/travel/travel-info/bag-options/",
+    "label": "Frontier bag sizes"
+  },
+  "plane_note": "The meter assumes you wear your bulkiest shoes, one bottom and your light layer on the plane. Those don't count.",
+  "slots": [
+    {
+      "id": "top",
+      "label": "Top"
+    },
+    {
+      "id": "bottom",
+      "label": "Bottom"
+    },
+    {
+      "id": "shoes",
+      "label": "Shoes"
+    },
+    {
+      "id": "extra",
+      "label": "Extra"
+    }
+  ],
+  "items": [
+    {
+      "id": "tee",
+      "name": "T-shirts",
+      "slot": "top",
+      "v": 0.8,
+      "start": 3
+    },
+    {
+      "id": "tank",
+      "name": "Tank tops",
+      "slot": "top",
+      "v": 0.5,
+      "start": 1
+    },
+    {
+      "id": "sunsh",
+      "name": "Sun shirt / rash guard",
+      "slot": "top",
+      "v": 0.6,
+      "start": 1,
+      "tags": [
+        "sun"
+      ]
+    },
+    {
+      "id": "btn",
+      "name": "Button-down / nice top",
+      "slot": "top",
+      "v": 1.0,
+      "start": 1,
+      "tags": [
+        "nice"
+      ]
+    },
+    {
+      "id": "gtop",
+      "name": "Going-out tops",
+      "slot": "top",
+      "v": 0.6,
+      "start": 2,
+      "tags": [
+        "nice"
+      ]
+    },
+    {
+      "id": "sho",
+      "name": "Shorts",
+      "slot": "bottom",
+      "v": 0.8,
+      "start": 2
+    },
+    {
+      "id": "ath",
+      "name": "Athletic shorts / leggings (can get wrecked)",
+      "slot": "bottom",
+      "v": 0.6,
+      "start": 1,
+      "tags": [
+        "ruin"
+      ]
+    },
+    {
+      "id": "pnt",
+      "name": "Pants / jeans",
+      "slot": "bottom",
+      "v": 1.6,
+      "start": 1,
+      "tags": [
+        "nice",
+        "long"
+      ]
+    },
+    {
+      "id": "drs",
+      "name": "Dress / skirt / nice shorts",
+      "slot": "bottom",
+      "v": 0.9,
+      "start": 0,
+      "tags": [
+        "nice"
+      ]
+    },
+    {
+      "id": "swm",
+      "name": "Swimsuits",
+      "slot": "bottom",
+      "v": 0.4,
+      "start": 2,
+      "tags": [
+        "swim"
+      ]
+    },
+    {
+      "id": "snk",
+      "name": "Sneakers",
+      "slot": "shoes",
+      "v": 5,
+      "start": 1,
+      "tags": [
+        "closed"
+      ],
+      "plane": 1
+    },
+    {
+      "id": "old",
+      "name": "Sneakers you can ruin",
+      "slot": "shoes",
+      "v": 5,
+      "start": 0,
+      "tags": [
+        "closed",
+        "ruin"
+      ]
+    },
+    {
+      "id": "nic",
+      "name": "Nice shoes",
+      "slot": "shoes",
+      "v": 4,
+      "start": 0,
+      "tags": [
+        "closed",
+        "nice"
+      ]
+    },
+    {
+      "id": "sdl",
+      "name": "Sandals (real ones)",
+      "slot": "shoes",
+      "v": 1.5,
+      "start": 1,
+      "tags": [
+        "nice"
+      ]
+    },
+    {
+      "id": "ff",
+      "name": "Flip-flops / slides",
+      "slot": "shoes",
+      "v": 0.9,
+      "start": 1,
+      "tags": [
+        "wet"
+      ]
+    },
+    {
+      "id": "wtr",
+      "name": "Water shoes",
+      "slot": "shoes",
+      "v": 1.5,
+      "start": 0,
+      "tags": [
+        "wet"
+      ]
+    },
+    {
+      "id": "hat",
+      "name": "Hat / cap",
+      "slot": "extra",
+      "v": 1.0,
+      "start": 1
+    },
+    {
+      "id": "sun",
+      "name": "Sunglasses",
+      "slot": "extra",
+      "v": 0.3,
+      "start": 1
+    },
+    {
+      "id": "cov",
+      "name": "Cover-up",
+      "slot": "extra",
+      "v": 0.5,
+      "start": 0
+    },
+    {
+      "id": "rain",
+      "name": "Light rain jacket",
+      "slot": "extra",
+      "v": 1.0,
+      "start": 1
+    },
+    {
+      "id": "lyr",
+      "name": "Light layer (AC is cold)",
+      "slot": "extra",
+      "v": 2.0,
+      "start": 1,
+      "plane": 1
+    },
+    {
+      "id": "xb",
+      "name": "Small cross-body / belt bag",
+      "slot": "extra",
+      "v": 0.7,
+      "start": 0
+    },
+    {
+      "id": "und",
+      "name": "Underwear",
+      "slot": "none",
+      "v": 0.15,
+      "start": 6
+    },
+    {
+      "id": "sck",
+      "name": "Socks",
+      "slot": "none",
+      "v": 0.15,
+      "start": 3
+    },
+    {
+      "id": "slp",
+      "name": "Sleepwear",
+      "slot": "none",
+      "v": 0.8,
+      "start": 1
+    },
+    {
+      "id": "toi",
+      "name": "Toiletries (liquids 3.4 oz max)",
+      "slot": "none",
+      "v": 2.0,
+      "start": 1
+    },
+    {
+      "id": "spf",
+      "name": "Reef-safe sunscreen, travel size",
+      "slot": "none",
+      "v": 0.2,
+      "start": 1
+    },
+    {
+      "id": "med",
+      "name": "Meds (motion sickness, ibuprofen, yours)",
+      "slot": "none",
+      "v": 0.3,
+      "start": 1
+    },
+    {
+      "id": "chg",
+      "name": "Charger + long cable",
+      "slot": "none",
+      "v": 0.4,
+      "start": 1
+    },
+    {
+      "id": "bat",
+      "name": "Portable battery",
+      "slot": "none",
+      "v": 0.3,
+      "start": 0
+    },
+    {
+      "id": "pch",
+      "name": "Waterproof phone pouch",
+      "slot": "none",
+      "v": 0.1,
+      "start": 0
+    },
+    {
+      "id": "id",
+      "name": "Physical ID + driver's license",
+      "slot": "none",
+      "v": 0,
+      "start": 1
+    },
+    {
+      "id": "card",
+      "name": "Physical card + some cash",
+      "slot": "none",
+      "v": 0,
+      "start": 1
+    }
+  ],
+  "musts": [
+    {
+      "id": "swim",
+      "label": "A swimsuit (two is better)",
+      "why": "Pool, beach, boat, jet skis.",
+      "any": [
+        "swm"
+      ]
+    },
+    {
+      "id": "closed",
+      "label": "Closed-toe shoes for the ATV",
+      "why": "Required by the tour. They come back muddy.",
+      "any": [
+        "old",
+        "snk"
+      ],
+      "act": "atv"
+    },
+    {
+      "id": "spf",
+      "label": "Reef-safe sunscreen",
+      "why": "Mineral, no oxybenzone. The boat expects it. 3.4 oz max in your bag; buy a big one there.",
+      "any": [
+        "spf"
+      ]
+    },
+    {
+      "id": "id",
+      "label": "Physical ID + driver's license",
+      "why": "Flights, ATV, jet skis. A photo of it doesn't count.",
+      "any": [
+        "id"
+      ]
+    },
+    {
+      "id": "nice",
+      "label": "One dinner outfit",
+      "why": "Two dinners with a set menu. No swimwear, no flip-flops.",
+      "all": [
+        [
+          "btn",
+          "gtop",
+          "drs"
+        ],
+        [
+          "pnt",
+          "drs",
+          "sho"
+        ],
+        [
+          "nic",
+          "sdl",
+          "snk"
+        ]
+      ]
+    },
+    {
+      "id": "walk",
+      "label": "Shoes you can walk 2 miles in",
+      "why": "Old San Juan is cobblestones and hills. Not flip-flops.",
+      "any": [
+        "snk",
+        "sdl",
+        "old"
+      ]
+    },
+    {
+      "id": "rain",
+      "label": "Rain jacket or a plan for rain",
+      "why": "Showers most days. Usually 20 minutes.",
+      "any": [
+        "rain"
+      ]
+    },
+    {
+      "id": "sunp",
+      "label": "Hat or sunglasses",
+      "why": "UV is high all day.",
+      "any": [
+        "hat",
+        "sun"
+      ]
+    }
+  ],
+  "looks": {
+    "travel": {
+      "name": "Plane",
+      "emoji": "✈️",
+      "tip": "Wear the bulky stuff: sneakers, pants, the layer. The plane is cold and it all frees up bag space.",
+      "need": {}
+    },
+    "beach": {
+      "name": "Beach + pool",
+      "emoji": "🏖️",
+      "tip": "Swimsuit, cover or tee, flip-flops. Reapply SPF every 2 hours.",
+      "need": {
+        "bottom": [
+          "swim"
+        ]
+      },
+      "bad": {
+        "shoes": [
+          "closed"
+        ]
+      }
+    },
+    "boat": {
+      "name": "Catamaran",
+      "emoji": "⛵",
+      "tip": "Swimsuit under, sun shirt over, flip-flops or water shoes. Everything gets wet. Phone in a pouch, take the motion pill before you board.",
+      "need": {
+        "bottom": [
+          "swim"
+        ]
+      },
+      "bad": {
+        "shoes": [
+          "closed"
+        ]
+      }
+    },
+    "atv": {
+      "name": "ATV",
+      "emoji": "🏍️",
+      "tip": "Closed shoes (required) and clothes you can throw away. Swimsuit under for the river swim. Pack a plastic bag for the muddy stuff. Long pants if you react to poison ivy.",
+      "need": {
+        "shoes": [
+          "closed"
+        ]
+      },
+      "bad": {
+        "shoes": [
+          "wet"
+        ]
+      }
+    },
+    "jetski": {
+      "name": "Jet skis",
+      "emoji": "🌊",
+      "tip": "Swimsuit, sun shirt, nothing that can fly off. Hats leave. Bring the physical license.",
+      "need": {
+        "bottom": [
+          "swim"
+        ]
+      }
+    },
+    "forts": {
+      "name": "Forts + Old San Juan",
+      "emoji": "🏰",
+      "tip": "Hot, little shade, about 2 miles of cobblestones and hills. Real shoes, hat, water.",
+      "bad": {
+        "shoes": [
+          "wet"
+        ]
+      }
+    },
+    "dinner": {
+      "name": "Nice dinner",
+      "emoji": "🍽️",
+      "tip": "No dress code posted. Smart casual is the safe read: no swimwear, no athletic stuff, no flip-flops. Bring the layer, the AC is cold.",
+      "need": {
+        "top": [
+          "nice"
+        ]
+      },
+      "bad": {
+        "shoes": [
+          "wet"
+        ],
+        "bottom": [
+          "swim",
+          "ruin"
+        ]
+      }
+    },
+    "casual": {
+      "name": "Dinner",
+      "emoji": "🍴",
+      "tip": "Whatever you're wearing, plus real shoes if you're walking."
+    },
+    "house": {
+      "name": "At the house",
+      "emoji": "🏠",
+      "tip": "Swimsuit and slides. Nobody's checking."
+    },
+    "salsa": {
+      "name": "Salsa at La Factoría",
+      "emoji": "💃",
+      "tip": "Hot and packed. Breathable top, closed shoes you can dance in and get stepped on.",
+      "bad": {
+        "shoes": [
+          "wet"
+        ],
+        "bottom": [
+          "swim"
+        ]
+      }
+    },
+    "out": {
+      "name": "Going out",
+      "emoji": "🌙",
+      "tip": "Street-party bars. Shoes that can take a spilled drink, no flip-flops.",
+      "bad": {
+        "shoes": [
+          "wet"
+        ],
+        "bottom": [
+          "swim"
+        ]
+      }
+    },
+    "home": {
+      "name": "Fly home",
+      "emoji": "🧳",
+      "tip": "4:30 AM. Wear the bulky stuff again. Wet swimsuit goes in a plastic bag."
+    }
+  },
+  "rules": [
+    {
+      "re": "Frontier",
+      "look": "travel"
+    },
+    {
+      "re": "ATV",
+      "look": "atv"
+    },
+    {
+      "re": "Catamaran",
+      "look": "boat"
+    },
+    {
+      "re": "jet ski",
+      "look": "jetski"
+    },
+    {
+      "re": "Morro|Cristóbal|The walk",
+      "look": "forts"
+    },
+    {
+      "re": "Nice dinner|private room",
+      "look": "dinner"
+    },
+    {
+      "re": "Dinner at the house|Back to the house",
+      "look": "house"
+    },
+    {
+      "re": "Dinner",
+      "look": "casual"
+    },
+    {
+      "re": "Going out",
+      "look": "out"
+    },
+    {
+      "re": "beach|pool|Pool",
+      "look": "beach"
+    }
+  ],
+  "group": [
+    {
+      "id": "spk",
+      "name": "Bluetooth speaker",
+      "need": 2,
+      "emoji": "🔊",
+      "note": "Two max. One for the pool, one spare."
+    },
+    {
+      "id": "pong",
+      "name": "Beer pong balls",
+      "need": 1,
+      "emoji": "🏓",
+      "note": "Balls only. Buy cups there."
+    },
+    {
+      "id": "cards",
+      "name": "Card games",
+      "need": 2,
+      "emoji": "🃏",
+      "note": "Cards, Uno, whatever works for 12."
+    },
+    {
+      "id": "strip",
+      "name": "Power strip",
+      "need": 2,
+      "emoji": "🔌",
+      "note": "12 phones, not many outlets."
+    },
+    {
+      "id": "float",
+      "name": "Pool float (deflated)",
+      "need": 2,
+      "emoji": "🛟"
+    },
+    {
+      "id": "aid",
+      "name": "Small first-aid kit",
+      "need": 1,
+      "emoji": "🩹",
+      "note": "Band-aids, blister pads, tweezers."
+    },
+    {
+      "id": "bags",
+      "name": "Ziplocks + trash bags",
+      "need": 1,
+      "emoji": "🛍️",
+      "note": "Wet swimsuits, muddy ATV clothes."
+    },
+    {
+      "id": "drybag",
+      "name": "Dry bag",
+      "need": 2,
+      "emoji": "🎒",
+      "note": "Boat and jet ski days."
+    },
+    {
+      "id": "bigspf",
+      "name": "Big reef-safe sunscreen",
+      "need": 2,
+      "emoji": "🧴",
+      "buy": "Buy on day one at Walgreens on Calle Loíza. Too big for a carry-on."
+    },
+    {
+      "id": "aloe",
+      "name": "Aloe",
+      "need": 1,
+      "emoji": "🌿",
+      "buy": "Buy there with the sunscreen."
+    },
+    {
+      "id": "cups",
+      "name": "Red cups",
+      "need": 1,
+      "emoji": "🥤",
+      "buy": "Buy there."
+    },
+    {
+      "id": "towel",
+      "name": "Beach towels",
+      "need": 0,
+      "emoji": "🏖️",
+      "note": "Check with the host if the house has beach towels before anyone packs one."
+    }
+  ],
+  "products": [
+    {
+      "for": "spf",
+      "brand": "Thinksport",
+      "name": "Mineral sunscreen (reef-safe line)",
+      "url": "https://www.thinksport.com/"
+    },
+    {
+      "for": "wtr",
+      "brand": "Merrell",
+      "name": "Hydro Moc water shoe",
+      "url": "https://www.merrell.com/US/en/hydro-moc/"
+    },
+    {
+      "for": "pack",
+      "brand": "Eagle Creek",
+      "name": "Packing cubes (fits more in the free bag)",
+      "url": "https://www.eaglecreek.com/collections/packing-cubes"
+    },
+    {
+      "for": "drybag",
+      "brand": "Sea to Summit",
+      "name": "Dry bags",
+      "url": "https://seatosummit.com/collections/dry-bags"
+    }
+  ],
+  "weather": {
+    "lat": 18.4496,
+    "lng": -66.0469,
+    "typical": {
+      "hi": 83,
+      "lo": 72,
+      "rain": "Short showers most days",
+      "uv": "UV 10+ (very high)"
+    }
+  }
+}

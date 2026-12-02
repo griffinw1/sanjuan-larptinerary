@@ -196,6 +196,10 @@ def main():
     if os.path.exists(dvp):  # 89c-dinnervote: the two "how fancy" dinner nights
         trip["dinnervote"] = json.load(open(dvp, encoding="utf-8"))
         print("  dinner vote: %d options" % len(trip["dinnervote"].get("options", [])))
+    op = os.path.join(ROOT, "data", "outfits.json")
+    if os.path.exists(op):  # 99d-outfits: suitcase planner + outfit builder (Packing tab)
+        trip["outfits"] = json.load(open(op, encoding="utf-8"))
+        print("  outfits: %d items, %d group items" % (len(trip["outfits"].get("items", [])), len(trip["outfits"].get("group", []))))
     dp = os.path.join(ROOT, "data", "restaurant_details.json")
     if os.path.exists(dp):
         trip["restaurant_details"] = json.load(open(dp, encoding="utf-8"))
