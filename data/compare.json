@@ -60,10 +60,10 @@
           "pp": 187,
           "pp_note": "$141 boat + van ~$46",
           "cmp": 187,
-          "total": 1698,
+          "total": 1692,
           "total_note": "for 12, boat only (tax + fees included)",
           "time": "1:00–5:00 PM",
-          "transport": "East Island's van, house ⇄ Puerto del Rey (~1 hr each way). $525 + fees (~$557) for the group, split by whoever goes. Leaves the house ~11:45 for the 1 PM boat",
+          "transport": "East Island's van, house ⇄ Puerto del Rey (~1 hr each way). $525 + fees (~$557) for the group, split by whoever goes. Leaves the house ~11:15 for the 1 PM boat (check-in is 30–45 min early)",
           "line": "Same island, same company, 4 hours, plus strangers.",
           "pros": [
             "Lunch buffet + drinks included (piña coladas, rum punch, beer)",
@@ -155,7 +155,7 @@
           "cmp": 173,
           "total": 2080,
           "total_note": "for 12, 1-hr ATV, 2 per ATV",
-          "time": "7:30 AM–2:30 PM",
+          "time": "Pickup 7:30 AM (confirm), back ~2:30–3:30",
           "transport": "Van pickup included (Old San Juan, Condado, Isla Verde). Ocean Park isn't listed, so confirm",
           "line": "The whole day handled: ATV, swimming hole, beach. Nobody drives.",
           "pros": [
@@ -170,7 +170,8 @@
           "details": [
             "Priced per seat (driver or passenger), so it's per person.",
             "Pay in full up front; full refund 48+ hrs out. Lunch and tip are extra.",
-            "Group cap is 13, so any other booking that day locks us out."
+            "Group cap is 13, so any other booking that day locks us out.",
+            "Bring a Visa or Mastercard for the damage deposit and 2 towels each (their rules)."
           ],
           "url": "https://puertoricoasalocal.com/packages/rainforest-atv-swimming-and-beach-adventure-in-puerto-rico/",
           "url_label": "Book PR As A Local",
@@ -255,13 +256,13 @@
           "cmp": 77,
           "total": 423,
           "total_note": "~3 skis at ~$141 each with tax",
-          "time": "30 min. Hourly, 9–5",
+          "time": "30 min. Every half hour, 10–5",
           "transport": "Same spot in Piñones, ~$3 each way by Uber",
           "line": "Go fast, go where you want. We already have a guide on ATV day.",
           "pros": [
             "More fun than following a guide",
             "Half the price",
-            "Any hour, 9–5"
+            "Any half hour, 10–5"
           ],
           "cons": [
             "30 min goes fast (60 min is an option)"
@@ -290,10 +291,10 @@
           "total_note": "~3 skis at ~$264 each with tax",
           "time": "90 min. Slots 10 AM, 12, 2, 4",
           "transport": "Leaves from Piñones (Boca de Cangrejos), ~10 min by Uber (~$3 each way)",
-          "line": "A guided 90-min ride along the coast. We already have a guide on ATV day.",
+          "line": "A guided 90-min ride through the lagoons and under the Moscoso bridge. We already have a guide on ATV day.",
           "pros": [
             "90 min, longer ride",
-            "A swim stop"
+            "Lagoons + under the Moscoso bridge"
           ],
           "cons": [
             "Following a guide, again"

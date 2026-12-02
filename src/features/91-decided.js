@@ -1,7 +1,7 @@
 /* 91-decided: "Decided vs open" board on Home.
    One card that answers "what's actually settled?" by reading state the site already has:
-   T.booking done flags, T.activities status, live activity votes (SJ.votes()), the restaurant-nights poll
-   (86-nightspoll's localStorage cache 'sjNights'), flights legs, and the room drafts in T.house_layout.
+   T.booking done flags, T.activities status, live activity votes (SJ.votes()), flights legs, and the room drafts in T.house_layout.
+   (The old "how many restaurant nights" poll, 86-nightspoll, was retired Dec 2; the dinner vote replaced it. Its lpq_ keys are untouched.)
    Read-only: it never writes to the shared store. When something newly crosses into Locked or "majority in"
    since this device last looked, it buzzes + confetti + one toast (remembered per device in 'sjDecSeen'). */
 var SJ = window.SJ; if (!SJ) return;
@@ -53,17 +53,10 @@ function items() {
     it.wait = it.st === 'locked' ? null : t.none; /* nobody owes a vote on something already locked */
     out.push(it);
   });
-  /* restaurant nights poll (86-nightspoll keeps everyone's answers in localStorage) */
-  var ans = LS.get('sjNights', {}) || {}, g = [0, 0, 0], ansd = 0;
-  T.people.forEach(function (p) { var v = ans[p.slug]; if (v === 0 || v === 1 || v === 2) { g[v]++; ansd++ } });
-  var top = g.indexOf(Math.max.apply(null, g)), label = ['no sit-down nights', 'one nice night', 'two nice nights'];
-  out.push({ id: 'nights', ic: '🍽️', t: 'Nice dinners: how many', go: ['plans', 'nightsPoll'],
-    st: ansd && g[top] >= MAJ ? 'leaning' : 'open', lean: 'yes', tag: ansd ? g[top] + ' say ' + top : 'No answers',
-    d: ansd ? ansd + ' of ' + N + ' answered. Leaning ' + label[top] + '.' : 'Nobody has answered the poll.' });
-  /* the private-room dinners booking */
+  /* the Sun + Thu dinners: on the dinner vote (89c) until it closes, then the booking item locks it */
   var nd = BOOK.nicedinners;
-  if (nd) out.push({ id: 'dinners', ic: '🥂', t: 'Private-room dinners', st: nd.done ? 'locked' : 'open', tag: nd.done ? 'Booked' : 'Not booked',
-    d: nd.done ? 'Both rooms booked.' : 'Picked, not booked. ' + (nd.when || ''), go: ['booking'] });
+  if (nd) out.push({ id: 'dinners', ic: '🥂', t: 'Sun + Thu dinners', st: nd.done ? 'locked' : 'open', tag: nd.done ? 'Booked' : 'Vote open',
+    d: nd.done ? 'Both booked.' : 'Current plan: Vianda (Sun) + Mario Pagán (Thu), up for a vote. Not booked.', go: nd.done ? ['booking'] : ['plans', 'dinnerVote'] });
   /* everything else on the checklist, as one line */
   var all = T.booking || [], done = all.filter(function (b) { return b.done }).length;
   var next = all.filter(function (b) { return !b.done && b.urgency === 'now' })[0] || all.filter(function (b) { return !b.done })[0];
@@ -146,5 +139,5 @@ function tick() { if (SJ.cur() !== 'overview' || document.visibilityState !== 'v
 place(); celebrate(render(true));
 document.addEventListener('sj:who', function () { render(true) });
 document.addEventListener('sj:tab', function () { place(); if (SJ.cur() === 'overview') celebrate(render(true)) });
-setInterval(tick, 3000); /* votes land asynchronously (core + 86-nightspoll); re-render only when the signature changes */
+setInterval(tick, 3000); /* votes land asynchronously (core); re-render only when the signature changes */
 window.SJDecided = { render: function () { return render(true) }, items: items };

@@ -1,11 +1,11 @@
 {
  "La Cueva del Mar (Calle Loíza)": {
-  "lat": 18.4486,
-  "lng": -66.0555,
-  "car_km": 1.2,
-  "car_min": 2,
-  "walk_km": 1.1,
-  "walk_min": 14,
+  "lat": 18.4512,
+  "lng": -66.05755,
+  "car_km": 1.1,
+  "car_min": 1,
+  "walk_km": 1.2,
+  "walk_min": 16,
   "from": [
    18.44955,
    -66.04692
@@ -606,6 +606,18 @@
   "car_min": 11,
   "walk_km": 7.8,
   "walk_min": 104,
+  "from": [
+   18.44955,
+   -66.04692
+  ]
+ },
+ "Havana Bar & Grill (Condado)": {
+  "lat": 18.4600254,
+  "lng": -66.078557,
+  "car_km": 3.9,
+  "car_min": 6,
+  "walk_km": 3.8,
+  "walk_min": 51,
   "from": [
    18.44955,
    -66.04692

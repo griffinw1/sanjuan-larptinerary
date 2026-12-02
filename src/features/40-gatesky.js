@@ -39,8 +39,13 @@ function line(phase, min) {
   if (phase === 'dawn') return t + 'Sunrise. Nobody in this group has seen one on purpose.';
   if (phase === 'day') return t + (min < 720 ? 'Sun\'s up. Beach chairs are free.' : 'Sun\'s out. It\'s always out.');
   if (phase === 'dusk') return t + 'Sunset. Someone take the group photo.';
-  if (min >= 1260 || min < 60) return t + 'La Placita is getting started.';
-  if (min < 240) return t + 'La Placita is still going.';
+  /* which night it is (after midnight = the night before), San Juan's cutoff (1 AM Sun–Thu, 2 AM Fri–Sat nights), and La Placita's
+     week (Thu–Sat busy, Wed OK, Sun–Tue dead) */
+  var dow = new Date(Date.now() - 4 * 3600e3).getUTCDay(), night = min < 240 ? (dow + 6) % 7 : dow, cut = (night === 5 || night === 6) ? 120 : 60;
+  var dead = night === 0 || night === 1 || night === 2;
+  if (min >= 1260) return t + (dead ? 'La Placita is dead tonight. It usually is, this early in the week.' : 'La Placita is getting started.');
+  if (min < cut) return t + (dead ? 'Last call at ' + (cut / 60) + '. La Placita didn\'t bother tonight.' : 'La Placita is still going. Last call at ' + (cut / 60) + '.');
+  if (min < 240) return t + 'Bars stopped selling at ' + (cut / 60) + ' AM. The group chat did not.';
   return t + 'On Friday, this is when the airport Uber shows up.';
 }
 function paint() {

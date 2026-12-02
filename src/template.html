@@ -135,6 +135,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;op
 .costs tr.grp td{border-top:0;padding:16px 0 4px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
 .costs tr.alt td{color:var(--muted)}.costs tr.alt td.amt{font-weight:500}
 .costs .cn{display:block;font-size:13px;color:var(--muted);margin-top:1px}
+.costs .cdv{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:6px}.costs .cdv .lk{font-size:13px}.costs .cdv [data-dvlead]:empty{display:none}
+.fitem .fdv{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:2px 0 6px}.fitem .fdv .lk{font-size:13px}
 .costtot{display:grid;gap:10px;margin-top:14px}
 @media(min-width:560px){.costtot{grid-template-columns:1fr 1fr}}
 .costtot div{border-radius:14px;padding:12px 14px;background:color-mix(in srgb,var(--accent) 10%,transparent);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent)}
@@ -811,7 +813,7 @@ window.MEDIA = /*__MEDIA__*/[];
 <script>
 (function(){
 "use strict";
-var T=window.TRIP, MEDIA={}; (window.MEDIA||[]).forEach(function(m){MEDIA[m.subject+(m.file.match(/_(\d)\.webp(\?|$)/)?'_'+RegExp.$1:'')]=m;});
+var T=window.TRIP, MEDIA={}; if(T)try{prepCosts()}catch(e){} (window.MEDIA||[]).forEach(function(m){MEDIA[m.subject+(m.file.match(/_(\d)\.webp(\?|$)/)?'_'+RegExp.$1:'')]=m;});
 var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 var esc=function(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
 var LS={get:function(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -957,6 +959,12 @@ function renderOverview(){
   renderHomeExtra();
   $('#crew').addEventListener('click',function(e){var p=e.target.closest('.p');if(!p)return;buzz(8);viewAs=p.dataset.slug===who?null:p.dataset.slug;personalize();go('days');toast(viewAs?'Viewing '+PBY[viewAs].name+'\'s trip':'Your trip')});
 }
+/* W6: rows with dv:'s'|'t' are the vote-open dinners. Their range = cheapest low → priciest high across the dinner-vote options for
+   that night (per-night price wins over the shared one), read from T.dinnervote so it stays in sync. Run once, before any render. */
+function priceRange(v){var m=String(v||'').replace(/,/g,'').match(/\$(\d+(?:\.\d+)?)(?:\s*[–-]\s*\$?(\d+(?:\.\d+)?))?/);return m?[+m[1],+(m[2]||m[1])]:null}
+function dvRange(nid){var D=T.dinnervote,lo=Infinity,hi=-Infinity;if(!D)return null;D.options.forEach(function(o){var r=priceRange((o.night&&o.night[nid]&&o.night[nid].price)||o.price);if(r){lo=Math.min(lo,r[0]);hi=Math.max(hi,r[1])}});return isFinite(lo)?[lo,hi]:null}
+function prepCosts(){var c=T.house&&T.house.costs;if(!c)return;c.rows.forEach(function(r){var x=r.dv&&dvRange(r.dv);if(x){r.low=x[0];r.high=x[1]}});
+  var t=costTotals(c);(T.house.money||[]).forEach(function(f){if(/^All in/i.test(f[0]))f[1]=roundRange(t.p)+' if you do everything, '+roundRange(t.c)+' if you skip every paid activity. The Sun + Thu dinners count as a range until the vote closes (itemized below)'})}
 function costTotals(c){var t={c:[0,0],p:[0,0]};(c&&c.rows||[]).forEach(function(r){if(r.g==='core'||r.g==='pick'){t.p[0]+=r.low;t.p[1]+=r.high}if(r.g==='core'){t.c[0]+=r.low;t.c[1]+=r.high}});return t}
 function money(a,b){function f(x){return (x%1?x.toFixed(2):Math.round(x).toLocaleString('en-US'))}return '$'+f(a)+(b!=null&&b!==a?'–'+f(b):'')}
 function roundRange(r){return '~'+money(Math.round(r[0]/50)*50,Math.round(r[1]/50)*50)}
@@ -969,7 +977,7 @@ function renderHomeExtra(){var el=$('#homeExtra');if(!el)return;var c=T.house.co
   el.innerHTML=h}
 document.addEventListener('click',function(e){var b=e.target.closest('[data-scroll-to]');if(!b)return;var id=b.dataset.scrollTo;function to(){var t=document.getElementById(id);if(t)window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-80,behavior:'instant'})}setTimeout(to,60);setTimeout(to,700);setTimeout(to,1500)});/* re-aim: lazy photos above shift the layout */
 function costHTML(c){if(!c)return'';var t=costTotals(c),G={core:'Everyone pays this',pick:'Activities (the top picks)',alt:'Cheaper options (not in the total)'},last='';
-  var rows=c.rows.map(function(r){var g='';if(r.g!==last){g='<tr class="grp"><td colspan="2">'+G[r.g]+'</td></tr>';last=r.g}return g+'<tr class="'+(r.g==='alt'?'alt':'')+'"><td>'+r.label+(r.note?'<span class="cn">'+r.note+'</span>':'')+'</td><td class="amt">'+(r.low===0&&r.high===0?'$0':money(r.low,r.high))+'</td></tr>'}).join('');
+  var rows=c.rows.map(function(r){var g='';if(r.g!==last){g='<tr class="grp"><td colspan="2">'+G[r.g]+'</td></tr>';last=r.g}return g+'<tr class="'+(r.g==='alt'?'alt':'')+'"><td>'+r.label+(r.note?'<span class="cn">'+r.note+'</span>':'')+(r.dv?'<span class="cn cdv"><span data-dvlead="'+esc(r.dv)+'"></span><button type="button" class="lk tap" data-dvjump="'+esc(r.dv)+'">🗳️ Dinner vote →</button></span>':'')+'</td><td class="amt">'+(r.low===0&&r.high===0?'$0':money(r.low,r.high))+'</td></tr>'}).join('');
   return '<div class="card" id="costCard"><h3>What this costs you</h3>'+(c.lead?'<p class="soft" style="margin:0 0 4px">'+c.lead+'</p>':'')+'<table class="costs">'+rows+'</table>'+
    '<div class="costtot"><div><span>If you do everything (top picks)</span><b>'+roundRange(t.p)+'</b><span>per person</span></div><div class="min"><span>Bare minimum (skip every paid activity)</span><b>'+roundRange(t.c)+'</b><span>per person</span></div></div>'+
    (c.foot?'<p class="muted" style="font-size:13px;margin:12px 0 0">'+c.foot+'</p>':'')+'</div>'}
@@ -1236,11 +1244,14 @@ function renderTravel(){var f=T.flights;
 
 /* ---------- FOOD ---------- */
 function renderFood(){var F=T.food;
-  function nightHTML(n){return '<div class="night'+(n.kind==='reserved'?'':' easy')+'"><div class="d"><span>'+esc(n.dow)+'</span><b>'+esc(n.dnum)+'</b></div><div>'+item(n)+'</div></div>'}
-  function item(x){return '<div class="card fitem"><h4>'+esc(x.name)+'</h4><div class="sub">'+esc([x.area,x.cuisine,x.price].filter(Boolean).join(' · '))+'</div>'+(x.text?'<p>'+esc(x.text)+'</p>':'')+(x.photos&&x.photos.length?photoStrip(x.photos,x.name):'')+(x.order?'<p><b>Order:</b> '+esc(x.order)+'</p>':'')+'<div class="links" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">'+ext(x.url,'Website','↗')+ext(x.book_url,x.book_label||'Reserve','📅')+(x.phone?'<a class="lk tap" href="tel:'+esc(x.phone.replace(/[^+\d]/g,''))+'">📞 '+esc(x.phone)+'</a>':'')+'</div></div>'}
-  $('#foodWrap').innerHTML='<div class="sec-head"><div class="eyebrow">Dinners for 12</div><h2>Reserved spots</h2><p>'+esc(F.lead)+'</p></div><div class="nights">'+F.nights.filter(function(n){return n.kind==='reserved'}).map(nightHTML).join('')+'</div><div class="sec-head"><div class="eyebrow">No reservation needed</div><h2>Easy meals</h2><p>Every other night. Walk in, call ahead the same day for 12, or eat at the house.</p></div><div class="nights">'+F.nights.filter(function(n){return n.kind!=='reserved'}).map(nightHTML).join('')+'</div>'+
-   '<div class="sec-head"><div class="eyebrow">Near the house</div><h2>Casual, coffee & lunch</h2></div><div class="food-list">'+F.casual.map(item).join('')+'</div>'+
-   '<div class="sec-head"><div class="eyebrow">After dark</div><h2>Nightlife</h2></div><div class="food-list">'+F.nightlife.map(item).join('')+'</div>';}
+  /* the Sun + Thu dinners are on the dinner vote (89c): label them as the current plan + link the vote (data-dvjump is handled by 89c) */
+  function dvNight(n){return n.kind==='reserved'&&T.dinnervote?T.dinnervote.nights.filter(function(x){return String(x.date).indexOf(n.dow+' ')===0})[0]:null}
+  function nightHTML(n){return '<div class="night'+(n.kind==='reserved'?'':' easy')+'"><div class="d"><span>'+esc(n.dow)+'</span><b>'+esc(n.dnum)+'</b></div><div>'+item(n,dvNight(n))+'</div></div>'}
+  /* text is our own HTML (trip.json), rendered like the stops; everything else is escaped */
+  function item(x,dv){return '<div class="card fitem"><h4>'+esc(x.name)+'</h4>'+(dv?'<div class="fdv"><span class="pill later">Current plan · vote open</span><button type="button" class="lk tap" data-dvjump="'+esc(dv.id)+'">🗳️ Dinner vote →</button></div>':'')+'<div class="sub">'+esc([x.area,x.cuisine,x.price].filter(Boolean).join(' · '))+'</div>'+(x.text?'<p>'+x.text+'</p>':'')+(x.photos&&x.photos.length?photoStrip(x.photos,x.name):'')+(x.order?'<p><b>Order:</b> '+esc(x.order)+'</p>':'')+'<div class="links" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">'+ext(x.url,'Website','↗')+ext(x.book_url,x.book_label||'Reserve','📅')+(x.phone?'<a class="lk tap" href="tel:'+esc(x.phone.replace(/[^+\d]/g,''))+'">📞 '+esc(x.phone)+'</a>':'')+'</div></div>'}
+  $('#foodWrap').innerHTML='<div class="sec-head"><div class="eyebrow">Dinners for 12</div><h2>Sun + Thu: up for a vote</h2><p>'+esc(F.lead)+'</p></div><div class="nights">'+F.nights.filter(function(n){return n.kind==='reserved'}).map(nightHTML).join('')+'</div><div class="sec-head"><div class="eyebrow">No reservation needed</div><h2>Easy meals</h2><p>Every other night. Walk in, call ahead the same day for 12, or eat at the house.</p></div><div class="nights">'+F.nights.filter(function(n){return n.kind!=='reserved'}).map(nightHTML).join('')+'</div>'+
+   '<div class="sec-head"><div class="eyebrow">Near the house</div><h2>Casual, coffee & lunch</h2></div><div class="food-list">'+F.casual.map(function(x){return item(x)}).join('')+'</div>'+
+   '<div class="sec-head"><div class="eyebrow">After dark</div><h2>Nightlife</h2></div><div class="food-list">'+F.nightlife.map(function(x){return item(x)}).join('')+'</div>';}
 
 /* ---------- BOOKING ---------- */
 var ticks=LS.get('sjTicks',{});

@@ -599,11 +599,11 @@
       "name": "Beer pong balls + solo cups",
       "need": 1,
       "emoji": "🏓",
-      "buy": "Order on Amazon to the house for Sat Mar 6. Ask the host first; Prime ships to Puerto Rico but can take ~4–7 days."
+      "buy": "One Amazon order to the house for Sat Mar 6, so nobody else packs or shops for it. Ask the host first; Prime ships to Puerto Rico but can take ~4–7 days."
     },
     {
       "id": "cards",
-      "name": "Card games",
+      "name": "Card game (one)",
       "need": 1,
       "emoji": "🃏",
       "note": "One deck or one game. Uno works for 12."
@@ -661,7 +661,7 @@
       "name": "Beach towels",
       "need": 0,
       "emoji": "🏖️",
-      "note": "Check with the host if the house has beach towels before anyone packs one."
+      "note": "The ATV wants 2 towels each, so everyone packs 2 old ones (on the Packing list). The house's towels don't go to a muddy river."
     }
   ],
   "products": [

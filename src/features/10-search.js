@@ -91,6 +91,10 @@ function build() {
       });
     });
   });
+  /* the dinner vote (89c) */
+  if (T.dinnervote) add(L, 'Plans', '🍽️', 'Dinner vote: how fancy?', 'Sun + Thu dinners · up for a vote', 'dinner vote fancy casual cook caterer chef vianda mario pagan sunday thursday', function () {
+    jump('plans', function () { return document.getElementById('dinnerVote') });
+  });
   /* food */
   var F = T.food;
   function foodItem(x, label) {
@@ -218,7 +222,7 @@ ov.innerHTML = '<div class="sjs-panel"><div class="sjs-bar">' + ICON +
 document.body.appendChild(ov);
 var q = $('#sjsQ'), list = $('#sjsList'), res = [], act = 0, lastFocus = null;
 
-var SUGG = ['show me around', 'beer pong', 'Santaella', 'flights', 'sunscreen', 'bunk', 'Uber', 'La Placita'];
+var SUGG = ['show me around', 'beer pong', 'dinner vote', 'flights', 'sunscreen', 'bunk', 'Uber', 'La Placita'];
 function empty() {
   list.innerHTML = '<div class="sjs-empty"><div class="sjs-h">Try</div><div class="sjs-chips">' +
     SUGG.map(function (s) { return '<button class="chip tap" type="button" data-sq="' + esc(s) + '">' + esc(s) + '</button>' }).join('') +

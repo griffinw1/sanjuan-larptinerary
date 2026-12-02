@@ -82,7 +82,7 @@
    "date_long": "Saturday, March 6",
    "title": "Arrive",
    "glance": "Fly in, check in, food at the house, pool + games, then La Placita.",
-   "intro": "Land 4:13 PM local. Two Uber XLs to the house, ~10 min. Check-in is after 4. Food at the house, pool + games, then out. Saturday is La Placita's big night.",
+   "intro": "Land 4:13 PM local. Two Uber XLs to the house, ~15 min. Check-in is after 4. Food at the house, pool + games, then out. Saturday is La Placita's big night.",
    "banner": "landing",
    "stops": [
     {
@@ -117,7 +117,7 @@
      "title": "Uber XLs to Ocean Park",
      "text": "Frontier uses Terminal B/C. <b>Ignore anyone inside the terminal offering rides.</b> Uber pickup is wherever the app sends you (follow the rideshare signs), not the curb. <b>Two different people each order one XL</b> at the same time; match the plate before you get in. XL cargo space varies by car, so if the bags don't fit, split into <b>3 cars</b> (text the driver first). Backup: the taxi turístico line outside; agree the fare before you get in. This assumes everyone's on the same flight; if not, whoever lands first waits or goes ahead with Noah's door code.",
      "chips": [
-      "~10 min",
+      "~15 min",
       "~$15–25 per car",
       "Terminal B/C"
      ],
@@ -211,7 +211,7 @@
    "date_long": "Sunday, March 7",
    "title": "Old San Juan",
    "glance": "El Morro at 9 (cruise ships), the walk, lunch, pool + pregame, private room at Vianda, salsa at La Factoría.",
-   "intro": "15 min away. <b>4 cruise ships are in port Sunday (~9,000 people, per a cruise tracker)</b>, so we're at El Morro when it opens at 9, before the tour buses. Then the walk downhill through town, lunch, San Cristóbal, a pool break and pregame at the house, nice dinner #1 at Vianda and Sunday salsa. <b>The forts are definite; a private guide for the walk is a vote.</b>",
+   "intro": "15 min away. <b>4 cruise ships are in port Sunday (~9,000 people, per a cruise tracker)</b>, so we're at El Morro when it opens at 9, before the tour buses. Then the walk downhill through town, lunch, San Cristóbal, a pool break and pregame at the house, dinner at Vianda (current plan, up for a vote) and Sunday salsa. <b>The forts are definite; a private guide for the walk is a vote.</b>",
    "banner": "elmorro",
    "stops": [
     {
@@ -304,9 +304,9 @@
        "icon": "📞"
       },
       {
-       "url": "https://www.mercadolacarreta.com/",
-       "label": "La Carreta",
-       "icon": "🌐"
+       "url": "https://www.google.com/maps/search/?api=1&query=Mercado+La+Carreta+279+Calle+Luna+San+Juan",
+       "label": "La Carreta (Google Maps)",
+       "icon": "📍"
       },
       {
        "url": "tel:+17873069237",
@@ -400,7 +400,7 @@
    "date_long": "Monday, March 8",
    "title": "Rainforest ATV",
    "glance": "Tour van from the house. ATV in the El Yunque foothills, river swim, Luquillo beach. Dinner + pool + games at the house.",
-   "intro": "ATV day, <b>if it wins the vote</b>. A tour van picks us up at the house at 7:30, so nobody drives. The operator runs it 7:30 AM–2:30 PM door to door, so we're back ~2:30, then dinner and pool + games at the house. New moon tonight.",
+   "intro": "ATV day, <b>if it wins the vote</b>. Tour van from the house, so nobody drives. Be ready at <b>7:30</b>: that's the slot on their booking calendar for Mar 8 (the tour page text says 8:30, so confirm when booking). The tour runs ~7 hours, so we're back ~2:30–3:30, then dinner and pool + games at the house. New moon tonight.",
    "banner": "luquillo",
    "stops": [
     {
@@ -409,7 +409,7 @@
      "end": "08:30",
      "cat": "travel",
      "title": "Tour van picks us up at the house",
-     "text": "Book the ATV tour <b>with San Juan pickup</b> (most offer it; a private van for 12 is simplest). Uber can't pick up inside El Yunque, so don't plan on it out there. Grab Kasalta to go.",
+     "text": "PR As A Local picks up at the house. Their booking calendar shows <b>7:30 AM</b> for Mar 8; the tour page says 8:30, so ask which applies to Ocean Park (not in their listed pickup zones) when booking. Uber can't pick up inside El Yunque, so don't plan on it out there. Eat first: lunch is 4–5 hours after pickup. Grab Kasalta to go.",
      "chips": [
       "No driving",
       "Book pickup"
@@ -421,10 +421,11 @@
      "end": "12:30",
      "cat": "activity",
      "title": "ATV through the rainforest",
-     "text": "Griffin's pick: PR As A Local. ATV at the ranch under El Yunque and a rope-swing swimming hole; the van picks us up (confirm Ocean Park). Cheaper: Campo Rico in Carolina, 2 hrs, ~$111 each with Ubers. Drivers need a <b>physical license</b>.<br><b>Not paying for ATV?</b> Stay back: Ocean Park beach, pool, Kasalta. Meet up for dinner.",
+     "text": "Griffin's pick: PR As A Local. ATV at the ranch under El Yunque, a short trail and a rope-swing swimming hole. Cheaper: Campo Rico in Carolina, 2 hrs, ~$111 each with Ubers. Drivers need a <b>physical license</b>.<br><b>Bring:</b> a <b>Visa or Mastercard</b> for the damage deposit, swimsuit already on, <b>2 towels each</b>, closed-toe shoes. No hats under the helmet.<br><b>Not paying for ATV?</b> Stay back: Ocean Park beach, pool, Kasalta. Meet up for dinner.",
      "chips": [
       "~$173 each (PR As A Local)",
-      "16+ to drive"
+      "16+ to drive",
+      "Visa/MC deposit"
      ],
      "links": [
       {
@@ -439,10 +440,10 @@
     {
      "id": "s2-kiosks",
      "time": "12:30",
-     "end": "13:45",
+     "end": "14:30",
      "cat": "meal",
-     "title": "Luquillo Beach hour + lunch (part of the tour)",
-     "text": "The tour's last stop: an hour at Luquillo Beach. Lunch is extra and on you (the tour stops at a restaurant; the beach kiosks are next door if it's those). Some kiosks close Mon–Tue. Alcapurrias, bacalaítos, piña coladas.",
+     "title": "Lunch + Luquillo Beach hour (part of the tour)",
+     "text": "After the river swim the tour stops for lunch at a local restaurant (extra, on you), then about an hour at Luquillo Beach. If it's the beach kiosks instead, some close Mon–Tue. Alcapurrias, bacalaítos, piña coladas.",
      "chips": [
       "~$12–25 pp",
       "Part of the tour"
@@ -457,12 +458,12 @@
     },
     {
      "id": "s2-home",
-     "time": "1:45",
-     "start": "13:45",
-     "end": "14:30",
+     "time": "2:30",
+     "start": "14:30",
+     "end": "15:30",
      "cat": "travel",
-     "title": "Van back to the house, ~2:30",
-     "text": "The tour van drops us at the house around 2:30. Pool, nap, rinse off the mud.",
+     "title": "Van back to the house, ~2:30–3:30",
+     "text": "It's a ~7-hour tour, so the van drops us at the house between ~2:30 and 3:30 depending on the real pickup time. Pool, nap, rinse off the mud.",
      "chips": [
       "Downtime"
      ]
@@ -590,7 +591,7 @@
      "end": "00:00",
      "cat": "loose",
      "title": "Pool + games",
-     "text": "Nobody goes anywhere. Beer pong, cards, pool. Grab cups and balls on the first grocery run.",
+     "text": "Nobody goes anywhere. Beer pong, cards, pool. The pong kit is one Amazon order to the house (Packing tab, group stuff), so nobody shops for it.",
      "chips": [
       "Free",
       "At the house"
@@ -639,7 +640,7 @@
      "end": "11:30",
      "cat": "activity",
      "title": "Jet skis first (Ocean Pro freestyle, Piñones)",
-     "text": "First thing, while the water is calm; the wind picks up in the afternoon. Ocean Pro freestyle at 10 AM from Boca de Cangrejos in Piñones, ~10 min by Uber. No guide, we already have one on ATV day. 30 min, two per ski, or ride solo and pay double. 60 min is ~$132 each with 2 per ski. Driver 18+ with a physical ID. Then lunch at the kiosks down the road.<br><b>Skipping jet skis?</b> Sleep in and meet everyone at the kiosks or the beach.",
+     "text": "First thing, while the water is calm; the wind picks up in the afternoon. Ocean Pro freestyle at 10 AM from Boca de Cangrejos in Piñones, ~10 min by Uber. No guide, we already have one on ATV day. 30 min, two per ski, or ride solo and pay double. 60 min is ~$132 each with 2 per ski. Driver 18+ with a physical ID. Then lunch at Mi Casita Seafood, ~1 km east.<br><b>Skipping jet skis?</b> Sleep in and meet everyone at Mi Casita (~11:45) or the beach.",
      "chips": [
       "~$71 each (30 min, 2 per ski)",
       "Solo: double",
@@ -661,7 +662,7 @@
      "end": "12:45",
      "cat": "meal",
      "title": "Lunch in Piñones: Mi Casita Seafood",
-     "text": "Kiosko El Boricua (the alcapurria spot) is <b>closed Mon–Wed</b> per Google Maps (open Thu–Sun 10–6), and so is Kiosko La Comay. So Wednesday's lunch is <b>Mi Casita Seafood</b>, under 1 km east of the jet ski dock on PR-187 (~15-min walk or a 2-min Uber): open daily from 10 AM, seafood and mofongo, ~$20–30 pp, 4.4★ (3,500+ reviews) on Google, sit-down. If you're in Piñones Thu–Sun, El Boricua's crab alcapurrias are the move. Uber XLs home after (~15 min).",
+     "text": "Kiosko El Boricua (the alcapurria spot) is <b>closed Mon–Wed</b> per Google Maps (open Thu–Sun 10–6), and so is Kiosko La Comay. So Wednesday's lunch is <b>Mi Casita Seafood</b>, under 1 km east of the jet ski dock on PR-187 (~15-min walk or a 2-min Uber): open daily from 10 AM, seafood and mofongo, ~$20–30 pp, 4.4★ (3,500+ reviews) on Google, sit-down. If you're in Piñones Thu–Sun, El Boricua's crab alcapurrias are the move. Uber XLs home after (~10 min).",
      "chips": [
       "~$20–30 pp",
       "Open daily 10 AM",
@@ -860,9 +861,9 @@
      "end": "06:54",
      "cat": "travel",
      "title": "Two reserved Uber XLs",
-     "text": "<b>Two different people each reserve one XL</b> on Thursday night (one account can't reliably hold two). ~10 min to SJU, there by ~4:45–5:00. <b>Every bag goes through a USDA agricultural inspection before TSA</b> (no fresh fruit, plants, flowers or soil), so join that line first. <b>Frontier closes check-in 60 min before departure (5:54 AM)</b>: check in on the app the night before and don't plan on the counter. Backup: the taxi turístico line.",
+     "text": "<b>Two different people each reserve one XL</b> on Thursday night (one account can't reliably hold two). ~15 min to SJU, there by ~4:45–5:00. <b>Every bag goes through a USDA agricultural inspection before TSA</b> (no fresh fruit, plants, flowers or soil), so join that line first. <b>Frontier closes check-in 60 min before departure (5:54 AM)</b>: check in on the app the night before and don't plan on the counter. Backup: the taxi turístico line.",
      "chips": [
-      "~10 min",
+      "~15 min",
       "Reserved",
       "Check-in closes 5:54"
      ]
@@ -905,14 +906,14 @@
     "Pickup on the top pick",
     "Physical license"
    ],
-   "caveat": "Drivers need a physical driver's license (16+). PR As A Local is pay-in-full, full refund 48+ hrs out, and caps a slot at 13, so any other booking that day locks us out. Campo Rico has no pickup and rides back from a rural ranch are unreliable, so book the return Uber. Footnote: your own ATV (no sharing) costs more. PR As A Local ~$188 each (1-hr, vs ~$173 sharing). Campo Rico $120 single + tax/fees ≈ ~$141 + ~$8 Uber ≈ ~$149 each (vs ~$111).",
+   "caveat": "Drivers need a physical driver's license (16+). Bring a Visa or Mastercard for the damage deposit, swimsuit on, 2 towels each; no hats under the helmet. PR As A Local is pay-in-full, full refund 48+ hrs out, and caps a slot at 13, so any other booking that day locks us out. Campo Rico has no pickup and rides back from a rural ranch are unreliable, so book the return Uber. Footnote: your own ATV (no sharing) costs more. PR As A Local ~$188 each (1-hr, vs ~$173 sharing). Campo Rico $120 single + tax/fees ≈ ~$141 + ~$8 Uber ≈ ~$149 each (vs ~$111).",
    "photo": "atv_2",
    "options": [
     {
      "name": "Rainforest ATV + swim + Luquillo Beach (Puerto Rico As A Local)",
-     "price": "$160 driver / $135 passenger (1-hr ATV) + 17.5% tax and fees = ~$173 each, 2 per ATV. 2-hr ATV: $210 / $160 (~$217 each)",
-     "duration": "7:30 AM–2:30 PM, door to door",
-     "note": "Van pickup (Old San Juan, Condado, Isla Verde; Ocean Park isn't listed, so confirm), ATV at the ranch under El Yunque, a rope-swing swimming hole, then an hour at Luquillo Beach. Back ~2:30. Lunch and tip are extra. Cap is 13 per slot.",
+     "price": "$160 driver / $135 passenger (1-hr ATV) + 17.5% tax and fees = ~$173 each, 2 per ATV. 2-hr ATV: $210 / $160 on their booking page (~$217 each)",
+     "duration": "~7 hrs door to door. Booking slot 7:30 AM (tour page says 8:30; confirm)",
+     "note": "Van pickup (Old San Juan, Condado, Isla Verde; Ocean Park isn't listed, so confirm), ATV at the ranch under El Yunque, a rope-swing swimming hole, lunch, then an hour at Luquillo Beach. Back ~2:30–3:30. Lunch and tip are extra. Cap is 13 per slot. Bring a Visa or Mastercard for the damage deposit and 2 towels each.",
      "url": "https://puertoricoasalocal.com/packages/rainforest-atv-swimming-and-beach-adventure-in-puerto-rico/",
      "url_label": "Puerto Rico As A Local",
      "photos": [
@@ -1299,7 +1300,7 @@
      "name": "Ocean Pro guided tour, 90 min",
      "price": "$225 + tax per ski (~$264), ~$132 each with 2 per ski",
      "duration": "90 min. Slots 10, 12, 2, 4",
-     "note": "A guide leads the ride along the coast, with a swim stop. Leaves from Boca de Cangrejos in Piñones, not Isla Verde beach. Up to 7 skis per slot, so one wave fits us. Same $225 per ski as 60 min of freestyle, but 90 min with a guide.",
+     "note": "A guide leads the ride through the Torrecilla and San José lagoons and under the Teodoro Moscoso bridge. Leaves from Boca de Cangrejos in Piñones, not Isla Verde beach. Up to 7 skis per slot, so one wave fits us. Same $225 per ski as 60 min of freestyle, but 90 min with a guide.",
      "url": "https://oceanproadventure.com/",
      "url_label": "Ocean Pro",
      "photos": [
@@ -1326,7 +1327,7 @@
     {
      "name": "Ocean Pro freestyle, 30 min",
      "price": "$120 + tax per ski (~$141), ~$71 each with 2 per ski",
-     "duration": "30 min (45 min $170, 60 min $225 per ski). Hourly, 9–5",
+     "duration": "30 min (45 min $170, 60 min $225 per ski). Every 30 min, 10 AM–5 PM",
      "note": "No guide; we already have one on ATV day. Same dock in Piñones. 60 min works out to ~$132 each.",
      "url": "https://oceanproadventure.com/",
      "url_label": "Ocean Pro"
@@ -1514,17 +1515,19 @@
     },
     {
      "g": "core",
-     "label": "Vianda (Sun)",
-     "note": "All-in: tax + 20% service already on the bill",
-     "low": 145,
-     "high": 160
+     "label": "Sun dinner (vote open)",
+     "note": "Cheapest to priciest dinner-vote option: cook it ourselves to Vianda",
+     "low": 25,
+     "high": 160,
+     "dv": "s"
     },
     {
      "g": "core",
-     "label": "Mario Pagán (Thu)",
-     "note": "All-in estimate; ask about their service charge",
-     "low": 140,
-     "high": 170
+     "label": "Thu dinner (vote open)",
+     "note": "Cheapest to priciest dinner-vote option: cook it ourselves to Mario Pagán",
+     "low": 25,
+     "high": 170,
+     "dv": "t"
     },
     {
      "g": "core",
@@ -1831,7 +1834,7 @@
   },
   {
    "title": "Airport, both ways",
-   "text": "SJU is ~10 minutes from Ocean Park. <b>Arrival:</b> Frontier is Terminal B/C. Ignore ride offers inside the terminal; two different people each order one XL and follow the app to the rideshare pickup. Bags won't fit? Go to 3 cars. <b>Fri Mar 12:</b> two people each reserve one XL Thursday night for 4:30 AM, at the airport by ~5:00. USDA bag check comes before TSA, and Frontier closes check-in at 5:54. Taxi turístico minivans are the backup; confirm the fare first, since Ocean Park is between fixed zones."
+   "text": "SJU is ~15 minutes from Ocean Park. <b>Arrival:</b> Frontier is Terminal B/C. Ignore ride offers inside the terminal; two different people each order one XL and follow the app to the rideshare pickup. Bags won't fit? Go to 3 cars. <b>Fri Mar 12:</b> two people each reserve one XL Thursday night for 4:30 AM, at the airport by ~5:00. USDA bag check comes before TSA, and Frontier closes check-in at 5:54. Taxi turístico minivans are the backup; confirm the fare first, since Ocean Park is between fixed zones."
   },
   {
    "title": "Taxis",
@@ -1867,7 +1870,7 @@
     "area": "Santurce",
     "cuisine": "Puerto Rican produce, European cooking",
     "price": "~$145–160 pp all-in",
-    "text": "Nice night #1, Sunday after Old San Juan. Private dining room for up to 14 with a chef-designed menu. Book the room through their private-events form. ~$145–160 pp with wine, tax and the 20% service charge: <b>the 20% is already on the bill, don't tip again.</b> Backups: Santaella (group prix fixe ~$125 pp, prepaid) or MĀRO (sushi, private room for up to 40; closed Sunday; not ideal since one of us doesn't eat fish).",
+    "text": "Sunday dinner, current plan (the dinner vote is still open). After Old San Juan. Private dining room for up to 14 with a chef-designed menu. Book the room through their private-events form. ~$145–160 pp with wine, tax and the 20% service charge: <b>the 20% is already on the bill, don't tip again.</b> No backup picked yet.",
     "order": "Whatever the chef puts on the set menu.",
     "url": "https://viandapr.com",
     "book_url": "https://viandapr.com/private-events",
@@ -1927,7 +1930,7 @@
     "area": "Condado",
     "cuisine": "Puerto Rican chef, modern",
     "price": "~$140–170 pp all-in",
-    "text": "Nice night #2, the farewell. Private dining room; call or use their contact form to book it (not online). 8 PM, then the last night out. ~$140–170 pp all-in is an estimate; expect ~20% service on the bill: <b>if it's there, don't tip again.</b> Backup: Cocina al Fondo (Thu–Sun, call for 12).",
+    "text": "Thursday dinner, current plan (the dinner vote is still open). The farewell. Private dining room; call or use their contact form to book it (not online). 8 PM, then the last night out. ~$140–170 pp all-in is an estimate; expect ~20% service on the bill: <b>if it's there, don't tip again.</b> Backup: Cocina al Fondo (Wed–Sun 5–10 PM, call (787) 469-5527 for 12).",
     "order": "Ask what the kitchen is proud of that week.",
     "url": "https://www.mariopagan.com/mprestaurants",
     "book_url": "https://mariopaganrest.com/contacto/",
@@ -2007,7 +2010,7 @@
     "url": "",
     "book_url": "",
     "book_label": "",
-    "phone": "(939) 204-6350"
+    "phone": "(787) 990-9444"
    },
    {
     "name": "Casita Miramar",
@@ -2064,7 +2067,7 @@
     "area": "La Placita",
     "cuisine": "Tiki cocktail bar",
     "price": "No cover",
-    "text": "From La Factoría's team, across from Santaella. Hours are listed three different ways (likely Wed–Sat, maybe Tue), so check their Instagram the day of. Go before 9 to skip the waitlist.",
+    "text": "From La Factoría's team, on Calle Canals at La Placita. Hours are listed three different ways (likely Wed–Sat, maybe Tue), so check their Instagram the day of. Go before 9 to skip the waitlist.",
     "order": "",
     "url": "",
     "book_url": "",
@@ -2121,15 +2124,15 @@
    },
    {
     "name": "Club Brava (Fairmont El San Juan)",
-    "area": "Isla Verde",
+    "area": "Isla Verde (Carolina)",
     "cuisine": "Big DJ nightclub",
     "price": "Cover at the door",
-    "text": "Thu 10 PM–4 AM, Fri–Sat 11 PM–4 AM. Dress to impress: no shorts, flip-flops or tank tops. Age rules unconfirmed (maybe 21+ on weekends). The 1 AM / 2 AM alcohol cutoff may still apply to non-guests.",
+    "text": "Thu 10 PM–4 AM, Fri–Sat 11 PM–4 AM. Dress to impress: no shorts, flip-flops or tank tops. Age rules unconfirmed (maybe 21+ on weekends). It's in Carolina, not San Juan, so San Juan's 1 AM / 2 AM cutoff doesn't apply; Carolina sets its own rules. Ask at the door.",
     "order": "",
     "url": "https://www.fairmont.com/en/hotels/puerto-rico/fairmont-el-san-juan-hotel/dining/club-brava.html",
     "book_url": "",
     "book_label": "",
-    "phone": "(787) 791-1000"
+    "phone": "(787) 345-0077"
    }
   ]
  },
@@ -2235,7 +2238,7 @@
   {
    "id": "carabali",
    "title": "Book the ATV (Mon Mar 8)",
-   "text": "Still a vote; this is what gets booked if it holds. PR As A Local: 12 seats on the 7:30 AM rainforest ATV + swim + Luquillo day, 7:30 AM–2:30 PM door to door, ~$2,080, pay in full, full refund 48+ hrs out. <b>They cap a slot at 13</b>, so any outside booking that day locks us out: book early. Ask them to confirm van pickup in Ocean Park (not in their listed zones, may cost extra). If Campo Rico instead: call (787) 629-0222 (online takes only 4) and book Ubers both ways.",
+   "text": "Still a vote; this is what gets booked if it holds. PR As A Local: 12 seats on the rainforest ATV + swim + Luquillo day, ~$2,080, pay in full, full refund 48+ hrs out. Their booking calendar shows a <b>7:30 AM</b> slot for Mar 8, but the tour page says 8:30 and ~7 hours: ask which pickup time applies to Ocean Park (not in their listed zones, may cost extra). <b>They cap a slot at 13</b>, so any outside booking that day locks us out: book early. Tell everyone: Visa/Mastercard for the damage deposit, 2 towels each. If Campo Rico instead: call (787) 629-0222 (online takes only 4) and book Ubers both ways.",
    "urgency": "now",
    "when": "Book by Fri Dec 18",
    "done": false,
@@ -2312,7 +2315,7 @@
     "sunrise ~6:40 AM"
    ]
   ],
-  "alert": "Bring <b>reef-safe sunscreen</b> (mineral, no oxybenzone), which boat and snorkel tours expect. <b>Closed-toe shoes</b> are required for ATVs. <b>Water shoes</b> help at the river swim. Bring a <b>physical driver's license</b> for the ATV and jet skis, and whoever pays for the jet skis brings the <b>physical card</b> plus matching ID. If you react to poison ivy or oak, wear long pants on the ATV.",
+  "alert": "Bring <b>reef-safe sunscreen</b> (mineral, no oxybenzone), which boat and snorkel tours expect. <b>ATV day</b> (if it wins): closed-toe shoes, swimsuit already on, <b>2 towels each</b>, and a <b>Visa or Mastercard</b> for the damage deposit; no hats under the helmet. <b>Water shoes</b> help at the river swim. Bring a <b>physical driver's license</b> for the ATV and jet skis, and whoever pays for the jet skis brings the <b>physical card</b> plus matching ID. If you react to poison ivy or oak, wear long pants on the ATV.",
   "lists": [
    {
     "id": "beach",
@@ -2322,7 +2325,7 @@
      "Reef-safe sunscreen, travel size (big bottles get bought there)",
      "Sunglasses + hat",
      "Flip-flops",
-     "Beach towel (check if the house has them)",
+     "2 old towels (the ATV wants 2 each; the house's towels stay at the house). They're your beach towels too",
      "Waterproof phone pouch",
      "Cover-up / shorts"
     ]
@@ -2331,7 +2334,7 @@
     "id": "out",
     "title": "Going out",
     "items": [
-     "One dressier outfit for Vianda + Mario Pagán (business casual)",
+     "One dressier outfit for the Sun + Thu dinners (smart casual: no swimwear, no flip-flops)",
      "Shoes that aren't flip-flops (clubs)",
      "Light layers for AC'd restaurants",
      "Small cross-body bag",
@@ -2347,8 +2350,7 @@
      "Quick-dry shorts / leggings",
      "Light rain jacket",
      "Bug spray",
-     "Dry bag",
-     "Cups + ping pong balls (beer pong)"
+     "Dry bag: group item, 2 total. Claim one in the suitcase planner, don't all bring one"
     ]
    },
    {
@@ -2357,7 +2359,7 @@
     "items": [
      "REAL ID or passport",
      "Physical driver's license",
-     "Physical credit card (jet ski payer; forts are card-only)",
+     "Physical credit card (forts are card-only; jet ski payer; Visa/Mastercard for the ATV deposit)",
      "Some cash for kiosks + tips",
      "Health insurance card"
     ]
@@ -2379,7 +2381,7 @@
      "Phone charger + long cable",
      "Portable battery",
      "AirPods",
-     "Speaker for the pool",
+     "Pool speaker: group item, 2 max. Claim one in the suitcase planner",
      "US plugs work, no adapter needed"
     ]
    }
@@ -2406,7 +2408,7 @@
    "lng": -65.99743,
    "cat": "travel",
    "letter": "✈",
-   "note": "~10 min from the house. Fly in Sat 4:13 PM, out Fri 6:54 AM.",
+   "note": "~15 min from the house. Fly in Sat 4:13 PM, out Fri 6:54 AM.",
    "day": "d0",
    "zoom": 13
   },
@@ -2442,7 +2444,7 @@
    "lng": -66.05754,
    "cat": "food",
    "letter": "1",
-   "note": "Takeout option on arrival night (Sat). Criollo seafood on Calle Loíza, 14-min walk.",
+   "note": "Takeout option on arrival night (Sat). Criollo seafood on Calle Loíza, 16-min walk.",
    "day": "d0",
    "zoom": 16
   },
@@ -2562,7 +2564,7 @@
    "lng": -66.070368,
    "cat": "food",
    "letter": "4",
-   "note": "Sun nice dinner #1, private room.",
+   "note": "Sun dinner, current plan (vote open). Private room.",
    "day": "d1",
    "zoom": 17
   },
@@ -2597,7 +2599,7 @@
    "lat": 18.45781,
    "lng": -65.98599,
    "cat": "food",
-   "letter": "K",
+   "letter": "Mi",
    "note": "Wed lunch after jet skis, ~1 km east of the dock. Open daily 10 AM. (Kiosko El Boricua is closed Mon–Wed.)",
    "day": "d4",
    "zoom": 15

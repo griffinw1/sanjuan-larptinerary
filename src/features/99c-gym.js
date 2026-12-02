@@ -17,9 +17,9 @@ var ADDR = 'Planet Fitness, 1511 Av. Juan Ponce de León, San Juan, PR 00909';
 /* day index → slot. a/b = leave the house / back at the house (24 h). before = the stop it sits ahead of on the Days list. */
 var SLOTS = [
   { di: 1, a: '16:00', b: '17:00', before: 's1-dinner', why: 'After the forts and the nap, before drinks at 6:30.' },
-  { di: 2, a: '15:30', b: '16:30', before: 's2-dinner', why: 'The van drops you at 2:30. Rinse the mud off after, not before.' },
+  { di: 2, a: '16:00', b: '17:00', before: 's2-dinner', why: 'The ATV van is back by ~3:30 at the latest. Rinse the mud off after, not before.' },
   { di: 3, a: '17:00', b: '18:00', before: 's3-chill', why: 'Back from the boat at 4:30. Dinner is at the house whenever.' },
-  { di: 4, a: '07:45', b: '08:45', before: 's4-cars', why: 'Tuesday is a house night, so the morning is free. Back for coffee at 9.' },
+  { di: 4, a: '07:45', b: '08:45', before: 's4-cars', why: 'Tuesday was a house night, so Wednesday morning is free. Back for coffee at 9.' },
   { di: 5, a: '16:15', b: '17:15', before: 's5-sunset', why: 'After packing, an hour to shower before sunset drinks at 6:15.' }
 ];
 function hm(v) { var m = /^(\d{1,2}):(\d{2})$/.exec(v); return +m[1] * 60 + +m[2] }

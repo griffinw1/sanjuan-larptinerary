@@ -10,9 +10,10 @@ var base = function (s) { return norm(String(s || '').split('(')[0].replace(/^(d
 var BYNAME = {};
 ['nights', 'casual', 'nightlife'].forEach(function (g) { ((T.food || {})[g] || []).forEach(function (it) { if (it.photos && it.photos[0]) BYNAME[base(it.name)] = it.photos[0] }) });
 (T.days || []).forEach(function (d) { d.stops.forEach(function (s) { if (s.rphotos && s.rphotos[0]) BYNAME[base(s.title)] = BYNAME[base(s.title)] || s.rphotos[0] }) });
+/* bio bay + horses were cut plans, so their rules are gone (the "Fajardo" marina got the bio bay photo) */
 var SCENE = [[/house|ocean pacific|our place/i, 'house'], [/yunque|yokah|la coca|angelito/i, 'yunque'], [/morro|old san juan|viejo|san crist/i, 'elmorro'],
-  [/luquillo/i, 'luquillo'], [/laguna grande|bio ?bay|fajardo|las croabas/i, 'biobay_2'], [/icacos|catamaran|marina|villa marina|boat/i, 'boat'],
-  [/carabal|atv|campo rico/i, 'atv_2'], [/horse/i, 'horses_2'], [/jet ?ski|isla verde/i, 'jetski_2'], [/placita/i, 'placita'],
+  [/luquillo/i, 'luquillo'], [/icacos|catamaran|marina|villa marina|boat/i, 'boat'],
+  [/carabal|atv|campo rico/i, 'atv_2'], [/jet ?ski|isla verde/i, 'jetski_2'], [/placita/i, 'placita'],
   [/condado|ashford/i, 'condado'], [/ocean park|beach/i, 'oceanpark'], [/airport|sju|munoz|muñoz/i, 'landing']];
 function photoFor(p) {
   var b = base(p.name);
@@ -23,8 +24,10 @@ function photoFor(p) {
     var first = L && L.spaces && L.spaces.filter(function (s) { return s.photos && s.photos[0] })[0];
     var src = (first && first.photos[0]) || hp; if (src) return { src: src, cap: 'The Airbnb listing' };
   }
-  for (var i = 0; i < SCENE.length; i++) { if (SCENE[i][0].test(p.name + ' ' + (p.note || ''))) { var m = SJ.MEDIA[SCENE[i][1]]; if (m) return { src: m.file, cap: (m.author ? 'Photo: ' + m.author : '') } } }
-  return null;
+  /* the place's NAME wins over its note (Mi Casita's note mentions jet skis, the ATV ranch's mentions El Yunque). Restaurants never borrow a
+     scene photo from their note: no photo beats the wrong one. */
+  function scene(txt) { for (var i = 0; i < SCENE.length; i++) { if (SCENE[i][0].test(txt)) { var m = SJ.MEDIA[SCENE[i][1]]; if (m) return { src: m.file, cap: (m.author ? 'Photo: ' + m.author : '') } } } return null }
+  return scene(p.name) || (p.cat === 'food' ? null : scene(p.note || ''));
 }
 function wire() {
   if (!SJ.map || !SJ.markers || wire.done) return; wire.done = true;

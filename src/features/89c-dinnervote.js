@@ -49,7 +49,7 @@ var card = document.createElement('div'); card.className = 'card dv-card'; card.
 function place() {
   if (document.getElementById('dinnerVote')) return;
   var wrap = document.querySelector('#plans .wrap'); if (!wrap) return;
-  var after = document.getElementById('nightsPoll') || wrap.querySelector('.draftnote') || wrap.querySelector('.sec-head');
+  var after = wrap.querySelector('.draftnote') || wrap.querySelector('.sec-head');
   if (after && after.parentNode === wrap) wrap.insertBefore(card, after.nextSibling); else wrap.insertBefore(card, wrap.children[1] || null);
 }
 /* Beli average (out of 10, from the Beli app) + rating count. Green 8.5+, gold 7.5+, grey below. */
@@ -135,17 +135,25 @@ function night(n) {
 function render() {
   var me = SJ.who(), pend = me && dirty[me];
   var html = '<div class="eyebrow">Dinner vote</div><h3 class="dv-h">Dinner: how fancy?</h3>' +
-    '<p class="soft dv-lead">Already voted on how many nights? This picks what those two nights actually are. Tap a photo to vote, tap again to take it back. <b>i</b> = details.</p>' +
+    '<p class="soft dv-lead">Sunday and Thursday are the two group dinners. This picks what they actually are. Tap a photo to vote, tap again to take it back. <b>i</b> = details.</p>' +
     '<p class="dv-lead2">Pick what you\'d actually want to spend. Nobody\'s judging, and the group goes with whatever wins.</p>' +
     '<p class="dv-lead3">Per person, food + tax + tip. Drinks included where it says so.</p>' +
     (me ? '' : '<button class="btn sm tap dv-who" data-dvwho>Pick who you are to vote</button>') +
     NIGHTS.map(night).join('') +
     '<div class="dv-sync">' + (pend && !Object.keys(SV).some(function (k) { return k.charAt(0) !== '_' && SV[k] }) ? '<span class="dv-pend">Saved on this phone, syncing…</span>' : (loadedAt ? '' : (loading ? 'Loading everyone\'s picks…' : ''))) + '</div>';
   if (card._h !== html) { card._h = html; card.innerHTML = html }
-  paintStops();
+  paintStops(); paintCost();
 }
 
 /* ---------- Days tab: "Vote on this dinner →" on the two dinner stops ---------- */
+/* the cost card's vote-open dinner rows (template costHTML): "Leading: X ~$Y" from the same tally */
+function paintCost() {
+  document.querySelectorAll('[data-dvlead]').forEach(function (el) {
+    var nid = el.getAttribute('data-dvlead'), t = tally(nid), o = t.lead.length === 1 ? opt(t.lead[0]) : null;
+    var txt = o ? 'Leading: ' + o.emoji + ' ' + o.name + ' ' + String(f(o, nid, 'price') || '').replace(/\s*pp$/, '') : t.voted ? 'Tied so far' : '';
+    if (el.textContent !== txt) el.textContent = txt;
+  });
+}
 function paintStops() {
   NIGHTS.forEach(function (n) {
     var li = document.getElementById(n.stop); if (!li) return; var bd = li.querySelector('.bd'); if (!bd) return;
@@ -221,7 +229,7 @@ function loadAll() {
   });
 }
 function onTab() {
-  place(); var c = SJ.cur();
+  place(); var c = SJ.cur(); paintCost();
   if (c === 'plans') { render(); loadAll() }
   else if (c === 'days') { paintStops(); var d = SJ.curDay && SJ.curDay(); if (NIGHTS.some(function (n) { return n.day === d })) loadAll() }
 }

@@ -328,3 +328,13 @@ filtered.
   house or SJU. Walk / Drive still switch.
 - Testing without touching the live store: inject a fetch stub that swallows `UpdateValue` and serves written keys back (Phase 3
   used one in a throwaway `_p3test.html`, deleted after).
+
+## Dec 2 2026: accuracy pass (`_dev/patches/dec2_accuracy.py`, from research/accuracy_sweep.md)
+- **ATV times:** PR As A Local's FareHarbor calendar shows a **7:30 AM** slot for Mon Mar 8; the tour page text says "Departure 8:30am · 7 hours".
+  The site says be ready 7:30, back ~2:30–3:30, confirm when booking. 2-hr rates on the booking page: $210 rider / $160 passenger (the
+  $180/$130 in their blurb is stale). Deposit: Visa/Mastercard; 2 towels each; no hats under the helmet (on the stop, Booking, Packing).
+- **The "how many nights" poll (86-nightspoll) is retired**: files moved to `_dev/retired/`, its Decided row removed, `lpq_` KV keys untouched.
+- **Cost card:** rows with `dv: 's'|'t'` are the vote-open dinners. `prepCosts()` in the template sets their low/high from `T.dinnervote`
+  (cheapest low → priciest high for that night) and rewrites the "All in" money line; 89c fills `[data-dvlead]` with the current leader.
+- Food tab: night `text` renders as HTML; Sun/Thu cards say "Current plan · vote open" with a `data-dvjump` link (89c handles it anywhere).
+- 87-mappics matches a place's NAME before its note, food places never borrow a scene photo, and the bio bay / horse rules are gone.

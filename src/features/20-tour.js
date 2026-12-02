@@ -88,7 +88,7 @@ function steps(fromGate) {
   S.push({
     tab: 'food', el: ['#foodWrap .nights'],
     title: 'Dinner, every night',
-    text: 'One sit-down dinner a night, picked to fit the day. We\'re 12 people, so somebody has to call ahead.'
+    text: 'Sun + Thu are the two group dinners, up for a vote (Vote tab). Every other night is cheap or at the house. We\'re 12 people, so somebody has to call ahead.'
   });
   S.push({
     tab: 'booking', el: ['#bookingWrap .bk'],

@@ -78,7 +78,7 @@ function filterBar() {
     priv.map(function (k) {
       var d = D[k], nm = k.replace(/\s*\(.*\)$/, ''), RP = SJ.T.restaurant_photos || {}, ph = (RP[k] || []).slice(0, 3);
       var night = ((SJ.T.food || {}).nights || []).filter(function (n) { return base(n.name) === base(nm) })[0];
-      return '<div class="card fitem rd-pvcard" data-rtags="private twelve">' + (night ? '<span class="pill done" style="margin-bottom:6px">Picked: ' + esc(night.dow) + ' Mar ' + esc(night.dnum) + '</span>' : '<span class="pill later" style="margin-bottom:6px">Backup</span>') +
+      return '<div class="card fitem rd-pvcard" data-rtags="private twelve">' + (night ? '<span class="pill later" style="margin-bottom:6px">Current plan · ' + esc(night.dow) + ' Mar ' + esc(night.dnum) + ' · vote open</span>' : '<span class="pill later" style="margin-bottom:6px">Backup</span>') +
         '<h4>' + esc(nm) + '</h4><div class="sub">' + esc([d.area, d.price].filter(Boolean).join(' · ')) + '</div>' +
         (ph.length ? '<div class="ostrip">' + ph.map(function (p) { return '<figure class="oph tap" data-lb="' + esc(p.file) + '" data-cap="' + esc(nm + ' · ' + (p.credit || '')) + '"><img loading="lazy" src="' + esc(p.file) + '" alt="' + esc(p.alt || nm) + '"></figure>' }).join('') + '</div>' : '') + '</div>';
     }).join('') + '</div></div>' +
