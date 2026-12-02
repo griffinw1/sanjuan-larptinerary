@@ -70,7 +70,7 @@ function buildUI() {
   }).join('');
   days.addEventListener('click', function (e) { var b = e.target.closest('[data-mday]'); if (!b || S.failed) return; SJ.buzz(6); setFilter(b.dataset.mday, true) });
   var r = $('#mapRail'); r.dataset.built = '3d';
-  r.innerHTML = PLACES.map(function (p) { return '<button class="tap" data-fly="' + p.id + '" data-mplace="' + esc(dayOf(p)) + '"><i style="background:' + (CAT[p.cat] || '#555') + '"></i>' + esc(p.short || p.name) + '</button>' }).join('');
+  r.innerHTML = PLACES.map(railChip).join('');
   r.addEventListener('click', railClick);
   var ls = $('.layerswitch');
   if (ls && prOK() && !$('[data-layer="pr"]', ls)) { var pb = document.createElement('button'); pb.className = 'tap'; pb.dataset.layer = 'pr'; pb.title = 'Real 3D photo of the city (Google)'; pb.textContent = '3D photo'; ls.appendChild(pb) }
@@ -244,24 +244,36 @@ function baseHTML(p) {
     '<div class="mc-links">' + (p.day ? '<a class="lk tap" href="#' + p.day + '" data-go="' + p.day + '">See the day →</a>' : '') +
     '<a class="lk tap" href="https://www.google.com/maps/dir/?api=1&destination=' + p.lat + ',' + p.lng + '" target="_blank" rel="noopener">Directions ↗</a></div>';
 }
-function addMarkers() {
+function addMarkers() { PLACES.forEach(addMarker) }
+function addMarker(p) {
   var ml = window.maplibregl;
-  PLACES.forEach(function (p) {
-    var home = p.cat === 'home';
-    var el = document.createElement('button'); el.type = 'button'; el.className = 'sjpin' + (home ? ' home' : ''); el.setAttribute('aria-label', p.name);
-    el.innerHTML = home ? '<div class="pinhome"><span class="ph-ring"></span><span class="ph-ring r2"></span><div class="pinx ph-pin"><b>🏠</b></div><span class="ph-label">The house</span></div>'
-      : '<div class="pinx" style="background:' + (CAT[p.cat] || '#555') + '"><b>' + esc(p.letter || '•') + '</b></div>';
-    el.addEventListener('click', function (e) { e.stopPropagation(); SJ.buzz(6); openCard(p.id, true) });
-    markers[p.id] = new ml.Marker({ element: el, anchor: 'bottom' }).setLngLat([p.lng, p.lat]).addTo(S.map);
-    el.setAttribute('aria-label', p.name); /* Marker overwrites it with 'Map marker' */
-    popHTML[p.id] = baseHTML(p);
-    var pop = {
-      options: {},
-      getContent: function () { return popHTML[p.id] },
-      setContent: function (h) { popHTML[p.id] = h; if (S.open === p.id) paintBody(); return pop }
-    };
+  var home = p.cat === 'home';
+  var el = document.createElement('button'); el.type = 'button'; el.className = 'sjpin' + (home ? ' home' : ''); el.setAttribute('aria-label', p.name);
+  el.innerHTML = home ? '<div class="pinhome"><span class="ph-ring"></span><span class="ph-ring r2"></span><div class="pinx ph-pin"><b>🏠</b></div><span class="ph-label">The house</span></div>'
+    : '<div class="pinx" style="background:' + (CAT[p.cat] || '#555') + '"><b>' + esc(p.letter || '•') + '</b></div>';
+  el.addEventListener('click', function (e) { e.stopPropagation(); SJ.buzz(6); openCard(p.id, true) });
+  markers[p.id] = new ml.Marker({ element: el, anchor: 'bottom' }).setLngLat([p.lng, p.lat]).addTo(S.map);
+  el.setAttribute('aria-label', p.name); /* Marker overwrites it with 'Map marker' */
+  popHTML[p.id] = baseHTML(p);
+  var pop = {
+    options: {},
+    getContent: function () { return popHTML[p.id] },
+    setContent: function (h) { popHTML[p.id] = h; if (S.open === p.id) paintBody(); return pop }
+  };
     shim[p.id] = { getPopup: function () { return pop }, openPopup: function () { fly(p.id) }, getLatLng: function () { return { lat: p.lat, lng: p.lng } } };
-  });
+}
+/* runtime places from other modules (e.g. 99c-gym, Griffin only): add / remove a pin + rail chip without a rebuild */
+function railChip(p) { return '<button class="tap" data-fly="' + p.id + '" data-mplace="' + esc(dayOf(p)) + '"><i style="background:' + (CAT[p.cat] || '#555') + '"></i>' + esc(p.short || p.name) + '</button>' }
+function addPlace(p) {
+  if (!p || !p.id || BY[p.id]) return; PLACES.push(p); BY[p.id] = p;
+  var r = $('#mapRail'); if (S.ui && r && r.dataset.built === '3d') r.insertAdjacentHTML('beforeend', railChip(p));
+  if (S.ready && S.map) { addMarker(p); setFilter(S.filter, false) }
+}
+function removePlace(id) {
+  var p = BY[id]; if (!p) return; if (S.open === id) closeCard();
+  var i = PLACES.indexOf(p); if (i >= 0) PLACES.splice(i, 1); delete BY[id];
+  if (markers[id]) { markers[id].remove(); delete markers[id] } delete shim[id]; delete popHTML[id];
+  var c = $('#mapRail [data-fly="' + id + '"]'); if (c) c.remove();
 }
 
 /* ---------- camera ---------- */
@@ -1011,7 +1023,7 @@ function closePR(back) {
 document.addEventListener('sj:tab', function () { if (PR.on && SJ.cur() !== 'map-tab') closePR(false) });
 
 window.SJMap3D = {
-  open: open, fly: fly, setFilter: function (id) { setFilter(id, true) }, fullscreen: setFs, rings: setRings,
+  open: open, fly: fly, addPlace: addPlace, removePlace: removePlace, setFilter: function (id) { setFilter(id, true) }, fullscreen: setFs, rings: setRings,
   day: function (id) { setFilter(id || 'all', true) }, stop: selectNode, get dayRoutes() { return DR },
   photo: function (on) { on === false ? closePR(true) : openPR() },
   get failed() { return S.failed }, get map() { return S.map }, _state: S, _pr: PR

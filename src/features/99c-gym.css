@@ -1,0 +1,10 @@
+/* 99c-gym: Griffin's optional gym stops (Days list + week chart) */
+.stop.gym .bd{border-style:dashed;border-color:color-mix(in srgb,var(--mango) 70%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--mango) 8%,var(--card)),var(--card))}
+.stop.gym .bd::before{border-color:var(--mango);border-style:dashed}
+.stop.gym .gym-meta{margin:0 0 6px}
+.pill.gym{background:color-mix(in srgb,var(--mango) 24%,transparent);color:color-mix(in srgb,var(--mango) 45%,var(--ink))}
+.pill.gym-you{background:color-mix(in srgb,var(--turq) 18%,transparent);color:color-mix(in srgb,var(--turq) 60%,var(--ink))}
+.stop.gym .gym-fine{font-size:13px;color:var(--muted)}
+.stop.gym .links button.lk{cursor:pointer;font-family:inherit}
+/* week chart: optional = hatched + dashed */
+.wg-b.c-own.wg-gym{background-image:repeating-linear-gradient(135deg,transparent 0 5px,color-mix(in srgb,var(--wc) 22%,transparent) 5px 8px);border:1.5px dashed var(--wc)}

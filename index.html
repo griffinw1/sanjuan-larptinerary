@@ -3674,6 +3674,18 @@ html.sj-diamond .dm-lights circle.lit{fill:#DDF6FF}
   #sjFloorplan .fp-stage{transition:none}
   #sjFloorplan.dm-lightsout .dm-lit{animation:none}
 }
+
+/* 99c-gym.css */
+/* 99c-gym: Griffin's optional gym stops (Days list + week chart) */
+.stop.gym .bd{border-style:dashed;border-color:color-mix(in srgb,var(--mango) 70%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--mango) 8%,var(--card)),var(--card))}
+.stop.gym .bd::before{border-color:var(--mango);border-style:dashed}
+.stop.gym .gym-meta{margin:0 0 6px}
+.pill.gym{background:color-mix(in srgb,var(--mango) 24%,transparent);color:color-mix(in srgb,var(--mango) 45%,var(--ink))}
+.pill.gym-you{background:color-mix(in srgb,var(--turq) 18%,transparent);color:color-mix(in srgb,var(--turq) 60%,var(--ink))}
+.stop.gym .gym-fine{font-size:13px;color:var(--muted)}
+.stop.gym .links button.lk{cursor:pointer;font-family:inherit}
+/* week chart: optional = hatched + dashed */
+.wg-b.c-own.wg-gym{background-image:repeating-linear-gradient(135deg,transparent 0 5px,color-mix(in srgb,var(--wc) 22%,transparent) 5px 8px);border:1.5px dashed var(--wc)}
 </style>
 <script>/* 05-lang.js */
 ;(function(){
@@ -7219,7 +7231,7 @@ function buildUI() {
   }).join('');
   days.addEventListener('click', function (e) { var b = e.target.closest('[data-mday]'); if (!b || S.failed) return; SJ.buzz(6); setFilter(b.dataset.mday, true) });
   var r = $('#mapRail'); r.dataset.built = '3d';
-  r.innerHTML = PLACES.map(function (p) { return '<button class="tap" data-fly="' + p.id + '" data-mplace="' + esc(dayOf(p)) + '"><i style="background:' + (CAT[p.cat] || '#555') + '"></i>' + esc(p.short || p.name) + '</button>' }).join('');
+  r.innerHTML = PLACES.map(railChip).join('');
   r.addEventListener('click', railClick);
   var ls = $('.layerswitch');
   if (ls && prOK() && !$('[data-layer="pr"]', ls)) { var pb = document.createElement('button'); pb.className = 'tap'; pb.dataset.layer = 'pr'; pb.title = 'Real 3D photo of the city (Google)'; pb.textContent = '3D photo'; ls.appendChild(pb) }
@@ -7393,24 +7405,36 @@ function baseHTML(p) {
     '<div class="mc-links">' + (p.day ? '<a class="lk tap" href="#' + p.day + '" data-go="' + p.day + '">See the day →</a>' : '') +
     '<a class="lk tap" href="https://www.google.com/maps/dir/?api=1&destination=' + p.lat + ',' + p.lng + '" target="_blank" rel="noopener">Directions ↗</a></div>';
 }
-function addMarkers() {
+function addMarkers() { PLACES.forEach(addMarker) }
+function addMarker(p) {
   var ml = window.maplibregl;
-  PLACES.forEach(function (p) {
-    var home = p.cat === 'home';
-    var el = document.createElement('button'); el.type = 'button'; el.className = 'sjpin' + (home ? ' home' : ''); el.setAttribute('aria-label', p.name);
-    el.innerHTML = home ? '<div class="pinhome"><span class="ph-ring"></span><span class="ph-ring r2"></span><div class="pinx ph-pin"><b>🏠</b></div><span class="ph-label">The house</span></div>'
-      : '<div class="pinx" style="background:' + (CAT[p.cat] || '#555') + '"><b>' + esc(p.letter || '•') + '</b></div>';
-    el.addEventListener('click', function (e) { e.stopPropagation(); SJ.buzz(6); openCard(p.id, true) });
-    markers[p.id] = new ml.Marker({ element: el, anchor: 'bottom' }).setLngLat([p.lng, p.lat]).addTo(S.map);
-    el.setAttribute('aria-label', p.name); /* Marker overwrites it with 'Map marker' */
-    popHTML[p.id] = baseHTML(p);
-    var pop = {
-      options: {},
-      getContent: function () { return popHTML[p.id] },
-      setContent: function (h) { popHTML[p.id] = h; if (S.open === p.id) paintBody(); return pop }
-    };
+  var home = p.cat === 'home';
+  var el = document.createElement('button'); el.type = 'button'; el.className = 'sjpin' + (home ? ' home' : ''); el.setAttribute('aria-label', p.name);
+  el.innerHTML = home ? '<div class="pinhome"><span class="ph-ring"></span><span class="ph-ring r2"></span><div class="pinx ph-pin"><b>🏠</b></div><span class="ph-label">The house</span></div>'
+    : '<div class="pinx" style="background:' + (CAT[p.cat] || '#555') + '"><b>' + esc(p.letter || '•') + '</b></div>';
+  el.addEventListener('click', function (e) { e.stopPropagation(); SJ.buzz(6); openCard(p.id, true) });
+  markers[p.id] = new ml.Marker({ element: el, anchor: 'bottom' }).setLngLat([p.lng, p.lat]).addTo(S.map);
+  el.setAttribute('aria-label', p.name); /* Marker overwrites it with 'Map marker' */
+  popHTML[p.id] = baseHTML(p);
+  var pop = {
+    options: {},
+    getContent: function () { return popHTML[p.id] },
+    setContent: function (h) { popHTML[p.id] = h; if (S.open === p.id) paintBody(); return pop }
+  };
     shim[p.id] = { getPopup: function () { return pop }, openPopup: function () { fly(p.id) }, getLatLng: function () { return { lat: p.lat, lng: p.lng } } };
-  });
+}
+/* runtime places from other modules (e.g. 99c-gym, Griffin only): add / remove a pin + rail chip without a rebuild */
+function railChip(p) { return '<button class="tap" data-fly="' + p.id + '" data-mplace="' + esc(dayOf(p)) + '"><i style="background:' + (CAT[p.cat] || '#555') + '"></i>' + esc(p.short || p.name) + '</button>' }
+function addPlace(p) {
+  if (!p || !p.id || BY[p.id]) return; PLACES.push(p); BY[p.id] = p;
+  var r = $('#mapRail'); if (S.ui && r && r.dataset.built === '3d') r.insertAdjacentHTML('beforeend', railChip(p));
+  if (S.ready && S.map) { addMarker(p); setFilter(S.filter, false) }
+}
+function removePlace(id) {
+  var p = BY[id]; if (!p) return; if (S.open === id) closeCard();
+  var i = PLACES.indexOf(p); if (i >= 0) PLACES.splice(i, 1); delete BY[id];
+  if (markers[id]) { markers[id].remove(); delete markers[id] } delete shim[id]; delete popHTML[id];
+  var c = $('#mapRail [data-fly="' + id + '"]'); if (c) c.remove();
 }
 
 /* ---------- camera ---------- */
@@ -8160,7 +8184,7 @@ function closePR(back) {
 document.addEventListener('sj:tab', function () { if (PR.on && SJ.cur() !== 'map-tab') closePR(false) });
 
 window.SJMap3D = {
-  open: open, fly: fly, setFilter: function (id) { setFilter(id, true) }, fullscreen: setFs, rings: setRings,
+  open: open, fly: fly, addPlace: addPlace, removePlace: removePlace, setFilter: function (id) { setFilter(id, true) }, fullscreen: setFs, rings: setRings,
   day: function (id) { setFilter(id || 'all', true) }, stop: selectNode, get dayRoutes() { return DR },
   photo: function (on) { on === false ? closePR(true) : openPR() },
   get failed() { return S.failed }, get map() { return S.map }, _state: S, _pr: PR
@@ -9911,6 +9935,8 @@ function buildModel(subj) {
     o.skip = !!subj && !SJ.isIn(subj, b.stop); delete o.l; delete o.n; return o;
   });
   if (OWN) blocks = blocks.concat(OWN[di]);
+  /* extra per-person blocks from other modules (e.g. 99c-gym): SJ.wgExtra = [fn(subj, di) → blocks]. `opt` blocks don't count against free time */
+  if (subj) (SJ.wgExtra || []).forEach(function (fn) { try { blocks = blocks.concat(fn(subj, di) || []) } catch (e) { } });
   /* lanes for overlapping blocks (own plans on top of group stops) */
   var sorted = blocks.slice().sort(function (x, y) { return x.a - y.a || y.b - x.b }), lanes = [], cluster = [], cEnd = -1;
   function close() { var n = 0; cluster.forEach(function (x) { n = Math.max(n, x.l + 1) }); cluster.forEach(function (x) { x.n = n }); cluster = []; lanes = [] }
@@ -9924,7 +9950,7 @@ function buildModel(subj) {
   var on0 = di === 0 ? Math.min.apply(null, BASE[di].map(function (x) { return x.a })) : -Infinity;
   var on1 = di === LAST ? Math.max.apply(null, BASE[di].map(function (x) { return x.b })) : Infinity;
   /* free hours: window minus booked time (not loose, not skipped; own plans count), with booked blocks ≤30 min apart merged */
-  var bk = blocks.filter(function (x) { return x.cat !== 'loose' && !x.skip }).map(function (x) { return [x.a, x.b] }).sort(function (p, q) { return p[0] - q[0] }), mg = [];
+  var bk = blocks.filter(function (x) { return x.cat !== 'loose' && !x.skip && !x.opt }).map(function (x) { return [x.a, x.b] }).sort(function (p, q) { return p[0] - q[0] }), mg = [];
   bk.forEach(function (iv) { var t = mg[mg.length - 1]; if (t && iv[0] - t[1] <= GAP) t[1] = Math.max(t[1], iv[1]); else mg.push(iv.slice()) });
   var w0 = Math.max(W0, on0), w1 = Math.min(W1, on1), free = Math.max(0, w1 - w0);
   mg.forEach(function (iv) { free -= Math.max(0, Math.min(iv[1], w1) - Math.max(iv[0], w0)) });
@@ -9992,7 +10018,7 @@ function render() {
     r.blocks.forEach(function (b) {
       if (b.b <= A0) { pre.push(b); return }
       var cut = b.a < A0 ? ' cut' : '';
-      h += '<button type="button" class="wg-b c-' + b.cat + cut + (b.star ? ' star' : '') + (b.skip ? ' skip' : '') + '" data-wid="' + esc(b.id) + '" style="' + vars(b.a, b.b, b.l, b.n) + '" ' +
+      h += '<button type="button" class="wg-b c-' + b.cat + cut + (b.cls ? ' ' + b.cls : '') + (b.star ? ' star' : '') + (b.skip ? ' skip' : '') + '" data-wid="' + esc(b.id) + '" style="' + vars(b.a, b.b, b.l, b.n) + '" ' +
         'aria-label="' + esc(b.title + ', ' + range(b.a, b.b) + ', ' + CATS[b.cat].lab + (b.skip ? ', skipping' : '')) + '"><span class="wg-lab"><i>' + b.ico + '</i><b>' + esc(b.lab) + '</b></span></button>';
     });
     if (pre.length) h += '<button type="button" class="wg-pre tap" data-wid="' + esc(pre[0].id) + '" data-wpre="' + esc(pre.map(function (b) { return b.id }).join(' ')) + '" aria-label="Before 7 AM: ' +
@@ -10054,9 +10080,9 @@ function tipHTML(ids) {
   return ids.map(function (id) {
     var b = BY[id]; if (!b) return '';
     var d = T.days[b.di];
-    var kind = b.cat === 'own' ? (b.own ? 'Own plan' : 'Joined ' + b.ownerName + '\'s plan') : CATS[b.cat].lab;
+    var kind = b.kind ? b.kind : b.cat === 'own' ? (b.own ? 'Own plan' : 'Joined ' + b.ownerName + '\'s plan') : CATS[b.cat].lab;
     return '<div class="wg-tt"><span class="wg-sw c-' + (b.skip ? 'skip' : b.cat) + '"></span><div><b>' + esc(b.title) + (b.star ? ' <span class="wg-st">★</span>' : '') + '</b>' +
-      '<span class="wg-tm">' + esc(d.dow) + ' · ' + range(b.a, b.b) + (b.cat === 'own' ? ' (start time; length is a guess)' : '') + ' · ' + esc(kind) + (b.vote ? ' · on the vote' : '') + '</span>' +
+      '<span class="wg-tm">' + esc(d.dow) + ' · ' + range(b.a, b.b) + (b.cat === 'own' && !b.kind ? ' (start time; length is a guess)' : '') + ' · ' + esc(kind) + (b.vote ? ' · on the vote' : '') + '</span>' +
       (b.skip ? '<span class="wg-tm wg-sk">' + esc(SUBJ === (SJ.who && SJ.who()) && !other ? 'You\'re skipping this' : nameOf(SUBJ) + ' is skipping this') + '</span>' : '') +
       (b.note ? '<span class="wg-tm">' + esc(b.note) + '</span>' : '') + '</div></div>';
   }).join('') + (hoverable.matches ? '' : '<button type="button" class="wg-go tap" data-wgo="' + esc(ids[0]) + '">Open on ' + esc(T.days[BY[ids[0]].di].dow) + ' →</button>');
@@ -10079,7 +10105,7 @@ function hideTip() { var tip = $('.wg-tip', det); if (tip) tip.hidden = true; ti
 function openStop(id) {
   var b = BY[id]; if (!b) return;
   hideTip(); SJ.buzz && SJ.buzz(8);
-  if (b.cat === 'own') { SJ.showDay(b.di, true); return } /* own plans aren't on the Days list (STOP_RSVP off): just open the day */
+  if (b.cat === 'own' && !document.getElementById(id)) { SJ.showDay(b.di, true); return } /* own plans aren't on the Days list (STOP_RSVP off): just open the day */
   SJ.showDay(b.di);
   setTimeout(function () {
     var el = document.getElementById(id); if (!el) return;
@@ -11446,6 +11472,87 @@ EF.s15.still = EF.s15;
 
 /* ---------- boat.html finds merged later still get a replay if forced ---------- */
 window.SJDiamondHunt = { place: placeAll, ring15: RING15, garita: GARITA, sunTimes: sunTimes, inSunset: inSunset, afterDark: afterDark };
+
+})();
+/* 99c-gym.js */
+;(function(){
+/* 99c-gym: Griffin's optional Planet Fitness sessions, Sun–Thu. Shown ONLY when SJ.who() === 'griffin':
+   - Days tab: an "Planet Fitness (optional)" stop slotted into that day's timeline (li.stop.gym, id gym-dN).
+   - Week chart: a personal block in "My week" via SJ.wgExtra (95-weekgrid). `opt` = doesn't eat into free hours.
+   - Map: a pin + place card through SJMap3D.addPlace / removePlace (86m-map3d). Trip view only (no day chip).
+   Everyone else sees nothing. Nothing here is in trip.json; nothing is written anywhere (no KV, no localStorage).
+   Slots are ~60 min door to door: Uber ~10 min each way + ~40 min lifting (Griffin does quick lifts).
+   Verified Dec 2 2026 on Google Maps: 1511 Av. Juan Ponce de León Ste 1, San Juan 00909 (Ciudadela de Santurce),
+   open 24 hours, (787) 919-0220, 4.3 (918). Day pass ~$10 is unverified (a Yelp review); free with a PF Black Card. */
+var SJ = window.SJ; if (!SJ) return;
+var T = SJ.T, esc = SJ.esc;
+var OWNER = 'griffin';
+var GYM = {
+  id: 'gym', name: 'Planet Fitness Ciudadela', short: 'Planet Fitness 💪', lat: 18.44575, lng: -66.06679, cat: 'activity', letter: '💪',
+  note: 'Just you. 1511 Av. Juan Ponce de León, Ciudadela, Santurce. Open 24 hours. Uber ~8 min from the house.', zoom: 16
+};
+var ADDR = 'Planet Fitness, 1511 Av. Juan Ponce de León, San Juan, PR 00909';
+/* day index → slot. a/b = leave the house / back at the house (24 h). before = the stop it sits ahead of on the Days list. */
+var SLOTS = [
+  { di: 1, a: '16:00', b: '17:00', before: 's1-dinner', why: 'After the forts and the nap, before drinks at 6:30.' },
+  { di: 2, a: '15:30', b: '16:30', before: 's2-dinner', why: 'The van drops you at 2:30. Rinse the mud off after, not before.' },
+  { di: 3, a: '17:00', b: '18:00', before: 's3-chill', why: 'Back from the boat at 4:30. Dinner is at the house whenever.' },
+  { di: 4, a: '07:45', b: '08:45', before: 's4-cars', why: 'Tuesday is a house night, so the morning is free. Back for coffee at 9.' },
+  { di: 5, a: '16:15', b: '17:15', before: 's5-sunset', why: 'After packing, an hour to shower before sunset drinks at 6:15.' }
+];
+function hm(v) { var m = /^(\d{1,2}):(\d{2})$/.exec(v); return +m[1] * 60 + +m[2] }
+function fmt(v, ap) { var m = hm(v), h = Math.floor(m / 60), mi = m % 60; return ((h + 11) % 12 + 1) + ':' + (mi < 10 ? '0' : '') + mi + (ap ? (h < 12 ? ' AM' : ' PM') : '') }
+function mine() { return SJ.who && SJ.who() === OWNER }
+function dirUrl() {
+  var h = (T.places || []).filter(function (p) { return p.cat === 'home' })[0];
+  return 'https://www.google.com/maps/dir/?api=1' + (h ? '&origin=' + h.lat + ',' + h.lng : '') + '&destination=' + encodeURIComponent(ADDR) + '&travelmode=driving';
+}
+
+/* ---------- Days tab ---------- */
+function stopHTML(s) {
+  return '<div class="tm">' + esc(fmt(s.a)) + '</div><div class="bd"><div class="meta gym-meta"><span class="pill gym">Optional</span><span class="pill gym-you">Just you</span></div>' +
+    '<h4>Planet Fitness (optional)</h4>' +
+    '<p>Uber ~8 min each way · open 24 hours. Leave ' + esc(fmt(s.a, 1)) + ', ~40 min of lifting, back by ' + esc(fmt(s.b, 1)) + '. ' + esc(s.why) + '</p>' +
+    '<p class="gym-fine">Ciudadela, 1511 Av. Ponce de León. Day pass ~$10 (unverified), free with a PF Black Card.</p>' +
+    '<div class="links"><a class="lk tap" href="' + esc(dirUrl()) + '" target="_blank" rel="noopener">🗺️ Directions ↗</a>' +
+    '<button type="button" class="lk tap" data-gym-map>📍 On the map</button></div></div>';
+}
+function paintDays() {
+  [].slice.call(document.querySelectorAll('#daysRail li.stop.gym')).forEach(function (li) { li.remove() });
+  if (!mine()) return;
+  SLOTS.forEach(function (s) {
+    var ol = document.querySelector('#day' + s.di + ' .tl'); if (!ol) return;
+    var li = document.createElement('li'); li.className = 'stop gym'; li.id = 'gym-d' + s.di; li.innerHTML = stopHTML(s);
+    var ref = document.getElementById(s.before); ol.insertBefore(li, ref && ref.parentNode === ol ? ref : null);
+  });
+}
+document.addEventListener('click', function (e) {
+  if (!e.target.closest('[data-gym-map]')) return;
+  SJ.buzz && SJ.buzz(6); SJ.go && SJ.go('map-tab');
+  var t = 0; (function tryFly() { if (window.SJMap3D && !SJMap3D.failed) { SJMap3D.fly('gym'); return } if (++t < 40) setTimeout(tryFly, 150) })();
+});
+
+/* ---------- week chart ---------- */
+SJ.wgExtra = SJ.wgExtra || [];
+SJ.wgExtra.push(function (subj, di) {
+  if (subj !== OWNER || !mine()) return [];
+  return SLOTS.filter(function (s) { return s.di === di }).map(function (s) {
+    return { id: 'gym-d' + di, di: di, a: hm(s.a), b: hm(s.b), cat: 'own', cls: 'wg-gym', opt: true, own: true,
+      kind: 'Optional · just you', title: 'Planet Fitness (optional)', lab: 'Gym', labs: ['Planet Fitness', 'Gym'], ico: '🏋️',
+      note: 'Uber ~8 min each way, ~40 min lifting. Open 24 hours. Doesn\'t count against your free hours.' };
+  });
+});
+
+/* ---------- map ---------- */
+function paintMap() {
+  if (!window.SJMap3D || !SJMap3D.addPlace) return;
+  if (mine()) SJMap3D.addPlace(GYM); else SJMap3D.removePlace(GYM.id);
+}
+
+function paint() { paintDays(); paintMap(); if (window.SJWeekGrid) SJWeekGrid.render() }
+paint();
+document.addEventListener('sj:who', function () { setTimeout(paint, 0) });
+window.SJGym = { slots: SLOTS, place: GYM, paint: paint };
 
 })();</script>
 </body>

@@ -114,6 +114,8 @@ function buildModel(subj) {
     o.skip = !!subj && !SJ.isIn(subj, b.stop); delete o.l; delete o.n; return o;
   });
   if (OWN) blocks = blocks.concat(OWN[di]);
+  /* extra per-person blocks from other modules (e.g. 99c-gym): SJ.wgExtra = [fn(subj, di) → blocks]. `opt` blocks don't count against free time */
+  if (subj) (SJ.wgExtra || []).forEach(function (fn) { try { blocks = blocks.concat(fn(subj, di) || []) } catch (e) { } });
   /* lanes for overlapping blocks (own plans on top of group stops) */
   var sorted = blocks.slice().sort(function (x, y) { return x.a - y.a || y.b - x.b }), lanes = [], cluster = [], cEnd = -1;
   function close() { var n = 0; cluster.forEach(function (x) { n = Math.max(n, x.l + 1) }); cluster.forEach(function (x) { x.n = n }); cluster = []; lanes = [] }
@@ -127,7 +129,7 @@ function buildModel(subj) {
   var on0 = di === 0 ? Math.min.apply(null, BASE[di].map(function (x) { return x.a })) : -Infinity;
   var on1 = di === LAST ? Math.max.apply(null, BASE[di].map(function (x) { return x.b })) : Infinity;
   /* free hours: window minus booked time (not loose, not skipped; own plans count), with booked blocks ≤30 min apart merged */
-  var bk = blocks.filter(function (x) { return x.cat !== 'loose' && !x.skip }).map(function (x) { return [x.a, x.b] }).sort(function (p, q) { return p[0] - q[0] }), mg = [];
+  var bk = blocks.filter(function (x) { return x.cat !== 'loose' && !x.skip && !x.opt }).map(function (x) { return [x.a, x.b] }).sort(function (p, q) { return p[0] - q[0] }), mg = [];
   bk.forEach(function (iv) { var t = mg[mg.length - 1]; if (t && iv[0] - t[1] <= GAP) t[1] = Math.max(t[1], iv[1]); else mg.push(iv.slice()) });
   var w0 = Math.max(W0, on0), w1 = Math.min(W1, on1), free = Math.max(0, w1 - w0);
   mg.forEach(function (iv) { free -= Math.max(0, Math.min(iv[1], w1) - Math.max(iv[0], w0)) });
@@ -195,7 +197,7 @@ function render() {
     r.blocks.forEach(function (b) {
       if (b.b <= A0) { pre.push(b); return }
       var cut = b.a < A0 ? ' cut' : '';
-      h += '<button type="button" class="wg-b c-' + b.cat + cut + (b.star ? ' star' : '') + (b.skip ? ' skip' : '') + '" data-wid="' + esc(b.id) + '" style="' + vars(b.a, b.b, b.l, b.n) + '" ' +
+      h += '<button type="button" class="wg-b c-' + b.cat + cut + (b.cls ? ' ' + b.cls : '') + (b.star ? ' star' : '') + (b.skip ? ' skip' : '') + '" data-wid="' + esc(b.id) + '" style="' + vars(b.a, b.b, b.l, b.n) + '" ' +
         'aria-label="' + esc(b.title + ', ' + range(b.a, b.b) + ', ' + CATS[b.cat].lab + (b.skip ? ', skipping' : '')) + '"><span class="wg-lab"><i>' + b.ico + '</i><b>' + esc(b.lab) + '</b></span></button>';
     });
     if (pre.length) h += '<button type="button" class="wg-pre tap" data-wid="' + esc(pre[0].id) + '" data-wpre="' + esc(pre.map(function (b) { return b.id }).join(' ')) + '" aria-label="Before 7 AM: ' +
@@ -257,9 +259,9 @@ function tipHTML(ids) {
   return ids.map(function (id) {
     var b = BY[id]; if (!b) return '';
     var d = T.days[b.di];
-    var kind = b.cat === 'own' ? (b.own ? 'Own plan' : 'Joined ' + b.ownerName + '\'s plan') : CATS[b.cat].lab;
+    var kind = b.kind ? b.kind : b.cat === 'own' ? (b.own ? 'Own plan' : 'Joined ' + b.ownerName + '\'s plan') : CATS[b.cat].lab;
     return '<div class="wg-tt"><span class="wg-sw c-' + (b.skip ? 'skip' : b.cat) + '"></span><div><b>' + esc(b.title) + (b.star ? ' <span class="wg-st">★</span>' : '') + '</b>' +
-      '<span class="wg-tm">' + esc(d.dow) + ' · ' + range(b.a, b.b) + (b.cat === 'own' ? ' (start time; length is a guess)' : '') + ' · ' + esc(kind) + (b.vote ? ' · on the vote' : '') + '</span>' +
+      '<span class="wg-tm">' + esc(d.dow) + ' · ' + range(b.a, b.b) + (b.cat === 'own' && !b.kind ? ' (start time; length is a guess)' : '') + ' · ' + esc(kind) + (b.vote ? ' · on the vote' : '') + '</span>' +
       (b.skip ? '<span class="wg-tm wg-sk">' + esc(SUBJ === (SJ.who && SJ.who()) && !other ? 'You\'re skipping this' : nameOf(SUBJ) + ' is skipping this') + '</span>' : '') +
       (b.note ? '<span class="wg-tm">' + esc(b.note) + '</span>' : '') + '</div></div>';
   }).join('') + (hoverable.matches ? '' : '<button type="button" class="wg-go tap" data-wgo="' + esc(ids[0]) + '">Open on ' + esc(T.days[BY[ids[0]].di].dow) + ' →</button>');
@@ -282,7 +284,7 @@ function hideTip() { var tip = $('.wg-tip', det); if (tip) tip.hidden = true; ti
 function openStop(id) {
   var b = BY[id]; if (!b) return;
   hideTip(); SJ.buzz && SJ.buzz(8);
-  if (b.cat === 'own') { SJ.showDay(b.di, true); return } /* own plans aren't on the Days list (STOP_RSVP off): just open the day */
+  if (b.cat === 'own' && !document.getElementById(id)) { SJ.showDay(b.di, true); return } /* own plans aren't on the Days list (STOP_RSVP off): just open the day */
   SJ.showDay(b.di);
   setTimeout(function () {
     var el = document.getElementById(id); if (!el) return;
