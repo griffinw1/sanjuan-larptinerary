@@ -12476,12 +12476,12 @@ function paint() {
 }
 /* "Who pays who": payers on the left, who they pay on the right, curve thickness = amount */
 function flowSVG(pl, me) {
-  var L = [], Rr = [], tot = {};
-  pl.forEach(function (t) { if (L.indexOf(t.from) < 0) L.push(t.from); if (Rr.indexOf(t.to) < 0) Rr.push(t.to); tot[t.from] = (tot[t.from] || 0) + t.a; tot[t.to] = (tot[t.to] || 0) + t.a });
+  var L = [], Rr = [], out = {}, inn = {}; /* paid out and paid in kept apart: someone can be on both sides (Noah pays Reyna the flight gap) */
+  pl.forEach(function (t) { if (L.indexOf(t.from) < 0) L.push(t.from); if (Rr.indexOf(t.to) < 0) Rr.push(t.to); out[t.from] = (out[t.from] || 0) + t.a; inn[t.to] = (inn[t.to] || 0) + t.a });
   var row = 34, W = 600, H = Math.max(L.length, Rr.length) * row + 16, xl = 150, xr = W - 150, mx = Math.max.apply(null, pl.map(function (t) { return t.a }));
   function y(arr, i) { var off = (H - arr.length * row) / 2; return off + i * row + row / 2 }
   function node(slug, x, yy, right) {
-    var p = PBY[slug] || {}, nm = esc(name(slug)), amt = $$m(tot[slug]);
+    var p = PBY[slug] || {}, nm = esc(name(slug)), amt = $$m((right ? inn : out)[slug] || 0);
     return '<g class="mn-fn' + (slug === me ? ' me' : '') + '"><circle cx="' + x + '" cy="' + yy + '" r="13" fill="' + esc(p.color || '#888') + '"/><text x="' + x + '" y="' + (yy + 4) + '" class="ini">' + esc(p.initials || nm.slice(0, 1)) + '</text>' +
       '<text x="' + (right ? x + 20 : x - 20) + '" y="' + (yy - 1) + '" class="nm" text-anchor="' + (right ? 'start' : 'end') + '">' + nm + '</text>' +
       '<text x="' + (right ? x + 20 : x - 20) + '" y="' + (yy + 12) + '" class="am ' + (right ? 'up' : 'down') + '" text-anchor="' + (right ? 'start' : 'end') + '">' + (right ? '+' : '−') + amt + '</text></g>';
