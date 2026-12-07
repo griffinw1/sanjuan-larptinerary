@@ -12190,7 +12190,7 @@ new MutationObserver(function (recs) {
 /* 98-money.js */
 ;(function(){
 /* 98-money: the trip's shared tab. Anyone logs what they paid and who it's for (everyone, or just some people);
-   it keeps a running balance per person and works out the fewest payments to square everyone up at the end.
+   it keeps a running balance per person and works out who pays back whom, directly at the end.
    Paying someone back early is a "settle up" entry, which just comes off the balances.
 
    Storage: same free KV store as the votes/inbox. One record per AUTHOR (the person who logged it), chunked like the inbox:
@@ -12351,18 +12351,21 @@ function balances(list) {
   });
   return b;
 }
-/* fewest payments: biggest debtor pays biggest creditor, repeat */
-function plan(b) {
-  var cr = [], db = [], out = [];
-  SLUGS.forEach(function (s) { if (b[s] > 0) cr.push({ s: s, v: b[s] }); else if (b[s] < 0) db.push({ s: s, v: -b[s] }) });
-  while (cr.length && db.length) {
-    cr.sort(function (a, c) { return c.v - a.v }); db.sort(function (a, c) { return c.v - a.v });
-    var c = cr[0], d = db[0], v = Math.min(c.v, d.v);
-    if (v > 0) out.push({ from: d.s, to: c.s, a: v });
-    c.v -= v; d.v -= v;
-    if (!c.v) cr.shift(); if (!d.v) db.shift();
-  }
-  return out;
+/* pay people directly: each person pays back whoever actually fronted the money (house -> Noah, flights -> Reyna).
+   Only two people owing each other get netted into one payment. Confirmed settle-ups come off that pair. */
+function plan(list) {
+  var d = {}; function add(f, t, v) { if (f === t || !v) return; var k = f + '>' + t; d[k] = (d[k] || 0) + v }
+  list.forEach(function (e) {
+    if (e.k === 's') { if (e.st && e.st !== 'ok') return; var to = who(e.w)[0]; if (to) add(e.p, to, -e.a); return }
+    var sh = shares(e); Object.keys(sh).forEach(function (s) { add(s, e.p, sh[s]) });
+  });
+  var out = [], done = {};
+  Object.keys(d).forEach(function (k) {
+    var ft = k.split('>'), f = ft[0], t = ft[1], pk = f < t ? f + '|' + t : t + '|' + f; if (done[pk]) return; done[pk] = 1;
+    var v = (d[f + '>' + t] || 0) - (d[t + '>' + f] || 0);
+    if (v > 0) out.push({ from: f, to: t, a: v }); else if (v < 0) out.push({ from: t, to: f, a: -v });
+  });
+  return out.sort(function (x, y) { return SLUGS.indexOf(x.from) - SLUGS.indexOf(y.from) || y.a - x.a });
 }
 function $$m(c) { var neg = c < 0, v = Math.abs(c) / 100; return (neg ? '−' : '') + '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }
 /* "3 people · $15.17 each"; ~ when the cents don't divide evenly */
@@ -12387,7 +12390,7 @@ var form = { p: null, all: true, sel: {}, sp: null, st: null, open: false, more:
 function av(s) { return PBY[s] ? SJ.avatar(PBY[s]) : '' }
 function opts(sel) { return SLUGS.map(function (s) { return '<option value="' + s + '"' + (s === sel ? ' selected' : '') + '>' + esc(name(s)) + '</option>' }).join('') }
 function paint() {
-  var me = SJ.who(), list = entries(), b = balances(list), pl = plan(b), spent = 0;
+  var me = SJ.who(), list = entries(), b = balances(list), pl = plan(list), spent = 0;
   list.forEach(function (e) { if (e.k === 'e') spent += e.a });
   if (form.p == null) form.p = me || SLUGS[0];
   var keep = document.activeElement && wrap.contains(document.activeElement) ? document.activeElement.id : null;
@@ -12438,7 +12441,7 @@ function paint() {
   /* settle up */
   /* your own rows already sit in the card at the top; here it's everyone else */
   var plAll = pl; if (me) pl = pl.filter(function (t) { return t.from !== me && t.to !== me });
-  h += '<div class="sec-head"><h2 style="font-size:24px">Settle up</h2><p>The fewest payments that square everyone. Venmo the person, then tap <b>Paid</b>. It comes off once it\'s confirmed.</p></div><div class="card">' +
+  h += '<div class="sec-head"><h2 style="font-size:24px">Settle up</h2><p>Pay back whoever paid: the house goes to Noah, the flights to Reyna. Venmo the person, then tap <b>Paid</b>. It comes off once it\'s confirmed.</p></div><div class="card">' +
     (me && pl.length ? '<div class="eyebrow mn-else">Everyone else</div>' : '') +
     (pl.length ? '<div class="mn-tx">' + (form.more || pl.length <= 6 ? pl : pl.slice(0, 5)).map(txRow).join('') + '</div>' + (!form.more && pl.length > 6 ? '<button class="lk tap mn-all" data-mn="more">Show all ' + pl.length + '</button>' : '') : '<p class="mn-none">' + (!list.length ? 'Nothing logged yet.' : plAll.length ? 'Everyone else is square.' : 'Everyone\'s square.') + '</p>') +
     '</div>';
@@ -12564,7 +12567,7 @@ if (SJ.cur() === 'money') animOnce();
 setInterval(function () { if (SJ.cur() === 'money' && !document.hidden) loadAll() }, 45000);
 paint();
 if (SJ.cur() === 'money') loadAll(true); else SJ.whenIdle(function () { if (!lastLoad) loadAll(true) }, 8000); /* opening Money loads it sooner */
-window.SJMoney = { entries: entries, balances: function () { return balances(entries()) }, plan: function () { return plan(balances(entries())) }, loadAll: loadAll, sync: syncMine };
+window.SJMoney = { entries: entries, balances: function () { return balances(entries()) }, plan: function () { return plan(entries()) }, loadAll: loadAll, sync: syncMine };
 
 })();
 /* 99-diamond-hunt.js */
