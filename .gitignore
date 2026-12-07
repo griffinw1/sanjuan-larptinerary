@@ -4,3 +4,4 @@ _dev/cdp/
 .DS_Store
 __pycache__/
 research/inbox_latest.json
+_loop/

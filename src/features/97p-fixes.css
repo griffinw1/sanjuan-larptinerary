@@ -1,0 +1,17 @@
+/* 97p-fixes: the Food detail rows now carry word labels (Hours / Groups / Dress / Tip) instead of emoji icons */
+.rd-row{grid-template-columns:58px 1fr;gap:10px}
+.rd-row>span:first-child{font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+/* suitcase planner: item notes (ATV towels) */
+.sf-in .sf-note{display:block;background:none;border:0;padding:0;border-radius:0;font-size:12px;line-height:1.35;color:var(--muted);margin-top:2px;white-space:normal}
+
+/* Money 6.2: hero button + collapsed "paid someone else" */
+.mn-me .mn-hero-paid{margin-top:12px;min-height:44px}
+details.mn-ipaid{display:block}
+details.mn-ipaid>summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+details.mn-ipaid>summary::-webkit-details-marker{display:none}
+details.mn-ipaid>summary b{font:700 16px/1.3 var(--sans,inherit)}
+details.mn-ipaid>summary::after{content:"+";font-size:22px;color:var(--soft)}
+details.mn-ipaid[open]>summary::after{content:"\2212"}
+details.mn-ipaid[open]{display:grid}
+.mn-ip-sub{margin:0;color:var(--soft);font-size:14px}
+.mn-else{margin-bottom:6px}

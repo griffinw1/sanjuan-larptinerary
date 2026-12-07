@@ -23,7 +23,7 @@
   {
    "slug": "reyna",
    "name": "Reyna",
-   "note": "Named the chat. Asking Frontier about a group rate."
+   "note": "Named the chat. Got the Frontier group fare; group coordinator for the flights."
   },
   {
    "slug": "anna-b",
@@ -92,19 +92,20 @@
      "end": "16:45",
      "cat": "travel",
      "title": "Frontier nonstop BOS → SJU",
-     "text": "Leaves Boston <b>11:08 AM Boston time</b> (12:08 here: Puerto Rico is an hour ahead of Boston this week). Lands 4:13 PM local. <b>Not booked yet</b>: everyone buys their own seat. Checked bags are ~$100, which is highway robbery.",
+     "text": "Leaves Boston <b>11:08 AM Boston time</b> (12:08 here: Puerto Rico is an hour ahead of Boston this week). Lands 4:13 PM local. <b>Booked</b> as a group through Reyna, F9 3001. Group terms: be at the Frontier counter <b>3 hours before</b> (8:08 AM). Reyna checks everyone in; carry-on included, checked bags only at the airport.",
      "chips": [
       "11:08 AM Boston time",
       "4h 5m",
-      "~$518 w/ bundle"
+      "F9 3001",
+      "Booked"
      ],
-     "definite": false,
-     "booked": false,
+     "definite": true,
+     "booked": true,
      "links": [
       {
        "url": "https://www.flyfrontier.com/",
        "label": "Frontier",
-       "icon": "✈️"
+       "icon": "↗"
       }
      ],
      "key": true
@@ -115,17 +116,16 @@
      "end": "17:15",
      "cat": "travel",
      "title": "Uber XLs to Ocean Park",
-     "text": "Frontier uses Terminal B/C. <b>Ignore anyone inside the terminal offering rides.</b> Uber pickup is wherever the app sends you (follow the rideshare signs), not the curb. <b>Two different people each order one XL</b> at the same time; match the plate before you get in. XL cargo space varies by car, so if the bags don't fit, split into <b>3 cars</b> (text the driver first). Backup: the taxi turístico line outside; agree the fare before you get in. This assumes everyone's on the same flight; if not, whoever lands first waits or goes ahead with Noah's door code.",
+     "text": "Terminal: check your boarding pass (guides disagree on which one Frontier uses). <b>Ignore anyone inside the terminal offering rides.</b> Uber pickup is wherever the app sends you (follow the rideshare signs), not the curb. <b>Two different people each order one XL</b> at the same time; match the plate before you get in. XL cargo space varies by car, so if the bags don't fit, split into <b>3 cars</b> (text the driver first). Backup: the taxi turístico line outside; agree the fare before you get in. This assumes everyone's on the same flight; if not, whoever lands first waits or goes ahead with Noah's door code.",
      "chips": [
       "~15 min",
-      "~$15–25 per car",
-      "Terminal B/C"
+      "~$15–25 per car"
      ],
      "links": [
       {
        "url": "https://www.uber.com/global/en/r/airports/sju/",
        "label": "Uber at SJU",
-       "icon": "🚗"
+       "icon": "↗"
       }
      ]
     },
@@ -146,12 +146,12 @@
       {
        "url": "https://www.airbnb.com/rooms/802338516522279234",
        "label": "The listing",
-       "icon": "🏠"
+       "icon": "↗"
       },
       {
        "url": "https://kasalta.com",
        "label": "Kasalta",
-       "icon": "🥪"
+       "icon": "↗"
       },
       {
        "url": "tel:+17877268700",
@@ -161,7 +161,7 @@
       {
        "url": "https://www.ubereats.com/city/san-juan-san-juan",
        "label": "Uber Eats",
-       "icon": "🛵"
+       "icon": "↗"
       }
      ],
      "key": true
@@ -185,7 +185,7 @@
      "cat": "out",
      "title": "Going out",
      "kind": "out",
-     "text": "Options: El Tap (beer, walkable on Calle Loíza), then La Placita, the market square that turns into a street party Thu–Sat. No cover. <b>Uber to La Placita (6 min), don't walk it at night.</b> Bars stop selling at <b>2 AM</b> on Saturday (San Juan law: no alcohol sales after 1 AM Sun–Thu, 2 AM Fri–Sat).<br><b>What's good tonight:</b> Saturday is La Placita's biggest night; it peaks midnight–2 AM.",
+     "text": "Options: El Tap (beer, 13-min walk west on Calle Loíza; go as a group, Uber back), then La Placita, the market square that turns into a street party Thu–Sat. No cover. <b>Uber to La Placita (6 min), don't walk it at night.</b> Bars stop selling at <b>2 AM</b> on Saturday (San Juan law: no alcohol sales after 1 AM Sun–Thu, 2 AM Fri–Sat).<br><b>What's good tonight:</b> Saturday is La Placita's biggest night; it peaks midnight–2 AM.",
      "chips": [
       "No cover",
       "Walk or Uber",
@@ -197,11 +197,19 @@
       {
        "url": "https://www.google.com/maps/search/?api=1&query=Plaza+del+Mercado+de+Santurce",
        "label": "La Placita",
-       "icon": "📍"
+       "icon": "↗"
       }
      ]
     }
-   ]
+   ],
+   "bring": {
+    "items": [
+     "REAL ID or passport",
+     "Carry-on only (included in the group fare: 10×16×24 in, 35 lb max)",
+     "Phone charged for the Uber at SJU",
+     "Swimsuit packed on top"
+    ]
+   }
   },
   {
    "dow": "Sun",
@@ -229,7 +237,7 @@
       {
        "url": "https://kasalta.com",
        "label": "Kasalta",
-       "icon": "☕"
+       "icon": "↗"
       }
      ]
     },
@@ -254,7 +262,7 @@
       {
        "url": "https://www.nps.gov/saju/planyourvisit/fees.htm",
        "label": "NPS fees & hours",
-       "icon": "🏰"
+       "icon": "↗"
       }
      ],
      "key": true
@@ -276,12 +284,12 @@
       {
        "url": "https://www.toursbylocals.com/tours/puerto-rico/san-juan/neighbourhoods/old-san-juan",
        "label": "ToursByLocals",
-       "icon": "🧭"
+       "icon": "↗"
       },
       {
        "url": "https://www.civitatis.com/en/san-juan/san-juan-private-tour",
        "label": "Civitatis private tour",
-       "icon": "🧭"
+       "icon": "↗"
       }
      ],
      "vote": "oldsj"
@@ -306,7 +314,7 @@
       {
        "url": "https://www.google.com/maps/search/?api=1&query=Mercado+La+Carreta+279+Calle+Luna+San+Juan",
        "label": "La Carreta (Google Maps)",
-       "icon": "📍"
+       "icon": "↗"
       },
       {
        "url": "tel:+17873069237",
@@ -359,12 +367,12 @@
       {
        "url": "https://www.viandapr.com/",
        "label": "Website",
-       "icon": "🌐"
+       "icon": "↗"
       },
       {
        "url": "https://viandapr.com/private-events",
        "label": "Private room",
-       "icon": "🚪"
+       "icon": "↗"
       }
      ],
      "key": true
@@ -390,7 +398,16 @@
      ],
      "kind": "out"
     }
-   ]
+   ],
+   "bring": {
+    "items": [
+     "A card: the forts don't take cash",
+     "Walking shoes (cobblestones)",
+     "Sunscreen + hat",
+     "Water",
+     "Dinner outfit: smart casual, no flip-flops"
+    ]
+   }
   },
   {
    "dow": "Mon",
@@ -431,7 +448,7 @@
       {
        "url": "https://puertoricoasalocal.com/packages/rainforest-atv-swimming-and-beach-adventure-in-puerto-rico/",
        "label": "PR As A Local",
-       "icon": "🏍️"
+       "icon": "↗"
       }
      ],
      "key": true,
@@ -452,7 +469,7 @@
       {
        "url": "https://www.google.com/maps/search/?api=1&query=Kioskos+de+Luquillo",
        "label": "Luquillo kiosks",
-       "icon": "📍"
+       "icon": "↗"
       }
      ]
     },
@@ -494,7 +511,21 @@
       "At the house"
      ]
     }
-   ]
+   ],
+   "bring": {
+    "if": "atv",
+    "items": [
+     "Physical driver's license",
+     "Visa or Mastercard for the damage deposit",
+     "Swimsuit already on",
+     "2 towels",
+     "Closed-toe shoes you can ruin",
+     "Water shoes for the river swim",
+     "Bug spray",
+     "Money for lunch (not included)",
+     "Long pants if poison ivy gets you"
+    ]
+   }
   },
   {
    "dow": "Tue",
@@ -537,22 +568,22 @@
       {
        "url": "https://eastislandpr.com/charters/eco-isleno-power-catamaran/",
        "label": "Book Eco Isleño (private)",
-       "icon": "⛵"
+       "icon": "↗"
       },
       {
        "url": "boat.html",
        "label": "Why the boat (1 page)",
-       "icon": "⛵"
+       "icon": "↗"
       },
       {
        "url": "https://www.eastislandpr.com/",
        "label": "East Island",
-       "icon": "⛵"
+       "icon": "↗"
       },
       {
        "url": "https://www.snorkelpr.com/",
        "label": "Spread Eagle II",
-       "icon": "⛵"
+       "icon": "↗"
       }
      ],
      "key": true
@@ -598,7 +629,18 @@
      ],
      "star": true
     }
-   ]
+   ],
+   "bring": {
+    "if": "boat",
+    "items": [
+     "Reef-safe sunscreen only",
+     "Motion-sickness pill, an hour before",
+     "Swimsuit + towel",
+     "Hat + sunglasses",
+     "Waterproof phone pouch",
+     "Dry bag (2 for the group)"
+    ]
+   }
   },
   {
    "dow": "Wed",
@@ -625,12 +667,12 @@
       {
        "url": "https://www.google.com/maps/search/?api=1&query=Pinky's+1902+Calle+Loiza+San+Juan",
        "label": "Pinky's",
-       "icon": "📍"
+       "icon": "↗"
       },
       {
        "url": "https://www.google.com/maps/search/?api=1&query=Cafe+con+Ce+1765+Calle+Loiza+San+Juan",
        "label": "Café con Cé",
-       "icon": "📍"
+       "icon": "↗"
       }
      ]
     },
@@ -651,7 +693,7 @@
       {
        "url": "https://oceanproadventure.com/",
        "label": "Ocean Pro",
-       "icon": "🌊"
+       "icon": "↗"
       }
      ],
      "key": true
@@ -672,7 +714,7 @@
       {
        "url": "https://www.google.com/maps/search/?api=1&query=Mi+Casita+Seafood+PR-187+Pi%C3%B1ones",
        "label": "Mi Casita Seafood",
-       "icon": "📍"
+       "icon": "↗"
       },
       {
        "url": "tel:+17877911481",
@@ -682,7 +724,7 @@
       {
        "url": "https://www.google.com/maps/search/?api=1&query=Kiosko+El+Boricua+Pi%C3%B1ones+Lo%C3%ADza",
        "label": "El Boricua (Thu–Sun)",
-       "icon": "📍"
+       "icon": "↗"
       }
      ]
     },
@@ -716,7 +758,7 @@
       {
        "url": "https://www.google.com/maps/search/?api=1&query=Calle+Loiza+San+Juan+restaurants",
        "label": "Calle Loíza",
-       "icon": "📍"
+       "icon": "↗"
       },
       {
        "url": "tel:+17877268700",
@@ -738,7 +780,17 @@
      ],
      "kind": "out"
     }
-   ]
+   ],
+   "bring": {
+    "if": "jetski",
+    "items": [
+     "Physical ID (drivers 18+)",
+     "Payer: the physical card + matching ID",
+     "Reef-safe SPF",
+     "Towel",
+     "Beach: cans not glass, hard cooler (foam's banned)"
+    ]
+   }
   },
   {
    "dow": "Thu",
@@ -804,7 +856,7 @@
       {
        "url": "https://www.mariopagan.com/mprestaurants",
        "label": "Website",
-       "icon": "🌐"
+       "icon": "↗"
       },
       {
        "url": "tel:+17875226444",
@@ -814,7 +866,7 @@
       {
        "url": "https://mariopaganrest.com/contacto/",
        "label": "Contact form",
-       "icon": "✉️"
+       "icon": "↗"
       }
      ],
      "key": true
@@ -831,7 +883,13 @@
       "Cars at 4:30 AM"
      ]
     }
-   ]
+   ],
+   "bring": {
+    "items": [
+     "Dinner outfit: smart casual",
+     "Bags packed tonight, by the door"
+    ]
+   }
   },
   {
    "dow": "Fri",
@@ -841,7 +899,7 @@
    "date_long": "Friday, March 12",
    "title": "Fly home",
    "glance": "4:30 AM cars. 6:54 AM flight. Boston 10:13 AM.",
-   "intro": "Out the door at 4:30 AM for the 6:54 flight. Check in on the Frontier app Thursday night. Nobody will be pleasant and that's fine.",
+   "intro": "Out the door at 4:30 AM for the 6:54 flight. Reyna checks the group in. Nobody will be pleasant and that's fine.",
    "banner": "sunset_2",
    "stops": [
     {
@@ -861,11 +919,10 @@
      "end": "06:54",
      "cat": "travel",
      "title": "Two reserved Uber XLs",
-     "text": "<b>Two different people each reserve one XL</b> on Thursday night (one account can't reliably hold two). ~15 min to SJU, there by ~4:45–5:00. <b>Every bag goes through a USDA agricultural inspection before TSA</b> (no fresh fruit, plants, flowers or soil), so join that line first. <b>Frontier closes check-in 60 min before departure (5:54 AM)</b>: check in on the app the night before and don't plan on the counter. Backup: the taxi turístico line.",
+     "text": "<b>Two different people each reserve one XL</b> on Thursday night (one account can't reliably hold two). ~15 min to SJU, there by ~4:45–5:00. <b>Every bag goes through a USDA agricultural inspection before TSA</b> (no fresh fruit, plants, flowers or soil), so join that line first. Reyna checks the group in before we get there; you can't do it on the app. Backup: the taxi turístico line.",
      "chips": [
       "~15 min",
-      "Reserved",
-      "Check-in closes 5:54"
+      "Reserved"
      ]
     },
     {
@@ -874,22 +931,33 @@
      "end": "11:13",
      "cat": "travel",
      "title": "Frontier SJU → BOS",
-     "text": "Nonstop, 4h 19m. Lands Boston 10:13 AM. <b>Not booked yet.</b>",
+     "text": "Nonstop <b>F9 3002</b>, 4h 19m. Lands Boston 10:13 AM. <b>Booked</b> (group fare through Reyna).",
      "chips": [
       "Nonstop",
-      "4h 19m"
+      "4h 19m",
+      "F9 3002",
+      "Booked"
      ],
      "star": true,
      "links": [
       {
        "url": "https://www.flyfrontier.com/",
        "label": "Frontier",
-       "icon": "✈️"
+       "icon": "↗"
       }
      ],
-     "key": true
+     "key": true,
+     "booked": true
     }
-   ]
+   ],
+   "bring": {
+    "items": [
+     "ID",
+     "Boarding pass from Reyna (she checks the group in)",
+     "No fresh fruit or plants: USDA bag check",
+     "Chargers off the walls"
+    ]
+   }
   }
  ],
  "plans_lead": "Tap In, Maybe or Pass on each one. Votes are live for everyone, no login, just pick your name. The Old San Juan forts are happening either way; the guide, ATVs, boat and jet skis are all votes. This is a democracy, unlike the house vote.",
@@ -1405,14 +1473,6 @@
     "2157 Calle Loíza, San Juan, PR 00913 (Ocean Park)"
    ],
    [
-    "Door code",
-    "Private"
-   ],
-   [
-    "Wi-Fi",
-    "Private"
-   ],
-   [
     "Parking",
     "There's a garage. Don't park in front of the neighbours' houses."
    ],
@@ -1502,9 +1562,9 @@
     {
      "g": "core",
      "label": "Flights",
-     "note": "Frontier with the Economy Bundle; add ~$100 if you check a bag",
-     "low": 518,
-     "high": 550
+     "note": "Frontier group fare, carry-on included. Checked bags only at the airport",
+     "low": 560.68,
+     "high": 560.68
     },
     {
      "g": "core",
@@ -1772,7 +1832,7 @@
   }
  },
  "flights": {
-  "lead": "Same Frontier nonstops for everyone. Found, not booked. Buy your own seat by Fri Dec 11 unless the group rate comes through first.",
+  "lead": "Booked as a Frontier group, all 12 on the same nonstops. Reyna is the group coordinator. $560.68 each, carry-on included.",
   "legs": [
    {
     "dir": "Out",
@@ -1783,12 +1843,12 @@
     "to": "SJU",
     "to_city": "San Juan",
     "arr": "4:13 PM",
-    "booked": false,
+    "booked": true,
     "chips": [
-     "Frontier",
+     "Frontier F9 3001",
      "Nonstop",
      "4h 5m",
-     "~$518 w/ Economy Bundle"
+     "Carry-on included"
     ]
    },
    {
@@ -1800,29 +1860,36 @@
     "to": "BOS",
     "to_city": "Boston Logan",
     "arr": "10:13 AM",
-    "booked": false,
+    "booked": true,
     "chips": [
-     "Frontier",
+     "Frontier F9 3002",
      "Nonstop",
      "4h 19m",
-     "~$518 w/ Economy Bundle"
+     "Carry-on included"
     ]
    }
   ],
   "tips": [
-   "<b>Maddie and Reyna asked Frontier about a group deal.</b> If nothing comes back, everyone buys their own seat <b>by Fri Dec 11</b>. Fares were ~$518 (Expedia) and ~$550 realistically.",
-   "Frontier's <b>Economy Bundle</b> includes a carry-on. Base fare gets you a small personal item. A checked bag is ~$100. Yes, really.",
+   "<b>Booked as a group</b> through Reyna: $560.68 each all-in ($488.68 fare + $67 taxes + $5 booking fee). Standard seat and a carry-on are included. Total $6,728.16 for 12.",
+   "<b>Group rules:</b> you can't check in, pick seats or add bags online. <b>Reyna checks the whole group in</b> and hands out boarding passes. Frontier assigns seats; no seat requests. No Frontier miles.",
+   "<b>Bags:</b> personal item 8×18×14 in, carry-on 10×16×24 in and 35 lb max, both size-checked at boarding. A checked bag can only be added <b>at the airport</b>, at the airport price (max 40 lb).",
+   "<b>Send Reyna your full legal name (exactly as on your ID), gender and birthday</b>. Frontier needs the list by Feb 13. Name changes after that cost $50 each.",
+   "Tickets are non-refundable and can't be changed. If the group drops below 10, Frontier cancels it.",
    "Puerto Rico is US domestic travel: a <b>REAL ID</b> driver's license or a passport works. No customs.",
    "Times are local: Boston is on <b>EST</b> (US daylight saving starts Mar 14, after we're home) and Puerto Rico is on <b>AST</b> all year with no DST, so San Juan is one hour ahead of Boston for the whole trip.",
-   "<b>Landing at SJU:</b> Frontier uses Terminal B/C. Ignore anyone inside offering rides. Two different people each order one Uber XL; follow the app to the rideshare pickup, match the plate, and be ready to split into 3 cars if the bags don't fit. Backup: the taxi turístico line (agree the fare first).",
-   "<b>Flying home Fri:</b> every bag goes through a USDA agricultural inspection before TSA (no fresh fruit, plants or flowers). Frontier closes check-in 60 min before departure, so check in on the app Thursday night. Two different people each reserve one XL for 4:30 AM.",
-   "Post your confirmation in the group chat, not on this page."
+   "<b>Landing at SJU:</b> check your boarding pass for the terminal. Ignore anyone inside offering rides. Two different people each order one Uber XL; follow the app to the rideshare pickup, match the plate, and be ready to split into 3 cars if the bags don't fit. Backup: the taxi turístico line (agree the fare first).",
+   "<b>Group check-in:</b> Reyna checks everyone in before we get to the airport. Frontier's group terms ask for 3 hours at the counter; we're leaving the house at 4:30 AM Friday anyway. <b>Flying home Fri:</b> every bag goes through a USDA agricultural inspection before TSA (no fresh fruit, plants or flowers).",
+   "<b>Phones:</b> PR is domestic for AT&amp;T, Verizon and T-Mobile, so no roaming and no plan change. Download Google Maps offline for El Yunque and Fajardo; signal drops in the foothills."
   ]
  },
  "getting_around": [
   {
    "title": "Uber is the default",
    "text": "Uber works across San Juan, including SJU pickups. An <b>UberXL seats 6</b>, so 12 of us is 2 XLs (or 3 UberX). Request both at once, since XLs are thinner late at night. Rough fares per car: Old San Juan $20–32, Condado $11–18, La Placita $10–15, Isla Verde $14–22. These are estimates; surge on Fri/Sat and cruise days."
+  },
+  {
+   "title": "Cash, cards, tips",
+   "text": "US dollars. Cards work almost everywhere; <b>the forts are card or contactless only</b> (NPS). Bring <b>~$60–100 cash</b> (our estimate) for the Piñones kiosks, La Placita stalls and tips. Tip 15–20% where there's no service charge, but a table of 12 almost always gets one added: read the bill for <b>\"service charge\" / \"propina\"</b> and don't tip twice. Vianda's private-room price already includes 20%; the private catamaran price already includes a 10% tip. Tip the guide and the ATV crew in cash, it isn't included. Sales tax (IVU) is 11.5%; restaurant food is 7%."
   },
   {
    "title": "No rental cars",
@@ -1834,7 +1901,7 @@
   },
   {
    "title": "Airport, both ways",
-   "text": "SJU is ~15 minutes from Ocean Park. <b>Arrival:</b> Frontier is Terminal B/C. Ignore ride offers inside the terminal; two different people each order one XL and follow the app to the rideshare pickup. Bags won't fit? Go to 3 cars. <b>Fri Mar 12:</b> two people each reserve one XL Thursday night for 4:30 AM, at the airport by ~5:00. USDA bag check comes before TSA, and Frontier closes check-in at 5:54. Taxi turístico minivans are the backup; confirm the fare first, since Ocean Park is between fixed zones."
+   "text": "SJU is ~15 minutes from Ocean Park. <b>Arrival:</b> the terminal is on your boarding pass. Ignore ride offers inside the terminal; two different people each order one XL and follow the app to the rideshare pickup. Bags won't fit? Go to 3 cars. <b>Fri Mar 12:</b> two people each reserve one XL Thursday night for 4:30 AM, at the airport by ~5:00. USDA bag check comes before TSA, and Frontier closes check-in at 5:54. Taxi turístico minivans are the backup; confirm the fare first, since Ocean Park is between fixed zones."
   },
   {
    "title": "Taxis",
@@ -2165,22 +2232,34 @@
   },
   {
    "id": "flights",
-   "title": "Buy your flights",
-   "text": "Frontier nonstops: BOS 11:08 AM → SJU 4:13 PM Sat Mar 6, and SJU 6:54 AM → BOS 10:13 AM Fri Mar 12. Get the Economy Bundle for the carry-on. Everyone buys their own seat <b>by Fri Dec 11</b> unless Maddie and Reyna's group ask comes back first. Griffin chases; post your flight number in the chat.",
+   "title": "Flights",
+   "text": "Booked as a Frontier group through Reyna: F9 3001 BOS 11:08 AM → SJU 4:13 PM Sat Mar 6, F9 3002 SJU 6:54 AM → BOS 10:13 AM Fri Mar 12. $560.68 each, carry-on included. Non-refundable.",
    "urgency": "now",
-   "when": "Book by Fri Dec 11",
-   "done": false,
+   "when": "Booked",
+   "done": true,
    "who": "all",
    "owner": "",
    "url": "https://www.flyfrontier.com/",
    "url_label": "Frontier"
   },
   {
+   "id": "paxinfo",
+   "title": "Send Reyna your legal name, gender, birthday",
+   "text": "Frontier needs every passenger's full legal name (exactly as on your ID), gender and date of birth. Send it to Reyna privately, not in the group chat. Changes after Feb 13 cost $50.",
+   "urgency": "soon",
+   "when": "By Sat Feb 13",
+   "done": false,
+   "who": "all",
+   "owner": "",
+   "url": "",
+   "url_label": ""
+  },
+  {
    "id": "realid",
    "title": "Check your REAL ID or passport",
-   "text": "PR is domestic, but you need a REAL ID-compliant license or a passport to fly. ATV and jet ski drivers also need their <b>physical</b> license.",
+   "text": "PR is domestic, but you need a REAL ID-compliant license or a passport to fly. ATV and jet ski drivers also need their <b>physical</b> license. Your name on the flight must match your ID exactly.",
    "urgency": "soon",
-   "when": "Before you buy",
+   "when": "Before you fly",
    "done": false,
    "who": "all",
    "owner": "",
@@ -2190,9 +2269,9 @@
   {
    "id": "insurance",
    "title": "Travel insurance (optional)",
-   "text": "Frontier fares are mostly non-refundable. Some credit cards cover trips you paid for with them.",
+   "text": "The group tickets are non-refundable and can't be changed. Some credit cards cover trips you paid for with them.",
    "urgency": "soon",
-   "when": "When you buy flights",
+   "when": "Optional",
    "done": false,
    "who": "all",
    "owner": "",
@@ -2360,7 +2439,7 @@
      "REAL ID or passport",
      "Physical driver's license",
      "Physical credit card (forts are card-only; jet ski payer; Visa/Mastercard for the ATV deposit)",
-     "Some cash for kiosks + tips",
+     "~$60–100 cash for kiosks + tips (see Getting around)",
      "Health insurance card"
     ]
    },
@@ -2610,60 +2689,55 @@
   "lead": "Showers in March are usually short; wait 30 minutes before cancelling anything. If the boat gets cancelled, Thursday morning is its rain date. Hours below are from each place's own site, so check the day of.",
   "items": [
    {
-    "icon": "🎨",
     "name": "Museo de Arte de Puerto Rico (Santurce)",
     "text": "The big one: Puerto Rican art in an old hospital, plus a sculpture garden. ~10 min by Uber. Check the day's hours first.",
     "links": [
      {
       "url": "https://mapr.org/",
       "label": "MAPR",
-      "icon": "🎨"
+      "icon": "↗"
      }
     ]
    },
    {
-    "icon": "🥃",
     "name": "Casa Bacardí (Cataño)",
     "text": "Distillery tours with tastings, across the bay. ~25 min by Uber. Book a tour slot ahead; groups of 12 need it.",
     "links": [
      {
       "url": "https://www.bacardi.com/casa-bacardi/",
       "label": "Casa Bacardí",
-      "icon": "🥃"
+      "icon": "↗"
      }
     ]
    },
    {
-    "icon": "🛍️",
     "name": "Distrito T-Mobile / The Mall of San Juan",
     "text": "Indoors, food halls and bars at Distrito T-Mobile; the mall is next to the airport.",
     "links": [
      {
       "url": "https://www.distritot-mobile.com/",
       "label": "Distrito T-Mobile",
-      "icon": "🏟️"
+      "icon": "↗"
      },
      {
       "url": "https://www.simon.com/mall/the-mall-of-san-juan",
       "label": "Mall of San Juan",
-      "icon": "🛍️"
+      "icon": "↗"
      }
     ]
    },
    {
-    "icon": "🍸",
     "name": "A Condado hotel bar",
     "text": "La Concha's lobby bar or another Ashford Ave hotel. Dry, air-conditioned, drinks. No beachwear.",
     "links": [
      {
       "url": "https://www.google.com/maps/search/?api=1&query=La+Concha+Resort+San+Juan",
       "label": "La Concha",
-      "icon": "📍"
+      "icon": "↗"
      }
     ]
    },
    {
-    "icon": "🍿",
     "name": "House movie night",
     "text": "Cards, a movie, Uber Eats. The forts are mostly covered galleries, so drizzle doesn't kill Sunday."
    }

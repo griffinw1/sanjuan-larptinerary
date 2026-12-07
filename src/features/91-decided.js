@@ -33,7 +33,7 @@ function items() {
   /* rooms */
   var L = T.house_layout, drafts = (L && L.layouts) || [];
   var assigned = L && (L.floors || []).some(function (f) { return (f.rooms || []).some(function (r) { return r.who && !/tentative/i.test(r.who) }) });
-  out.push({ id: 'rooms', ic: '🛏️', t: 'Who sleeps where', st: assigned && !drafts.length ? 'locked' : drafts.length ? 'leaning' : 'open',
+  out.push({ id: 'rooms', ic: '🛏️', t: 'Who sleeps where', st: assigned && !drafts.length ? 'locked' : 'open', /* drafts aren't a lean: nothing is picked until rooms are assigned */
     tag: drafts.length ? drafts.length + ' drafts' : assigned ? 'Set' : 'Open',
     d: drafts.length ? drafts.map(function (x) { return x.name }).join(' or ') + '. Nothing picked.' : assigned ? 'Rooms are set.' : 'Unassigned.',
     go: ['lodging'] });
@@ -138,6 +138,7 @@ card.addEventListener('click', function (e) {
 function tick() { if (SJ.cur() !== 'overview' || document.visibilityState !== 'visible') return; celebrate(render()) }
 place(); celebrate(render(true));
 document.addEventListener('sj:who', function () { render(true) });
+['sj:booked'].forEach(function (ev) { document.addEventListener(ev, function () { if (SJ.cur() === 'overview') render() }) });
 document.addEventListener('sj:tab', function () { place(); if (SJ.cur() === 'overview') celebrate(render(true)) });
 setInterval(tick, 3000); /* votes land asynchronously (core); re-render only when the signature changes */
 window.SJDecided = { render: function () { return render(true) }, items: items };

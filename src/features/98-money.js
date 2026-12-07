@@ -207,9 +207,12 @@ function paint() {
   /* you */
   if (me) {
     var mb = b[me] || 0, mine = pl.filter(function (t) { return t.from === me || t.to === me });
+    /* one debt, nothing owed to you: the hero is the sentence plus one button */
+    var one = mine.length === 1 && mine[0].from === me ? mine[0] : null;
     h += '<div class="card mn-me ' + (mb > 0 ? 'up' : mb < 0 ? 'down' : 'even') + '"><div class="row">' + av(me) + '<div><div class="eyebrow">' + esc(name(me)) + '</div>' +
-      '<div class="mn-big">' + (mb > 0 ? 'You\'re owed ' + $$m(mb) : mb < 0 ? 'You owe ' + $$m(-mb) : 'You\'re square') + '</div></div></div>' +
-      (mine.length ? '<div class="mn-tx">' + mine.slice(0, 3).map(txRow).join('') + '</div>' + (mine.length > 3 ? '<p class="mn-more">+ ' + (mine.length - 3) + ' more under Settle up</p>' : '') : '') + '</div>';
+      '<div class="mn-big">' + (one ? 'You owe ' + esc(name(one.to)) + ' ' + $$m(one.a) : mb > 0 ? 'You\'re owed ' + $$m(mb) : mb < 0 ? 'You owe ' + $$m(-mb) : 'You\'re square') + '</div></div></div>' +
+      (one ? '<button class="btn tap mn-hero-paid" data-mn-paid="' + one.from + ' ' + one.to + ' ' + one.a + '">I paid ' + esc(name(one.to)) + '</button>' :
+        mine.length ? '<div class="mn-tx">' + mine.map(txRow).join('') + '</div>' : '') + '</div>';
   } else {
     h += '<div class="card mn-me even"><p style="margin:0 0 10px">Pick yourself to log payments and see what you owe.</p><button class="btn sm tap" data-mn="pick">Who are you?</button></div>';
   }
@@ -217,12 +220,12 @@ function paint() {
   /* I paid someone: a claim that Griffin (or whoever got the money) confirms */
   var owe = me ? pl.filter(function (t) { return t.from === me }) : [];
   var defTo = form.st || (owe[0] ? owe[0].to : (me === 'noah' ? 'griffin' : 'noah')), defAmt = owe.filter(function (t) { return t.to === defTo })[0];
-  h += '<div class="card mn-ipaid"><div class="mn-ip-h"><span aria-hidden="true">🤝</span><div><b>Paid someone back?</b><small>Tell us here. Griffin (or whoever you paid) confirms it, then it comes off.</small></div></div>' +
+  h += '<details class="card mn-ipaid"' + (form.ipOpen ? ' open' : '') + '><summary class="tap"><b>Paid someone else, or a different amount?</b></summary><p class="mn-ip-sub">Tell us here. Griffin (or whoever you paid) confirms it, then it comes off.</p>' +
     '<div class="mn-3">' +
     '<label class="mn-f"><span>Who paid</span><select id="mnSF">' + opts(form.sp || me || SLUGS[0]) + '</select></label>' +
     '<label class="mn-f"><span>Paid to</span><select id="mnST">' + opts(defTo) + '</select></label>' +
     '<label class="mn-f"><span>Amount</span><div class="mn-amt"><b>$</b><input id="mnSA" inputmode="decimal" placeholder="' + (defAmt ? (defAmt.a / 100).toFixed(2) : '0.00') + '" autocomplete="off"></div></label></div>' +
-    '<button class="btn tap" data-mn="settle">I paid</button></div>';
+    '<button class="btn tap" data-mn="settle">I paid</button></details>';
   var waiting = list.filter(function (e) { return e.k === 's' && e.st === 'pending' });
   if (waiting.length) {
     h += '<div class="card mn-wait"><div class="eyebrow">Waiting to confirm · ' + waiting.length + '</div>' + waiting.map(function (e) {
@@ -242,10 +245,14 @@ function paint() {
     '<div class="mn-go"><span class="mn-each" id="mnEach">' + (eachTxt(amt, sel.length) || (form.all || sel.length ? '' : 'Tap who it was for')) + '</span><button class="btn tap" data-mn="add">Add it</button></div></div>';
 
   /* settle up */
+  /* your own rows already sit in the card at the top; here it's everyone else */
+  var plAll = pl; if (me) pl = pl.filter(function (t) { return t.from !== me && t.to !== me });
   h += '<div class="sec-head"><h2 style="font-size:24px">Settle up</h2><p>The fewest payments that square everyone. Venmo the person, then tap <b>Paid</b>. It comes off once it\'s confirmed.</p></div><div class="card">' +
-    (pl.length ? '<div class="mn-tx">' + (form.more || pl.length <= 6 ? pl : pl.slice(0, 5)).map(txRow).join('') + '</div>' + (!form.more && pl.length > 6 ? '<button class="lk tap mn-all" data-mn="more">Show all ' + pl.length + '</button>' : '') : '<p class="mn-none">' + (list.length ? 'Everyone\'s square. 🎉' : 'Nothing logged yet.') + '</p>') +
+    (me && pl.length ? '<div class="eyebrow mn-else">Everyone else</div>' : '') +
+    (pl.length ? '<div class="mn-tx">' + (form.more || pl.length <= 6 ? pl : pl.slice(0, 5)).map(txRow).join('') + '</div>' + (!form.more && pl.length > 6 ? '<button class="lk tap mn-all" data-mn="more">Show all ' + pl.length + '</button>' : '') : '<p class="mn-none">' + (!list.length ? 'Nothing logged yet.' : plAll.length ? 'Everyone else is square.' : 'Everyone\'s square.') + '</p>') +
     '</div>';
 
+  pl = plAll;
   /* balances: stat tiles + paid-back ring, "who pays who" flow, diverging bars */
   var owedNow = 0, settled = 0; SLUGS.forEach(function (x) { if (b[x] > 0) owedNow += b[x] });
   var pendSum = 0; list.forEach(function (e) { if (e.k === 's' && e.st === 'ok') settled += e.a; if (e.k === 's' && e.st === 'pending') pendSum += e.a });
@@ -315,6 +322,7 @@ function logRow(e, me) {
 
 function claimToast(to) { var me = SJ.who(); return me === BOSS || me === to ? 'Logged. It\'s off the balances.' : 'Sent. ' + name(BOSS) + (to !== BOSS ? ' or ' + name(to) : '') + ' will confirm it.' }
 /* ---------- events ---------- */
+wrap.addEventListener('toggle', function (ev) { if (ev.target.classList && ev.target.classList.contains('mn-ipaid')) form.ipOpen = ev.target.open }, true);
 wrap.addEventListener('click', function (ev) {
   var t = ev.target.closest('[data-mn],[data-mn-p],[data-mn-paid],[data-mn-del],[data-mn-ok],[data-mn-no]'); if (!t) return;
   if (t.dataset.mnOk || t.dataset.mnNo) { var ok = !!t.dataset.mnOk; judge(t.dataset.mnOk || t.dataset.mnNo, ok); SJ.toast(ok ? 'Confirmed. It\'s off the balances.' : 'Denied. It doesn\'t count.'); return }

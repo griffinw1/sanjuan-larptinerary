@@ -217,7 +217,7 @@ card.addEventListener('toggle', function (e) { var d = e.target; if (d.dataset &
 document.addEventListener('click', function (e) { var t = e.target.closest('[data-tick]'); if (t && card.contains(t)) { SJ.toast('Done. Undo it on the Booking tab.') } if (t) setTimeout(render, 0) });
 
 render();
-['sj:who', 'sj:personal'].forEach(function (ev) { document.addEventListener(ev, function () { setTimeout(render, 0) }) });
+['sj:who', 'sj:personal', 'sj:booked'].forEach(function (ev) { document.addEventListener(ev, function () { setTimeout(render, 0) }) });
 document.addEventListener('sj:tab', function () { if (SJ.cur() === 'overview') render() });
 document.addEventListener('visibilitychange', function () { if (!document.hidden && SJ.cur() === 'overview') render() });
 setInterval(function () { if (SJ.cur() === 'overview' && !document.hidden) render() }, 30000);

@@ -30,7 +30,7 @@ var homeSlot = document.createElement('div'); homeSlot.className = 'sc-home';
 var mode = '';
 function compactDays() {
   var now = Date.now(), s = Date.parse(SJ.T.countdown.start), e = Date.parse(SJ.T.countdown.end);
-  if (now < s) return Math.ceil((s - now) / 864e5) + 'd';
+  if (now < s) { var ms = s - now; return ms >= 864e5 ? Math.floor(ms / 864e5) + 'd' : Math.max(1, Math.floor(ms / 36e5)) + 'h'; } // floor: matches the gate board + Now card
   if (now < e) return 'Day ' + Math.floor((now - s) / 864e5);
   return '👋';
 }

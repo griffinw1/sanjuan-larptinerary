@@ -1,0 +1,365 @@
+/* 97v-polish: sj-visual loop fixes (Dec 6). CSS-only overrides, loaded after the core + earlier features. */
+
+/* R1.1 Top bar overflowed 8px at 390 (Tell Griffin button clipped off the right edge). Let the brand give way first. */
+.topbar .brand{flex:0 1 auto;min-width:0}
+.topbar .top-right{flex:0 0 auto;margin-left:auto}
+@media(max-width:420px){
+  .topbar{gap:4px;padding:0 8px}
+  .topbar .brand{font-size:15.5px;gap:5px}
+  .topbar .brand .dot{width:22px;height:22px}
+}
+@media(max-width:374px){.topbar .brand>span{display:none}}
+
+/* R1.2 Sticky day bar was see-through: timeline copy read through the chips. Near-solid + a hairline shadow. */
+#days .daybar{background:color-mix(in srgb,var(--bg) 95%,transparent);box-shadow:0 8px 18px -14px rgba(10,30,40,.45)}
+html.dsky-on #days .daybar{background:color-mix(in srgb,var(--skybar,var(--bg)) 95%,transparent)}
+[data-theme="dark"] #days .daybar{box-shadow:0 10px 22px -14px rgba(0,0,0,.8)}
+
+/* R1.3 Decided vs open on phones: the status pill squeezed titles to 3 lines and "+1" faces wrapped alone. */
+.dc-faces{flex-wrap:nowrap}
+@media(max-width:520px){
+  .dc-row{grid-template-columns:40px minmax(0,1fr) 14px;row-gap:6px}
+  .dc-row>.dc-ic{grid-row:1/span 2;align-self:start}
+  .dc-row>.dc-tx{grid-column:2;grid-row:1}
+  .dc-row>.dc-tag{grid-column:2;grid-row:2;justify-self:start;max-width:100%}
+  .dc-row>.dc-chev{grid-column:3;grid-row:1/span 2}
+}
+@media(max-width:360px){.dc-row{grid-template-columns:34px minmax(0,1fr)}}
+
+/* R1.4 Settle-up rows: "Maddie → / Noah" broke across two lines at 390, and the Paid button was a 36px target. */
+html body .mn-t .lk{min-height:44px}
+@media(max-width:480px){
+  html body .mn-t{gap:8px;padding:6px 8px 6px 10px}
+  html body .mn-ar{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  html body .mn-t>b{font-size:16px}
+  html body .mn-t .lk{padding:0 9px}
+}
+
+/* R1.5 Outfit's space is ~0.19em, so "✨ Fancy dinner out" read as "✨Fancy". Open up labels that lead with an emoji. */
+.dv-nm,.lk,.info-list .il-h,.dc-t{word-spacing:.08em}
+
+/* R1.6 "Who pays who" on phones: the 600-wide SVG shrinks to ~0.56×, so names rendered at ~7px and amounts at ~6px.
+   Phones get bigger names + dots; the payer-side amounts (always listed in the table right below) drop out. */
+@media(max-width:600px){
+  html body .mn-flow .mn-fn .nm{font-size:21px}
+  html body .mn-flow .mn-fn .nm[text-anchor="end"]{transform:translateY(7px)}
+  html body .mn-flow .mn-fn .am[text-anchor="end"]{display:none}
+  html body .mn-flow .mn-fn .nm[text-anchor="start"]{transform:translateY(-4px)}
+  html body .mn-flow .mn-fn .am[text-anchor="start"]{font-size:17px;transform:translateY(11px)}
+  html body .mn-flow .mn-fn circle{r:16px}
+  html body .mn-flow .mn-fn .ini{font-size:13px;transform:translateY(1px)}
+}
+
+/* R2.1 (DESIGN 1.3 + 1.P) Scroll bar → a strip of Old San Juan adoquines. The core scales #prog with scaleX, which
+   squashed the old ring knob into an oval; we cancel the scale and reveal fixed-size cobbles with clip-path (--p from
+   97v-fx.js). Two staggered rows of blue-slate stones, mortar gaps, a top sheen. Dark: wet stone with a teal edge. */
+html body #prog{height:6px;transform:none!important;animation:none;border-radius:0;
+  clip-path:inset(0 calc(100% - var(--p,0) * 100%) 0 0);
+  background-color:#22384A;
+  background-image:
+    linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,0) 45%,rgba(0,0,0,.18)),
+    linear-gradient(90deg,#4C7A9A 0 8.5px,transparent 8.5px 10px,#5D8AAA 10px 18.5px,transparent 18.5px 20px),
+    linear-gradient(90deg,#557F9E 0 8.5px,transparent 8.5px 10px,#46728F 10px 18.5px,transparent 18.5px 20px);
+  background-size:100% 100%,20px 2.5px,20px 2.5px;
+  background-position:0 0,0 0,5px 3.5px;
+  background-repeat:no-repeat,repeat-x,repeat-x;
+  box-shadow:0 1px 2px rgba(20,40,55,.25)}
+html body #prog::after{display:none}
+[data-theme="dark"] body #prog{background-color:#0A2430;
+  background-image:
+    linear-gradient(180deg,color-mix(in srgb,var(--turq) 55%,transparent),rgba(62,230,207,0) 40%,rgba(0,0,0,.3)),
+    linear-gradient(90deg,#1E4A5C 0 8.5px,transparent 8.5px 10px,#245366 10px 18.5px,transparent 18.5px 20px),
+    linear-gradient(90deg,#214E60 0 8.5px,transparent 8.5px 10px,#1B4456 10px 18.5px,transparent 18.5px 20px);
+  box-shadow:0 0 8px color-mix(in srgb,var(--turq) 35%,transparent)}
+
+/* R2.2 (DESIGN 1.1) Monoline icons (97v-icons.js) replace colour emoji in the More sheet + Decided rows. */
+.sji{width:24px;height:24px;display:block;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.sheet-b>span[data-sji]{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;font-size:0;
+  color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--card))}
+.sheet-b{color:var(--ink)}
+.dc-ic[data-sji]{color:var(--accent);font-size:0}
+.dc-ic[data-sji] .sji{width:22px;height:22px}
+
+/* R2.3 (DESIGN 1.4) money figures don't jitter as they update. */
+.mn-t>b,.mn-big,.mn-stat b,.mn-br b{font-variant-numeric:tabular-nums}
+html body .mn-t .lk{min-width:72px;justify-content:center}
+
+/* R2.4 (DESIGN 1.5) Vote leaderboard: the bar collapsed to 0 whenever a title wrapped. Title flexes, bar is fixed. */
+.rank .r>span{flex:1;min-width:0}
+.rank .r .bar{flex:0 0 72px}
+.rank .r>b{min-width:2ch;text-align:right;font-variant-numeric:tabular-nums}
+
+/* R2.5 (DESIGN 1.5) Dinner tiles carried 7 overlays. One status pill (YOUR PICK wins; a mango dot says it's also the
+   current plan), ⓘ top-right, then title / price / time. Beli + "incl." already live in the ⓘ sheet. Darker shade so
+   white text never sits on a bright plate. */
+.dv-shade{background:linear-gradient(180deg,rgba(0,0,0,0) 22%,rgba(6,14,20,.55) 55%,rgba(6,14,20,.92) 100%)}
+.dv-flag.me~.dv-flag.soft{display:none}
+.dv-flag.me:has(~.dv-flag.soft)::after{content:"";display:inline-block;width:6px;height:6px;margin-left:6px;border-radius:50%;background:var(--mango);vertical-align:1px;box-shadow:0 0 0 1.5px rgba(255,255,255,.9)}
+@media(max-width:599px){
+  .dv-pick .dv-beli,.dv-pick .dv-dr{display:none}
+  .dv-nm{font-size:15px;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+}
+
+/* R2.6 Gate departure board painted as an empty black box until the scramble started (all 39 cells begin as blank
+   spaces, which were transparent). Real Solari boards show every slot: blank tiles are now dim tiles, so the board
+   reads as a board from the first frame and words still separate. */
+html body .fb .f.sp .h{background:#1A2830}
+html body .fb .f.sp::after{display:block;background:rgba(0,0,0,.35)}
+/* R2.7 Gate subtitle orphaned "Sat" at 390. Phones: place on one line, dates on the next, no stray dot. */
+.gs-d{white-space:nowrap}
+@media(max-width:520px){.gs-sep{display:none}.gs-d{display:block}}
+
+/* R3.1 (DESIGN 3.P) Hero slideshow dots → six tiny Old San Juan facades in the gate's pastels. The active slide's
+   house lights its windows and lifts 2px; reduced motion keeps the lit windows, drops the lift. 36px tap targets. */
+.hm-dots{gap:0;margin:0 0 8px -6px;align-items:flex-end}
+.hm-dots button{width:30px;height:36px;place-items:end center;padding-bottom:6px}
+.hm-dots button::before,.hm-dots button.on::before{width:12px;height:15px;border-radius:0;background-color:transparent;background-repeat:no-repeat;background-size:100% 100%;
+  filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.45));opacity:.6;transition:transform var(--d-3) var(--spring),opacity .25s}
+.hm-dots button.on::before{opacity:1;transform:translateY(-2px) scale(1.3);filter:drop-shadow(0 0 4px rgba(247,227,161,.7)) drop-shadow(0 1px 1.5px rgba(0,0,0,.45))}
+@media(prefers-reduced-motion:reduce){.hm-dots button.on::before{transform:none}}
+.hm-dots button:nth-child(6n+1)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 15'%3E%3Crect x='0.5' y='2.5' width='11' height='12.5' fill='%23B58BB0'/%3E%3Crect x='0' y='1.2' width='12' height='1.8' rx='.4' fill='%23FFF8EC'/%3E%3Crect x='2' y='5' width='2.6' height='3.4' rx='1.3' fill='%232A3D4A'/%3E%3Crect x='7.4' y='5' width='2.6' height='3.4' rx='1.3' fill='%232A3D4A'/%3E%3Cpath d='M4.4 15v-2.6a1.6 1.6 0 0 1 3.2 0V15z' fill='%231E3340'/%3E%3C/svg%3E")}
+.hm-dots button.on:nth-child(6n+1)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 15'%3E%3Crect x='0.5' y='2.5' width='11' height='12.5' fill='%23B58BB0'/%3E%3Crect x='0' y='1.2' width='12' height='1.8' rx='.4' fill='%23FFF8EC'/%3E%3Crect x='2' y='5' width='2.6' height='3.4' rx='1.3' fill='%23F7E3A1'/%3E%3Crect x='7.4' y='5' width='2.6' height='3.4' rx='1.3' fill='%23F7E3A1'/%3E%3Cpath d='M4.4 15v-2.6a1.6 1.6 0 0 1 3.2 0V15z' fill='%231E3340'/%3E%3C/svg%3E")}
+.hm-dots button:nth-child(6n+2)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 15'%3E%3Crect x='0.5' y='2.5' width='11' height='12.5' fill='%238C93D0'/%3E%3Crect x='0' y='1.2' width='12' height='1.8' rx='.4' fill='%23FFF8EC'/%3E%3Crect x='2' y='5' width='2.6' height='3.4' rx='1.3' fill='%232A3D4A'/%3E%3Crect x='7.4' y='5' width='2.6' height='3.4' rx='1.3' fill='%232A3D4A'/%3E%3Cpath d='M4.4 15v-2.6a1.6 1.6 0 0 1 3.2 0V15z' fill='%231E3340'/%3E%3C/svg%3E")}
+.hm-dots button.on:nth-child(6n+2)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 15'%3E%3Crect x='0.5' y='2.5' width='11' height='12.5' fill='%238C93D0'/%3E%3Crect x='0' y='1.2' width='12' height='1.8' rx='.4' fill='%23FFF8EC'/%3E%3Crect x='2' y='5' width='2.6' height='3.4' rx='1.3' fill='%23F7E3A1'/%3E%3Crect x='7.4' y='5' width='2.6' height='3.4' rx='1.3' fill='%23F7E3A1'/%3E%3Cpath d='M4.4 15v-2.6a1.6 1.6 0 0 1 3.2 0V15z' fill='%231E3340'/%3E%3C/svg%3E")}
+.hm-dots button:nth-child(6n+3)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 15'%3E%3Crect x='0.5' y='2.5' width='11' height='12.5' fill='%238FB48A'/%3E%3Crect x='0' y='1.2' width='12' height='1.8' rx='.4' fill='%23FFF8EC'/%3E%3Crect x='2' y='5' width='2.6' height='3.4' rx='1.3' fill='%232A3D4A'/%3E%3Crect x='7.4' y='5' width='2.6' height='3.4' rx='1.3' fill='%232A3D4A'/%3E%3Cpath d='M4.4 15v-2.6a1.6 1.6 0 0 1 3.2 0V15z' fill='%231E3340'/%3E%3C/svg%3E")}
+.hm-dots button.on:nth-child(6n+3)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 15'%3E%3Crect x='0.5' y='2.5' width='11' height='12.5' fill='%238FB48A'/%3E%3Crect x='0' y='1.2' width='12' height='1.8' rx='.4' fill='%23FFF8EC'/%3E%3Crect x='2' y='5' width='2.6' height='3.4' rx='1.3' fill='%23F7E3A1'/%3E%3Crect x='7.4' y='5' width='2.6' height='3.4' rx='1.3' fill='%23F7E3A1'/%3E%3Cpath d='M4.4 15v-2.6a1.6 1.6 0 0 1 3.2 0V15z' fill='%231E3340'/%3E%3C/svg%3E")}
+.hm-dots button:nth-child(6n+4)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 15'%3E%3Crect x='0.5' y='2.5' width='11' height='12.5' fill='%23E8846E'/%3E%3Crect x='0' y='1.2' width='12' height='1.8' rx='.4' fill='%23FFF8EC'/%3E%3Crect x='2' y='5' width='2.6' height='3.4' rx='1.3' fill='%232A3D4A'/%3E%3Crect x='7.4' y='5' width='2.6' height='3.4' rx='1.3' fill='%232A3D4A'/%3E%3Cpath d='M4.4 15v-2.6a1.6 1.6 0 0 1 3.2 0V15z' fill='%231E3340'/%3E%3C/svg%3E")}
+.hm-dots button.on:nth-child(6n+4)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 15'%3E%3Crect x='0.5' y='2.5' width='11' height='12.5' fill='%23E8846E'/%3E%3Crect x='0' y='1.2' width='12' height='1.8' rx='.4' fill='%23FFF8EC'/%3E%3Crect x='2' y='5' width='2.6' height='3.4' rx='1.3' fill='%23F7E3A1'/%3E%3Crect x='7.4' y='5' width='2.6' height='3.4' rx='1.3' fill='%23F7E3A1'/%3E%3Cpath d='M4.4 15v-2.6a1.6 1.6 0 0 1 3.2 0V15z' fill='%231E3340'/%3E%3C/svg%3E")}
+.hm-dots button:nth-child(6n+5)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 15'%3E%3Crect x='0.5' y='2.5' width='11' height='12.5' fill='%23F2B544'/%3E%3Crect x='0' y='1.2' width='12' height='1.8' rx='.4' fill='%23FFF8EC'/%3E%3Crect x='2' y='5' width='2.6' height='3.4' rx='1.3' fill='%232A3D4A'/%3E%3Crect x='7.4' y='5' width='2.6' height='3.4' rx='1.3' fill='%232A3D4A'/%3E%3Cpath d='M4.4 15v-2.6a1.6 1.6 0 0 1 3.2 0V15z' fill='%231E3340'/%3E%3C/svg%3E")}
+.hm-dots button.on:nth-child(6n+5)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 15'%3E%3Crect x='0.5' y='2.5' width='11' height='12.5' fill='%23F2B544'/%3E%3Crect x='0' y='1.2' width='12' height='1.8' rx='.4' fill='%23FFF8EC'/%3E%3Crect x='2' y='5' width='2.6' height='3.4' rx='1.3' fill='%23F7E3A1'/%3E%3Crect x='7.4' y='5' width='2.6' height='3.4' rx='1.3' fill='%23F7E3A1'/%3E%3Cpath d='M4.4 15v-2.6a1.6 1.6 0 0 1 3.2 0V15z' fill='%231E3340'/%3E%3C/svg%3E")}
+.hm-dots button:nth-child(6n+6)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 15'%3E%3Crect x='0.5' y='2.5' width='11' height='12.5' fill='%235FA8B8'/%3E%3Crect x='0' y='1.2' width='12' height='1.8' rx='.4' fill='%23FFF8EC'/%3E%3Crect x='2' y='5' width='2.6' height='3.4' rx='1.3' fill='%232A3D4A'/%3E%3Crect x='7.4' y='5' width='2.6' height='3.4' rx='1.3' fill='%232A3D4A'/%3E%3Cpath d='M4.4 15v-2.6a1.6 1.6 0 0 1 3.2 0V15z' fill='%231E3340'/%3E%3C/svg%3E")}
+.hm-dots button.on:nth-child(6n+6)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 15'%3E%3Crect x='0.5' y='2.5' width='11' height='12.5' fill='%235FA8B8'/%3E%3Crect x='0' y='1.2' width='12' height='1.8' rx='.4' fill='%23FFF8EC'/%3E%3Crect x='2' y='5' width='2.6' height='3.4' rx='1.3' fill='%23F7E3A1'/%3E%3Crect x='7.4' y='5' width='2.6' height='3.4' rx='1.3' fill='%23F7E3A1'/%3E%3Cpath d='M4.4 15v-2.6a1.6 1.6 0 0 1 3.2 0V15z' fill='%231E3340'/%3E%3C/svg%3E")}
+
+/* R3.2 (DESIGN 2.1) Big serif values wrapped their last word ("Fri Mar / 12", "~6:35 / PM"). */
+.checkio b{font-size:clamp(20px,6vw,26px);white-space:nowrap}
+#packing .card>.eyebrow+b{white-space:nowrap;font-size:clamp(22px,7vw,28px)!important}
+
+/* R3.3 (DESIGN 3.5) "Right now in San Juan" is about San Juan now; the Frontier tile was the 4th countdown on Home. */
+.hm-tile[data-k="go"]{display:none}
+
+/* R3.4 (DESIGN 3.1) Booking/packing ticks read as failed image placeholders. Visible edge, ghost check on hover. */
+.tick{border-color:color-mix(in srgb,var(--ink) 28%,transparent);background:var(--card)}
+.tick:hover,.tick:focus-visible{color:color-mix(in srgb,var(--ink) 22%,transparent)}
+.tick.on{background:var(--turq);border-color:var(--turq);color:#fff;box-shadow:0 3px 0 color-mix(in srgb,var(--turq) 60%,#000)}
+[data-theme="dark"] .tick.on{color:#05201C}
+
+/* R3.5 (DESIGN 3.2) Progress = one colour, not a three-stop rainbow stub. */
+.prog i{background:var(--turq)}
+
+/* R3.6 (DESIGN 2.2) Food: the "Backups with a private room" card wrapped restaurant cards (two borders, two paddings,
+   ~300px cards at 390). Phones unwrap it into a section head with a lilac rail; link rows stay one line. */
+@media(max-width:560px){
+  html body .rd-privcard{padding:0;border:0;background:none;box-shadow:none;transform:none!important}
+  html body .rd-privcard>h3{border-left:3px solid var(--lilac);padding-left:10px;margin-left:-13px}
+  html body .rd-privcard .tilt-sheen,html body .rd-privcard>.sheen{display:none}
+}
+html body .rd-links{flex-wrap:nowrap}
+html body .rd-links .lk{flex:0 1 auto;min-width:0;min-height:44px;white-space:nowrap;overflow:hidden}
+@media(max-width:400px){html body .rd-links .lk{padding:0 10px;font-size:13px}}
+
+/* R3.7 (DESIGN 3.3) Dinner tile vote count fought the price line; it now floats on the photo above the title. */
+.dv-cnt{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+
+/* R3.8 (DESIGN 2.4) Map intro was a 6-line manual; one line + a "Moving the map" disclosure. */
+.maphelp{margin:6px 0 0;font-size:14px;color:var(--soft)}
+.maphelp summary{display:inline-flex;align-items:center;gap:6px;min-height:44px;cursor:pointer;font-weight:700;color:var(--accent);list-style:none}
+.maphelp summary::-webkit-details-marker{display:none}
+.maphelp summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform var(--d-2) var(--ease)}
+.maphelp[open] summary::after{transform:rotate(-135deg) translateY(-1px)}
+.maphelp p{margin:0 0 4px;max-width:60ch}
+
+/* R3.9 (SYSTEMS 4.1) Returning-visitor gate: one big "Enter as <Name> →" under the board, grid folded behind "Not <Name>?". */
+.gb-back{margin:14px 0 4px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.gb-back #enterBtn{min-height:56px;font-size:18px}
+.gb-not{min-height:44px;padding:0 14px;border:0;background:none;color:var(--soft);font:600 14px var(--sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#gate.gate-back .gate-who,#gate.gate-back .gate-explain,#gate.gate-back #whoGrid,#gate.gate-back #lookBtn{display:none}
+
+/* R3.10 (DESIGN 2.5) Tell Griffin: monoline chat bubble instead of the 💬 emoji (matches the tab bar). */
+.talkbtn .sji{width:20px;height:20px;stroke-width:2;flex:none}
+@media(max-width:1100px){.talkbtn .sji{width:22px;height:22px}}
+
+/* R4.1 (DESIGN 4.1, P0) Food night cards ran 20px off the right edge at 375 (1fr = minmax(auto,1fr) let the photo strip
+   push the column wide). Phones drop the 64px date block for a "SUN 7" pill above the card. */
+html body .night{grid-template-columns:64px minmax(0,1fr)}
+@media(max-width:560px){
+  html body .night{grid-template-columns:minmax(0,1fr);gap:6px}
+  html body .night .d{display:inline-flex;align-items:baseline;gap:6px;justify-self:start;padding:5px 12px;border-radius:99px}
+  html body .night .d b{display:inline;font-size:16px}
+}
+
+/* R4.2 (DESIGN 4.5) Dark adoquín bar read as a stain: lift the stones, wet teal edge at .5. */
+[data-theme="dark"] body #prog{background-color:#16303D;
+  background-image:
+    linear-gradient(180deg,color-mix(in srgb,var(--turq) 50%,transparent),rgba(62,230,207,0) 45%,rgba(0,0,0,.25)),
+    linear-gradient(90deg,#4E7896 0 8.5px,transparent 8.5px 10px,#5A86A4 10px 18.5px,transparent 18.5px 20px),
+    linear-gradient(90deg,#52809E 0 8.5px,transparent 8.5px 10px,#47708D 10px 18.5px,transparent 18.5px 20px)}
+
+/* R4.3 (DESIGN 4.4) Desktop Now card: three jobs side by side instead of three 680px bars. */
+@media(min-width:1100px){
+  #sjNow .nw-jobs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  #sjNow .nw-job{flex-direction:column;gap:8px;padding:12px 12px 12px;height:100%}
+  #sjNow .nw-job.u-now,#sjNow .nw-job.u-soon,#sjNow .nw-job.u-later{border-left-width:1px;border-top-width:4px;border-top-style:solid}
+  #sjNow .nw-job.u-now{border-top-color:var(--accent);border-left-color:var(--line)}
+  #sjNow .nw-job.u-soon{border-top-color:var(--warn);border-left-color:var(--line)}
+  #sjNow .nw-jb{flex:1}
+  #sjNow .nw-acts{margin-top:auto;padding-top:6px}
+}
+
+/* R4.4 (DESIGN 4.3) "Take the tour again" floated alone, right-aligned between cards: now a quiet centred text link. */
+.hm-tour.small{justify-content:center}
+.hm-tour-again.lk{background:none;border:0;box-shadow:none;color:var(--soft);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+
+/* R4.5 playful (DESIGN 4.P) A coral rubber stamp hanging off the chip's top-left corner (the passport postmark owns top-right): PRONTO on Saturday before the trip, HOY on today's chip
+   during it. Inked look = border + halo ring + an uneven mask. */
+.dchip.vx-stamped{position:relative}
+.vx-stamp{position:absolute;left:-5px;top:-8px;transform:rotate(-12deg);pointer-events:none;z-index:2;
+  font:800 8.5px/1 var(--serif);font-style:normal;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;
+  color:#D4543E;padding:3px 5px 2px;border:1.5px solid currentColor;border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.0),0 0 0 1px color-mix(in srgb,currentColor 35%,transparent);
+  background:var(--card);opacity:.95;
+  -webkit-mask-image:radial-gradient(circle at 30% 40%,#000 60%,rgba(0,0,0,.72) 61%,#000 75%);mask-image:radial-gradient(circle at 30% 40%,#000 60%,rgba(0,0,0,.72) 61%,#000 75%)}
+.dchip.on .vx-stamp{color:#D4543E}
+[data-theme="dark"] .vx-stamp{color:#FF8A73;background:#0B2430}
+
+/* R4.6 (DESIGN 2.P) Place chips → Old San Juan street plaques: white glazed tile, cobalt small-caps serif, cobalt
+   border with an inner keyline. Same lit tile in dark, a touch dimmer. */
+html body .plaque,html body .dx .plaque{background:#FBF8F1;color:#1E3F8A;border:1.5px solid #1E3F8A;border-radius:4px;
+  box-shadow:inset 0 0 0 2px #FBF8F1,inset 0 0 0 3px rgba(30,63,138,.35),0 1px 0 rgba(30,63,138,.18);
+  font:600 13px/1 var(--serif);letter-spacing:.06em;font-variant:small-caps;padding:6px 9px 7px;min-height:0;text-shadow:none}
+[data-theme="dark"] body .plaque,[data-theme="dark"] body .dx .plaque{filter:brightness(.92)}
+
+/* R4.7 (DESIGN 2.3) Two dashed draft boxes; keep the Days one, hide Vote's (kept in the DOM: 89c anchors the dinner vote after it). */
+#plans .draftnote{display:none}
+
+/* R5.1 (DESIGN 5.4) Returning visitors: the tour is a quiet link under "Not <Name>?" (no rainbow border, pill or pulse). */
+html body #gateTour.gb-tour{width:auto;min-height:44px;margin:0;padding:0 12px;border:0;background:none;box-shadow:none;animation:none;
+  font:600 14px var(--sans);color:var(--accent);display:inline-flex;align-items:center;gap:8px}
+#gateTour.gb-tour .sjt-min{font-size:11.5px}
+
+/* R5.2 (DESIGN 5.2) The Days draft disclaimer was a 4-line amber box, first thing every visit. Now a quiet footnote;
+   the dashed amber box is saved for real warnings. */
+html body #days .draftnote{border:0;background:none;padding:0 2px;margin:0 0 10px;font-size:13px;line-height:1.45;color:var(--muted)}
+html body #days .draftnote b{color:var(--soft)}
+
+/* R6.1 (DESIGN 5.1) Week grid opened with ~450px of chrome before any data at 390. Now: one-line header, one control
+   row (Me/Group segmented + compact "someone else" + icon-only Vertical/Timeline), the grid, then the legend as one
+   scrolling line under it. The grid's own Everything/Just-the-bookings toggle is hidden: it shares state (sjKeyOnly)
+   with the identical toggle in the sticky day bar right below. */
+#weekGrid .wg-bar .ko-seg{display:none}
+#weekGrid .wg-in{display:flex;flex-direction:column}
+#weekGrid .wg-bar{order:0}#weekGrid .wg-body{order:1}#weekGrid .wg-legend{order:2;margin:10px 0 4px}#weekGrid .wg-note{order:3}
+#weekGrid .wg-sum .eyebrow{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#weekGrid .wg-ori{width:44px;padding:0;justify-content:center;font-size:0;flex:none}
+#weekGrid .wg-ori::before{content:"";width:20px;height:20px;background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='3'/%3E%3Cpath d='M9 3v18M15 3v18'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='3'/%3E%3Cpath d='M9 3v18M15 3v18'/%3E%3C/svg%3E") center/contain no-repeat}
+#weekGrid .wg-ori[aria-pressed="true"]::before{
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='3'/%3E%3Cpath d='M3 9h18M3 15h18'/%3E%3C/svg%3E");
+          mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='3'/%3E%3Cpath d='M3 9h18M3 15h18'/%3E%3C/svg%3E")}
+@media(max-width:560px){
+  /* title + free-hours as meta under it, not a pill squeezing the title to "hour by h…" */
+  #weekGrid .wg-sum{display:grid;grid-template-columns:minmax(0,1fr) 32px;grid-template-areas:"h car" "tot car";row-gap:4px;align-items:center}
+  #weekGrid .wg-sum .wg-h{grid-area:h}#weekGrid .wg-sum .wg-car{grid-area:car}
+  #weekGrid .wg-sum .wg-tot{grid-area:tot;justify-self:start;background:none;border:0;padding:0;font-size:13px;color:var(--soft)}
+  #weekGrid .wg-sum .wg-tot b{color:var(--accent)}
+  #weekGrid .wg-sum .wg-h b{font-size:18px}
+  #weekGrid .wg-bar{flex-wrap:nowrap;gap:6px}
+  #weekGrid .wg-seg{flex:1 1 auto;min-width:0}
+  #weekGrid .wg-seg button{flex:1;padding:0 9px;font-size:13px}
+  #weekGrid .wg-as{flex:0 1 auto;min-width:0}
+  #weekGrid .wg-as select{max-width:108px;padding:0 6px 0 10px;font-size:13px;text-overflow:ellipsis}
+  #weekGrid .wg-ori{margin-left:0}
+  #weekGrid .wg-legend{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;white-space:nowrap;font-size:12px;
+    -webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+  #weekGrid .wg-legend::-webkit-scrollbar{display:none}
+}
+
+/* R6.2 (DESIGN 4.2/5.3) Food night cards read like the Flights card: title + status, one meta line, place chips, the
+   facts block (tags, Beli, price, Menu/Book/Map + the restaurant's own links right under it), then the story clamped to
+   3 lines with More, the order tip, and the Yes/No vote last. */
+.night .fitem{display:flex;flex-direction:column;gap:6px}
+.night .fitem>*{margin-top:0;margin-bottom:0}
+.night .fitem>h4{order:0}
+.night .fitem>.fdv{order:1}
+.night .fitem>.sub{order:2}
+.night .fitem>.dx{order:3}
+.night .fitem>.ostrip{order:4}
+.night .fitem>.rd{order:5;display:contents}
+.night .fitem>.rd>*{order:5;margin-top:0;margin-bottom:0}
+.night .fitem>.rd>.rd-links{order:6;margin-bottom:-2px}
+.night .fitem>.links{order:7;margin-top:-2px}
+.night .fitem>.rd>.rd-more{order:11}
+.night .fitem>p.vx-cl,.night .fitem>p:not(.vx-ord){order:8}
+.night .fitem>.vx-more{order:9}
+.night .fitem>p.vx-ord{order:10}
+.night .fitem>.ov{order:12}
+.night .fitem>p.vx-cl:not(.vx-open):not(.vx-fits){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.vx-more{align-self:flex-start;min-height:44px;margin-top:-10px;padding:0 2px;border:0;background:none;color:var(--accent);font:700 14px var(--sans);cursor:pointer}
+
+
+/* ---------- R7 · DESIGN 7.1 — Food night cards: finish the cut ---------- */
+/* one link row: Website duplicates Menu's domain */
+html body .night .fitem:has(.rd .rd-links .lk)>.links>a:not([href*="private"]):not([href*="event"]){display:none}
+html body .night .fitem:has(.rd .rd-links .lk)>.links:not(:has(a[href*="private"],a[href*="event"])){display:none!important}
+html body .night .fitem:has(.rd .rd-links .lk)>.links{margin-top:-2px!important}
+/* status pill left, "Dinner vote" as a quiet text link right, one row */
+html body .night .fitem>.fdv{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:nowrap}
+html body .night .fitem>.fdv .lk{min-height:44px;border:0;background:none;box-shadow:none;padding:0 2px;font-weight:600;color:var(--turq);white-space:nowrap}
+/* walk chip only when it's an actual walk (≤20 min); drive answers "how far" */
+@media (max-width:560px){
+  html body .night .fitem .dx .dx-w:not(.near),html body .night .fitem .dx .dx-f{display:none}
+}
+/* price: one line, the full sentence lives in the story */
+html body .night .fitem .rd .rd-price{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .night .fitem>.vx-more{margin-top:-4px}
+
+/* ---------- R7 · DESIGN 6.1 g/d — Home: shorter hero, squad as one row on phones ---------- */
+@media (max-width:600px){
+  html body .hm-hero{min-height:440px}
+  html body .hm-hero .stats{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding-right:18px}
+  html body .hm-hero .stats::-webkit-scrollbar{display:none}
+  html body .hm-hero .stats .chip{flex:0 0 auto;white-space:nowrap}
+  html body .hm-squad .crew{display:flex;flex-wrap:nowrap;align-items:flex-start;overflow-x:auto;gap:4px;justify-items:initial;padding:6px 2px 8px;margin:0 -4px;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent);mask-image:linear-gradient(90deg,#000 90%,transparent)}
+  html body .hm-squad .crew::-webkit-scrollbar{display:none}
+  html body .hm-squad .crew .p{flex:0 0 60px;width:60px;scroll-snap-align:start;font-size:12px}
+  html body .hm-squad .crew .p .av{width:48px;height:48px;font-size:16px}
+  html body .hm-squad .crew .p>span:not(.av){max-width:60px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  html body .hm-squad .hm-cn{display:none}
+  html body .hm-squad .crew .hm-ghost{flex:0 0 60px;width:60px;gap:4px;font-size:12px}
+  html body .hm-squad .crew .hm-ghost .av{width:48px;height:48px;font-size:16px}
+  html body .hm-squad .crew .hm-ghost>i{display:none}
+  html body .hm-squad .crew .hm-ghost>span:not(.av){opacity:.7}
+}
+
+/* ---------- R7 · 6.1h tour link in the footer · 6.P PAGADO stamp ---------- */
+footer .hm-tour.vx-foot{display:inline;margin:0;padding:0}
+footer .hm-tour.vx-foot .hm-tour-again{display:inline-block;min-height:44px;padding:12px 2px;margin:-12px 0;border:0;background:none;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.vx-stamped{position:relative}
+.vx-pagado{position:absolute;right:20px;bottom:16px;z-index:3;pointer-events:none;font:800 19px/1 var(--serif,Georgia,serif);letter-spacing:.14em;text-transform:uppercase;color:#E8705A;border:3px solid currentColor;border-radius:6px;padding:7px 12px 6px;background:color-mix(in srgb,var(--card,#fff) 80%,transparent);transform:rotate(-6deg);animation:vxSlam .32s cubic-bezier(.2,1.6,.4,1) both;transition:opacity .45s;box-shadow:inset 0 0 0 2px color-mix(in srgb,currentColor 25%,transparent)}
+.vx-pagado.out{opacity:0}
+@keyframes vxSlam{0%{opacity:0;transform:rotate(-6deg) scale(2.2)}70%{opacity:1;transform:rotate(-6deg) scale(.94)}100%{transform:rotate(-6deg) scale(1)}}
+@media (prefers-reduced-motion:reduce){.vx-pagado{animation:none}}
+
+/* ---------- R8 · swipe-vote buttons get line icons (REQUESTS from practical) ---------- */
+
+/* ---------- R8 playful: a coquí sits at the end of the adoquín bar when you hit the bottom of a page ---------- */
+.vx-endfrog{position:fixed;right:6px;top:calc(var(--toph) - 9px);z-index:42;width:16px;height:16px;pointer-events:none;opacity:0;transform:translateY(6px) scale(.6);transition:opacity .2s,transform .32s cubic-bezier(.2,1.7,.4,1);
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='20' rx='9' ry='7' fill='%238A6A45'/%3E%3Ccircle cx='11' cy='12' r='4' fill='%238A6A45'/%3E%3Ccircle cx='21' cy='12' r='4' fill='%238A6A45'/%3E%3Ccircle cx='11' cy='11.5' r='1.8' fill='%23111'/%3E%3Ccircle cx='21' cy='11.5' r='1.8' fill='%23111'/%3E%3Cpath d='M11 22q5 3 10 0' stroke='%235C4630' stroke-width='1.5' fill='none'/%3E%3C/svg%3E") center/contain no-repeat}
+.vx-endfrog.on{opacity:1;transform:none}
+body.gated .vx-endfrog{display:none}
+@media (prefers-reduced-motion:reduce){.vx-endfrog{transition:opacity .2s;transform:none}}
+
+/* ---------- R9 · DESIGN 6.1 Home cut: folds built by 97v-homecut.js (look = Now card's "+2 more, not urgent") ---------- */
+#overview .vx-fold{margin:14px 0}
+#overview .vx-fold>summary{min-height:56px;display:flex;align-items:center;gap:10px;padding:0 16px;border-radius:14px;border:1px dashed var(--line);
+  background:color-mix(in srgb,var(--card) 70%,transparent);font-size:15px;font-weight:700;color:var(--ink);cursor:pointer;list-style:none}
+#overview .vx-fold>summary::-webkit-details-marker{display:none}
+#overview .vx-fold>summary .vx-fm{margin-left:auto;font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap}
+#overview .vx-fold>summary::after{content:"";width:9px;height:9px;flex:none;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg) translate(-2px,-2px);transition:transform var(--dur,.2s)}
+#overview .vx-fold[open]>summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
+#overview .vx-fold>summary:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+#overview .vx-fold[open]>.vx-fb{padding-top:10px}
+#overview .vx-fold>.vx-fb>.card:first-child,#overview .vx-fold>.vx-fb>.sec-head:first-child{margin-top:0}
+#overview #decidedBoard.vx-cap:not(.vx-all) .dc-rows>.dc-row:nth-child(n+5){display:none}
+#overview .vx-seeall{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;margin:6px 0 2px;border:0;border-radius:12px;background:color-mix(in srgb,var(--turq) 10%,transparent);color:var(--turq);font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){#overview .vx-fold>summary::after{transition:none}}

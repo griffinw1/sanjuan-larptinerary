@@ -147,11 +147,16 @@ var crewHead = crewCard && crewCard.previousElementSibling;
 if (crewHead) { wrap.insertBefore(sec('Are we ready', 'Trip readiness'), crewHead); wrap.insertBefore(hype, crewHead) }
 function ready() {
   var V = SJ.votes() || {}, N = T.people.length;
-  var voted = T.people.filter(function (p) { return V[p.slug] && Object.keys(V[p.slug]).length }).length;
+  /* count only live activities (cut ones like biobay/horses still sit in old records); "voted" = voted on all of them */
+  var AIDS = T.activities.map(function (a) { return a.id });
+  function nv(sl) { var r = V[sl] || {}; return AIDS.filter(function (id) { return r[id] != null && r[id] !== '' }).length }
+  var voted = T.people.filter(function (p) { return nv(p.slug) === AIDS.length }).length;
+  var started = T.people.filter(function (p) { var k = nv(p.slug); return k > 0 && k < AIDS.length }).length;
+  var cast = T.people.reduce(function (t, p) { return t + nv(p.slug) }, 0) / (T.people.length * AIDS.length || 1);
   var legs = T.flights.legs, fl = legs.filter(function (l) { return l.booked }).length / legs.length;
   var ticks = SJ.LS.get('sjTicks', {}) || {}, B = T.booking, bk = B.filter(function (b) { return b.done || ticks[b.id] }).length / B.length;
-  var pct = Math.round((voted / N) * 40 + fl * 25 + bk * 35);
-  return { pct: pct, voted: voted, N: N, fl: fl, bk: bk, bkN: B.filter(function (b) { return b.done || ticks[b.id] }).length, bkT: B.length };
+  var pct = Math.round(cast * 40 + fl * 25 + bk * 35);
+  return { pct: pct, voted: voted, started: started, N: N, fl: fl, bk: bk, bkN: B.filter(function (b) { return b.done || ticks[b.id] }).length, bkT: B.length };
 }
 function line(p) {
   if (p < 15) return 'Barely a trip. Currently a group chat with a house.';
@@ -166,7 +171,7 @@ function paintHype() {
   hype.innerHTML = '<div class="hm-dial"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="trk" cx="60" cy="60" r="52"/><circle class="val" cx="60" cy="60" r="52" style="stroke-dasharray:' + C.toFixed(1) + ';stroke-dashoffset:' + C.toFixed(1) + '" data-off="' + off.toFixed(1) + '"/></svg>' +
     '<div class="hm-dial-n"><b>' + r.pct + '<small>%</small></b><span>ready</span></div></div>' +
     '<div class="hm-hype-t"><h3>' + esc(line(r.pct)) + '</h3><ul>' +
-    '<li><span>🗳️ Voted</span><b>' + r.voted + ' / ' + r.N + '</b></li>' +
+    '<li><span>Voted on everything</span><b>' + r.voted + ' / ' + r.N + (r.started ? ' <small class="hm-started">+' + r.started + ' started</small>' : '') + '</b></li>' +
     '<li><span>✈️ Flights</span><b>' + (r.fl >= 1 ? 'Booked' : r.fl > 0 ? 'Half booked' : 'Not booked') + '</b></li>' +
     '<li><span>✅ Checklist</span><b>' + r.bkN + ' / ' + r.bkT + '</b></li></ul>' +
     '<button class="lk tap" data-go="booking">What\'s left →</button></div>';
@@ -177,6 +182,7 @@ paintHype();
 document.addEventListener('sj:tab', function () { if (SJ.cur() === 'overview') paintHype() });
 
 setTimeout(function () { paintHype() }, 4000); /* votes load from the network after boot */
+var hypeT = null; ['sj:votes'].forEach(function (ev) { document.addEventListener(ev, function () { clearTimeout(hypeT); hypeT = setTimeout(paintHype, 150) }) });
 
 /* ================= 5. The squad ================= */
 (function () {
@@ -318,7 +324,7 @@ function paintTour() {
   var done = !!SJ.LS.get('sjTourFinished', false);
   tourTile.classList.toggle('small', done);
   tourTile.innerHTML = done
-    ? '<button class="lk tap hm-tour-again" type="button">🧭 Take the tour again</button>'
+    ? '<button class="lk tap hm-tour-again" type="button">Show me around again</button>'
     : '<button class="hm-tour-big tap" type="button"><span class="hm-tour-ic" aria-hidden="true">🧭</span><span class="hm-tour-t"><span class="hm-tour-rec">Recommended · 1 min</span><b>Show me around</b><span>A one-minute tour of everything on here. Then you\'ll know where stuff is.</span></span><span class="hm-tour-go" aria-hidden="true">→</span></button>';
 }
 paintTour();

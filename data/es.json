@@ -194,7 +194,6 @@
   "Best fit for 12 on the list: official site offers a private dining room 'for up to fourteen guests' with a chef-designed menu. Inquire via t…": "El que mejor cuadra para 12: el sitio oficial ofrece un comedor privado 'para hasta catorce invitados' con menú diseñado por el chef. Pregunta por t…",
   "Best guess from the listing photos · not to scale": "Lo que deducimos de las fotos del anuncio · no está a escala",
   "Best guess from the listing photos. Not to scale. Room order along the halls, the bathroom sharing, the washer/dryer, the back door and the BBQ spot are guesses. The listing only says 2 full baths, one per floor.": "Lo que deducimos de las fotos del anuncio. No está a escala. El orden de los cuartos en los pasillos, quién comparte baño, la lavadora/secadora, la puerta de atrás y dónde está el BBQ son inventos. El anuncio solo dice 2 baños completos, uno por piso.",
-  "Best on a laptop in Chrome. Works fine on your phone.": "Se ve mejor en laptop con Chrome. En el celular funciona bien.",
   "Big dinner: Santaella": "Cena grande: Santaella",
   "Big peacock on the wall at the pool's near end. It reflects in the water, so it's right at the edge.": "Un pavo real enorme en la pared, en la punta cercana de la piscina. Se refleja en el agua, o sea que está justo en el borde.",
   "Big ticks save on this phone. Booked items show done for everyone.": "Las marcas grandes se guardan en este teléfono. Lo reservado sale listo para todos.",
@@ -937,7 +936,6 @@
   "San Juan (south)": "San Juan (sur)",
   "San Juan Bay tour past El Morro": "Tour por la Bahía de San Juan pasando El Morro",
   "San Juan doesn't do daylight saving. In March it's 1 hour ahead of Boston.": "San Juan no cambia la hora. En marzo va 1 hora adelante de Boston.",
-  "San Juan, Puerto Rico · Sat Mar 6 – Fri Mar 12, 2027": "San Juan, Puerto Rico · Sáb 6 mar – Vie 12 mar, 2027",
   "Santaella (official site)": "Santaella (sitio oficial)",
   "Santaella group dinner for 12 (Wed Mar 10)": "Cena de grupo en Santaella para 12 (mié 10 mar)",
   "Santurce · Open-air plaza street party · No cover": "Santurce · Fiesta callejera en plaza al aire libre · Sin cover",
@@ -1486,7 +1484,30 @@
   "🤔 Maybe": "🤔 Tal vez",
   "🦚 Ocean Park · private pool": "🦚 Ocean Park · piscina privada",
   "🧭 Show me around": "🧭 Dame un tour",
-  "🧭 Take the tour again": "🧭 Repetir el tour"
+  "🧭 Take the tour again": "🧭 Repetir el tour",
+  "San Juan, Puerto Rico": "San Juan, Puerto Rico",
+  "Sat Mar 6 – Fri Mar 12, 2027": "Sáb 6 mar – Vie 12 mar, 2027",
+  "Works on your phone. Laptop gets the big map.": "Funciona en el celular. En la laptop el mapa se ve grande.",
+  "Tap a pin for the walk from the house.": "Toca un pin para ver la caminata desde la casa.",
+  "3D": "3D",
+  "tilts it;": "lo inclina;",
+  "3D photo": "Foto 3D",
+  "is the real city.": "es la ciudad de verdad.",
+  "Moving the map": "Cómo mover el mapa",
+  "Phone:": "Celular:",
+  "two fingers to pan and zoom, or go full screen.": "dos dedos para mover y hacer zoom, o pantalla completa.",
+  "Computer:": "Computadora:",
+  "hold Ctrl/⌘ and scroll to zoom, right-click-drag to tilt.": "aguanta Ctrl/⌘ y usa la rueda para el zoom; arrastra con clic derecho para inclinar.",
+  "Flat map": "Mapa plano",
+  "takes you back from 3D photo.": "te saca de la foto 3D.",
+  "Paid someone else, or a different amount?": "¿Le pagaste a otra persona, o fue otra cantidad?",
+  "Tell us here. Griffin (or whoever you paid) confirms it, then it comes off.": "Dilo aquí. Griffin (o a quien le pagaste) lo confirma y se descuenta.",
+  "Everyone else": "Todos los demás",
+  "Everyone else is square.": "Todos los demás están a mano.",
+  "Everyone's square.": "Todos están a mano.",
+  "Show me around again": "Enséñame el sitio otra vez",
+  "Vote on this →": "Vota por esto →",
+  "Dinner vote →": "Votación de cena →"
  },
  "patterns": [
   [
@@ -1737,5 +1758,6 @@
    "^Tracked per person\\. These are (.+)'s\\.$",
    "Se cuentan por persona. Estos son de $1."
   ]
- ]
+ ],
+ "Group flight rules": "Reglas del vuelo en grupo"
 }

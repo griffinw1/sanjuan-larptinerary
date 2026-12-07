@@ -78,7 +78,7 @@ function steps(fromGate) {
   S.push({
     tab: 'travel', el: ['#travelWrap .flight'],
     title: 'Flights',
-    text: 'Same Frontier nonstop for everyone, Boston to San Juan. <b>Not booked.</b> Buy your own seat.'
+    text: 'Same Frontier nonstop for everyone, Boston to San Juan. <b>Booked</b> as a group through Reyna, carry-on included.'
   });
   S.push({
     tab: 'map-tab', el: ['#mapWrap', '#mapRail', '.layerswitch'],

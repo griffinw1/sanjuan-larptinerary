@@ -1,0 +1,7 @@
+/* 97p-booked: confirm bar for Griffin's shared "booked" ticks */
+.pbk-bar{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:90;width:min(560px,calc(100vw - 24px));display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:16px;background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:var(--shadow);font-size:15px}
+.pbk-bar[hidden]{display:none}
+.pbk-btns{display:flex;gap:8px;margin-left:auto}
+.pbk-btns .btn,.pbk-btns .lk{min-height:44px}
+.pbk-undo{min-height:44px;font-size:13px;margin-left:4px}
+@media (min-width:1000px){.pbk-bar{bottom:24px}}

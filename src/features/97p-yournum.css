@@ -1,0 +1,9 @@
+/* 97p-yournum: "You, from your votes" block at the top of the Home cost card */
+.home-cost .yn{flex-basis:100%;display:flex;flex-direction:column;gap:6px;padding-bottom:12px;margin-bottom:2px;border-bottom:1px dashed var(--line)}
+.home-cost .yn-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.home-cost .yn-h b{font:800 28px/1.1 var(--serif)}
+.home-cost .yn-why{font-size:13px;color:var(--muted)}
+.home-cost .yn-rows{display:flex;flex-direction:column;gap:2px;margin-top:2px}
+.home-cost .yn-r{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--soft);padding:3px 0}
+.home-cost .yn-r b{font:700 14px/1.3 var(--sans);color:var(--ink)}
+.home-cost .yn-r.ok b{color:var(--good)}

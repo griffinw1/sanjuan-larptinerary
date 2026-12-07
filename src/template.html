@@ -665,7 +665,7 @@ body.gated #prog{display:none}
   <div class="gate-card">
     <div class="eyebrow">Senior Spreak · Spring Break '27</div>
     <h1 class="gate-title">The <em>Larptinerary</em></h1>
-    <p class="gate-sub">San Juan, Puerto Rico · Sat Mar 6 – Fri Mar 12, 2027</p>
+    <p class="gate-sub">San Juan, Puerto Rico<span class="gs-sep"> · </span><span class="gs-d">Sat Mar 6 – Fri Mar 12, 2027</span></p>
     <div class="gate-count" id="gateCount" aria-live="polite"></div>
     <div class="gate-who">Who are you?</div>
     <p class="gate-explain">Pick your name and this becomes your version of the trip. Doing your own thing? Let Griffin know and he'll build your itinerary for it.</p>
@@ -673,7 +673,7 @@ body.gated #prog{display:none}
     <button class="btn tap" id="enterBtn" style="width:100%">Enter the Larptinerary →</button>
     <div><button class="gate-skip tap" id="lookBtn">Just looking</button></div>
     <p class="maybe-note" id="maybeNote"></p>
-    <p class="gate-tip">Best on a laptop in Chrome. Works fine on your phone.</p>
+    <p class="gate-tip">Works on your phone. Laptop gets the big map.</p>
   </div>
 </div>
 
@@ -684,7 +684,7 @@ body.gated #prog{display:none}
   <div class="top-right">
     <span class="navcount" id="navCount" title="Until takeoff"><i></i><span class="lbl"></span><b></b></span>
     <button class="whopill tap" id="whoPill" aria-label="Change who you are"></button>
-    <button class="talkbtn tap" id="talkBtn" data-open-inbox aria-label="Tell Griffin">💬<span class="tl-lbl">Tell Griffin</span><i class="tl-badge" id="talkBadge" hidden></i></button>
+    <button class="talkbtn tap" id="talkBtn" data-open-inbox aria-label="Tell Griffin"><svg class="sji" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/></svg><span class="tl-lbl">Tell Griffin</span><i class="tl-badge" id="talkBadge" hidden></i></button>
     <button class="icon-b tap" id="themeBtn" aria-label="Toggle dark mode">🌙</button>
   </div>
 </header>
@@ -717,7 +717,7 @@ body.gated #prog{display:none}
 
   <!-- DAYS -->
   <section class="panel" id="days" data-title="Days">
-    <div class="wrap"><div class="draftnote"><b>This is a draft.</b> Nothing's locked except the house. Everyone's open to everything; this is just a base to work off. Got an idea or want something different? Say it in the group chat or <button class="linkbtn tap" data-open-inbox>tell Griffin here</button>.</div></div>
+    <div class="wrap"><div class="draftnote"><b>Draft:</b> only the house is locked. Want something different? <button class="linkbtn tap" data-open-inbox>Tell Griffin</button>.</div></div>
     <div class="daybar"><div class="dchips" id="dchips" role="tablist"></div></div>
     <div class="days-track" id="daysTrack"><div class="days-rail" id="daysRail"></div></div>
   </section>
@@ -749,7 +749,7 @@ body.gated #prog{display:none}
   <!-- MAP -->
   <section class="panel" id="map-tab" data-title="Map">
     <div class="wrap">
-      <div class="sec-head"><div class="eyebrow">The island</div><h2>Map</h2><p>Tap a pin, then 🚶 for the walk from the house. Tap <b>3D</b> to fly in and tilt, or <b>3D photo</b> for the real city in 3D (✕ Flat map to go back). On a phone, move the map with two fingers (or go full screen ⛶). On a computer, hold Ctrl/⌘ to zoom with the wheel and right-click-drag to tilt.</p></div>
+      <div class="sec-head"><div class="eyebrow">The island</div><h2>Map</h2><p>Tap a pin for the walk from the house. <b>3D</b> tilts it; <b>3D photo</b> is the real city.</p><details class="maphelp"><summary>Moving the map</summary><p><b>Phone:</b> two fingers to pan and zoom, or go full screen. <b>Computer:</b> hold Ctrl/⌘ and scroll to zoom, right-click-drag to tilt. <b>Flat map</b> takes you back from 3D photo.</p></details></div>
       <div class="mapstage" id="mapStage">
         <div class="mapdays" id="mapDays" role="tablist" aria-label="Show one day" hidden></div>
         <div class="mapwrap" id="mapWrap"><div id="map" role="application" aria-label="Map of the trip"></div>
@@ -977,7 +977,7 @@ function renderHomeExtra(){var el=$('#homeExtra');if(!el)return;var c=T.house.co
   el.innerHTML=h}
 document.addEventListener('click',function(e){var b=e.target.closest('[data-scroll-to]');if(!b)return;var id=b.dataset.scrollTo;function to(){var t=document.getElementById(id);if(t)window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-80,behavior:'instant'})}setTimeout(to,60);setTimeout(to,700);setTimeout(to,1500)});/* re-aim: lazy photos above shift the layout */
 function costHTML(c){if(!c)return'';var t=costTotals(c),G={core:'Everyone pays this',pick:'Activities (the top picks)',alt:'Cheaper options (not in the total)'},last='';
-  var rows=c.rows.map(function(r){var g='';if(r.g!==last){g='<tr class="grp"><td colspan="2">'+G[r.g]+'</td></tr>';last=r.g}return g+'<tr class="'+(r.g==='alt'?'alt':'')+'"><td>'+r.label+(r.note?'<span class="cn">'+r.note+'</span>':'')+(r.dv?'<span class="cn cdv"><span data-dvlead="'+esc(r.dv)+'"></span><button type="button" class="lk tap" data-dvjump="'+esc(r.dv)+'">🗳️ Dinner vote →</button></span>':'')+'</td><td class="amt">'+(r.low===0&&r.high===0?'$0':money(r.low,r.high))+'</td></tr>'}).join('');
+  var rows=c.rows.map(function(r){var g='';if(r.g!==last){g='<tr class="grp"><td colspan="2">'+G[r.g]+'</td></tr>';last=r.g}return g+'<tr class="'+(r.g==='alt'?'alt':'')+'"><td>'+r.label+(r.note?'<span class="cn">'+r.note+'</span>':'')+(r.dv?'<span class="cn cdv"><span data-dvlead="'+esc(r.dv)+'"></span><button type="button" class="lk tap" data-dvjump="'+esc(r.dv)+'">Dinner vote →</button></span>':'')+'</td><td class="amt">'+(r.low===0&&r.high===0?'$0':money(r.low,r.high))+'</td></tr>'}).join('');
   return '<div class="card" id="costCard"><h3>What this costs you</h3>'+(c.lead?'<p class="soft" style="margin:0 0 4px">'+c.lead+'</p>':'')+'<table class="costs">'+rows+'</table>'+
    '<div class="costtot"><div><span>If you do everything (top picks)</span><b>'+roundRange(t.p)+'</b><span>per person</span></div><div class="min"><span>Bare minimum (skip every paid activity)</span><b>'+roundRange(t.c)+'</b><span>per person</span></div></div>'+
    (c.foot?'<p class="muted" style="font-size:13px;margin:12px 0 0">'+c.foot+'</p>':'')+'</div>'}
@@ -1009,7 +1009,7 @@ function stopHTML(s){
   if(s.booked)meta='<span class="pill done">Booked</span>'+meta;
   var K={reserved:['res','Reserved spot'],easy:['easy','Easy meal'],out:['out','Going out']}[s.kind];if(K){meta='<span class="pill '+K[0]+'">'+K[1]+'</span>'+meta;cls+=' k-'+K[0];}
   var links=(s.links||[]).map(function(l){return ext(l.url,l.label,l.icon||'↗')}).join('');
-  if(s.vote)links+='<button class="lk tap" data-go="plans">🗳️ Vote on this</button>';
+  if(s.vote)links+='<button class="lk tap" data-go="plans">Vote on this →</button>';
   return '<li class="'+cls+'" id="'+esc(s.id||'')+'"><div class="tm">'+esc(s.time||'')+'</div><div class="bd"><h4>'+esc(s.title)+'</h4>'+(s.text?'<p>'+s.text+'</p>':'')+(meta?'<div class="meta">'+meta+'</div>':'')+(links?'<div class="links">'+links+'</div>':'')+(s.vote?'<div class="vote-inline" data-tally="'+esc(s.vote)+'"></div>':'')+(s.rphotos&&s.rphotos.length?photoStrip(s.rphotos,s.title):(s.photo&&!/^food(_\d)?$/.test(s.photo)?plate(s.photo,s.photo_caption,s.tile):''))+'</div></li>';
 }
 function renderDays(){
@@ -1239,7 +1239,7 @@ function renderTravel(){var f=T.flights;
    '<div class="route"><div class="ap"><b>'+esc(x.from)+'</b><span class="t">'+esc(x.dep)+'</span><br><span>'+esc(x.from_city)+'</span></div><div class="line"></div><div class="ap"><b>'+esc(x.to)+'</b><span class="t">'+esc(x.arr)+'</span><br><span>'+esc(x.to_city)+'</span></div></div>'+
    '<div class="stub">'+x.chips.map(function(c){return '<span class="chip">'+esc(c)+'</span>'}).join('')+'</div></div>'}
   $('#travelWrap').innerHTML='<div class="sec-head"><div class="eyebrow">Flights</div><h2>Boston ⇄ San Juan</h2><p>'+esc(f.lead)+'</p></div><div class="grid g2">'+f.legs.map(fl).join('')+'</div>'+
-   '<div class="card alert" style="margin-top:14px"><h3>Before you buy</h3><ul style="margin:0;padding-left:20px">'+f.tips.map(function(t){return '<li style="margin:4px 0">'+t+'</li>'}).join('')+'</ul></div>'+
+   '<div class="card alert" style="margin-top:14px"><h3>Group flight rules</h3><ul style="margin:0;padding-left:20px">'+f.tips.map(function(t){return '<li style="margin:4px 0">'+t+'</li>'}).join('')+'</ul></div>'+
    '<div class="sec-head"><div class="eyebrow">On the ground</div><h2>Getting around</h2></div><div class="grid g2">'+T.getting_around.map(function(g){return '<div class="card"><h3>'+esc(g.title)+'</h3><p class="soft" style="margin:0">'+g.text+'</p></div>'}).join('')+'</div>';}
 
 /* ---------- FOOD ---------- */
@@ -1248,7 +1248,7 @@ function renderFood(){var F=T.food;
   function dvNight(n){return n.kind==='reserved'&&T.dinnervote?T.dinnervote.nights.filter(function(x){return String(x.date).indexOf(n.dow+' ')===0})[0]:null}
   function nightHTML(n){return '<div class="night'+(n.kind==='reserved'?'':' easy')+'"><div class="d"><span>'+esc(n.dow)+'</span><b>'+esc(n.dnum)+'</b></div><div>'+item(n,dvNight(n))+'</div></div>'}
   /* text is our own HTML (trip.json), rendered like the stops; everything else is escaped */
-  function item(x,dv){return '<div class="card fitem"><h4>'+esc(x.name)+'</h4>'+(dv?'<div class="fdv"><span class="pill later">Current plan · vote open</span><button type="button" class="lk tap" data-dvjump="'+esc(dv.id)+'">🗳️ Dinner vote →</button></div>':'')+'<div class="sub">'+esc([x.area,x.cuisine,x.price].filter(Boolean).join(' · '))+'</div>'+(x.text?'<p>'+x.text+'</p>':'')+(x.photos&&x.photos.length?photoStrip(x.photos,x.name):'')+(x.order?'<p><b>Order:</b> '+esc(x.order)+'</p>':'')+'<div class="links" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">'+ext(x.url,'Website','↗')+ext(x.book_url,x.book_label||'Reserve','📅')+(x.phone?'<a class="lk tap" href="tel:'+esc(x.phone.replace(/[^+\d]/g,''))+'">📞 '+esc(x.phone)+'</a>':'')+'</div></div>'}
+  function item(x,dv){return '<div class="card fitem"><h4>'+esc(x.name)+'</h4>'+(dv?'<div class="fdv"><span class="pill later">Current plan · vote open</span><button type="button" class="lk tap" data-dvjump="'+esc(dv.id)+'">Dinner vote →</button></div>':'')+'<div class="sub">'+esc([x.area,x.cuisine,x.price].filter(Boolean).join(' · '))+'</div>'+(x.text?'<p>'+x.text+'</p>':'')+(x.photos&&x.photos.length?photoStrip(x.photos,x.name):'')+(x.order?'<p><b>Order:</b> '+esc(x.order)+'</p>':'')+'<div class="links" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">'+ext(x.url,'Website','↗')+ext(x.book_url,x.book_label||'Reserve','↗')+(x.phone?'<a class="lk tap" href="tel:'+esc(x.phone.replace(/[^+\d]/g,''))+'">📞 '+esc(x.phone)+'</a>':'')+'</div></div>'}
   $('#foodWrap').innerHTML='<div class="sec-head"><div class="eyebrow">Dinners for 12</div><h2>Sun + Thu: up for a vote</h2><p>'+esc(F.lead)+'</p></div><div class="nights">'+F.nights.filter(function(n){return n.kind==='reserved'}).map(nightHTML).join('')+'</div><div class="sec-head"><div class="eyebrow">No reservation needed</div><h2>Easy meals</h2><p>Every other night. Walk in, call ahead the same day for 12, or eat at the house.</p></div><div class="nights">'+F.nights.filter(function(n){return n.kind!=='reserved'}).map(nightHTML).join('')+'</div>'+
    '<div class="sec-head"><div class="eyebrow">Near the house</div><h2>Casual, coffee & lunch</h2></div><div class="food-list">'+F.casual.map(function(x){return item(x)}).join('')+'</div>'+
    '<div class="sec-head"><div class="eyebrow">After dark</div><h2>Nightlife</h2></div><div class="food-list">'+F.nightlife.map(function(x){return item(x)}).join('')+'</div>';}

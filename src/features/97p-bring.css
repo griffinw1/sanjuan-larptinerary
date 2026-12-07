@@ -1,0 +1,25 @@
+/* 97p-bring: per-day "Bring today" checklist on the Days tab */
+.pb-bring{padding:0;margin:0 0 16px}
+.pb-det{padding:0 14px}
+.pb-det[open]{padding-bottom:10px}
+.pb-h{display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap;min-height:52px;padding:8px 0;cursor:pointer;list-style:none}
+.pb-h::-webkit-details-marker{display:none}
+.pb-h::after{content:"⌄";margin-left:4px;color:var(--muted);font-size:18px;line-height:1;transition:transform var(--d-2,.2s)}
+.pb-det[open] .pb-h::after{transform:rotate(180deg)}
+.pb-prev{flex-basis:100%;order:9;font-size:14px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pb-det[open] .pb-prev{display:none}
+.pb-k{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.pb-if{font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--mango) 22%,var(--card));color:color-mix(in srgb,var(--warn) 70%,var(--ink))}
+.pb-n{margin-left:auto;font-size:12px;font-weight:800;color:var(--good)}
+.pb-n.z{color:var(--muted)}
+.pb-list{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.pb-it{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font:inherit;font-size:14px;line-height:1.25;text-align:left;cursor:pointer;transition:background var(--d-1,.12s),color var(--d-1,.12s)}
+.pb-box{flex:none;width:18px;height:18px;border-radius:6px;border:1.5px solid color-mix(in srgb,var(--ink) 35%,transparent);display:grid;place-items:center}
+.pb-it.on{background:color-mix(in srgb,var(--good) 10%,var(--card2));color:var(--soft)}
+.pb-it.on span:last-child{text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--good) 60%,transparent)}
+.pb-it.on .pb-box{background:var(--good);border-color:var(--good)}
+.pb-it.on .pb-box::after{content:"";width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+.pb-pack{min-height:44px;margin-top:4px;font-size:14px}
+.chatnote .pb-tg{min-height:44px;font-size:13px;font-weight:700;padding:0 4px}
+#days.cd-on .pb-list{gap:4px}
+@media (prefers-reduced-motion:reduce){.pb-it,.pb-h::after{transition:none}}

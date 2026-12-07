@@ -80,11 +80,11 @@ function place() {
 function mode() { var n = nowMs(); return n < TRIP_START - 6 * 3600000 ? 'before' : n > TRIP_END + 12 * 3600000 ? 'after' : 'live' }
 
 var LIST = [], scrub = null, lastKey = '';
-function stopBlock(e, kind, t) {
+function stopBlock(e, kind, t, preview) {
   if (!e) return '';
   var d = T.days[e.day], when = kind === 'now' ? 'Until ' + fmt(e.end) : rel(e.at - t);
   return '<div class="nu-stop nu-' + kind + '">' +
-    '<div class="nu-k">' + (kind === 'now' ? '<i class="nu-dot"></i>Now' : 'Next') + ' · ' + esc(d.dow + ' ' + fmt(e.at)) + '</div>' +
+    '<div class="nu-k">' + (kind === 'now' ? (preview ? 'At this point' : '<i class="nu-dot"></i>Now') : 'Next') + ' · ' + esc(d.dow + ' ' + fmt(e.at)) + '</div>' +
     '<h3 class="nu-t">' + (e.own ? '<span class="nu-own">' + (e.own === 'you' ? 'Your plan' : 'With ' + esc(e.own)) + '</span>' : '') + esc(e.title) + '</h3>' +
     (e.text && kind === 'now' ? '<p class="nu-x">' + esc(e.text) + '</p>' : '') +
     '<div class="nu-when">' + esc(when) + '</div>' +
@@ -97,7 +97,7 @@ function body(t, preview) {
   var gap = !r.now && r.next ? '<div class="nu-stop nu-free"><div class="nu-k">' + (preview ? esc(d.dow + ' ' + fmt(t)) : 'Right now') + '</div><h3 class="nu-t">Nothing on the plan.</h3><p class="nu-x">' + (dayIdx(r.next.at) === dayIdx(t) ? 'Pool\'s open.' : 'Sleep. Or don\'t.') + '</p></div>' : '';
   var acts = main ? '<div class="nu-acts"><button class="btn sm tap nu-open" data-nuday="' + main.day + '" data-nuid="' + esc(main.id || '') + '">Open ' + esc(T.days[main.day].dow) + ' →</button>' +
     (main.link && main.link.url ? '<a class="lk tap" href="' + esc(main.link.url) + '" target="_blank" rel="noopener">' + esc(main.link.icon || '↗') + ' ' + esc(main.link.label || 'Link') + '</a>' : '') + '</div>' : '';
-  return (r.now ? stopBlock(r.now, 'now', t) : gap) + stopBlock(r.next, 'next', t) + acts;
+  return (r.now ? stopBlock(r.now, 'now', t, preview) : gap) + stopBlock(r.next, 'next', t, preview) + acts;
 }
 function render() {
   LIST = timeline(); var m = mode(), t = nowMs();
