@@ -86,6 +86,8 @@
 /* outside */
 .fp-street{fill:color-mix(in srgb,var(--adoq) 70%,var(--ink))}
 .fp-concrete{fill:color-mix(in srgb,var(--ink) 6%,var(--card))}
+.fp-drive{fill:color-mix(in srgb,var(--ink) 15%,var(--card))}
+.fp-room.annex{fill:color-mix(in srgb,var(--sea) 16%,var(--card))}
 .fp-gate{stroke:var(--card);stroke-width:4}
 .fp-hedge{fill:color-mix(in srgb,var(--lime) 55%,var(--good));opacity:.75}
 .fp-turf{fill:color-mix(in srgb,var(--lime) 34%,var(--card));stroke:none}
@@ -144,3 +146,8 @@
 .fp-note{font-size:12px;color:var(--muted);margin:12px 2px 0;line-height:1.45}
 @media(max-width:380px){.fp-pick{grid-template-columns:84px minmax(0,1fr)}.fp-ph{width:84px}}
 @media(prefers-reduced-motion:reduce){.fp-thumb,.fp-tap{transition:none}.fp-panel.in,.fp-panel.out,.fp-item.pop,.fp-pick,.fp-hand{animation:none}}
+.fp-rug{fill:color-mix(in srgb,var(--ink) 5%,transparent);stroke:color-mix(in srgb,var(--ink) 18%,transparent);stroke-width:.8;stroke-dasharray:2 2}
+.fp-grid{fill:none;stroke:color-mix(in srgb,var(--ink) 7%,transparent);stroke-width:.6;pointer-events:none}
+.fp-wicker{fill:#7a5a50;stroke:color-mix(in srgb,var(--ink) 35%,transparent);stroke-width:.8}
+.fp-canopy{fill:color-mix(in srgb,#B5603E 55%,var(--card));stroke:color-mix(in srgb,var(--ink) 30%,transparent);stroke-width:.8}
+.fp-rail{stroke:#8A5A3B;stroke-width:1.6;stroke-linecap:round}

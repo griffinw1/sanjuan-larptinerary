@@ -225,8 +225,39 @@ Medalla. There are no typed codes or key sequences.
     planter/fountain block is on the far wall, and the loungers + red umbrella are at the other end, with string lights.
   - **Guesses (marked ? or "guess"):** which room sits where along each hall, the bathroom sharing (all downstairs rooms
     use the downstairs bath, all upstairs rooms the upstairs one), the washer/dryer, the back door, and the BBQ spot (listed,
-    never photographed). Left/right for the yard could be mirrored. The garage isn't drawn. Not to scale.
+    never photographed). To scale since Dec 7 (28 svg units = 1 m, 1 m grid; outer walls measured, rooms from the photos);
+    furniture is drawn from `FURN` (metres), the same data the 3D model builds.
+  - **Outside view redrawn (Dec 7, from Griffin's newest top-down satellite view):** the old plan had the pool down the east
+    side with the mural at the house end. The satellite shows the real layout: patio across the full width behind the house
+    with the turf pad + pergola in its east half; a mesh fence across the yard (gate at the east end); behind it the pool
+    zone across the back of the lot, pool long side running away from the house, west of centre; peacock mural along the
+    west wall (pool_1 looks west at it, head at the patio end); fountain planter on the back wall; loungers + umbrella on
+    the strip east of the pool against a light-blue single-storey back building (louvred window, pool rules); and a
+    driveway strip down the east side from gate B. New tappables `odrive` and `oannex` (both carry "?": covered or open,
+    and who owns the back building, are unknown).
   - Screenshots: `_dev/shots/floorplan/`.
+- **House in 3D** (`src/features/71h-house3d.*`, `media/house3d/`): Three.js r160 (jsdelivr, SRI) block above the floor plan,
+  lazy-loaded. Outside / Lift floors / Upstairs / Downstairs, orbit + pinch, Street / Yard / Top cameras, full screen, sun
+  slider for Mar 8 with pool sun %, night lighting in dark mode. Tapping anything shows the floor plan's own card
+  (`SJFloorplan.card(id)`). Footprint, height, orientation and neighbours are measured from Google 3D tiles; the backyard
+  layout (`M.yard`) from the newest satellite view; details from the listing photos. Notes + numbers: `_loop/HOUSE3D.md`.
+  Furnished at real sizes (FURN). **Walk through**: first person at 1.6 m, 14 guided stops (street → front gate → front door → inside first) with Back/Next or a free walk
+  (WASD/arrows + drag to look around and up/down, R/F tilt, Mouse look pointer lock on desktop, thumb pad + tap-to-walk on phones, full screen on phones); walls and furniture block you,
+  stairs climb between floors; free walk names the room you're in. API `SJHouse3D.walk(i)` / `walkExit()`.
+  No street door (Street View Dec 2024 + listing photo): the front door is on the west side through the left gate; door B
+  (upstairs) is off the driveway through the right gate. Both labelled in the Outside view, plans and walk.
+  Stairs: one enclosed straight flight up the east wall from door B on the driveway (no inside link to downstairs);
+  spot is a guess, marked ?. Check: `node _dev/house3d_reach.mjs` (flood-fills the walk grid from the street: every room
+  on both floors reachable, every door 0.9 m clear both sides, every tour stop clear; exits 1 on failure;
+  `SJHouse3D.reach()`).
+  **Walk to the beach** (button by the compass): lazy-loads `media/house3d/beach3d.js` + `beach3d.json` (~75 KB, built by
+  `python3 _dev/beach/build_beach.py` from gitignored inputs in `_loop/beach/`) only on tap. The real 438 m route: front gate →
+  west on Calle Loíza → north up Av. Las Américas (east sidewalk) → across the coast road → sand → water. 10 stops that glide
+  along the streets, a distance / minutes-left bar, free walk (buildings block you, knee-deep stops you), a Map overview with
+  a you-are-here pin. 137 OSM buildings at tile-measured heights with tile roof colours, one canvas ground texture (roads,
+  sidewalks, park, courts, track, sand), instanced trees/palms/cars/lamps, a cheap wave shader (swash + foam, sun glint from
+  the sun chips), ocean to the north. ~8 draw calls, ~63k triangles. Far from the house the furnished model is swapped for a
+  box. API `SJHouse3D.beach(i)`, `beachMap(on)`. Notes: `_loop/BEACH3D.md`. Also: the site top bar is hidden in 3D full screen.
 
 ## Core hooks needed
 
