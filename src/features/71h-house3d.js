@@ -960,6 +960,7 @@ function wireInput(rec, wrap) {
   function clampC() { rec.c.pol = Math.max(3, Math.min(84, rec.c.pol)); rec.c.r = Math.max(10, Math.min(110, rec.c.r)) }
   cv.addEventListener('contextmenu', function (e) { e.preventDefault() });
   cv.addEventListener('pointerdown', function (e) {
+    if (rec.walk && S.fs && e.pointerType === 'mouse' && document.pointerLockElement !== cv && lockFs(rec)) { e.preventDefault(); return }
     pts[e.pointerId] = { x: e.clientX, y: e.clientY };
     if (rec.walk) { start = { x: e.clientX, y: e.clientY, t: performance.now() }; moved = 0; rec.dragging = true; try { cv.setPointerCapture(e.pointerId) } catch (x) { } return }
     var ids = Object.keys(pts);
@@ -1019,21 +1020,27 @@ function wireInput(rec, wrap) {
     if (!rec.walk || document.pointerLockElement !== cv) return;
     delete (rec.tw || {}).walk; rec.walk.yaw += e.movementX * 0.14; rec.walk.pitch = Math.max(-PMAX, Math.min(PMAX, rec.walk.pitch - e.movementY * 0.14)); req(rec);
   });
-  document.addEventListener('pointerlockchange', function () { wrap.classList.toggle('wlock', document.pointerLockElement === cv) });
+  document.addEventListener('pointerlockchange', function () { wrap.classList.toggle('wlock', document.pointerLockElement === cv); if (rec.walk) paintWalk(wrap) });
   /* full screen walk on a trackpad/mouse: just move the cursor to look (no drag); hold it near the left/right edge to keep
      turning; two-finger scroll walks (up/down = forward/back, sideways = step). Buttons stay clickable (no pointer lock). */
-  var hov = null;
+  var hov = null, hovFx = 0.5;
   cv.addEventListener('pointermove', function (e) {
     var W = rec.walk; if (!W || !S.fs || e.pointerType !== 'mouse' || e.buttons || document.pointerLockElement === cv || W.glide) { hov = null; return }
     var r = cv.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width;
-    W.edge = fx < 0.07 ? -1 : fx > 0.93 ? 1 : 0;
+    W.edge = fx < 0.12 ? -1 : fx > 0.88 ? 1 : 0; W.edgeK = W.edge ? Math.min(1, 0.45 + (fx < 0.5 ? 0.12 - fx : fx - 0.88) * 6) : 0; hovFx = fx;
     if (hov) {
       var dx = e.clientX - hov[0], dy = e.clientY - hov[1];
       if (dx || dy) { delete (rec.tw || {}).walk; W.yaw += dx * 0.16; W.pitch = Math.max(-PMAX, Math.min(PMAX, W.pitch - dy * 0.12)); req(rec) }
     }
     hov = [e.clientX, e.clientY]; if (W.edge) { if (W.mode !== 'free') { W.mode = 'free'; paintWalk(wrap) } W.last = performance.now(); req(rec) }
   });
-  cv.addEventListener('pointerleave', function () { hov = null; if (rec.walk) rec.walk.edge = 0 });
+  /* the cursor can't go past the window edge, so leaving through the left/right side keeps turning until it comes back */
+  cv.addEventListener('pointerleave', function () {
+    hov = null; var W = rec.walk; if (!W) return;
+    if (S.fs && document.pointerLockElement !== cv && (hovFx < 0.2 || hovFx > 0.8)) { W.edge = hovFx < 0.5 ? -1 : 1; W.edgeK = 1; W.last = performance.now(); req(rec) } else W.edge = 0;
+  });
+  cv.addEventListener('pointerenter', function () { if (rec.walk) rec.walk.edge = 0 });
+  window.addEventListener('blur', function () { if (rec.walk) rec.walk.edge = 0 });
   cv.addEventListener('wheel', function (e) {
     var W = rec.walk; if (!W || !S.fs || e.ctrlKey || W.glide) return;
     e.preventDefault(); e.stopImmediatePropagation();
@@ -1142,7 +1149,7 @@ function walkStep(rec, now) {
   if (k.d) st += 1; if (k.a) st -= 1; if (k.arrowright || k.e) tn += 1; if (k.arrowleft || k.q) tn -= 1;
   var lk = (k.r || k.pageup ? 1 : 0) - (k.f || k.pagedown ? 1 : 0);
   if (W.joy) { f += -W.joy.y; tn += W.joy.x * 0.9 }
-  if (W.edge && S.fs) tn += W.edge * 0.8;
+  if (W.edge && S.fs) tn += W.edge * 0.9 * (W.edgeK || 1);
   var sp = (W.beach ? (k.shift ? 10 : 5) : (k.shift ? 4.5 : 2.6)) * dt, active = !!(f || st || tn || lk);
   W.yaw += tn * 95 * dt; W.pitch = Math.max(-PMAX, Math.min(PMAX, W.pitch + lk * 70 * dt));   /* movement below stays level whatever the pitch */
   var sy = Math.sin(W.yaw * DEG), cy = Math.cos(W.yaw * DEG);
@@ -1261,6 +1268,7 @@ function walkEnter(wrap, beach) {
     walkGo(wrap, 0, true);
   }
   try { wrap.querySelector('.h3-stage').focus({ preventScroll: true }) } catch (e) { }
+  if (S.fs) lockFs(R);
 }
 function walkGo(wrap, i, first) {
   var rec = R, W = rec && rec.walk; if (!W) return;
@@ -1299,7 +1307,7 @@ function paintWalk(wrap) {
   var free = W.mode === 'free', B = W.beach && R.beach, SL = B ? B.stops : STOPS, s = SL[W.i];
   wrap.classList.toggle('wfree', free);
   hud.querySelector('.h3-wt').textContent = free ? (W.area || (B ? '' : areaAt(W.u, W.v, W.lvl)) || 'Walking freely') : s.t;
-  hud.querySelector('.h3-ws').textContent = free ? (COARSE ? 'Thumb on the pad to walk and turn. Drag the view to look around, up and down. Tap the ground to walk there. ' + (B ? 'Buildings stop you.' : 'Walls stop you.') : 'W/S or ↑/↓ walk · A/D step · ←/→ turn · R/F look up/down · Shift = faster · ' + (S.fs ? 'full screen: move the cursor to look, edges keep turning, two-finger scroll to walk' : 'drag to look around · full screen: just move the cursor to look, two-finger scroll to walk') + ' · tap the ground to walk there') : (B ? s.x : s.s);
+  hud.querySelector('.h3-ws').textContent = free ? (COARSE ? 'Thumb on the pad to walk and turn. Drag the view to look around, up and down. Tap the ground to walk there. ' + (B ? 'Buildings stop you.' : 'Walls stop you.') : 'W/S or ↑/↓ walk · A/D step · ←/→ turn · R/F look up/down · Shift = faster · ' + (S.fs ? (document.pointerLockElement === (R && R.canvas) ? 'move to look, two-finger scroll to walk, Esc for the cursor' : 'move the cursor to look, push it to the left/right edge to keep turning, two-finger scroll to walk') : 'drag to look around · full screen: just move the cursor to look, two-finger scroll to walk') + ' · tap the ground to walk there') : (B ? s.x : s.s);
   hud.querySelector('.h3-wn').textContent = free ? '' : (W.i + 1) + ' / ' + SL.length;
   hud.querySelector('[data-h3w=back]').disabled = !free && W.i === 0;
   hud.querySelector('[data-h3w=next]').disabled = !free && W.i === SL.length - 1;
@@ -1415,8 +1423,17 @@ function paintSun(wrap) {
   wrap.querySelectorAll('.h3-sb').forEach(function (b) { var on = +b.dataset.h3s === S.sun; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on) });
   wrap.classList.toggle('h3-night', dark());
 }
+/* full screen walk with a mouse/trackpad: lock the pointer so the cursor hides and looking never hits the screen edge.
+   Esc gives the cursor back (to press Back/Next); clicking the view locks it again. Needs a click, so call from one. */
+function lockFs(rec) {
+  if (!rec || !rec.walk || !S.fs || !matchMedia('(pointer:fine)').matches || document.pointerLockElement === rec.canvas) return false;
+  try { var pl = rec.canvas.requestPointerLock(); if (pl && pl.catch) pl.catch(function () { }) } catch (e) { }
+  return true;
+}
 function setFs(wrap, on) {
   S.fs = on; var st = wrap.querySelector('.h3-stage'); st.classList.toggle('fs', on); document.documentElement.classList.toggle('sj-h3fs', on);
+  if (on && R && R.walk) lockFs(R);
+  if (!on && R && document.pointerLockElement === R.canvas) try { document.exitPointerLock() } catch (e) { }
   if (on) { try { st.focus({ preventScroll: true }) } catch (e) { } }
   if (R) setTimeout(function () { resize(R) }, 30);
 }

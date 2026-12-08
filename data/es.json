@@ -1507,7 +1507,27 @@
   "Everyone's square.": "Todos están a mano.",
   "Show me around again": "Enséñame el sitio otra vez",
   "Vote on this →": "Vota por esto →",
-  "Dinner vote →": "Votación de cena →"
+  "Dinner vote →": "Votación de cena →",
+  "Group flight rules": "Reglas del vuelo en grupo",
+  "Ask anything": "Pregunta lo que sea",
+  "Ask anything about the trip…": "Pregunta lo que sea del viaje…",
+  "Ask about the trip…": "Pregunta sobre el viaje…",
+  "Checking…": "Revisando…",
+  "Griffin's laptop is on · usually 15–40 s": "La laptop de Griffin está prendida · suele tardar 15–40 s",
+  "Griffin's laptop is asleep · it answers when it wakes (within 12 h)": "La laptop de Griffin está dormida · contesta cuando despierte (en menos de 12 h)",
+  "Can't check right now": "No se puede revisar ahora",
+  "Ask about the plan, the house, food, money, what to pack. Answers come from what's on this site.": "Pregunta sobre el plan, la casa, la comida, el dinero, qué empacar. Las respuestas salen de lo que hay en este sitio.",
+  "What time do I need to be ready Saturday?": "¿A qué hora tengo que estar listo el sábado?",
+  "What do I bring on ATV day?": "¿Qué llevo el día de los four-tracks?",
+  "Where are we eating Thursday?": "¿Dónde comemos el jueves?",
+  "How do we get from the airport to the house?": "¿Cómo llegamos del aeropuerto a la casa?",
+  "Claude answers from the trip plan, on Griffin's laptop. Not private: don't put anything personal in here.": "Claude contesta con el plan del viaje, desde la laptop de Griffin. No es privado: no pongas nada personal aquí.",
+  "That's the daily limit. Ask Griffin directly.": "Llegaste al límite del día. Pregúntale a Griffin directamente.",
+  "Couldn't answer that one.": "No pudo contestar esa.",
+  "Try again": "Intentar otra vez",
+  "Still working on it…": "Todavía trabajando…",
+  "Waits until Griffin's laptop is on.": "Espera a que la laptop de Griffin esté prendida.",
+  "Your answer is in. Tap Ask to read it.": "Ya llegó tu respuesta. Toca Pregunta para leerla."
  },
  "patterns": [
   [
@@ -1758,6 +1778,5 @@
    "^Tracked per person\\. These are (.+)'s\\.$",
    "Se cuentan por persona. Estos son de $1."
   ]
- ],
- "Group flight rules": "Reglas del vuelo en grupo"
+ ]
 }
