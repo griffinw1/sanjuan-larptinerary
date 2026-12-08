@@ -273,10 +273,29 @@ window.SJBeach3D = function (T, rec, D, opt) {
   var skyG = new T.SphereGeometry(1100, 24, 12), skyC = [], skyMat = new T.MeshBasicMaterial({ vertexColors: true, side: T.BackSide, fog: false, depthWrite: false });
   var sky = new T.Mesh(skyG, skyMat); sky.renderOrder = -1; sky.frustumCulled = false; G.add(sky);
   function paintSky(n) {
-    var zen = col(n ? '#04101A' : '#5FA8D8'), hor = col(n ? '#0A1C27' : '#D6EAF0'), p = skyG.attributes.position, cc = [];
-    for (var i = 0; i < p.count; i++) { var y = p.getY(i) / 1100, k = Math.pow(Math.max(0, y), 0.55), c = hor.clone().lerp(zen, k); cc.push(c.r, c.g, c.b) }
+    var zen = col(n ? '#061624' : '#5FA8D8'), hor = col(n ? '#1C3A4E' : '#D6EAF0'), glow = col('#5A4A52'), p = skyG.attributes.position, cc = [];
+    for (var i = 0; i < p.count; i++) {
+      var y = p.getY(i) / 1100, k = Math.pow(Math.max(0, y), 0.55), c = hor.clone().lerp(zen, k);
+      /* night: the city glow low on the western horizon (Condado / Old San Juan are west along the coast) */
+      if (n) { var w = Math.max(0, -p.getX(i) / 1100); c.lerp(glow, Math.pow(w, 1.5) * Math.pow(1 - Math.min(1, Math.max(0, y) * 4), 2) * 0.85) }
+      cc.push(c.r, c.g, c.b);
+    }
     skyG.setAttribute('color', new T.Float32BufferAttribute(cc, 3));
+    stars.visible = !!n;
   }
+  /* night stars: drawn once, a fixed point cloud on the dome (new moon Mar 8, so no moon that week) */
+  var stars = (function () {
+    var sp = [], sc = [], rnd = 7;
+    function r() { rnd = (rnd * 16807) % 2147483647; return rnd / 2147483647 }
+    for (var i = 0; i < (phone ? 420 : 700); i++) {
+      var a = r() * Math.PI * 2, alt = (r() < 0.7 ? 5 + r() * 30 : 35 + r() * 55) * Math.PI / 180, y = Math.sin(alt), h = Math.sqrt(1 - y * y), R = 1050;   /* most stars low, where the walk camera actually looks */
+      sp.push(Math.cos(a) * h * R, y * R, Math.sin(a) * h * R);
+      var b = 0.45 + r() * 0.55; sc.push(b, b, b * (0.92 + r() * 0.12));
+    }
+    var g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(sp, 3)); g.setAttribute('color', new T.Float32BufferAttribute(sc, 3));
+    var m = new T.PointsMaterial({ size: phone ? 1.6 : 1.9, sizeAttenuation: false, vertexColors: true, fog: false, depthWrite: false, transparent: true, opacity: 0.9 });
+    var pts = new T.Points(g, m); pts.renderOrder = -1; pts.frustumCulled = false; pts.visible = false; G.add(pts); return pts;
+  })();
 
   /* ---------- solids for the free walk ---------- */
   var cell = 12, hash = {};
@@ -327,8 +346,8 @@ window.SJBeach3D = function (T, rec, D, opt) {
   }
 
   function setNight(n) {
-    U.uNight.value = n ? 1 : 0; U.uSky.value.set(n ? '#0A1C27' : '#D6EAF0');
-    U.uDeep.value.set(n ? '#07222C' : C.sea); U.uShal.value.copy(col(n ? '#0E3A44' : C.shallow).lerp(col(n ? '#0E3A44' : '#7FD8CF'), 0.5));
+    U.uNight.value = n ? 1 : 0; U.uSky.value.set(n ? '#3A5A70' : '#D6EAF0');   /* night: the sky's glow on the water reads as a lighter band */
+    U.uDeep.value.set(n ? '#0A2A36' : C.sea); U.uShal.value.copy(col(n ? '#0E3A44' : C.shallow).lerp(col(n ? '#0E3A44' : '#7FD8CF'), 0.5));
     headMat.emissive.set(n ? 0xffd38a : 0x000000); paintSky(n);
     groundMat.color.set(n ? '#7D8794' : '#ffffff'); outerMat.color.set(n ? '#2a333a' : C.ground);
     bldMat.color.set(n ? '#6C7684' : '#ffffff'); leafMat.color.set(n ? '#7f8c95' : '#ffffff'); frondMat.color.set(n ? '#7f8c95' : '#ffffff');

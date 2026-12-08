@@ -1,0 +1,5 @@
+.fbr-go{display:block;width:100%;min-height:46px;margin-top:10px;border-radius:12px;border:1px solid color-mix(in srgb,var(--turq) 45%,transparent);background:color-mix(in srgb,var(--turq) 12%,var(--card));color:var(--ink);font:700 14px var(--sans);cursor:pointer}
+.fbr-go:active{transform:scale(.98)}
+.fbr-map{position:absolute;left:12px;bottom:72px;z-index:6;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 92%,transparent);color:var(--ink);font:700 13px var(--sans);box-shadow:0 4px 14px rgba(0,0,0,.18);cursor:pointer}
+.fbr-map[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){.fbr-go:active{transform:none}}

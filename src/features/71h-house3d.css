@@ -163,3 +163,27 @@ html.sj-h3fs .topbar,html.sj-h3fs .bottombar,html.sj-h3fs #prog,html.sj-h3fs .pa
 .h3-wrap.wbeach .h3-wov{display:inline-block}
 .h3-wov[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:transparent}
 .h3-wrap.wover .h3-joy{display:none!important}
+
+/* crosshair mode (walk, mouse only): no cursor over the view, a small dot in the centre; the toggle hides on touch */
+.h3-waim{display:none}
+@media (pointer:fine){.h3-wrap.walking .h3-waim{display:inline-block}}
+.h3-waim[aria-pressed=true]{background:var(--ink);color:var(--card)}
+.h3-wrap.waim .h3-wlk{display:none}
+.h3-wrap.waim .h3-cv{cursor:none}
+.h3-dot{display:none;position:absolute;z-index:3;left:50%;top:50%;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px rgba(0,0,0,.6),0 0 6px rgba(0,0,0,.25);pointer-events:none}
+.h3-wrap.waim.walking .h3-dot{display:block}
+
+/* the one shared action pill (party add-ons: sit, fridge, mix, burger, TV, pong…) */
+.h3-act{position:absolute;z-index:4;left:50%;bottom:70px;transform:translateX(-50%);min-height:48px;min-width:44px;padding:0 18px 0 8px;border-radius:24px;border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);background:color-mix(in srgb,var(--card) 95%,transparent);color:var(--ink);font:700 15px var(--sans);display:inline-flex;align-items:center;gap:10px;box-shadow:0 6px 22px rgba(0,0,0,.22);touch-action:none;user-select:none;-webkit-user-select:none;white-space:nowrap;max-width:calc(100% - 24px)}
+.h3-act[hidden]{display:none}
+.h3-act span{overflow:hidden;text-overflow:ellipsis}
+.h3-act kbd{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--ink);color:var(--card);font:800 14px var(--sans)}
+.h3-act:active{transform:translateX(-50%) scale(.96)}
+@media (pointer:coarse){.h3-act{left:auto;right:14px;bottom:76px;transform:none;padding:0 18px}.h3-act:active{transform:scale(.96)}.h3-act kbd{display:none}}
+.h3-stage.fs .h3-act{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+@media (prefers-reduced-motion:no-preference){.h3-act:not([hidden]){animation:h3actin .18s ease-out}@keyframes h3actin{from{opacity:0}to{opacity:1}}}
+/* seated (97g-in-sit): a Stand up button in the walk bar, so touch has a visible way up */
+.h3-wstand{display:none}
+.h3-wrap.wseat.walking .h3-wstand{display:inline-block}
+.h3-wstand{white-space:nowrap}
+@media(max-width:560px){.h3-wrap.wseat [data-h3w=back],.h3-wrap.wseat [data-h3w=next]{display:none}}

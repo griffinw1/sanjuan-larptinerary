@@ -1,0 +1,9 @@
+/* 97f-pool: cannonball splash over the 3D stage */
+.fp-splash{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;background:linear-gradient(180deg,rgba(27,154,160,.28),rgba(15,111,138,.55));transition:opacity .25s ease;overflow:hidden}
+[data-theme="dark"] .fp-splash{background:linear-gradient(180deg,rgba(62,230,207,.22),rgba(6,22,31,.6))}
+.fp-splash.on{opacity:1}
+.fp-splash i{position:absolute;bottom:-20px;border-radius:50%;border:2px solid rgba(255,255,255,.75);background:rgba(255,255,255,.12)}
+.fp-splash.on i{animation:fpBub .9s ease-in forwards}
+@keyframes fpBub{to{transform:translateY(-110vh) translateX(10px);opacity:0}}
+.h3-wrap.fp-in .fb-tags,.h3-wrap.fp-in .ff-toast{visibility:hidden}
+@media(prefers-reduced-motion:reduce){.fp-splash{display:none}}

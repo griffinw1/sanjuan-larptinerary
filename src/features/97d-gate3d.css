@@ -1,0 +1,40 @@
+/* 97d-gate3d: depth planes on the gate street. Each plane overscans 48px each side so the parallax never shows an edge. */
+.gate-sky .d3-l{position:absolute;left:-48px;right:-48px;bottom:0;height:100%;pointer-events:none;will-change:translate}
+.gate-sky .d3-l svg{width:100%;height:100%;display:block}
+.gate-sky .facades.d3-mid{left:-48px;right:-48px;pointer-events:auto}/* the c2 coquí + diamond hunt live in this row */
+/* the facade row gets a soft contact shadow on the plane behind it: reads as the street standing in front */
+.gate-sky .d3-mid svg{filter:drop-shadow(0 -6px 10px rgba(63,110,143,.16))}
+[data-theme="dark"] .gate-sky .d3-mid svg{filter:drop-shadow(0 -6px 12px rgba(0,0,0,.45))}
+/* aerial perspective: further = hazier and lower contrast */
+.gate-sky .d3-far{opacity:.8;bottom:auto;top:0;height:58%}
+.gate-sky .d3-back{height:100%}
+[data-theme="dark"] .gate-sky .d3-far{opacity:.9}
+/* the near plane is the lens: big, dark, slightly soft (static blur, rasterised once, never animated) */
+.gate-sky .d3-near{left:-24px;right:-24px;z-index:1}
+.gate-sky .d3-near .d3-lamp{position:absolute;left:22px;bottom:0;height:88%;width:auto;filter:blur(.6px)}
+.gate-sky .d3-near .d3-bougie{position:absolute;right:14px;top:-14px;width:min(46vw,190px);height:auto;filter:blur(.8px);opacity:.95}
+/* phones: a shorter front row opens up sky so the back planes actually read */
+@media(max-width:699px){.gate-sky .facades.d3-mid{height:80%}}
+@media(min-width:700px) and (max-width:999px){.gate-sky .facades.d3-mid{height:92%}}
+@media(min-width:900px){.gate-sky .d3-near .d3-lamp{left:calc(3vw + 24px);height:100%}.gate-sky .d3-near .d3-bougie{right:calc(2vw + 24px);width:270px}}
+/* time-of-day dimming matches the facades (40-gatesky) */
+#gate.sky-night .d3-far,#gate.sky-night .d3-back{filter:brightness(.7) saturate(.8)}
+#gate.sky-dusk .d3-back{filter:brightness(.92) saturate(1.05)}
+[data-theme="dark"] #gate .d3-far,[data-theme="dark"] #gate .d3-back{filter:none}
+
+/* iOS: one quiet ask for the gyro */
+.d3-gyro{position:absolute;z-index:3;right:10px;bottom:10px;width:44px;height:44px;opacity:.85;display:grid;place-items:center;transition:opacity .4s;
+  padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.62);color:#1E2B33;
+  font:600 12px var(--sans);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 6px 16px -8px rgba(30,43,51,.4)}
+.d3-gyro.bye{opacity:0}
+.d3-gyro svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+[data-theme="dark"] .d3-gyro{background:rgba(6,22,31,.6);border-color:rgba(62,230,207,.35);color:#D6FFF8}
+@media(prefers-reduced-motion:reduce){.d3-gyro{display:none}.gate-sky .d3-l{will-change:auto}}
+
+/* entering: the camera dollies through the street. The lamp and branch rush past, the row swells, the far planes barely
+   move. Rides on #gate.gone's own fade (template), scale property only. */
+.gate-sky .d3-l{transform-origin:50% 100%;transition:scale .55s cubic-bezier(.25,.6,.3,1),opacity .4s}
+#gate.gone .d3-near{scale:1.6;opacity:0}
+#gate.gone .d3-mid{scale:1.14}
+#gate.gone .d3-back{scale:1.06}
+@media(prefers-reduced-motion:reduce){#gate.gone .d3-l{scale:none}}

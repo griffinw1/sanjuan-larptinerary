@@ -1,0 +1,32 @@
+/* 97d-floor3d: exploded isometric stack of the two floors */
+.d3-isob{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;margin:-4px 0 12px;border-radius:14px;
+  border:1.5px dashed color-mix(in srgb,var(--turq) 55%,var(--line));background:color-mix(in srgb,var(--turq) 6%,var(--card));color:var(--ink);font:600 14px var(--sans)}
+.d3-isob svg{width:20px;height:20px;fill:none;stroke:var(--turq);stroke-width:1.8;stroke-linejoin:round}
+.d3-isob[aria-pressed="true"]{border-style:solid;background:color-mix(in srgb,var(--turq) 14%,var(--card))}
+
+.fp-stage{transition:padding var(--d-4) var(--e-settle,ease)}
+.fp-panel{transition:transform var(--d-4) var(--e-settle,ease),filter var(--d-3)}
+.fp-stage.d3-iso{perspective:none;padding:calc(min(100%,470px) * .1) 0 0;margin-bottom:calc(min(100%,470px) * -.38)}
+.d3-isowrap .fp-body{grid-template-columns:minmax(0,1fr)}
+.fp-stage.d3-iso .fp-panel[data-fpp="f1"],.fp-stage.d3-iso .fp-panel[data-fpp="f2"]{visibility:visible;opacity:1;pointer-events:auto;animation:none;cursor:pointer;
+  position:relative;border-radius:14px;background:var(--card2);
+  /* slab edge: a few stacked hard shadows read as the floor's thickness once the plane is tipped */
+  box-shadow:0 1px 0 color-mix(in srgb,var(--ink) 30%,var(--card2)),0 2px 0 color-mix(in srgb,var(--ink) 30%,var(--card2)),0 3px 0 color-mix(in srgb,var(--ink) 30%,var(--card2)),
+    0 4px 0 color-mix(in srgb,var(--ink) 34%,var(--card2)),0 5px 0 color-mix(in srgb,var(--ink) 34%,var(--card2)),0 6px 0 color-mix(in srgb,var(--ink) 38%,var(--card2)),0 30px 40px -18px rgba(20,32,40,.45)}
+.fp-stage.d3-iso .fp-panel[data-fpp="f1"]{transform:translateY(3%) rotateX(54deg) rotateZ(-36deg) scale(.6)}
+.fp-stage.d3-iso .fp-panel[data-fpp="f2"]{transform:translateY(-31%) rotateX(54deg) rotateZ(-36deg) scale(.6);z-index:2}
+.fp-stage.d3-iso .fp-panel[data-fpp="out"]{visibility:hidden;opacity:0;pointer-events:none}
+.fp-stage.d3-iso .fp-panel .fp-svg{pointer-events:none}
+/* floor names, flat to the screen, on the left of each slab */
+.fp-stage.d3-iso::before,.fp-stage.d3-iso::after{position:absolute;left:0;z-index:3;font:700 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+  background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 10px;pointer-events:none}
+.fp-stage.d3-iso{position:relative}
+.fp-stage.d3-iso::before{content:"Upstairs";top:4%}
+.fp-stage.d3-iso::after{content:"Downstairs";top:40%}
+@media(hover:hover){.fp-stage.d3-iso .fp-panel:hover{filter:brightness(1.04) drop-shadow(0 0 0 transparent)}
+  .fp-stage.d3-iso .fp-panel[data-fpp="f2"]:hover{transform:translateY(-34%) rotateX(54deg) rotateZ(-36deg) scale(.6)}}
+[data-theme="dark"] .fp-stage.d3-iso .fp-panel[data-fpp="f1"],[data-theme="dark"] .fp-stage.d3-iso .fp-panel[data-fpp="f2"]{
+  box-shadow:0 1px 0 #0B3240,0 2px 0 #0B3240,0 3px 0 #0A2C38,0 4px 0 #0A2C38,0 5px 0 #082531,0 6px 0 #082531,0 0 0 1px rgba(62,230,207,.25),0 30px 40px -18px rgba(0,0,0,.7)}
+@media(prefers-reduced-motion:reduce){.fp-panel,.fp-stage{transition:none}}
+/* the "Tap a room" box doesn't apply to the stack (a tap picks a floor) */
+.d3-isowrap .fp-info{display:none}

@@ -1,0 +1,50 @@
+/* 97f-finds: "Left behind" items in the 3D walk — count chip, find toast, shelf under the 3D card */
+.ff-chip{display:none;position:absolute;z-index:4;left:8px;top:66px;min-width:54px;min-height:44px;padding:0 8px;border-radius:14px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 92%,transparent);color:var(--ink);font:800 14px var(--sans);box-shadow:var(--shadow);align-items:center;justify-content:center;gap:3px;font-variant-numeric:tabular-nums;pointer-events:auto}
+.h3-wrap.walking .ff-chip{display:inline-flex}
+.h3-wrap.wover .ff-chip{display:none}
+.ff-chip .ff-ic{color:var(--mango);display:grid}
+.ff-chip .ff-of{font-weight:600;color:var(--soft);font-size:12px}
+.ff-chip.done{background:var(--mango);color:#2A1E05;border-color:transparent}.ff-chip.done .ff-ic,.ff-chip.done .ff-of{color:#2A1E05}
+.ff-chip:active{transform:scale(.94)}
+.ff-chip:focus-visible{outline:2px solid var(--turq);outline-offset:2px}
+.h3-stage.fs .ff-chip{top:calc(66px + env(safe-area-inset-top,0px))}
+.ff-toast{position:absolute;z-index:5;left:0;right:0;margin:0 auto;bottom:62px;width:min(360px,calc(100% - 16px));padding:12px 14px;border-radius:16px;background:var(--card);border:1px solid color-mix(in srgb,var(--mango) 60%,var(--line));box-shadow:var(--shadow);display:flex;flex-direction:column;gap:3px;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity var(--d-2,.2s) var(--ease,ease),transform var(--d-2,.2s) var(--ease,ease)}
+.ff-toast.on{opacity:1;transform:none;pointer-events:auto}
+@media(pointer:coarse){.h3-wrap.wfree .ff-toast{bottom:186px}}
+.h3-stage.fs .ff-toast{bottom:calc(62px + env(safe-area-inset-bottom,0px))}
+.ff-tk{font:800 11px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:color-mix(in srgb,var(--mango) 55%,var(--ink))}
+[data-theme="dark"] .ff-tk{color:#F2C766}
+.ff-tn{font:700 18px var(--serif);color:var(--ink)}
+.ff-tw{font:500 13px/1.4 var(--sans);color:var(--soft)}
+.ff-tb{display:flex;gap:6px;margin-top:6px}
+.ff-btn{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid transparent;background:var(--turq);color:#fff;font:700 14px var(--sans)}
+.ff-btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.ff-btn.on{background:color-mix(in srgb,var(--turq) 16%,var(--card));color:var(--turq);border-color:color-mix(in srgb,var(--turq) 40%,transparent)}
+.ff-btn.sm{min-height:44px;padding:0 12px;font-size:13px;align-self:flex-start;margin-top:4px}
+.ff-btn:active{transform:scale(.95)}
+.ff-btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.ff-shelf{margin-top:12px;padding:0}
+.ff-sum{list-style:none;display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 16px;cursor:pointer}
+.ff-sum::-webkit-details-marker{display:none}
+.ff-sum .ff-ic{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--mango) 22%,transparent);color:color-mix(in srgb,var(--mango) 70%,var(--ink))}
+.ff-st{display:flex;flex-direction:column;min-width:0;flex:1}
+.ff-st b{font:700 16px var(--sans);color:var(--ink)}
+.ff-st span{font:500 13px var(--sans);color:var(--soft)}
+.ff-bar{display:block;width:84px;height:6px;border-radius:3px;background:color-mix(in srgb,var(--ink) 12%,transparent);overflow:hidden;flex:none}
+.ff-bar i{display:block;height:100%;background:var(--mango);border-radius:3px}
+.ff-lead{margin:0 16px 10px;font:500 14px/1.45 var(--sans);color:var(--soft)}
+.ff-cols{display:grid;gap:14px;padding:0 16px 16px}
+@media(min-width:760px){.ff-cols{grid-template-columns:1fr 1fr}}
+.ff-cols h4{margin:0 0 6px;font:800 12px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.ff-cols h4 small{font:inherit;color:var(--mango);margin-left:4px}
+.ff-cols ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.ff-it{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:12px;border:1px dashed var(--line)}
+.ff-it.f{border-style:solid;background:color-mix(in srgb,var(--mango) 8%,var(--card))}
+.ff-it b{font:700 14px var(--sans);color:var(--ink)}
+.ff-it .ff-q{color:var(--soft);font-weight:600}
+.ff-it span{font:500 13px/1.4 var(--sans);color:var(--soft)}
+@media(prefers-reduced-motion:reduce){.ff-toast{transition:none}.ff-chip:active,.ff-btn:active{transform:none}}
+[data-theme="dark"] .ff-btn:not(.ghost):not(.on){color:#06161F}
+/* S2: the "Tap something." info card is stale during walk mode: hide it and let the stage take the width */
+.h3-wrap.walking .h3-info{display:none}
+@media(min-width:900px){.h3-wrap.walking .h3-body{grid-template-columns:minmax(0,1fr)}}

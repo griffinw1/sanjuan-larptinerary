@@ -126,7 +126,9 @@ function compass(b) { return ['north', 'NNE', 'NE', 'ENE', 'east', 'ESE', 'SE', 
 
 /* ---------- state ---------- */
 var VIEWS = { out: 'Outside', lift: 'Lift floors', f2: 'Upstairs', f1: 'Downstairs' };
-var S = { view: SJ.LS.get('sjH3View', 'out'), sel: null, sun: SJ.LS.get('sjH3Sun', 16), built: false, loading: false, failed: false, fs: false };
+var S = { view: SJ.LS.get('sjH3View', 'out'), sel: null, sun: SJ.LS.get('sjH3Sun', 16), built: false, loading: false, failed: false, fs: false, aim: SJ.LS.get('sjH3Aim', 0) === 1 };
+var FINE = !!(window.matchMedia && matchMedia('(pointer:fine)').matches) && !COARSE;
+function aimOn() { return !!(FINE && R && R.walk && !R.walk.over && !R.ginPanel && (S.aim || document.pointerLockElement === R.canvas)) }   /* a locked pointer always gets the dot; an open mini-game panel gives the cursor back */   /* crosshair mode: no cursor, a dot in the centre, everything targets the centre */
 if (!VIEWS[S.view]) S.view = 'out';
 if (!SUNS.some(function (s) { return s[0] === S.sun })) S.sun = 16;
 var R = null; /* the live renderer record */
@@ -142,7 +144,7 @@ function build() {
     '<div class="h3-body"><div class="h3-col">' +
     '<div class="h3-stage" tabindex="-1">' +
     '<div class="h3-poster"><div class="h3-ph" aria-hidden="true">' + posterSVG() + '</div><button type="button" class="btn tap h3-load">Load the 3D house</button><span class="h3-small">~170 KB, loads only when you scroll here</span></div>' +
-    '<div class="h3-labels" aria-hidden="true"></div>' +
+    '<div class="h3-labels" aria-hidden="true"></div><i class="h3-dot" aria-hidden="true"></i><button type="button" class="h3-act tap" hidden><kbd>E</kbd><span></span></button>' +
     '<div class="h3-comp" aria-hidden="true"><svg viewBox="-30 -30 60 60" class="h3-rose"><g class="h3-needle"><path d="M0 -22 L6 0 L0 -4 L-6 0 Z" class="nn"/><path d="M0 22 L6 0 L0 4 L-6 0 Z" class="ns"/><text y="-9" x="0" class="nt" transform="translate(0 -15)">N</text></g><g class="h3-sea"><circle cx="0" cy="-25" r="3.2"/></g></svg></div><button type="button" class="h3-beach tap" data-h3c="beach" aria-label="Walk to the beach, 440 metres">Walk to the beach <small>440 m</small></button>' +
     '<div class="h3-tools">' +
     '<button type="button" class="h3-tb tap" data-h3t="in" aria-label="Zoom in">+</button>' +
@@ -153,7 +155,7 @@ function build() {
     '<div class="h3-walk" hidden><div class="h3-wtop"><b class="h3-wt"></b><span class="h3-ws"></span><span class="h3-wd" hidden><i class="h3-wdbar"><i></i></i><span class="h3-wdt"></span></span></div>' +
     '<div class="h3-joy" aria-hidden="true"><i></i></div>' +
     '<div class="h3-wbar"><button type="button" class="h3-wb tap" data-h3w="back" aria-label="Previous stop">‹ Back</button><span class="h3-wn"></span>' +
-    '<button type="button" class="h3-wb tap pri" data-h3w="next" aria-label="Next stop">Next ›</button><button type="button" class="h3-wb tap" data-h3w="free">Walk freely</button><button type="button" class="h3-wb tap h3-wlk" data-h3w="look" aria-label="Mouse look (Esc to stop)">Mouse look</button><button type="button" class="h3-wb tap h3-wov" data-h3w="over" aria-pressed="false">Map</button>' +
+    '<button type="button" class="h3-wb tap pri" data-h3w="next" aria-label="Next stop">Next ›</button><button type="button" class="h3-wb tap" data-h3w="free">Walk freely</button><button type="button" class="h3-wb tap h3-wlk" data-h3w="look" aria-label="Mouse look (Esc to stop)">Mouse look</button><button type="button" class="h3-wb tap pri h3-wstand" data-h3w="stand">Stand up</button><button type="button" class="h3-wb tap h3-waim" data-h3w="aim" aria-pressed="false" title="Cursor or a crosshair dot in the centre">Crosshair</button><button type="button" class="h3-wb tap h3-wov" data-h3w="over" aria-pressed="false">Map</button>' +
     '<button type="button" class="h3-wb tap" data-h3w="exit" aria-label="Leave the walk-through">✕</button></div></div>' +
     '<div class="h3-cams"><button type="button" class="h3-cb tap h3-cbw" data-h3c="walk">Walk through</button><button type="button" class="h3-cb tap" data-h3c="front">Street</button><button type="button" class="h3-cb tap" data-h3c="yard">Yard</button><button type="button" class="h3-cb tap" data-h3c="top">Top</button></div>' +
     '<div class="h3-hint" aria-live="polite"></div>' +
@@ -842,6 +844,32 @@ function tween(rec, name, obj, to, ms) {
   req(rec);
 }
 function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2 }
+var HOOKS = [];
+/* ---------- add-on API (party pieces, 97g-*): one shared action pill, key hooks, extra solids, seats ----------
+   SJHouse3D.act(provider): provider(rec, W, ctx) → null | { id, label, d, run(), down?(), up?() }; polled ~6×/s in the
+   house walk (not beach / map). The nearest offer gets ONE pill (bottom centre, ≥44 px, "E" on a keyboard); tap / E runs
+   it, or down()/up() for hold actions. ctx.aim = crosshair mode; ctx.hit() = what's under the centre dot (memoised).
+   While a pill shows, E acts instead of turning. In crosshair mode a click on the view does the same as the pill. */
+var ACTS = [], KEYS = [], ACT = { cur: null, t: 0, held: null }, SOLQ = [];
+function actPoll(rec, now) {
+  var W = rec.walk, el = rec.actEl;
+  if (!el) { var w0 = rec.stage; el = rec.actEl = w0.querySelector('.h3-act') }
+  var cur = null;
+  if (W && !W.beach && !W.over && !W.glide && ACTS.length) {
+    if (now - ACT.t < 160) { if (!ACT.pend) ACT.pend = setTimeout(function () { ACT.pend = 0; req(rec) }, 170); return } ACT.t = now;
+    var memo, ctx = { aim: aimOn(), hit: function () { if (memo !== undefined) return memo; var rc = window.SJHouse3D.ray(); var all = []; rec.root.traverseVisible(function (o) { if (o.isMesh && o.layers.test(rec.cam.layers)) all.push(o) }); memo = (rc && rc.intersectObjects(all, false)[0]) || null; return memo } };
+    for (var i = 0; i < ACTS.length; i++) { var o = null; try { o = ACTS[i](rec, W, ctx) } catch (e) { if (!ACTS['e' + i]) { ACTS['e' + i] = 1; console.warn('house3d act', e) } } if (o && (!cur || (o.d || 0) < (cur.d || 0))) cur = o }
+  }
+  if (ACT.held && (!cur || cur.id !== ACT.held.id)) { var hd = ACT.held; ACT.held = null; try { hd.up && hd.up(true) } catch (e) { } }
+  ACT.cur = cur; var wr = rec.stage.parentNode && rec.stage.closest('.h3-wrap'); if (wr && wr.classList.contains('wseat') !== !!(W && W.seat)) wr.classList.toggle('wseat', !!(W && W.seat));
+  if (!el) return;
+  var lab = cur ? cur.label : '';
+  if (el._l !== lab) { el._l = lab; el.hidden = !cur; if (cur) { el.querySelector('span').textContent = lab; el.setAttribute('aria-label', lab) } }
+}
+function actDown(src) { var c = ACT.cur; if (!c) return false; if (c.down) { if (ACT.held) return true; ACT.held = c; try { c.down(src) } catch (e) { console.warn(e) } } return true }
+function actUp(src) { var c = ACT.held; if (c) { ACT.held = null; try { c.up && c.up(false, src) } catch (e) { console.warn(e) } return true } if (ACT.cur && !ACT.cur.down) { try { ACT.cur.run && ACT.cur.run(src) } catch (e) { console.warn(e) } ACT.t = 0; if (R) req(R); return true } return false }
+function standUp(W) { if (W && W.seat) { var st = W.seat; W.seat = null; try { st.off && st.off() } catch (e) { } } }
+function addSolid(rec, b) { b.party = 1; var l = b[4] === 'f2' ? 'f2' : 'f1', L = l === 'f2' ? (rec.solid.f2 = rec.solid.f2 || []) : rec.walls.site; L.push(b); rec.wl = rec.wl || {}; delete rec.wl[l]; return b }
 function req(rec) { if (!rec || rec.raf || rec.dead) return; rec.raf = requestAnimationFrame(function () { rec.raf = 0; frame(rec) }) }
 function frame(rec) {
   var now = performance.now(), more = false;
@@ -856,6 +884,8 @@ function frame(rec) {
   if (rec.spin && !REDUCE) { rec.c.az += rec.spin; rec.spin *= 0.93; if (Math.abs(rec.spin) < 0.02) rec.spin = 0; else more = true }
   applyView(rec);
   if (rec.walk) { if (walkStep(rec, now)) more = true; walkApply(rec); if (rec.walk && rec.walk.beach && beachTick(rec, now)) more = true } else camApply(rec);
+  if (rec.walk || ACT.cur) actPoll(rec, now);
+  for (var hk = 0; hk < HOOKS.length; hk++) { try { if (HOOKS[hk](rec, now)) more = true } catch (e) { if (!HOOKS['e' + hk]) { HOOKS['e' + hk] = 1; console.warn('house3d hook', e) } } }   /* add-ons (97f-finds): per-frame, no extra frames unless they ask */
   rec.renderer.render(rec.scene, rec.cam);
   placeLabels(rec);
   rec.still = false;
@@ -959,10 +989,23 @@ function wireInput(rec, wrap) {
   var cv = rec.canvas, st = rec.stage, pts = {}, start = null, moved = 0, lastX = 0, lastY = 0, lastT = 0, vel = 0, mode = null;
   function clampC() { rec.c.pol = Math.max(3, Math.min(84, rec.c.pol)); rec.c.r = Math.max(10, Math.min(110, rec.c.r)) }
   cv.addEventListener('contextmenu', function (e) { e.preventDefault() });
+  /* crosshair mode: every mouse press / click on the canvas is retargeted to the centre dot (plus any drag), before any
+     other handler sees it (wrap capture runs first), so add-ons' own raycasts aim at the dot without knowing about it */
+  var aimD = null;
+  function retarget(e) {
+    if (e.target !== cv || !aimOn() || (e.pointerType && e.pointerType !== 'mouse')) return;
+    if (e.type === 'pointermove' && !e.buttons) return;
+    var r = cv.getBoundingClientRect(), lock = document.pointerLockElement === cv;
+    if (e.type === 'pointerdown') aimD = [e.clientX, e.clientY];
+    var dx = aimD && !lock ? e.clientX - aimD[0] : 0, dy = aimD && !lock ? e.clientY - aimD[1] : 0;
+    try { Object.defineProperty(e, 'clientX', { value: r.left + r.width / 2 + dx }); Object.defineProperty(e, 'clientY', { value: r.top + r.height / 2 + dy }) } catch (x) { }
+  }
+  ['pointerdown', 'pointermove', 'pointerup', 'click'].forEach(function (t) { wrap.addEventListener(t, retarget, true) });
   cv.addEventListener('pointerdown', function (e) {
-    if (rec.walk && S.fs && e.pointerType === 'mouse' && document.pointerLockElement !== cv && lockFs(rec)) { e.preventDefault(); return }
+    if (rec.walk && S.fs && e.pointerType === 'mouse' && document.pointerLockElement !== cv && !aimOn() && lockFs(rec)) { e.preventDefault(); return }
+    if (aimOn() && e.pointerType === 'mouse' && document.pointerLockElement !== cv) aimLock(rec);
     pts[e.pointerId] = { x: e.clientX, y: e.clientY };
-    if (rec.walk) { start = { x: e.clientX, y: e.clientY, t: performance.now() }; moved = 0; rec.dragging = true; try { cv.setPointerCapture(e.pointerId) } catch (x) { } return }
+    if (rec.walk) { if (aimOn() && e.pointerType === 'mouse' && ACT.cur && ACT.cur.down) actDown('aim'); start = { x: e.clientX, y: e.clientY, t: performance.now() }; moved = 0; rec.dragging = true; try { cv.setPointerCapture(e.pointerId) } catch (x) { } return }
     var ids = Object.keys(pts);
     rec.dragging = true;
     if (ids.length === 1) { start = { x: e.clientX, y: e.clientY, b: e.button, sh: e.shiftKey, t: performance.now() }; moved = 0; mode = null; lastX = e.clientX; lastY = e.clientY; lastT = performance.now(); rec.spin = 0; delete (rec.tw || {}).cam }
@@ -999,7 +1042,7 @@ function wireInput(rec, wrap) {
   });
   function up(e) {
     if (!pts[e.pointerId]) return; delete pts[e.pointerId];
-    if (rec.walk) { rec.dragging = false; if (start && moved < 7 && e.type === 'pointerup') walkTap(rec, e.clientX, e.clientY); start = null; req(rec); return }
+    if (rec.walk) { rec.dragging = false; if (ACT.held && e.pointerType === 'mouse') { actUp('aim'); eatTap(rec); start = null; return } if (start && moved < 7 && e.type === 'pointerup') { if (aimOn() && e.pointerType === 'mouse' && ACT.cur && !rec.noTap) { actUp('aim'); eatTap(rec) } else walkTap(rec, e.clientX, e.clientY) } start = null; req(rec); return }
     if (Object.keys(pts).length < 2) rec.pinch = null;
     if (Object.keys(pts).length) return;
     rec.dragging = false; req(rec);
@@ -1014,18 +1057,24 @@ function wireInput(rec, wrap) {
     if (!(e.ctrlKey || e.metaKey || S.fs)) { hint(wrap, 'Pinch or hold ⌘/Ctrl and scroll to zoom'); return }
     e.preventDefault(); rec.c.r *= Math.exp(e.deltaY * (e.ctrlKey && !e.metaKey ? 0.01 : 0.0015)); clampC(); delete (rec.tw || {}).cam; req(rec);
   }, { passive: false });
-  st.addEventListener('keyup', function (e) { if (walkKeys(wrap, e, false)) e.preventDefault() });
+  st.addEventListener('keyup', function (e) { for (var kh = 0; kh < KEYS.length; kh++) { try { if (KEYS[kh](e, false)) { e.preventDefault(); return } } catch (x) { } } if ((e.key === 'e' || e.key === 'E') && ACT.held) { actUp('key'); e.preventDefault(); return } if (walkKeys(wrap, e, false)) e.preventDefault() });
+  /* the action pill: tap = run; hold actions get down/up */
+  var ae = st.querySelector('.h3-act');
+  if (ae) { ae.addEventListener('pointerdown', function (e) { e.stopPropagation(); if (ACT.cur && ACT.cur.down) { actDown('tap'); try { ae.setPointerCapture(e.pointerId) } catch (x) { } } });
+    ae.addEventListener('pointerup', function (e) { e.stopPropagation(); if (ACT.held) actUp('tap') });
+    ae.addEventListener('pointercancel', function () { if (ACT.held) actUp('tap') });
+    ae.addEventListener('click', function (e) { e.stopPropagation(); if (ACT.cur && !ACT.cur.down) { SJ.buzz && SJ.buzz(6); actUp('tap') } }) }
   /* mouse look (pointer lock): mouse right/left turns, up/down tilts; Esc (or leaving the walk) releases */
   document.addEventListener('mousemove', function (e) {
     if (!rec.walk || document.pointerLockElement !== cv) return;
     delete (rec.tw || {}).walk; rec.walk.yaw += e.movementX * 0.14; rec.walk.pitch = Math.max(-PMAX, Math.min(PMAX, rec.walk.pitch - e.movementY * 0.14)); req(rec);
   });
-  document.addEventListener('pointerlockchange', function () { wrap.classList.toggle('wlock', document.pointerLockElement === cv); if (rec.walk) paintWalk(wrap) });
+  document.addEventListener('pointerlockchange', function () { wrap.classList.toggle('wlock', document.pointerLockElement === cv); paintAim(wrap); if (rec.walk) paintWalk(wrap) });
   /* full screen walk on a trackpad/mouse: just move the cursor to look (no drag); hold it near the left/right edge to keep
      turning; two-finger scroll walks (up/down = forward/back, sideways = step). Buttons stay clickable (no pointer lock). */
   var hov = null, hovFx = 0.5;
   cv.addEventListener('pointermove', function (e) {
-    var W = rec.walk; if (!W || !S.fs || e.pointerType !== 'mouse' || e.buttons || document.pointerLockElement === cv || W.glide) { hov = null; return }
+    var W = rec.walk; if (!W || rec.ginPanel || !(S.fs || aimOn()) || e.pointerType !== 'mouse' || e.buttons || document.pointerLockElement === cv || W.glide) { hov = null; if (W) W.edge = 0; return }
     var r = cv.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width;
     W.edge = fx < 0.12 ? -1 : fx > 0.88 ? 1 : 0; W.edgeK = W.edge ? Math.min(1, 0.45 + (fx < 0.5 ? 0.12 - fx : fx - 0.88) * 6) : 0; hovFx = fx;
     if (hov) {
@@ -1037,7 +1086,7 @@ function wireInput(rec, wrap) {
   /* the cursor can't go past the window edge, so leaving through the left/right side keeps turning until it comes back */
   cv.addEventListener('pointerleave', function () {
     hov = null; var W = rec.walk; if (!W) return;
-    if (S.fs && document.pointerLockElement !== cv && (hovFx < 0.2 || hovFx > 0.8)) { W.edge = hovFx < 0.5 ? -1 : 1; W.edgeK = 1; W.last = performance.now(); req(rec) } else W.edge = 0;
+    if (S.fs && !rec.ginPanel && document.pointerLockElement !== cv && (hovFx < 0.2 || hovFx > 0.8)) { W.edge = hovFx < 0.5 ? -1 : 1; W.edgeK = 1; W.last = performance.now(); req(rec) } else W.edge = 0;
   });
   cv.addEventListener('pointerenter', function () { if (rec.walk) rec.walk.edge = 0 });
   window.addEventListener('blur', function () { if (rec.walk) rec.walk.edge = 0 });
@@ -1052,7 +1101,10 @@ function wireInput(rec, wrap) {
   }, { passive: false, capture: true });
   st.addEventListener('blur', function () { if (rec.walk) { rec.walk.keys = {}; rec.walk.joy = null } }, true);
   st.addEventListener('keydown', function (e) {
-    if (rec.walk) { if (e.key === 'Escape') { if (document.pointerLockElement === cv) { document.exitPointerLock(); e.stopPropagation(); return } walkExit(wrap); e.stopPropagation(); return } if (walkKeys(wrap, e, true)) { e.preventDefault(); e.stopPropagation() } return }
+    if (rec.walk) { for (var kh = 0; kh < KEYS.length; kh++) { try { if (KEYS[kh](e, true)) { e.preventDefault(); e.stopPropagation(); return } } catch (x) { } }
+      if ((e.key === 'e' || e.key === 'E') && !e.repeat && ACT.cur && !(e.target.closest && e.target.closest('input,textarea'))) { actDown('key'); if (!ACT.cur.down) actUp('key'); delete rec.walk.keys.e; e.preventDefault(); e.stopPropagation(); return }
+      if ((e.key === 'e' || e.key === 'E') && ACT.held) { e.preventDefault(); return }
+      if (e.key === 'Escape') { if (document.pointerLockElement === cv) { document.exitPointerLock(); e.stopPropagation(); return } walkExit(wrap); e.stopPropagation(); return } if (walkKeys(wrap, e, true)) { e.preventDefault(); e.stopPropagation() } return }
     var k = e.key, h = { ArrowLeft: ['az', 8], ArrowRight: ['az', -8], ArrowUp: ['pol', -5], ArrowDown: ['pol', 5], '+': ['r', 0.85], '=': ['r', 0.85], '-': ['r', 1.18] }[k];
     if (!h || e.target.closest('button')) return; e.preventDefault(); e.stopPropagation();
     if (h[0] === 'r') rec.c.r *= h[1]; else rec.c[h[0]] += h[1]; clampC(); req(rec);
@@ -1082,17 +1134,17 @@ var STOPS = [
   { id: 'street', l: 'f1', u: 0.2, v: -14.6, yaw: -8, pitch: 6, t: 'The street', s: 'Calle Loíza. No door on the street side: Street View (Dec 2024) and the listing photo both show only windows and two white gates. Left gate = front door (downstairs). Right gate = driveway to door B (upstairs).' },
   { id: 'gateA', l: 'f1', u: -4.8, v: -7.4, yaw: 0, pitch: 0, t: 'Front gate', s: 'The white gate left of the house opens onto a 1 m side passage. The front door is about 7 m down it, on the right, by the little canopy. Gate width is a guess (Street View makes it look wider).' },
   { id: 'door', l: 'f1', u: -5.0, v: -0.9, yaw: 20, pitch: -2, t: 'Front door (downstairs)', s: 'The downstairs door: on the house\'s west wall, opening into the kitchen, a step up, lantern beside it. Google Earth shows a side door under this canopy; the exact spot is a guess.' },
-  { id: 'living', l: 'f1', u: -1.9, v: 1.45, yaw: 180, pitch: -9, t: 'Inside · living + dining, downstairs', s: 'Just inside the front door, in the kitchen, looking over the marble bar: grey sofa, TV on the west wall, round table by the front window (f1_living_2).' },
-  { id: 'f1r1', l: 'f1', u: 2.45, v: -6.8, yaw: -10, pitch: -8, t: 'Downstairs Room 1 · king + futon', s: 'King against the back wall, octagonal wood table in front of it, black futon on the left wall (f1_room1_1).' },
-  { id: 'f1r2', l: 'f1', u: 1.0, v: 2.45, yaw: 40, pitch: -10, t: 'Downstairs Room 2 · queen', s: 'Queen on a slatted headboard, window with blue curtains on the right (f1_room2_1).' },
+  { id: 'living', l: 'f1', u: -1.9, v: 1.45, yaw: 180, pitch: -9, t: 'Inside · living + dining, downstairs', s: 'Just inside the front door, in the kitchen, looking over the marble bar: grey sofa, TV on the west wall (it shows your next plan), round table by the front window.' },
+  { id: 'f1r1', l: 'f1', u: 2.45, v: -6.8, yaw: -10, pitch: -8, t: 'Downstairs Room 1 · king + futon', s: 'King against the back wall, octagonal wood table in front of it, black futon on the left wall.' },
+  { id: 'f1r2', l: 'f1', u: 1.0, v: 2.45, yaw: 40, pitch: -10, t: 'Downstairs Room 2 · queen', s: 'Queen on a slatted headboard, window with blue curtains on the right.' },
   { id: 'gateB', l: 'f1', u: 5.75, v: -4.9, yaw: -32, pitch: 2, t: 'Door B (upstairs) · the driveway', s: 'Upstairs has its own door: through the right-hand gate, down the driveway, door on the house\'s east wall. Spot is a guess (east windows on Google Earth + the stairs photo).' },
-  { id: 'stairs', l: 'f1', u: 3.62, v: -2.5, yaw: 0, pitch: 16, t: 'Stairs · up to the second floor', s: 'One straight enclosed flight, tiled, 0.94 m wide (16 risers of ~18 cm), wood handrail on the left. At the top: wall ahead, door on the left into the upstairs hall (stairs_1). It does not connect to the downstairs rooms.' },
-  { id: 'kitchen', l: 'f2', u: -3.075, v: -2.05, yaw: 0, pitch: -7, t: 'Kitchen · upstairs galley', s: 'Honey wood cabinets, tile counters, white tile splash. Range and fridge on the left; microwave, double sink and coffee maker on the right; louvred door at the end, shown open (f2_kitchen_2).' },
-  { id: 'f2r1', l: 'f2', u: -3.75, v: -2.78, yaw: 150, pitch: -10, t: 'Upstairs Room 1 · king', s: 'King on a white slatted headboard with floating shelves, the street window ahead (f2_room1_1).' },
-  { id: 'f2r3', l: 'f2', u: 2.4, v: 3.45, yaw: -18, pitch: -2, t: 'Upstairs Room 3 · 2 bunks', s: 'Two grey metal twin-over-twin bunks (4 twins), teal dresser (f2_room3_1).' },
-  { id: 'patio', l: 'f1', u: -0.05, v: 8.1, yaw: 8, pitch: -2, t: 'Patio', s: 'Out the back door: concrete patio across the full width, string lights, the gazebo on the right, the pool fence ahead.' },
-  { id: 'gazebo', l: 'f1', u: 3.95, v: 9.0, yaw: -58, pitch: -9, t: 'Gazebo', s: 'Pergola on a turf pad: 3 wicker tub chairs round a small table, a fabric shade on its north side (backyard_1).' },
-  { id: 'pool', l: 'f1', u: 3.0, v: 15.7, yaw: -52, pitch: -10, t: 'Pool', s: 'Through the fence gate: the pool, the peacock mural on the west wall, loungers and the umbrella on the right.' }
+  { id: 'stairs', l: 'f1', u: 3.62, v: -2.5, yaw: 0, pitch: 16, t: 'Stairs · up to the second floor', s: 'One straight enclosed flight, tiled, 0.94 m wide (16 risers of ~18 cm), wood handrail on the left. At the top: wall ahead, door on the left into the upstairs hall. It does not connect to the downstairs rooms.' },
+  { id: 'kitchen', l: 'f2', u: -3.075, v: -2.05, yaw: 0, pitch: -7, t: 'Kitchen · upstairs galley', s: 'Honey wood cabinets, tile counters, white tile splash. Range and fridge on the left; microwave, double sink and coffee maker on the right; louvred door at the end, shown open.' },
+  { id: 'f2r1', l: 'f2', u: -3.75, v: -2.78, yaw: 150, pitch: -10, t: 'Upstairs Room 1 · king', s: 'King on a white slatted headboard with floating shelves, the street window ahead.' },
+  { id: 'f2r3', l: 'f2', u: 2.4, v: 3.45, yaw: -18, pitch: -2, t: 'Upstairs Room 3 · 2 bunks', s: 'Two grey metal twin-over-twin bunks (4 twins), teal dresser.' },
+  { id: 'patio', l: 'f1', u: -0.05, v: 8.1, yaw: -28, pitch: -8, t: 'Patio', s: 'Out the back door: beer pong on the left, the grill on the wall, a cooler of Medallas by the table. Walk up to anything.' },
+  { id: 'gazebo', l: 'f1', u: 3.95, v: 9.0, yaw: -58, pitch: -9, t: 'Gazebo', s: 'Pergola on a turf pad: 3 wicker tub chairs round a small table, a fabric shade on its north side.' },
+  { id: 'pool', l: 'f1', u: 3.0, v: 15.7, yaw: -52, pitch: -10, t: 'Pool', s: 'Through the fence gate: the pool and the peacock mural. The pong float is in the pool: hold to toss a ring from the edge. Loungers on the right.' }
 ];
 function inStair(u, v) { return u > STAIR.u0 && u < STAIR.u1 && v > STAIR.v0 && v < STAIR.hi }
 function stairY(v) { return 0.175 + Math.max(0, Math.min(1, (v - STAIR.lo) / (STAIR.hi - STAIR.lo))) * (M.f2 - 0.15) }
@@ -1149,14 +1201,18 @@ function walkStep(rec, now) {
   if (k.d) st += 1; if (k.a) st -= 1; if (k.arrowright || k.e) tn += 1; if (k.arrowleft || k.q) tn -= 1;
   var lk = (k.r || k.pageup ? 1 : 0) - (k.f || k.pagedown ? 1 : 0);
   if (W.joy) { f += -W.joy.y; tn += W.joy.x * 0.9 }
-  if (W.edge && S.fs) tn += W.edge * 0.9 * (W.edgeK || 1);
+  if (W.seat) { if ((f || st) && W.seat.stand) { W.seat.stand(); return true } f = 0; st = 0; W.target = null }
+  if (W.edge && !R.ginPanel && (S.fs || aimOn())) tn += W.edge * 0.9 * (W.edgeK || 1);
   var sp = (W.beach ? (k.shift ? 10 : 5) : (k.shift ? 4.5 : 2.6)) * dt, active = !!(f || st || tn || lk);
   W.yaw += tn * 95 * dt; W.pitch = Math.max(-PMAX, Math.min(PMAX, W.pitch + lk * 70 * dt));   /* movement below stays level whatever the pitch */
   var sy = Math.sin(W.yaw * DEG), cy = Math.cos(W.yaw * DEG);
   if (f || st) { walkMove(rec, (sy * f + cy * st) * sp, (cy * f - sy * st) * sp); W.target = null }
   else if (W.target) {
     var du = W.target[0] - W.u, dv = W.target[1] - W.v, dd = Math.hypot(du, dv);
-    if (dd < 0.12 || !walkMove(rec, du / dd * Math.min(sp, dd), dv / dd * Math.min(sp, dd))) W.target = null; else active = true;
+    if (dd < 0.12 || !walkMove(rec, du / dd * Math.min(sp, dd), dv / dd * Math.min(sp, dd))) {
+      W.target = null;
+      if (W.face) { var fy = Math.atan2(W.face[0] - W.u, W.face[1] - W.v) / DEG; W.face = null; tween(rec, 'walk', W, { yaw: W.yaw + (((fy - W.yaw) % 360 + 540) % 360 - 180), pitch: Math.min(W.pitch, -12) }, REDUCE ? 0 : 280) }   /* arrived at a station: face it */
+    } else active = true;
   }
   var ar = W.beach && rec.beach ? (inLot(W.u, W.v) ? 'Front gate' : rec.beach.area(W.u, W.v)) : areaAt(W.u, W.v, W.lvl); if (ar !== W.area) { W.area = ar; paintWalk(rec.stage.closest('.h3-wrap')) }
   var gy = walkGround(rec, W); W.y += (gy - W.y) * Math.min(1, dt * 12);
@@ -1178,7 +1234,7 @@ function glideStep(rec, now, dt) {
 }
 function angDiff(a, b) { return ((b - a) % 360 + 540) % 360 - 180 }
 function angLerp(a, b, k) { return a + angDiff(a, b) * k }
-var BEACH_V = 6, bP = null;
+var BEACH_V = 8, bP = null;
 function loadBeach(rec) {
   if (rec.beach) return Promise.resolve(rec.beach);
   if (bP) return bP;
@@ -1194,7 +1250,7 @@ function loadBeach(rec) {
   }).catch(function (e) { bP = null; throw e });
   return bP;
 }
-function beachFog(rec) { var dk = dark(); rec.scene.fog = new rec.T.Fog(dk ? '#0A1C27' : '#D6EAF0', 140, 1250); rec.scene.background = new rec.T.Color(dk ? '#0A1C27' : '#D6EAF0') }
+function beachFog(rec) { var dk = dark(); rec.scene.fog = new rec.T.Fog(dk ? '#1C3A4E' : '#D6EAF0', 140, 1250); rec.scene.background = new rec.T.Color(dk ? '#1C3A4E' : '#D6EAF0') }
 function beachOn(rec, on) {
   var B = rec.beach; if (!B) return;
   B.group.visible = on; rec.street.forEach(function (m) { m.visible = !on }); rec.nb.visible = !on;
@@ -1243,8 +1299,9 @@ function walkApply(rec) {
       return;
     }
   }
-  var p = new T.Vector3(W.u, W.y + EYE, -W.v).applyMatrix4(rec.root.matrixWorld);
-  var q = new T.Vector3(W.u + Math.sin(yw) * Math.cos(pt), W.y + EYE + Math.sin(pt), -(W.v + Math.cos(yw) * Math.cos(pt))).applyMatrix4(rec.root.matrixWorld);
+  var ey = W.seat ? W.seat.eye : W.y + EYE;   /* seated: eye at the seat's height (97g-in-sit) */
+  var p = new T.Vector3(W.u, ey, -W.v).applyMatrix4(rec.root.matrixWorld);
+  var q = new T.Vector3(W.u + Math.sin(yw) * Math.cos(pt), ey + Math.sin(pt), -(W.v + Math.cos(yw) * Math.cos(pt))).applyMatrix4(rec.root.matrixWorld);
   rec.cam.position.copy(p); rec.cam.lookAt(q);
   if (rec.needle) { var deg = -W.yaw - M.rot; rec.needle.style.transform = 'rotate(' + deg.toFixed(1) + 'deg)'; rec.sea.style.transform = 'rotate(' + (deg + M.beach.bearing).toFixed(1) + 'deg)' }
 }
@@ -1268,7 +1325,7 @@ function walkEnter(wrap, beach) {
     walkGo(wrap, 0, true);
   }
   try { wrap.querySelector('.h3-stage').focus({ preventScroll: true }) } catch (e) { }
-  if (S.fs) lockFs(R);
+  if (S.fs) lockFs(R); else if (aimOn()) aimLock(R);
 }
 function walkGo(wrap, i, first) {
   var rec = R, W = rec && rec.walk; if (!W) return;
@@ -1282,6 +1339,7 @@ function walkGo(wrap, i, first) {
     } else W.glide = { s0: s0, s1: bs.s, t0: performance.now(), ms: Math.max(700, Math.min(4500, Math.abs(bs.s - s0) / 18 * 1000)), yaw1: bs.yaw, pitch1: bs.pitch };
     W.last = performance.now(); paintWalk(wrap); req(rec); return;
   }
+  standUp(W);
   i = Math.max(0, Math.min(STOPS.length - 1, i)); W.i = i; W.mode = 'tour'; W.target = null; W.keys = {};
   var s = STOPS[i], to = { u: s.u, v: s.v, y: groundY(s.u, s.v, s.l), yaw: s.yaw, pitch: s.pitch };
   var d = ((to.yaw - W.yaw) % 360 + 540) % 360 - 180; to.yaw = W.yaw + d;
@@ -1292,7 +1350,7 @@ function walkGo(wrap, i, first) {
 }
 function walkExit(wrap) {
   var rec = R; if (!rec || !rec.walk) return;
-  delete (rec.tw || {}).walk; if (rec.walk.beach) beachOn(rec, false); rec.walk = null; wrap.classList.remove('walking', 'wfree', 'wbeach', 'wover');
+  standUp(rec.walk); delete (rec.tw || {}).walk; if (rec.walk.beach) beachOn(rec, false); rec.walk = null; wrap.classList.remove('walking', 'wfree', 'wbeach', 'wover');
   var ov = wrap.querySelector('[data-h3w=over]'); if (ov) { ov.textContent = 'Map'; ov.setAttribute('aria-pressed', 'false') }
   if (document.pointerLockElement === rec.canvas) try { document.exitPointerLock() } catch (e) { }
   rec.cam.near = 0.5; rec.cam.far = 600; rec.cam.fov = 38; rec.cam.updateProjectionMatrix();
@@ -1303,11 +1361,12 @@ function walkExit(wrap) {
 }
 function paintWalk(wrap) {
   var W = R && R.walk, hud = wrap.querySelector('.h3-walk'); if (!hud) return;
+  if (wrap.classList.contains('waim') !== aimOn()) paintAim(wrap);
   hud.hidden = !W; if (!W) return;
   var free = W.mode === 'free', B = W.beach && R.beach, SL = B ? B.stops : STOPS, s = SL[W.i];
   wrap.classList.toggle('wfree', free);
   hud.querySelector('.h3-wt').textContent = free ? (W.area || (B ? '' : areaAt(W.u, W.v, W.lvl)) || 'Walking freely') : s.t;
-  hud.querySelector('.h3-ws').textContent = free ? (COARSE ? 'Thumb on the pad to walk and turn. Drag the view to look around, up and down. Tap the ground to walk there. ' + (B ? 'Buildings stop you.' : 'Walls stop you.') : 'W/S or ↑/↓ walk · A/D step · ←/→ turn · R/F look up/down · Shift = faster · ' + (S.fs ? (document.pointerLockElement === (R && R.canvas) ? 'move to look, two-finger scroll to walk, Esc for the cursor' : 'move the cursor to look, push it to the left/right edge to keep turning, two-finger scroll to walk') : 'drag to look around · full screen: just move the cursor to look, two-finger scroll to walk') + ' · tap the ground to walk there') : (B ? s.x : s.s);
+  hud.querySelector('.h3-ws').textContent = free ? (COARSE ? 'Thumb on the pad to walk and turn. Drag the view to look around, up and down. Tap the ground to walk there. ' + (B ? 'Buildings stop you.' : 'Walls stop you.') : 'W/S or ↑/↓ walk · A/D step · ←/→ turn · R/F look up/down · Shift = faster · ' + (aimOn() ? (document.pointerLockElement === (R && R.canvas) ? 'move the mouse to look, click to use what the dot is on, Esc for the cursor' : 'move the mouse to look, the edges keep turning, click to use what the dot is on') : S.fs ? (document.pointerLockElement === (R && R.canvas) ? 'move to look, two-finger scroll to walk, Esc for the cursor' : 'move the cursor to look, push it to the left/right edge to keep turning, two-finger scroll to walk') : 'drag to look around · full screen: just move the cursor to look, two-finger scroll to walk') + ' · tap the ground to walk there') : (B ? s.x : s.s);
   hud.querySelector('.h3-wn').textContent = free ? '' : (W.i + 1) + ' / ' + SL.length;
   hud.querySelector('[data-h3w=back]').disabled = !free && W.i === 0;
   hud.querySelector('[data-h3w=next]').disabled = !free && W.i === SL.length - 1;
@@ -1324,7 +1383,10 @@ function walkKeys(wrap, e, down) {
   if (down) W.keys[k] = 1; else delete W.keys[k];
   W.last = performance.now(); req(R); return true;
 }
+function eatTap(rec) { rec.noTap = 1; setTimeout(function () { rec.noTap = 0 }, 0) }   /* the pill used this click: 97f finds (stage pointerup, later in the same dispatch) skip it */
 function walkTap(rec, cx, cy) { /* tap / click the floor → walk there */
+  if (rec.noTap) { rec.noTap = 0; return }   /* an add-on (97f-finds) already used this tap */
+  if (rec.walk && rec.walk.seat) return;
   var W = rec.walk, T = rec.T, r = rec.canvas.getBoundingClientRect();
   var nd = new T.Vector2((cx - r.left) / r.width * 2 - 1, -((cy - r.top) / r.height) * 2 + 1);
   var rc = new T.Raycaster(); rc.setFromCamera(nd, rec.cam);
@@ -1332,7 +1394,12 @@ function walkTap(rec, cx, cy) { /* tap / click the floor → walk there */
   var p = rec.root.worldToLocal(hit.point.clone());
   if (p.y > W.y + 0.6 || p.y < W.y - 0.6) return;
   if (W.mode !== 'free') { W.mode = 'free'; W.glide = null; paintWalk(rec.stage.closest('.h3-wrap')) }
-  W.target = [p.x, -p.z]; W.last = performance.now(); req(rec);
+  var tu = p.x, tv = -p.z, du = tu - W.u, dv = tv - W.v, dd = Math.hypot(du, dv), list = walkList(rec, W.lvl).filter(function (b) { return b.party }), face = null;
+  for (var s = 0.1; s < dd; s += 0.1) {   /* the ray can slip past a table top to the floor behind it: stop 0.5 m before the first thing in the way */
+    var su = W.u + du / dd * s, sv = W.v + dv / dd * s;
+    if (hits(list, su, sv, 0.22)) { var back = Math.max(0, s - 0.5); tu = W.u + du / dd * back; tv = W.v + dv / dd * back; face = [su, sv]; break }
+  }
+  W.target = [tu, tv]; W.face = face; W.last = performance.now(); req(rec);
 }
 
 /* dev check (SJHouse3D.reach()): flood-fill the walk grid from the street with the walker's rules (radius 0.22 m, stairs switch
@@ -1387,7 +1454,7 @@ function start(wrap) {
   var btn = wrap.querySelector('.h3-load'); if (btn) btn.textContent = 'Loading…';
   loadThree().then(function (T) {
     var stage = wrap.querySelector('.h3-stage');
-    var rec = makeScene(T, stage); R = rec;
+    var rec = makeScene(T, stage); R = rec; SOLQ.forEach(function (b) { addSolid(rec, b) }); SOLQ = [];
     rec.v = JSON.parse(JSON.stringify(VT[S.view]));
     var ck = S.view === 'out' ? 'front' : S.view, c0 = CAMS[ck];
     rec.c = { az: c0.az - (REDUCE ? 0 : 40), pol: c0.pol, r: c0.r * (phone() ? 1.28 : 1) * (REDUCE ? 1 : 1.25), t: c0.t.slice() };
@@ -1430,6 +1497,16 @@ function lockFs(rec) {
   try { var pl = rec.canvas.requestPointerLock(); if (pl && pl.catch) pl.catch(function () { }) } catch (e) { }
   return true;
 }
+/* crosshair mode asks for pointer lock (real Chrome grants it); where it's refused, hover-look + edge turning still work */
+function aimLock(rec) {
+  if (!rec || !rec.walk || !FINE || document.pointerLockElement === rec.canvas) return;
+  try { var pl = rec.canvas.requestPointerLock(); if (pl && pl.catch) pl.catch(function () { }) } catch (e) { }
+}
+function paintAim(wrap) {
+  var on = aimOn(); wrap.classList.toggle('waim', on);
+  var b = wrap.querySelector('[data-h3w=aim]'); if (b) { b.setAttribute('aria-pressed', S.aim ? 'true' : 'false'); b.textContent = S.aim ? 'Cursor' : 'Crosshair'; b.setAttribute('aria-label', S.aim ? 'Show the cursor again' : 'Hide the cursor, aim with a dot in the centre') }
+  try { document.dispatchEvent(new CustomEvent('sj:h3aim', { detail: { on: on } })) } catch (e) { }
+}
 function setFs(wrap, on) {
   S.fs = on; var st = wrap.querySelector('.h3-stage'); st.classList.toggle('fs', on); document.documentElement.classList.toggle('sj-h3fs', on);
   if (on && R && R.walk) lockFs(R);
@@ -1451,7 +1528,9 @@ function wire(wrap) {
       SJ.buzz && SJ.buzz(5); var W = R && R.walk; if (!W) return; var a2 = t.dataset.h3w;
       if (W.over && (a2 === 'next' || a2 === 'back' || a2 === 'free')) { W.over = false; wrap.classList.remove('wover'); var ob = wrap.querySelector('[data-h3w=over]'); ob.textContent = 'Map'; ob.setAttribute('aria-pressed', 'false') }
       if (a2 === 'exit') { walkExit(wrap); return }
-      if (a2 === 'over') { W.over = !W.over; t.setAttribute('aria-pressed', W.over); t.textContent = W.over ? 'Street view' : 'Map'; wrap.classList.toggle('wover', W.over); req(R); return }
+      if (a2 === 'over') { W.over = !W.over; t.setAttribute('aria-pressed', W.over); t.textContent = W.over ? 'Street view' : 'Map'; wrap.classList.toggle('wover', W.over); paintAim(wrap); req(R); return }
+      if (a2 === 'stand') { if (W.seat && W.seat.stand) W.seat.stand(); else standUp(W); req(R); return }
+      if (a2 === 'aim') { S.aim = !S.aim; SJ.LS.set('sjH3Aim', S.aim ? 1 : 0); paintAim(wrap); if (S.aim) { if (W.mode !== 'free') { W.mode = 'free'; delete (R.tw || {}).walk } aimLock(R) } else if (document.pointerLockElement === R.canvas && !S.fs) try { document.exitPointerLock() } catch (x) { } paintWalk(wrap); return }
       if (a2 === 'look') { if (W.mode !== 'free') { W.mode = 'free'; delete (R.tw || {}).walk; paintWalk(wrap) } try { var pl = R.canvas.requestPointerLock(); if (pl && pl.catch) pl.catch(function () { }) } catch (x) { } return }
       if (a2 === 'free') { if (W.mode === 'free') walkGo(wrap, W.i); else { W.mode = 'free'; W.glide = null; delete (R.tw || {}).walk; paintWalk(wrap); try { wrap.querySelector('.h3-stage').focus({ preventScroll: true }) } catch (x) { } } return }
       if (W.mode === 'free' && W.beach && R.beach) { /* beach: the stop at or before where you are along the route, then on */
@@ -1476,6 +1555,7 @@ function wire(wrap) {
     if ((t = e.target.closest('.h3-cb'))) { SJ.buzz && SJ.buzz(5); if (t.dataset.h3c !== 'top' && S.view !== 'out' && t.dataset.h3c !== 'front') { } camGo(R, t.dataset.h3c); return }
   });
   wrap.addEventListener('keydown', function (e) {
+    if (e.defaultPrevented) return;
     if (e.key === 'Escape' && S.fs) { setFs(wrap, false); return }
     var seg = e.target.closest && e.target.closest('.h3-seg');
     if (seg && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
@@ -1520,5 +1600,29 @@ window.SJHouse3D = {
   beachMap: function (on) { var w = document.getElementById('sjHouse3d'), b = w && w.querySelector('[data-h3w=over]'); if (R && R.walk && R.walk.beach && !!R.walk.over !== !!on) b.click() },
   beach: function (i) { var w = document.getElementById('sjHouse3d'); if (!w || !R) return Promise.resolve(null); return loadBeach(R).then(function () { walkEnter(w, true); if (i != null) walkGo(w, i, true); return R.beach.stats }) }, walkExit: function () { var w = document.getElementById('sjHouse3d'); if (w) walkExit(w) }, STOPS: STOPS,
   reach: function () { return R ? reach(R) : null },
+  hook: function (fn) { HOOKS.push(fn); if (R) req(R) },
+  aim: function () { return aimOn() },
+  /* a mini-game panel (burger, bar, fridge, TV…) opened/closed: free the cursor while it's open, take it back after */
+  ui: function (on) {
+    var w = document.getElementById('sjHouse3d'); if (!R || !w) return;
+    if (R.walk) R.walk.edge = 0;
+    if (on && document.pointerLockElement === R.canvas) try { document.exitPointerLock() } catch (e) { }
+    paintAim(w);
+    if (!on) setTimeout(function () { if (R && R.walk && FINE && !R.ginPanel) { if (S.aim) aimLock(R); else if (S.fs) lockFs(R) } }, 0);   /* not if another panel opened right after (fridge → mix) */
+  },
+  act: function (fn) { ACTS.push(fn); if (R) req(R) },
+  key: function (fn) { KEYS.push(fn) },   /* fn(e, down) → true consumes the key (walk mode only) */
+  solid: function (u0, u1, v0, v1, lvl) { var b = [Math.min(u0, u1), Math.max(u0, u1), Math.min(v0, v1), Math.max(v0, v1), lvl || 'f1']; if (R) addSolid(R, b); else SOLQ.push(b); return b },
+  unsolid: function (b) { if (!R || !b) return; [R.walls.site, R.solid.f2 || []].forEach(function (L) { var i = L.indexOf(b); if (i >= 0) L.splice(i, 1) }); R.wl = {} },
+  stand: function () { if (R && R.walk) { standUp(R.walk); req(R) } },
+  lookAt: function (u, y, v, ms) {   /* ease the walk view to look at (u, y, v), house frame (y absolute); a drag or key takes over */
+    var W = R && R.walk; if (!W) return; var eye = W.seat ? W.seat.eye : W.y + EYE, yaw = Math.atan2(u - W.u, v - W.v) / DEG;
+    var to = { yaw: W.yaw + (((yaw - W.yaw) % 360 + 540) % 360 - 180), pitch: Math.max(-PMAX, Math.min(PMAX, Math.atan2(y - eye, Math.hypot(u - W.u, v - W.v)) / DEG)) };
+    tween(R, 'walk', W, to, REDUCE ? 0 : (ms == null ? 300 : ms)) },
+  facing: function (W, u, v) { var a = Math.atan2(u - W.u, v - W.v) / DEG; return Math.abs(((a - W.yaw) % 360 + 540) % 360 - 180) },   /* degrees between where you look and (u, v) */   /* crosshair mode on (walk, mouse)? */
+  aimXY: function (e) { var c = R && R.canvas, r = c && c.getBoundingClientRect(); return aimOn() && r ? [r.left + r.width / 2, r.top + r.height / 2] : e ? [e.clientX, e.clientY] : null },
+  ray: function (e) { /* shared centre raycast: a Raycaster from the dot in crosshair mode, else from the event's point */
+    if (!R) return null; var T = R.T, r = R.canvas.getBoundingClientRect(), p = window.SJHouse3D.aimXY(e) || [r.left + r.width / 2, r.top + r.height / 2], rc = new T.Raycaster();
+    rc.setFromCamera(new T.Vector2((p[0] - r.left) / r.width * 2 - 1, -((p[1] - r.top) / r.height) * 2 + 1), R.cam); return rc }, req: function () { if (R) req(R) },
   sunAt: sunAt, M: M, _S: S, get _R() { return R }
 };

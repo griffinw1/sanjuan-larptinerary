@@ -1,0 +1,30 @@
+/* 97f-gatewin: one window per person on the gate street. The button is a ≥44 px box centred on the window; .gw-win is the
+   window itself (its real size from the SVG). */
+.gw-layer{position:absolute;inset:0;pointer-events:none;z-index:1}
+.gw-w{position:absolute;padding:0;border:0;background:transparent;pointer-events:auto;cursor:pointer;overflow:visible;-webkit-tap-highlight-color:transparent}
+.gw-win{position:absolute;left:50%;top:50%;width:var(--ww);height:var(--wh);translate:-50% -50%;perspective:120px}
+.gw-in{position:absolute;inset:0;border-radius:999px 999px 2px 2px}
+.gw-w.open .gw-in{background:#24333C}
+.gw-s{position:absolute;top:0;bottom:0;width:50%;background:#3E6A5C;border:1px solid rgba(255,255,255,.6);transition:transform .22s var(--ease,ease);opacity:0}
+.gw-s.l{left:0;transform-origin:0 50%;border-radius:999px 0 0 2px}
+.gw-s.r{right:0;transform-origin:100% 50%;border-radius:0 999px 2px 0}
+.gw-w.open .gw-s{opacity:1}
+.gw-w.open .gw-s.l{transform:rotateY(-72deg)}
+.gw-w.open .gw-s.r{transform:rotateY(72deg)}
+/* yours at night: a crisp lit window in your colour with a warm rim, no blur */
+.gw-w.me.nt:not(.open) .gw-in{background:color-mix(in srgb,var(--pc) 70%,#FFF1C9);box-shadow:inset 0 0 0 1px #FFE0A0,0 0 0 1px rgba(255,224,160,.55)}
+/* yours by day: a flower box in your colour */
+.gw-box{position:absolute;left:-5px;right:-5px;bottom:-8px;height:6px;border-radius:2px;background:var(--pc);box-shadow:0 -3px 0 -1px #6FA45E}
+.gw-w.nt .gw-box{display:none}
+/* open: a solid pill above the window with a 22 px avatar + 13 px name, allowed to overflow the facade */
+.gw-n{position:absolute;left:50%;bottom:calc(50% + var(--wh) / 2 + 6px);translate:-50% 4px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+  padding:3px 10px 3px 3px;border-radius:999px;background:var(--card,#fff);color:var(--ink,#1E2B33);font:700 13px var(--sans);box-shadow:0 4px 12px rgba(0,0,0,.22);
+  opacity:0;transition:opacity .2s,translate .2s;pointer-events:none;z-index:2}
+.gw-n .gw-av{width:22px!important;height:22px!important;font-size:11px!important;flex:none}
+.gw-w.open .gw-n{opacity:1;translate:-50% 0}
+.gw-w:focus-visible{outline:2px solid var(--turq,#3EC);outline-offset:-4px;border-radius:12px}
+.gw-line{margin:6px auto 0;max-width:34ch;min-height:0;font:600 13px/1.35 var(--sans);color:var(--soft);opacity:0;transition:opacity .2s}
+.gw-line.on{opacity:1}
+.who-b.gw-pulse{animation:gwPulse 1.2s var(--ease,ease) 2}
+@keyframes gwPulse{0%,100%{box-shadow:0 0 0 0 transparent}40%{box-shadow:0 0 0 4px var(--pc,#3EC)}}
+@media(prefers-reduced-motion:reduce){.gw-s,.gw-n,.gw-line{transition:none}.who-b.gw-pulse{animation:none;outline:3px solid var(--pc)}}

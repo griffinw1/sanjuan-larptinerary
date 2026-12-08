@@ -1,0 +1,21 @@
+/* 97f-quests: Your 5 before Mar 6 */
+.fq-card{position:relative;overflow:hidden;padding-bottom:8px!important}
+.fq-h{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:4px}
+.fq-h h3{margin:0}
+.fq-n{font:800 14px var(--sans);color:var(--turq);font-variant-numeric:tabular-nums}
+.fq-l{list-style:none;margin:4px 0 0;padding:0}
+.fq-r{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:6px 2px;border:0;border-top:1px dashed var(--line);background:transparent;color:var(--ink);text-align:left;font:600 14px/1.3 var(--sans);cursor:pointer}
+.fq-l li:first-child .fq-r{border-top:0}
+.fq-b{flex:none;width:20px;height:20px;border-radius:50%;border:2px dashed var(--line);display:grid;place-items:center}
+.fq-r.ok .fq-b{background:var(--turq);border-color:var(--turq);border-style:solid}
+.fq-r.ok .fq-b::after{content:"";width:9px;height:5px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.fq-r.ok .fq-t{color:var(--soft);text-decoration:line-through}
+.fq-t{flex:1}
+.fq-go{color:var(--soft);font-size:18px}
+.fq-done{min-height:44px;padding:0 2px;border:0;background:transparent;color:var(--soft);font:700 13px var(--sans);cursor:pointer}
+.fq-all{margin:6px 0 2px;font:600 14px var(--sans);color:var(--soft)}
+.fq-stamp{position:absolute;right:14px;top:12px;padding:4px 10px;border:3px double var(--coral,#E8705A);border-radius:8px;color:var(--coral,#E8705A);font:900 18px/1 var(--sans);letter-spacing:.14em;transform:rotate(-9deg);opacity:.9}
+.fq-stamp.land{animation:fqLand .55s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes fqLand{0%{transform:rotate(-34deg) scale(2.6);opacity:0}55%{transform:rotate(-9deg) scale(.86);opacity:1}75%{transform:rotate(-9deg) scale(1.08)}100%{transform:rotate(-9deg) scale(1)}}
+.fq-r:focus-visible,.fq-done:focus-visible{outline:2px solid var(--turq);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.fq-stamp.land{animation:none}}

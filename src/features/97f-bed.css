@@ -1,0 +1,15 @@
+/* 97f-bed: name tags over beds in the 3D walk + the "My bed" button */
+.fb-tags{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.fb-tags[hidden]{display:none}
+.h3-wrap:not(.walking) .fb-tags{display:none}
+.fb-tag{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 10px;border-radius:12px;background:color-mix(in srgb,var(--card) 90%,transparent);border:1px solid var(--line);box-shadow:var(--shadow);white-space:nowrap;transform-origin:50% 100%;will-change:transform}
+.fb-tag::after{content:"";position:absolute;left:50%;bottom:-6px;width:10px;height:10px;margin-left:-5px;background:inherit;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg)}
+.fb-tag b{font:700 13px var(--sans);color:var(--ink)}
+.fb-tag b u{text-decoration:none;color:var(--coral)}
+.fb-tag small{font:600 11px var(--sans);color:var(--soft)}
+.fb-tag small i{font-style:normal;color:var(--mango)}
+[data-theme="dark"] .fb-tag small i{color:#F2C766}
+.fb-tag.me{border-color:var(--coral);box-shadow:0 0 0 2px color-mix(in srgb,var(--coral) 35%,transparent),var(--shadow)}
+.fb-tag.me::after{border-color:var(--coral)}
+.fb-btn{white-space:nowrap}
+@media(max-width:560px){.h3-wrap.walking .fb-btn{padding:0 10px}}

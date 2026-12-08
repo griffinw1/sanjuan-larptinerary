@@ -1368,7 +1368,7 @@ function loop(){ctx.clearRect(0,0,fx.width,fx.height);for(var i=parts.length-1;i
 function kick(){if(!running){running=true;requestAnimationFrame(loop)}}
 function confetti(n,x,y){if(reduce)return;x=x==null?innerWidth/2:x;y=y==null?innerHeight*.4:y;for(var i=0;i<(n||30);i++)parts.push({x:x,y:y,vx:(Math.random()-.5)*10,vy:-Math.random()*9-3,g:.28,r:Math.random()*6,vr:(Math.random()-.5)*.3,t:0,life:70+Math.random()*40,img:CONF[i%CONF.length]});kick()}
 var bio={update:function(){}};
-document.addEventListener('pointerdown',function(e){if(document.documentElement.getAttribute('data-theme')!=='dark'||reduce)return;if(e.target.closest('button,a,input,.leaflet-container,#lb,.sheet'))return;for(var i=0;i<7;i++)parts.push({glow:1,x:e.clientX+(Math.random()-.5)*16,y:e.clientY+(Math.random()-.5)*16,vx:(Math.random()-.5)*1.6,vy:(Math.random()-.5)*1.6,g:0,r:0,vr:0,t:0,life:40+Math.random()*30,s:10+Math.random()*26,img:i%2?GLOW:GLOW2});kick()},{passive:true});
+document.addEventListener('pointerdown',function(e){if(document.documentElement.getAttribute('data-theme')!=='dark'||reduce)return;if(e.target.closest('button,a,input,.leaflet-container,#lb,.sheet,.h3-stage,.mapwrap,#sjpr,canvas'))return;for(var i=0;i<7;i++)parts.push({glow:1,x:e.clientX+(Math.random()-.5)*16,y:e.clientY+(Math.random()-.5)*16,vx:(Math.random()-.5)*1.6,vy:(Math.random()-.5)*1.6,g:0,r:0,vr:0,t:0,life:40+Math.random()*30,s:10+Math.random()*26,img:i%2?GLOW:GLOW2});kick()},{passive:true});
 
 /* ---------- CURSOR FOLLOWER (desktop / fine pointer only): petals in light, bio glow in dark ---------- */
 (function(){

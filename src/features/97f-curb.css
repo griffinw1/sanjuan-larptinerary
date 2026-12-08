@@ -1,0 +1,14 @@
+/* 97f-curb: what's at the curb (walk mode) */
+.fc-card{position:absolute;z-index:4;left:8px;bottom:72px;width:min(330px,calc(100% - 16px));padding:8px 10px 10px;border-radius:16px;background:color-mix(in srgb,var(--card) 95%,transparent);border:1px solid var(--line);box-shadow:var(--shadow);opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity var(--d-2,.2s) var(--ease,ease),transform var(--d-2,.2s) var(--ease,ease)}
+.fc-card.on{opacity:1;transform:none;pointer-events:auto}
+.h3-wrap:not(.walking) .fc-card,.h3-wrap.wover .fc-card,.h3-wrap.fp-in .fc-card{display:none}
+.fc-h{display:flex;align-items:center;justify-content:space-between}
+.fc-k{font:800 11px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.fc-x{width:44px;height:36px;margin:-6px -8px -4px 0;border:0;background:transparent;color:var(--soft);font:700 15px var(--sans)}
+.fc-days{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:2px 0 6px}
+.fc-d{flex:1 0 auto;min-width:40px;min-height:44px;padding:0 6px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font:700 13px var(--sans)}
+.fc-d.on{background:var(--turq);border-color:var(--turq);color:#06222A}
+.fc-t{display:block;width:100%;min-height:44px;padding:4px 2px;border:0;background:transparent;text-align:left;color:var(--ink);font:600 14px/1.3 var(--sans)}
+.fc-look{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font:700 13px var(--sans)}
+.fc-d:focus-visible,.fc-t:focus-visible,.fc-look:focus-visible,.fc-x:focus-visible{outline:2px solid var(--turq);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.fc-card{transition:none;transform:none}}

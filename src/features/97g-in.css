@@ -1,0 +1,25 @@
+/* 97g-in: indoor party pieces (say line, station panel) */
+.gi-say{position:absolute;z-index:5;left:50%;top:92px;transform:translate(-50%,-6px);max-width:min(440px,calc(100% - 24px));padding:9px 14px;border-radius:12px;background:color-mix(in srgb,var(--ink) 88%,transparent);color:var(--card);font:600 14px/1.35 var(--sans);text-align:center;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s}
+.gi-say.on{opacity:1;transform:translate(-50%,0)}
+.h3-stage.fs .gi-say{top:calc(100px + env(safe-area-inset-top,0px))}
+@media(max-width:560px){.gi-say{top:104px;font-size:13px}}
+.gi-panel{position:absolute;z-index:5;left:50%;bottom:62px;max-height:40%;overflow:auto;transform:translateX(-50%);width:min(560px,calc(100% - 20px));padding:10px 10px 8px;border-radius:16px;background:color-mix(in srgb,var(--card) 96%,transparent);color:var(--ink);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.gi-panel[hidden]{display:none}
+.gi-ph{display:flex;align-items:center;gap:8px}
+.gi-pt{flex:1;font:700 15px var(--sans);padding-left:4px}
+.gi-px{min-width:44px;min-height:44px;border:0;border-radius:12px;background:transparent;color:var(--ink);font:700 16px var(--sans)}
+.gi-pl{font:500 13px/1.35 var(--sans);opacity:.8;padding:0 4px 6px}
+.gi-pc{display:flex;flex-wrap:wrap;gap:6px}
+.gi-chip{position:relative;min-height:44px;min-width:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--ink) 5%,var(--card));color:var(--ink);font:650 13px var(--sans);display:inline-flex;align-items:center;gap:7px}
+.gi-chip.pri{background:var(--ink);color:var(--card);border-color:transparent}
+.gi-chip.on{outline:2px solid var(--turq,#2bb3a3);outline-offset:-2px}
+.gi-chip:disabled{opacity:.4}
+.gi-chip kbd{font:700 10px var(--sans);opacity:.5;margin-left:2px}
+.gi-sw{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
+@media(max-width:560px){.gi-panel{bottom:62px;padding:6px 8px 8px}.gi-pc{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:0 -8px;padding:0 8px}.gi-pc::-webkit-scrollbar{display:none}.gi-chip{flex:none;padding:0 10px;font-size:12.5px}.gi-pl{font-size:12px;padding-bottom:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.gi-ph .gi-px{min-height:40px}}
+@media(pointer:coarse){.h3-wrap.wfree .gi-panel{bottom:62px}.h3-wrap.wfree .h3-stage.gi-open .h3-joy{display:none}}
+.h3-stage.fs .gi-panel{bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+
+/* the TV remote: big arrows */
+.gi-panel .gi-chip.arw{min-width:56px;font-size:18px;justify-content:center}
+.h3-stage.gi-open .h3-act{display:none}
