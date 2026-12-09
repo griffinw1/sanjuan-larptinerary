@@ -118,6 +118,11 @@ html.sj-h3fs,html.sj-h3fs body{overflow:hidden}
 .h3-wtop{position:absolute;left:68px;right:60px;top:10px;padding:8px 12px;border-radius:14px;background:color-mix(in srgb,var(--card) 90%,transparent);border:1px solid var(--line);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:2px;max-width:560px}
 .h3-wt{font:800 15px var(--sans);color:var(--ink)}
 .h3-ws{font:500 13px/1.35 var(--sans);color:var(--soft)}
+.h3-ws{display:block;max-height:4.2em;overflow:hidden;transition:opacity .3s var(--ease-out,ease),max-height .3s var(--ease-out,ease)}
+.h3-wrap.wfree .h3-wtop.quiet .h3-ws{opacity:0;max-height:0}
+.h3-wrap.wfree .h3-wtop{right:auto;width:max-content;max-width:min(560px,calc(100% - 128px))}
+@media(max-width:560px){.h3-wrap.wfree .h3-wtop{max-width:calc(100% - 72px)}}
+@media(prefers-reduced-motion:reduce){.h3-ws{transition:none}}
 .h3-wbar{position:absolute;left:8px;right:8px;bottom:8px;display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;pointer-events:none}
 .h3-wb{pointer-events:auto;min-height:44px;min-width:44px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 94%,transparent);color:var(--ink);font:700 14px var(--sans);box-shadow:var(--shadow)}
 .h3-wb.pri{background:var(--turq);color:#fff;border-color:transparent}
@@ -133,6 +138,7 @@ html.sj-h3fs,html.sj-h3fs body{overflow:hidden}
 @media(max-width:560px){.h3-wtop{left:64px;right:8px;top:8px}.h3-ws{font-size:12px}.h3-wb{padding:0 11px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){.h3-wb:active{transform:none}}
 .h3-wrap.walking .h3-seal{display:none}
+@media(max-width:560px){.h3-wrap.walking .h3-wb{white-space:nowrap;padding:0 9px}}
 @media(max-width:560px){.h3-wn{display:none}.h3-ws{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.h3-wbar{gap:5px;flex-wrap:nowrap}}
 .h3-stage.fs .h3-wtop{top:calc(10px + env(safe-area-inset-top,0px))}
 .h3-stage.fs .h3-wbar{bottom:calc(10px + env(safe-area-inset-bottom,0px))}
@@ -187,3 +193,16 @@ html.sj-h3fs .topbar,html.sj-h3fs .bottombar,html.sj-h3fs #prog,html.sj-h3fs .pa
 .h3-wrap.wseat.walking .h3-wstand{display:inline-block}
 .h3-wstand{white-space:nowrap}
 @media(max-width:560px){.h3-wrap.wseat [data-h3w=back],.h3-wrap.wseat [data-h3w=next]{display:none}}
+
+/* Get unstuck (bughunt): free walk only, not seated / not on the beach / not on the map; U on a keyboard */
+.h3-wun{display:none;white-space:nowrap}
+.h3-wrap.walking.wfree:not(.wseat):not(.wbeach):not(.wover) .h3-wun{display:inline-block}
+.h3-wuns{display:none}
+@media(max-width:560px){.h3-wunl{display:none}.h3-wuns{display:inline}}
+
+/* Jump (touch): above the joystick, free walk only */
+.h3-jump{display:none;position:absolute;left:46px;bottom:186px;width:48px;height:48px;border-radius:50%;border:2px solid color-mix(in srgb,var(--ink) 25%,transparent);background:color-mix(in srgb,var(--card) 70%,transparent);color:var(--ink);font:800 20px var(--sans);pointer-events:auto;touch-action:none;place-items:center;padding:0}
+.h3-jump span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.h3-jump:active{transform:scale(.93)}
+@media(pointer:coarse){.h3-wrap.wfree:not(.wseat):not(.wover):not(.wown) .h3-jump{display:grid}}
+.h3-stage.fs .h3-jump{bottom:calc(186px + env(safe-area-inset-bottom,0px))}

@@ -34,7 +34,7 @@ function toggle(rec) {
   var on = !isOn(); state = on; SJ.buzz && SJ.buzz(6);
   if (on && !SJ.reduce) { apply(rec, true); clearTimeout(flick); flick = setTimeout(function () { apply(rec, false); flick = setTimeout(function () { apply(rec, true) }, 30) }, 30) }
   else apply(rec, on);
-  if (hist.length >= 5) { hist = []; state = true; apply(rec, true); if (!SJ.reduce) { chase = { t0: performance.now() }; SJHouse3D.req() } setTimeout(function () { SJ.toast && SJ.toast('Somebody\'s going to complain about the electric bill.') }, SJ.reduce ? 0 : 420) }
+  if (hist.length >= 5) { hist = []; state = true; apply(rec, true); if (!SJ.reduce) { chase = { t0: performance.now() }; SJHouse3D.req() } setTimeout(function () { SJ.toast && SJ.toast('Every light is on.') }, SJ.reduce ? 0 : 420) }
 }
 /* chase: bulbs blink out in a moving gap along the strands, 400 ms, then the matrices go back exactly */
 function hook(rec, now) {

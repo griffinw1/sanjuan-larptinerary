@@ -156,7 +156,7 @@ function offer(r, W, ctx) {
     return { id: 'mix', label: mix ? 'Keep mixing' : 'Mix a drink', d: onStool(W) ? 0.5 : 0.3 * Math.hypot(W.u - MIX.u, W.v - MIX.v) + SJHouse3D.facing(W, MIX.u, MIX.v) / 60 + 0.02, run: openMix };
   }
   if (W.lvl === 'f2' && !W.seat && W.u > -3.5 && W.u < -2.4 && Math.abs(W.v - 0.33) < 1.3 && SJHouse3D.facing(W, -3.88, 0.33) < 45)   /* upstairs fridge: not stocked, on purpose */
-    return { id: 'fridge2', label: 'Open the fridge', d: Math.hypot(W.u + 3.88, W.v - 0.33), run: function () { I.snd('fridge'); I.say('Water and somebody\'s leftovers. The good stuff is downstairs.', 2800) } };
+    return { id: 'fridge2', label: 'Open the fridge', d: Math.hypot(W.u + 3.88, W.v - 0.33), run: function () { I.snd('fridge'); I.say('Water and leftovers. The bar is downstairs.', 2800) } };
   if (held.kind && !pid) return { id: 'sip', label: held.kind === 'cup' ? 'Sip · ' + held.name.replace(/\.$/, '') : 'Sip', d: 6, run: sip };
   return null;
 }
@@ -173,7 +173,7 @@ function openFridge() {
       return [{ k: 'beer', label: stock.beer ? 'Grab a Medalla' : 'Medalla · gone', off: !stock.beer, sw: '#1D4E9E' }, { k: 'surf', label: stock.surf ? 'Grab a Surfside' : 'Surfside · gone', off: !stock.surf, sw: '#F6E7A8' },
         { k: 'mix', label: 'Mix a drink', pri: 1, off: cupsLeft <= 0 }, { k: 'shut', label: 'Close it' }];
     },
-    near: function (r, W) { return atFridge(W) },
+    near: function (r, W) { return atFridge(W) && SJHouse3D.facing(W, FR.u, FRONT) < 110 },   /* turned your back on it = walked off */
     pick: function (k) {
       if (k === 'shut') { I.panel.close(); return }
       if (k === 'mix') { I.panel.close(); openMix(); return }
@@ -245,28 +245,28 @@ function name() {
   var lime = mix.lime, s;
   if (!t && !ms.length) return mix.ice ? 'Cup of ice.' : lime ? 'A lime in a cup.' : 'An empty cup.';
   if (!t) {
-    if (only('soda')) s = 'Club soda' + (lime ? ', lime' : '') + '. Smart.';
+    if (only('soda')) s = 'Club soda' + (lime ? ', lime' : '') + '.';
     else if (only('cran')) s = 'Cranberry juice.'; else if (only('oj')) s = 'Orange juice.'; else if (only('sprite')) s = 'Sprite.'; else if (only('ginger')) s = 'Ginger ale.';
-    else if (only('cran', 'soda')) s = 'Cranberry soda' + (lime ? ', lime' : '') + '. Designated driver.';
+    else if (only('cran', 'soda')) s = 'Cranberry soda' + (lime ? ', lime' : '') + '.';
     else s = 'Mocktail: ' + ms.map(function (k) { return LIQ[k].label.toLowerCase() }).join(', ') + '.';
     return s;
   }
   var dbl = t === 2 ? 'Double ' : '', l = lime ? ', lime' : '';
-  if (!ms.length) s = mix.ice ? 'Tito\'s on the rocks' + l + '.' : 'Tito\'s, neat. In a Solo cup.';
+  if (!ms.length) s = mix.ice ? 'Tito\'s on the rocks' + l + '.' : 'Straight Tito\'s.';
   else if (only('soda')) s = dbl + 'Tito\'s soda' + l + '.';
-  else if (only('cran')) s = dbl + 'Tito\'s cran' + l + '. A Cape Codder, technically.';
+  else if (only('cran')) s = dbl + 'Tito\'s cran' + l + '. Cape Codder.';
   else if (only('cran', 'soda')) s = dbl + 'Tito\'s cran soda' + l + '.';
   else if (only('oj')) s = dbl + 'Screwdriver.';
   else if (only('cran', 'oj')) s = dbl + 'Madras.';
   else if (only('sprite')) s = dbl + 'Tito\'s Sprite' + l + '.';
-  else if (only('ginger')) s = dbl + 'Tito\'s ginger ale' + l + '. Not a mule. No copper mug.';
+  else if (only('ginger')) s = dbl + 'Tito\'s ginger ale' + l + '.';
   else s = dbl + 'Tito\'s, ' + ms.map(function (k) { return LIQ[k].label.toLowerCase() }).join(' and ') + l + '.';
-  if (t >= 3) s += ' That\'s mostly Tito\'s.';
+  if (t >= 3) s += ' That\'s basically all Tito\'s.';
   return s;
 }
 function serve() {
   if (!S.cup || (!oz() && !mix.ice)) return;
-  var nm = name() + (!mix.ice && mix.parts.titos && oz() > 1.5 ? ' No ice. Warm by the pool.' : ''), c = S.cup; S.bar.remove(c); S.cup = null; cupsLeft--;
+  var nm = name() + (!mix.ice && mix.parts.titos && oz() > 1.5 ? ' No ice.' : ''), c = S.cup; S.bar.remove(c); S.cup = null; cupsLeft--;
   if (S.ice.parent === c) { /* the ice + wedge stay with the served cup: give the station fresh ones */
     var T = S.r.T; S.ice = new T.InstancedMesh(S.ice.geometry, S.ice.material, 4); S.ice.count = 0; S.ice.frustumCulled = false;
     S.wedge = S.wedge.clone(); S.wedge.visible = false;
@@ -301,6 +301,6 @@ I.tick(function (r) {
   return false;
 });
 I.ready(build);
-window.SJBar = { open: function () { openFridge() }, mix: function () { openMix() }, pick: pickMix, grab: grabCan,
+window.SJBar = { sip: function () { sip() }, open: function () { openFridge() }, mix: function () { openMix() }, pick: pickMix, grab: grabCan,
   /* hand someone a drink from elsewhere (the yard cooler): sets the hand + sips, leaves the fridge stock alone */
   give: function (kind, nm) { var r = I.rec(); if (!r || !r.walk) return false; var k = kind === 'surf' || kind === 'surf2' ? kind : 'beer'; I.hand.set(r, I.can(r, k), 'can'); held = { kind: 'can', sips: 0, name: nm || (k === 'beer' ? 'Medalla Light' : 'Surfside') }; I.snd('can'); SJHouse3D.req(); return true }, name: function () { return mix ? name() : '' }, get held() { return held }, get stock() { return stock } };

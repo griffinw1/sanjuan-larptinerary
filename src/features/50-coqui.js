@@ -40,6 +40,7 @@ function call(f, t) {
 function loop(f) {
   if (!playing) return;
   var t = ctx.currentTime + 0.05;
+  if (in3d()) { f.timer = setTimeout(function () { loop(f) }, 2000); return }   /* the game has its own sound: no chorus on top of it */
   call(f, t); if (Math.random() < 0.35) call(f, t + 0.42); /* sometimes a double */
   f.timer = setTimeout(function () { loop(f) }, 1400 + Math.random() * 3600);
 }
@@ -92,4 +93,10 @@ new MutationObserver(function () { if (!isDark()) stop(); sync() }).observe(root
 new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ['class'] });
 sync();
 
+/* game sound (the 3D house, pong, music, blips): on by default inside the walk, with its own speaker chip there.
+   Night sounds still turns on everything, anywhere. */
+var game = SJ.LS.get('sjGameSound', true) !== false;
+function in3d() { return !!document.querySelector('#sjHouse3d.walking') }
+window.SJSound = { on: function () { return playing || (game && in3d()) }, game: function () { return game },
+  set: function (v) { game = !!v; SJ.LS.set('sjGameSound', game); try { document.dispatchEvent(new CustomEvent('sj:sound', { detail: game })) } catch (e) { } } };
 window.SJCoqui = { start: function () { want = true; start() }, stop: function () { want = false; stop() }, playing: function () { return playing } };

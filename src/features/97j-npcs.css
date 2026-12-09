@@ -1,0 +1,6 @@
+/* 97j-npcs: the Punch button (shows only with someone in arm's reach) + the hit-back flash */
+.np-punch{position:absolute;z-index:4;right:12px;bottom:170px;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid color-mix(in srgb,#E8574A 60%,var(--line));background:color-mix(in srgb,var(--card) 92%,transparent);color:var(--ink);font:700 13px var(--sans);box-shadow:0 4px 14px rgba(0,0,0,.18);cursor:pointer}
+.np-punch[hidden]{display:none}
+.h3-stage.np-hit::after{content:'';position:absolute;inset:0;z-index:6;pointer-events:none;background:radial-gradient(ellipse at center,transparent 40%,rgba(200,30,30,.45));animation:npHit .5s ease-out forwards}
+@keyframes npHit{from{opacity:1}to{opacity:0}}
+@media(max-width:560px){.np-punch{bottom:176px;right:8px;font-size:12px;padding:0 12px}}

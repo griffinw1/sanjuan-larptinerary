@@ -60,7 +60,7 @@ function hook(rec, now) {
 }
 setInterval(function () {
   var rec = window.SJHouse3D && SJHouse3D._R; if (!rec || !FROG || !active(rec) || document.hidden) return;
-  if (window.SJCoqui && SJCoqui.playing()) call(false);
+  /* no ambient calls in the game (too much); it only calls when you poke it */
 }, 6000);
 function wire(rec) {
   var st = rec.canvas.parentNode, down = null;
@@ -80,8 +80,8 @@ function poke() {
   var rec = window.SJHouse3D && SJHouse3D._R; if (!rec || !FROG) return;
   SJ.buzz && SJ.buzz(8);
   if (!SJ.reduce) { hopT = performance.now(); SJHouse3D.req() }
-  if (window.SJCoqui && SJCoqui.playing()) call(true);
-  SJ.toast && SJ.toast(toasted ? 'Co-quí.' : 'Found the one that keeps everyone up.'); toasted = true;
+  if (window.SJSound && SJSound.on()) call(true);
+  SJ.toast && SJ.toast(toasted ? 'Coquí.' : 'Found the coquí.'); toasted = true;
 }
 var tries = 0, iv = setInterval(function () {
   var rec = window.SJHouse3D && SJHouse3D._R;

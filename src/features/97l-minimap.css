@@ -1,0 +1,24 @@
+/* 97l-minimap: takes the compass's corner (it has its own N), pushes the stop label and the Island button aside */
+.mm-wrap{position:absolute;z-index:3;left:10px;top:10px;width:116px;height:116px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.22)}
+.mm-wrap[hidden]{display:none}
+.mm-c{display:block;width:100%;height:100%;border-radius:50%}
+.mm-z{position:absolute;right:-2px;bottom:-2px;padding:1px 6px;border-radius:999px;background:color-mix(in srgb,var(--card) 92%,transparent);border:1px solid var(--line);color:var(--ink);font:700 10px/1.4 var(--sans);pointer-events:none}
+.mm-wrap:focus-visible{outline:2px solid var(--turq);outline-offset:2px}
+.h3-stage.fs .mm-wrap{top:calc(10px + env(safe-area-inset-top,0px))}
+.h3-stage.mm-on .h3-comp{display:none}
+.h3-stage.mm-on .h3-wtop{left:136px}
+.h3-wrap.wfree .h3-stage.mm-on .h3-wtop{max-width:min(560px,calc(100% - 200px))}
+.h3-stage.mm-on .ka-btn{top:136px}
+.h3-stage.fs.mm-on .ka-btn{top:calc(136px + env(safe-area-inset-top,0px))}
+@media(max-width:560px){
+  .mm-wrap{left:8px;top:8px;width:78px;height:78px}
+  .mm-z{font-size:9px;padding:0 5px}
+  .h3-stage.mm-on .h3-wtop{left:94px}
+  .h3-wrap.wfree .h3-stage.mm-on .h3-wtop{max-width:calc(100% - 102px)}
+}
+@media(max-width:560px),(pointer:coarse){.h3-wrap.walking .h3-stage.mm-on .ka-btn{top:calc(50% - 22px)}}
+/* phones: the HUD stack starts under the minimap instead of on it; during a pong game the minimap steps aside for the scoreboard */
+@media(max-width:560px){
+  .h3-stage.gm-on .mm-wrap{display:none}
+}
+.h3-stage.gm-on .ka-btn{display:none}   /* in a game (table or pool pong): the Island button sat on the far rack */

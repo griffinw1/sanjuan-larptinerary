@@ -1,0 +1,65 @@
+/* 97k-area (areas-build): the Island button + chooser sheet, and small overlays the areas use */
+.h3-stage .ka-btn{position:absolute;z-index:3;left:10px;top:68px;min-height:44px;min-width:44px;padding:0 12px 0 10px;border-radius:14px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 92%,transparent);color:var(--ink);font:700 13px var(--sans);box-shadow:var(--shadow);display:inline-flex;align-items:center;gap:6px;white-space:nowrap;cursor:pointer}
+.h3-stage .ka-btn svg{width:18px;height:18px;fill:none;stroke:var(--turq);stroke-width:2;stroke-linecap:round}
+.h3-stage .ka-btn:active{transform:scale(.94)}
+.h3-stage .ka-btn:focus-visible{outline:2px solid var(--turq);outline-offset:2px}
+.h3-wrap:not(.ready) .ka-btn{display:none}
+.h3-stage.fs .ka-btn{top:calc(68px + env(safe-area-inset-top,0px))}
+.h3-wrap.ka-in .ka-btn{background:var(--turq);color:#fff;border-color:transparent}
+.h3-wrap.ka-in .ka-btn svg{stroke:#fff}
+
+.h3-stage .ka-isl{position:absolute;z-index:30;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,calc(100% - 16px));max-height:calc(100% - 16px);display:flex;flex-direction:column;border-radius:18px;background:color-mix(in srgb,var(--card) 97%,transparent);color:var(--ink);border:1px solid var(--line);box-shadow:0 14px 40px rgba(0,0,0,.3);overflow:hidden}
+.h3-stage .ka-isl[hidden]{display:none}
+.ka-ih{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:12px 12px 8px 16px}
+.ka-ih b{display:block;font:600 20px/1.1 var(--serif)}
+.ka-ih span{display:block;font:400 13px/1.35 var(--sans);color:var(--soft);margin-top:3px}
+.ka-x{flex:none;min-width:44px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font:700 16px var(--sans);cursor:pointer}
+.ka-body{overflow:auto;padding:0 12px 12px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.ka-map{display:block;width:100%;height:auto;border-radius:12px;margin-bottom:8px;border:1px solid var(--line)}
+.ka-map .ka-sea{fill:#BFE3EE}
+.ka-map .ka-land{fill:#EFE3C8;stroke:#C9B58E;stroke-width:.8}
+.ka-map .ka-bay{fill:#BFE3EE}
+.ka-map .ka-forest{fill:#8DBA7A;opacity:.75}
+.ka-map .ka-rt{fill:none;stroke:#3F6E8F;stroke-width:1.4;stroke-dasharray:3 3;opacity:.8}
+.ka-map .ka-rt.boat{stroke:#1B9AA0;stroke-dasharray:1.5 3}
+.ka-map .ka-ml{font:600 9px var(--sans);fill:#4C5A61}
+.ka-map .ka-ml.sj{font-weight:700;fill:#1E2B33}
+.ka-map .ka-ml.sm{font-size:7px;fill:#7D8A8F;font-weight:500}
+.ka-map .ka-dot{fill:#E8705A;stroke:#fff;stroke-width:1.6;cursor:pointer;transition:r .15s ease}
+.ka-map .ka-dot.home{fill:#1E2B33}
+.ka-map .ka-dot.here{fill:#1B9AA0}
+.ka-map .ka-dot.hi{r:7.5}
+.ka-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.ka-row{width:100%;min-height:52px;display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--ink);text-align:left;cursor:pointer;font:inherit}
+.ka-row:hover{border-color:color-mix(in srgb,var(--turq) 45%,var(--line))}
+.ka-row:focus-visible{outline:2px solid var(--turq);outline-offset:1px}
+.ka-row.on{border-color:var(--turq);background:color-mix(in srgb,var(--turq) 10%,var(--card2))}
+.ka-row:active{transform:scale(.985)}
+.ka-day{flex:none;width:86px;font:700 11.5px/1.2 var(--sans);color:var(--sea);text-transform:uppercase;letter-spacing:.03em}
+.ka-nm{flex:1;min-width:0}
+.ka-nm b{display:block;font:600 14.5px/1.2 var(--sans)}
+.ka-nm small{display:block;font:400 12px/1.3 var(--sans);color:var(--muted);margin-top:1px}
+.ka-t{flex:none;font:700 10.5px var(--sans);font-style:normal;padding:3px 7px;border-radius:999px;background:var(--line);color:var(--soft)}
+.ka-t.here{background:var(--turq);color:#fff}
+.ka-t.today{background:var(--mango);color:#3A2A10}
+@media(max-width:560px){.ka-day{width:64px;font-size:10.5px}.ka-nm b{font-size:13.5px}.ka-ih{padding:10px 8px 6px 12px}.ka-body{padding:0 8px 8px}.ka-row{padding:7px 8px;gap:8px}}
+[data-theme="dark"] .ka-map .ka-sea,[data-theme="dark"] .ka-map .ka-bay{fill:#0A2E3E}
+[data-theme="dark"] .ka-map .ka-land{fill:#1D3A44;stroke:#2F5866}
+[data-theme="dark"] .ka-map .ka-forest{fill:#2F6B4A}
+[data-theme="dark"] .ka-map .ka-ml{fill:#B5CBCB}
+[data-theme="dark"] .ka-map .ka-ml.sj{fill:#E9F6F4}
+[data-theme="dark"] .ka-map .ka-rt{stroke:#4FB6E0}
+[data-theme="dark"] .ka-map .ka-rt.boat{stroke:#3EE6CF}
+[data-theme="dark"] .ka-map .ka-dot{stroke:#06161F}
+[data-theme="dark"] .ka-map .ka-dot.home{fill:#E9F6F4}
+[data-theme="dark"] .ka-t.today{color:#06161F}
+
+/* in-area overlays: a splash / underwater tint, the ATV ride bar */
+.h3-stage .ka-tint{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .35s ease}
+.h3-stage .ka-tint.on{opacity:1}
+.h3-stage .ka-tint.under{background:radial-gradient(120% 90% at 50% 0%,rgba(120,220,230,.10),rgba(10,70,95,.38));}
+.h3-stage .ka-tint.mud{background:radial-gradient(90% 70% at 50% 60%,rgba(0,0,0,0) 40%,rgba(92,60,30,.55));transition:opacity .9s ease}
+.h3-stage .ka-tint.splash{background:radial-gradient(80% 60% at 50% 70%,rgba(255,255,255,.75),rgba(160,220,235,.35));transition:opacity .7s ease}
+@media(prefers-reduced-motion:reduce){.h3-stage .ka-btn:active,.ka-row:active{transform:none}.ka-map .ka-dot{transition:none}.h3-stage .ka-tint{transition:none}}
+/* phones: the HUD row (bag, clock, meters) sits under the compass, so the Island button moves to the left edge, mid-height */
+@media(max-width:560px),(pointer:coarse){.h3-wrap.walking .h3-stage .ka-btn,.h3-stage.fs .ka-btn{top:calc(50% - 22px)}}

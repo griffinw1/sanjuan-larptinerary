@@ -19,7 +19,7 @@ var ITEMS = [
   { id: 'id', hint: 'Upstairs, where you\'d make coffee', at: 'h', u: -3.05, v: -0.7, y: 3.14, f: 'f2', kind: 'card', name: 'REAL ID', room: 'the upstairs kitchen', pk: 'docs0',
     why: 'Puerto Rico is domestic: REAL ID or a passport gets you on the plane. Bring the physical license too (ATV, jet skis).' },
   { id: 'charger', hint: 'Upstairs, where four people sleep stacked', at: 'h', u: 1.85, v: 5.0, y: 3.14, f: 'f2', kind: 'charger', name: 'Charger + long cable', room: 'the bunk room', pk: 'tech0',
-    why: '12 phones, one house. The long cable is the point.' },
+    why: '12 phones, four outlets near the beds. Bring a long cable.' },
   { id: 'shades', hint: 'Downstairs, on the dining table', at: 'h', u: -2.75, v: -4.5, y: 0.94, f: 'f1', kind: 'shades', name: 'Sunglasses', room: 'the downstairs living room', pk: 'beach2',
     why: 'Sunglasses + hat. Highs ~83°F, sunny, short showers.' },
   { id: 'towels', hint: 'Downstairs Room 1, by the king', at: 'h', u: 2.1, v: -5.4, y: 0.19, f: 'f1', kind: 'towels', name: '2 old towels', room: 'downstairs Room 1', pk: 'beach4',
@@ -193,7 +193,7 @@ function shelfHTML() {
   }
   return '<summary class="ff-sum tap"><span class="ff-ic" aria-hidden="true">' + ICON + '</span><span class="ff-st"><b>Left behind</b><span>' + (n === ITEMS.length ? 'All ' + n + ' found' : n + ' of ' + ITEMS.length + ' found') + (who ? ' · ' + esc(who) : '') + '</span></span>' +
     '<i class="ff-bar" aria-hidden="true"><i style="width:' + (n / ITEMS.length * 100).toFixed(0) + '%"></i></i></summary>' +
-    '<p class="ff-lead">Somebody already dropped half the packing list around the house and on the way to the beach. Walk through (or walk to the beach), find them, and tick them off your actual packing list while you\'re at it.</p>' +
+    '<p class="ff-lead">Packing-list items are placed around the house and on the walk to the beach. Find them and tick them off your packing list.</p>' +
     '<div class="ff-cols"><div><h4>In the house <small>' + house.filter(function (i) { return m[i.id] }).length + '/' + house.length + '</small></h4><ul>' + row(house) + '</ul></div>' +
     '<div><h4>On the walk to the beach <small>' + beach.filter(function (i) { return m[i.id] }).length + '/' + beach.length + '</small></h4><ul>' + row(beach) + '</ul></div></div>';
 }

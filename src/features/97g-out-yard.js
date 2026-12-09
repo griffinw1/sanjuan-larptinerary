@@ -99,7 +99,8 @@ O.build(function (r, T) {
 var lidA = null;
 function grab() {
   var r = O.rec(); if (!r) return; O.look((CO.u0 + CO.u1) / 2, 0.3, (CO.v0 + CO.v1) / 2);
-  if (beers <= 0) { O.say('Cooler\'s empty. Someone\'s doing a Walgreens run.'); return }
+  if (window.SJWorld && SJWorld.cooler && SJWorld.cooler(function () { beers = Math.max(0, beers - 1); lidA = { t0: performance.now() }; if (Y.tops) { Y.tops.count = Math.min(12, beers); Y.tops.instanceMatrix.needsUpdate = true } SJHouse3D.req() })) return;   /* r3-world: pick a beer (97h-world-beer) */
+  if (beers <= 0) { O.say('Cooler\'s empty.'); return }
   beers--; lidA = { t0: performance.now() };
   if (Y.tops) { Y.tops.count = Math.min(12, beers); Y.tops.instanceMatrix.needsUpdate = true }
   var given = false;
@@ -116,7 +117,7 @@ O.act(function (r, w) {
   if (!Y || !O.outside(w) || w.v > 15) return null;
   var cu = (CO.u0 + CO.u1) / 2, cv = (CO.v0 + CO.v1) / 2, d = O.dist(w, cu, cv) - 0.3;
   if (d > 1.0 || O.facing(w, cu, cv) < 0.4) return null;
-  return { id: 'cooler', label: beers ? 'Grab a Medalla' : 'Cooler\'s empty', d: d, run: grab };
+  return { id: 'cooler', label: window.SJWorld && SJWorld.cooler ? 'Open the cooler' : beers ? 'Grab a Medalla' : 'Cooler\'s empty', d: d, run: grab };
 });
 O.tap(function () { return Y && Y.cooler ? [Y.cooler] : null }, function () {
   var w = O.W(), cu = (CO.u0 + CO.u1) / 2, cv = (CO.v0 + CO.v1) / 2; if (!w) return;
@@ -128,7 +129,7 @@ O.tap(function () { return Y && Y.cooler ? [Y.cooler] : null }, function () {
 function speaker() {
   O.look(SPK.u, 0.4, SPK.v);
   spk.on = !spk.on; spk.t0 = performance.now();
-  O.say(spk.on ? 'Speaker\'s on. Aux goes to whoever connects first.' : 'Off. The neighbors say thanks.');
+  O.say(spk.on ? 'Speaker\'s on. Whoever connects first gets aux.' : 'Speaker off.');
   if (!spk.on && Y) Y.ringM.emissive.set('#000000');
   SJ.buzz && SJ.buzz(5); SJHouse3D.req();
 }
@@ -209,7 +210,7 @@ function chStep(now) {
   ch.fly = null;
   var line = f.res === 3 ? 'In the hole. 3.' : f.res === 1 ? 'On the board. 1.' : 'Off. 0.';
   if (f.res === 3) { O.blip(180, 160, 'sine', 0.1, 90); SJ.buzz && SJ.buzz([6, 30, 10]) } else if (f.res === 1) O.blip(240, 60, 'square', 0.04);
-  if (ch.n >= 4) line += ' Round: ' + ch.pts + (ch.pts === 1 ? ' point.' : ' points.') + (ch.pts >= 12 ? ' Four in the hole. Nobody believes you.' : ch.pts === 0 ? ' Rough.' : '');
+  if (ch.n >= 4) line += ' Round: ' + ch.pts + (ch.pts === 1 ? ' point.' : ' points.') + (ch.pts >= 12 ? ' Four in the hole.' : ch.pts === 0 ? ' Bad round.' : '');
   O.say(line, 2600);
   return false;
 }

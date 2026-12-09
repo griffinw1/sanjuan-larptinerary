@@ -1,0 +1,2 @@
+/* 97h-sys-hand: the held item is drawn into the 3D canvas (an overlay pass after the house), so it has no DOM and needs
+   no styling. The file exists for parity with the other 97h-sys pieces. */

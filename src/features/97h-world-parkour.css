@@ -1,0 +1,33 @@
+/* 97h-world-parkour (r3-world): the rooftops HUD. Timer chip + ↺ (back to the last flag) + a big Jump button, right side,
+   above the hotbar / action pill. Only exists while you're on the rooftops (.h3-wrap.wpk). */
+.h3-stage .pk-hud{position:absolute;z-index:6;right:12px;bottom:96px;display:grid;grid-template-columns:auto auto auto;grid-template-areas:"sel flag jump";gap:8px;justify-items:end;align-items:end;pointer-events:none}
+.h3-stage .pk-top{position:absolute;z-index:6;top:62px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
+.h3-stage .pk-time{pointer-events:none;display:flex;flex-direction:column;align-items:center;padding:6px 12px;border-radius:14px;background:color-mix(in srgb,var(--card) 90%,transparent);color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);box-shadow:0 4px 16px rgba(0,0,0,.18);font-variant-numeric:tabular-nums}
+.h3-stage .pk-time b{font:700 22px/1.1 var(--sans);letter-spacing:.01em}
+.h3-stage .pk-time small{font:600 11.5px/1.3 var(--sans);opacity:.72;white-space:nowrap}
+.h3-stage .pk-btn{pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);background:color-mix(in srgb,var(--card) 92%,transparent);color:var(--ink);box-shadow:0 6px 20px rgba(0,0,0,.22);cursor:pointer;font:700 15px var(--sans);transition:transform .08s ease,background .12s ease}
+.h3-stage .pk-sel,.h3-stage .pk-flag{grid-area:flag;width:48px;height:48px;border-radius:50%;font-size:20px}
+.h3-stage .pk-sel{grid-area:sel}
+.h3-stage .pk-sel[hidden]{display:none}
+.h3-stage .pk-jump{grid-area:jump;width:76px;height:76px;border-radius:50%;background:#F2C14E;color:#1F2937;border-color:rgba(0,0,0,.18);font-size:16px;letter-spacing:.02em}
+.h3-stage .pk-jump.on,.h3-stage .pk-jump:active{transform:scale(.93);background:#E6B23A}
+.h3-stage .pk-btn:focus-visible{outline:3px solid var(--accent,#2F6F9E);outline-offset:2px}
+.h3-stage .pk-fallfx{position:absolute;inset:0;z-index:30;pointer-events:none;background:#0B0E14;animation:pkfall .42s ease-out forwards}
+@keyframes pkfall{0%{opacity:.85}100%{opacity:0}}
+@media (pointer:fine){.h3-stage .pk-jump::after{content:"Space";display:block;font:600 10px var(--sans);opacity:.65;margin-top:1px}}
+@media (max-width:600px){.h3-stage .pk-hud{bottom:178px;right:10px}.h3-stage .pk-jump{width:84px;height:84px}}
+@media (prefers-reduced-motion:reduce){.h3-stage .pk-btn{transition:none}.h3-stage .pk-jump.on,.h3-stage .pk-jump:active{transform:none}.h3-stage .pk-fallfx{display:none}}
+/* parkour-build: stage line + split colour, the shutter clock, the splits table */
+.h3-stage .pk-stg{font:700 12px/1.3 var(--sans);opacity:.85;white-space:nowrap}
+.h3-stage .pk-stg[hidden]{display:none}
+.h3-stage .pk-tim{pointer-events:none;padding:5px 11px;border-radius:12px;background:#E8705A;color:#fff;font:800 14px/1.2 var(--sans);font-variant-numeric:tabular-nums;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.h3-stage .pk-tim[hidden]{display:none}
+.pk-splits td.pk-up{color:#C0392B;font-weight:700}
+.pk-splits td.pk-dn{color:#1B8A6B;font-weight:700}
+.pk-splits tr.pk-tot td{font-weight:800;border-top:2px solid var(--line)}
+[data-theme="dark"] .pk-splits td.pk-up{color:#FF8A7A}
+[data-theme="dark"] .pk-splits td.pk-dn{color:#3EE6CF}
+@media (max-width:600px){.h3-stage .pk-top{top:162px}.h3-stage .pk-time b{font-size:19px}}
+/* the say line goes under the timer card, never on it */
+.h3-wrap.wpk .gi-say,.h3-wrap.hx-on.wpk .gi-say{top:150px}
+@media (max-width:600px){.h3-wrap.wpk .gi-say,.h3-wrap.hx-on.wpk .gi-say{top:244px}}

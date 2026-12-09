@@ -3,10 +3,11 @@
    the other, a cooler well in the middle with ice, cans and two bottles, red and blue ring-toss cones, a couple of rings,
    side cup holders, a few balls, and the inflatable headrest frame off one side. ~1.85 × 1.1 m. Plus a striped donut ring
    floating at the far end. Bobs gently while you're out back (reduced motion: still).
-   Play: walk up to the pool edge near it → "Toss a ring" at the nearest cone. One draw-call-light build, all shared. */
+   Play: walk up to the pool edge near it and face it → "Toss a ring" at the nearest cone (otherwise the edge pill is pool pong,
+   97h-games-pool). SJFloat.rack / rackPts / reset move the cups for pool pong re-racks. One draw-call-light build, all shared. */
 var SJ = window.SJ, O = window.SJOut; if (!SJ || !O) return;
 var F = { u: -0.25, v: 19.2, yaw: 12, y: 0.075 }, DON = { u: 0.55, v: 21.6 };
-var G = null, cones = [], tossT = 0, toss = null, rings = [], stat = { tries: 0, hits: 0 };
+var COOLER = [], G = null, CUPS = [], FC = null, BASE = { u: F.u, v: F.v }, cones = [], tossT = 0, toss = null, rings = [], stat = { tries: 0, hits: 0 };
 
 function rrect(T, w, h, r, hole) {   /* rounded-rect Shape centred on 0 (w along x, h along y) */
   var s = new T.Shape(), x = -w / 2, y = -h / 2;
@@ -28,7 +29,7 @@ function stripes(T, col) {
 }
 
 O.build(function (r, T) {
-  var yard = r.groups.yard, g = new T.Group(); g.name = 'gout-float'; yard.add(g); G = g;
+  var yard = r.groups.yard, g = new T.Group(); g.name = 'gout-float'; yard.add(g); G = g; CUPS.length = 0; cones.length = 0;
   g.position.set(F.u, F.y, -F.v); g.rotation.y = -F.yaw * Math.PI / 180;
   var vinyl = O.mat(r, 'vinyl', '#EDEFF2', { r: 0.55 }), seam = O.mat(r, 'fSeam', '#C9CED6', { r: 0.7 }), dk = O.mat(r, 'fHole', '#20262C', { r: 0.8 });
   var redM = O.mat(r, 'fRed', '#D02A33', { r: 0.4 }), bluM = O.mat(r, 'fBlue', '#1F4FA8', { r: 0.4 });
@@ -51,9 +52,9 @@ O.build(function (r, T) {
   var CC = ['#9FD8CF', '#F2A7B8', '#F6D46B', '#B9C4F0', '#9FD8CF', '#C9D3DA', '#F2A7B8'];   /* pastel seltzer cans + a silver one */
   [[-0.12, -0.1], [-0.02, -0.13], [0.1, -0.08], [-0.1, 0.06], [0.03, 0.02], [0.12, 0.1], [-0.02, 0.14]].forEach(function (q, k) {
     dm.position.set(q[0], top + 0.02, q[1]); dm.rotation.set((k % 3 - 1) * 0.18, 0, (k % 2 ? 0.15 : -0.1)); dm.updateMatrix(); cans.setMatrixAt(k, dm.matrix); cans.setColorAt(k, new T.Color(CC[k])) });
-  cans.castShadow = true; g.add(cans);
+  cans.castShadow = true; g.add(cans); COOLER.push(cans, cubes);
   [[0.15, -0.15, '#5A3418'], [-0.15, 0.15, '#2F5B2E']].forEach(function (b) {
-    var gl = O.mat(r, 'fBot' + b[2], b[2], { r: 0.15, op: 0.92, dw: 1 }), bt = new T.Group(); bt.position.set(b[0], top + 0.02, b[1]); bt.rotation.z = b[0] > 0 ? -0.25 : 0.22; g.add(bt);
+    var gl = O.mat(r, 'fBot' + b[2], b[2], { r: 0.15, op: 0.92, dw: 1 }), bt = new T.Group(); bt.position.set(b[0], top + 0.02, b[1]); bt.rotation.z = b[0] > 0 ? -0.25 : 0.22; g.add(bt); COOLER.push(bt);
     var body = new T.Mesh(new T.CylinderGeometry(0.03, 0.03, 0.15, 12), gl); body.position.y = 0.075; bt.add(body);
     var neck = new T.Mesh(new T.CylinderGeometry(0.012, 0.028, 0.08, 10), gl); neck.position.y = 0.19; bt.add(neck);
     var cap = new T.Mesh(new T.CylinderGeometry(0.014, 0.014, 0.014, 10), O.mat(r, 'fCap', '#C9A24A', { r: 0.4, m: 0.6 })); cap.position.y = 0.235; bt.add(cap);
@@ -76,7 +77,7 @@ O.build(function (r, T) {
       var x = (j - (n - 1) / 2) * 0.125, z = zb - sg * (0.07 + k * rowZ);
       dm.position.set(x, top + 0.006, z); dm.rotation.set(0, 0, 0); dm.updateMatrix(); holes.setMatrixAt(hi, dm.matrix);
       dm.position.y = top + 0.012; dm.updateMatrix(); hrings.setMatrixAt(hi++, dm.matrix);
-      if (!(k === 3)) { dm.position.y = top - 0.005; dm.updateMatrix(); fcups.setMatrixAt(ci, dm.matrix); fcups.setColorAt(ci++, t[2]) }
+      if (!(k === 3)) { dm.position.y = top - 0.005; dm.updateMatrix(); fcups.setMatrixAt(ci, dm.matrix); fcups.setColorAt(ci, t[2]); CUPS.push({ i: ci++, side: sg > 0 ? 'red' : 'blue', x: x, z: z, x0: x, z0: z, y: top - 0.005, on: true }) }
     } }
     for (var q = 0; q < 6; q++) { var u = (Math.random() - 0.5) * 0.6, zz = zb - sg * (0.05 + Math.random() * 0.4); if (Math.abs(u) > 0.42 * (1 - Math.abs(zz - zb) / Math.abs(zt - zb)) - 0.03) continue;
       dm.position.set(u, top + 0.004, zz); dm.rotation.set(0, Math.random() * 6, 0); dm.scale.setScalar(0.5 + Math.random() * 0.6); dm.updateMatrix(); stars.setMatrixAt(si++, dm.matrix); dm.scale.setScalar(1) }
@@ -86,7 +87,7 @@ O.build(function (r, T) {
   });
   /* side cup holders, 3 each long side */
   [-1, 1].forEach(function (sx) { [-0.35, 0.05, 0.45].forEach(function (z) { dm.position.set(sx * (W / 2 - 0.06), top + 0.03, z); dm.rotation.set(0, 0, 0); dm.scale.setScalar(0.7); dm.updateMatrix(); holes.setMatrixAt(hi, dm.matrix); hrings.setMatrixAt(hi++, dm.matrix); dm.scale.setScalar(1) }) });
-  holes.count = hrings.count = hi; fcups.count = ci; stars.count = si;
+  holes.count = hrings.count = hi; fcups.count = ci; stars.count = si; FC = { m: fcups, dm: dm, top: top, zero: new T.Matrix4().makeScale(0, 0, 0) };
   [holes, hrings, fcups, stars].forEach(function (m) { g.add(m) });
   /* balls in the corner pockets */
   var balls = new T.InstancedMesh(new T.SphereGeometry(0.02, 10, 6), O.mat(r, 'fBall', '#F28C28', { r: 0.4 }), 6), b = 0;
@@ -110,10 +111,15 @@ O.build(function (r, T) {
   g.traverse(function (o) { if (o.isMesh) o.userData.fp = 'opool' });
 });
 
+var DT = 0, DT0 = 0;
 /* ---------- bob (time based; ambient ~30 fps while you're out back) ---------- */
 O.tick(function (r, now) {
   if (!G) return false; var w = r.walk;
-  var t = now / 1000, k = O.REDUCE ? 0 : 1;
+  var t = now / 1000, k = O.REDUCE ? 0 : 1, sp = window.SJPoolPong && SJPoolPong.on() ? 2.6 : 1;
+  /* drift: a slow wander round its spot (faster while pool pong is on, so your aim has to follow it) */
+  DT += (DT0 ? Math.min(0.05, (now - DT0) / 1000) : 0) * sp * k; DT0 = now;
+  F.u = BASE.u + Math.sin(DT * 0.07) * 0.32 + Math.sin(DT * 0.19) * 0.06; F.v = BASE.v + Math.sin(DT * 0.05 + 1) * 0.38;
+  G.position.x = F.u; G.position.z = -F.v;
   G.position.y = F.y + k * Math.sin(t * 1.3) * 0.012; G.rotation.x = k * Math.sin(t * 0.9) * 0.018; G.rotation.z = k * Math.sin(t * 1.1 + 1) * 0.014;
   G.rotation.y = -F.yaw * Math.PI / 180 + k * Math.sin(t * 0.11) * 0.08;
   if (G.don) { G.don.position.y = F.y + 0.05 + k * Math.sin(t * 1.5 + 2) * 0.014; G.don.rotation.y = k * t * 0.05 }
@@ -136,8 +142,9 @@ function nearestCone(w) {
 function landAt(w, p, out) { var f = from(w), y = f.y + (hold && hold.nudge || 0), D = RT.dmin + (RT.dmax - RT.dmin) * p; out.u = f.u + Math.sin(y) * D; out.v = f.v + Math.cos(y) * D; return out }
 function onFloat(u, v) { var y = -F.yaw * Math.PI / 180, du = u - F.u, dv = v - F.v, lx = du * Math.cos(y) + dv * Math.sin(y), lz = -du * Math.sin(y) + dv * Math.cos(y); return Math.abs(lx) < 0.55 && Math.abs(lz) < 0.92 }
 O.act(function (r, w) {
-  if (!G || !O.outside(w) || w.v < 14.6) return null;
+  if (!G || !O.outside(w) || w.v < 14.6 || (window.SJPoolPong && SJPoolPong.on())) return null;
   var d = poolD(w); if (d > 1.1 || O.dist(w, F.u, F.v) > 5) return null;
+  if (window.SJPoolPong && O.facing(w, F.u, F.v) < 0.8) return null;   /* not looking at the float: the pool pong pill gets the edge */
   return { id: 'ringtoss', label: hold ? 'Let go' : toss.visible ? 'Ring\'s in the air' : 'Hold to toss a ring', d: d + 0.3, down: rDown, up: rUp };
 });
 function rDown() {
@@ -184,14 +191,32 @@ function tossStep(r, now) {
     stat.hits++; c.n++; O.blip(660, 90, 'triangle', 0.08); O.blip(990, 120, 'triangle', 0.06); SJ.buzz && SJ.buzz([6, 30, 10]);
     toss.visible = false;
     O.say('Ringer. ' + stat.hits + ' for ' + stat.tries + '.');
+    if (window.SJGames) SJGames.quest('ringer', 1); try { document.dispatchEvent(new CustomEvent('sj:game', { detail: { game: 'ringtoss', ev: 'ringer' } })) } catch (e) { }
     /* park it on the cone */
     var m = rings.length < 6 ? new r.T.Mesh(toss.geometry, r.goutMats['fRingToss'].clone()) : rings[rings.length - 1];
     m.material.color.copy(toss.material.color); m.position.set(c.x, c.m.position.y - 0.1 + Math.min(4, c.n) * 0.018, c.z); m.rotation.set(Math.PI / 2, 0, 0); G.add(m); if (rings.indexOf(m) < 0) rings.push(m);
   } else {
     O.blip(220, 80, 'sine', 0.06); O.noise(160, 500, 0.05);
-    O.say(tossT0deck ? 'Off the cone. On the deck.' : stat.tries > 5 && stat.hits === 0 ? 'Off the cone. In the pool. Again.' : 'Off the cone. In the pool.');
+    O.say(tossT0deck ? 'Off the cone. On the deck.' : stat.tries > 5 && stat.hits === 0 ? 'Missed. In the pool again.' : 'Off the cone. In the pool.');
     setTimeout(function () { toss.visible = false; SJHouse3D.req() }, 1400);
   }
   SJHouse3D.req(); return false;
 }
-window.SJFloat = { toss: function (p) { var w = O.W(); if (w) throwRing(w, p == null ? 0.5 : p) }, aimAt: function () { return 0.5 }, F: F, stat: stat };
+function cupOn(c, on) { if (!FC) return; c.on = on; FC.dm.position.set(c.x, c.y, c.z); FC.dm.rotation.set(0, 0, 0); FC.dm.scale.set(1, 1, 1); FC.dm.updateMatrix(); FC.m.setMatrixAt(c.i, on ? FC.dm.matrix : FC.zero); FC.m.instanceMatrix.needsUpdate = true; SJHouse3D.req() }
+/* pool pong re-racks: put a side's cups at deck spots pts [[x, z]..] (back row first, apex toward the middle); the rest go.
+   rackPts(side, rows) builds those spots: rows like [3, 2, 1], or rows.line = a front-back line, centred. reset(): the 9-9 rack. */
+var L2 = 1.85 / 2;
+function rackPts(side, rows) {
+  var sg = side === 'red' ? 1 : -1, zb = sg * (L2 - 0.16), out = [], step = rows.line ? 0.125 : 0.13;
+  for (var k = 0; k < rows.length; k++) for (var j = 0; j < rows[k]; j++) out.push([(j - (rows[k] - 1) / 2) * 0.125, zb - sg * (0.07 + k * step)]);
+  return out;
+}
+function rack(side, pts) { var n = 0; CUPS.forEach(function (c) { if (c.side !== side) return; var p = pts[n++]; if (p) { c.x = p[0]; c.z = p[1]; cupOn(c, true) } else cupOn(c, false) }) }
+function reset() { CUPS.forEach(function (c) { c.x = c.x0; c.z = c.z0; cupOn(c, true) }) }
+function cupWorld(c, out) { out.set(c.x, c.y + 0.05, c.z); G.updateWorldMatrix(true, false); out.applyMatrix4(G.matrixWorld); G.parent.worldToLocal(out); return out }   /* in the yard frame (x = u, z = -v) */
+function local(u, v, out) { var y = G.rotation.y, du = u - F.u, dz = -v - (-F.v); out[0] = du * Math.cos(y) - dz * Math.sin(y); out[1] = du * Math.sin(y) + dz * Math.cos(y); return out }   /* yard → float deck (x across, z along) */
+function toWorld(lx, lz, out) { var y = G.rotation.y; out[0] = F.u + lx * Math.cos(y) + lz * Math.sin(y); out[1] = F.v - (-lx * Math.sin(y) + lz * Math.cos(y)); return out }   /* float deck → yard (u, v) */
+function showCones(on) { cones.forEach(function (c) { c.m.visible = !!on }); rings.forEach(function (m) { m.visible = !!on }); COOLER.forEach(function (m) { m.visible = !!on });   /* the cans + bottles in the cooler hid the far front cup too */
+  if (window.SJHouse3D) SJHouse3D.req() }   /* pool pong hides the ring-toss cones: they block the cups at water level */
+window.SJFloat = { cones: showCones, cups: function () { return CUPS }, cupOn: cupOn, rack: rack, rackPts: rackPts, reset: reset, cupWorld: cupWorld, local: local, toWorld: toWorld, get group() { return G }, BASE: BASE, TOP: 0.15, poolD: function (w) { return poolD(w) },
+  toss: function (p) { var w = O.W(); if (w) throwRing(w, p == null ? 0.5 : p) }, aimAt: function () { return 0.5 }, F: F, stat: stat };

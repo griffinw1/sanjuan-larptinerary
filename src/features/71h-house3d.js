@@ -33,6 +33,7 @@ var MB = 'media/house3d/';
 var DEG = Math.PI / 180;
 var REDUCE = !!SJ.reduce || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 var COARSE = !!(window.matchMedia && matchMedia('(pointer:coarse)').matches);
+try { var COARSE_MQ = matchMedia('(pointer:coarse)'); (COARSE_MQ.addEventListener ? COARSE_MQ.addEventListener('change', function (e) { COARSE = e.matches }) : COARSE_MQ.addListener(function (e) { COARSE = e.matches })) } catch (e) {}
 
 /* ---------- measurements (metres, house frame: u = across the facade, west → east; v = front → back) ---------- */
 var M = {
@@ -153,9 +154,9 @@ function build() {
     '<button type="button" class="h3-tb tap" data-h3t="right" aria-label="Turn right">⟳</button>' +
     '<button type="button" class="h3-tb tap" data-h3t="fs" aria-label="Full screen">⛶</button></div>' +
     '<div class="h3-walk" hidden><div class="h3-wtop"><b class="h3-wt"></b><span class="h3-ws"></span><span class="h3-wd" hidden><i class="h3-wdbar"><i></i></i><span class="h3-wdt"></span></span></div>' +
-    '<div class="h3-joy" aria-hidden="true"><i></i></div>' +
+    '<div class="h3-joy" aria-hidden="true"><i></i></div><button type="button" class="h3-jump tap" aria-label="Jump">⤒<span>Jump</span></button>' +
     '<div class="h3-wbar"><button type="button" class="h3-wb tap" data-h3w="back" aria-label="Previous stop">‹ Back</button><span class="h3-wn"></span>' +
-    '<button type="button" class="h3-wb tap pri" data-h3w="next" aria-label="Next stop">Next ›</button><button type="button" class="h3-wb tap" data-h3w="free">Walk freely</button><button type="button" class="h3-wb tap h3-wlk" data-h3w="look" aria-label="Mouse look (Esc to stop)">Mouse look</button><button type="button" class="h3-wb tap pri h3-wstand" data-h3w="stand">Stand up</button><button type="button" class="h3-wb tap h3-waim" data-h3w="aim" aria-pressed="false" title="Cursor or a crosshair dot in the centre">Crosshair</button><button type="button" class="h3-wb tap h3-wov" data-h3w="over" aria-pressed="false">Map</button>' +
+    '<button type="button" class="h3-wb tap pri" data-h3w="next" aria-label="Next stop">Next ›</button><button type="button" class="h3-wb tap" data-h3w="free">Walk freely</button><button type="button" class="h3-wb tap h3-wlk" data-h3w="look" aria-label="Mouse look (Esc to stop)">Mouse look</button><button type="button" class="h3-wb tap pri h3-wstand" data-h3w="stand">Stand up</button><button type="button" class="h3-wb tap h3-wun" data-h3w="unstick" title="Get unstuck (U)" aria-label="Get unstuck (U)"><span class="h3-wunl">Get unstuck</span><span class="h3-wuns" aria-hidden="true">Unstuck</span></button><button type="button" class="h3-wb tap h3-waim" data-h3w="aim" aria-pressed="false" title="Cursor or a crosshair dot in the centre">Crosshair</button><button type="button" class="h3-wb tap h3-wov" data-h3w="over" aria-pressed="false">Map</button>' +
     '<button type="button" class="h3-wb tap" data-h3w="exit" aria-label="Leave the walk-through">✕</button></div></div>' +
     '<div class="h3-cams"><button type="button" class="h3-cb tap h3-cbw" data-h3c="walk">Walk through</button><button type="button" class="h3-cb tap" data-h3c="front">Street</button><button type="button" class="h3-cb tap" data-h3c="yard">Yard</button><button type="button" class="h3-cb tap" data-h3c="top">Top</button></div>' +
     '<div class="h3-hint" aria-live="polite"></div>' +
@@ -210,7 +211,7 @@ function makeScene(T, stage) {
   var rec = { T: T, renderer: renderer, scene: scene, cam: cam, root: root, canvas: canvas, stage: stage, mats: {}, pick: [], occ: [], labels: [], night: [], groups: {}, anim: null, solid: {}, walls: { f1: [], f2: [] } };
 
   /* materials */
-  function mat(key, col, o) { o = o || {}; var m = new T.MeshStandardMaterial({ color: col, roughness: o.r != null ? o.r : 0.92, metalness: 0, transparent: !!o.t, opacity: o.t || 1, emissive: o.em || 0x000000, side: o.ds ? T.DoubleSide : T.FrontSide, map: o.map || null }); rec.mats[key] = m; return m }
+  function mat(key, col, o) { o = o || {}; var m = new T.MeshStandardMaterial({ color: col, roughness: o.r != null ? o.r : 0.92, metalness: 0, transparent: !!o.t, opacity: o.t || 1, emissive: o.em || 0x000000, side: o.ds ? T.DoubleSide : T.FrontSide, map: o.map || null }); if (o.t && o.ds) m.forceSinglePass = true; /* transparent+DoubleSide: one pass, no per-frame program re-check */ rec.mats[key] = m; return m }
   var tl = new T.TextureLoader();
   var stoneTex = tl.load(MB + 'stone.webp', function () { req(rec) }); stoneTex.wrapS = stoneTex.wrapT = T.MirroredRepeatWrapping; stoneTex.colorSpace = T.SRGBColorSpace; stoneTex.repeat.set(2.2, 1.6);
   var muralTex = tl.load(MB + 'mural.webp', function () { req(rec) }); muralTex.colorSpace = T.SRGBColorSpace;
@@ -844,7 +845,7 @@ function tween(rec, name, obj, to, ms) {
   req(rec);
 }
 function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2 }
-var HOOKS = [];
+var HOOKS = [], AFTER = [];   /* AFTER: fn(rec) right after the main render (97h-sys-hand draws the held item on top) */
 /* ---------- add-on API (party pieces, 97g-*): one shared action pill, key hooks, extra solids, seats ----------
    SJHouse3D.act(provider): provider(rec, W, ctx) → null | { id, label, d, run(), down?(), up?() }; polled ~6×/s in the
    house walk (not beach / map). The nearest offer gets ONE pill (bottom centre, ≥44 px, "E" on a keyboard); tap / E runs
@@ -855,13 +856,15 @@ function actPoll(rec, now) {
   var W = rec.walk, el = rec.actEl;
   if (!el) { var w0 = rec.stage; el = rec.actEl = w0.querySelector('.h3-act') }
   var cur = null;
-  if (W && !W.beach && !W.over && !W.glide && ACTS.length) {
+  if (W && !W.over && !W.glide && ACTS.length) {
     if (now - ACT.t < 160) { if (!ACT.pend) ACT.pend = setTimeout(function () { ACT.pend = 0; req(rec) }, 170); return } ACT.t = now;
     var memo, ctx = { aim: aimOn(), hit: function () { if (memo !== undefined) return memo; var rc = window.SJHouse3D.ray(); var all = []; rec.root.traverseVisible(function (o) { if (o.isMesh && o.layers.test(rec.cam.layers)) all.push(o) }); memo = (rc && rc.intersectObjects(all, false)[0]) || null; return memo } };
-    for (var i = 0; i < ACTS.length; i++) { var o = null; try { o = ACTS[i](rec, W, ctx) } catch (e) { if (!ACTS['e' + i]) { ACTS['e' + i] = 1; console.warn('house3d act', e) } } if (o && (!cur || (o.d || 0) < (cur.d || 0))) cur = o }
+    for (var i = 0; i < ACTS.length; i++) { var o = null; if (W.beach && !ACTS[i].beach) continue; try { o = ACTS[i](rec, W, ctx) } catch (e) { if (!ACTS['e' + i]) { ACTS['e' + i] = 1; console.warn('house3d act', e) } } if (o && (!cur || (o.d || 0) < (cur.d || 0))) cur = o }
   }
   if (ACT.held && (!cur || cur.id !== ACT.held.id)) { var hd = ACT.held; ACT.held = null; try { hd.up && hd.up(true) } catch (e) { } }
   ACT.cur = cur; var wr = rec.stage.parentNode && rec.stage.closest('.h3-wrap'); if (wr && wr.classList.contains('wseat') !== !!(W && W.seat)) wr.classList.toggle('wseat', !!(W && W.seat));
+  if (wr && wr.classList.contains('wown') !== ownPhys(rec)) wr.classList.toggle('wown', ownPhys(rec));   /* parkour shows its own Jump button */
+  if (wr && W && W.seat) { var sb = wr.querySelector('.h3-wstand'), sl = W.seat.label || 'Stand up'; if (sb && sb.textContent !== sl) sb.textContent = sl }   /* W.seat.label: 'Get out' (pool), 'Get up' … */
   if (!el) return;
   var lab = cur ? cur.label : '';
   if (el._l !== lab) { el._l = lab; el.hidden = !cur; if (cur) { el.querySelector('span').textContent = lab; el.setAttribute('aria-label', lab) } }
@@ -871,6 +874,14 @@ function actUp(src) { var c = ACT.held; if (c) { ACT.held = null; try { c.up && 
 function standUp(W) { if (W && W.seat) { var st = W.seat; W.seat = null; try { st.off && st.off() } catch (e) { } } }
 function addSolid(rec, b) { b.party = 1; var l = b[4] === 'f2' ? 'f2' : 'f1', L = l === 'f2' ? (rec.solid.f2 = rec.solid.f2 || []) : rec.walls.site; L.push(b); rec.wl = rec.wl || {}; delete rec.wl[l]; return b }
 function req(rec) { if (!rec || rec.raf || rec.dead) return; rec.raf = requestAnimationFrame(function () { rec.raf = 0; frame(rec) }) }
+/* auto-unstick: shortly after a station sheet closes, you stand up, or the walk (re)starts, a walker left inside a solid
+   is moved to the nearest free spot (the station's own step-back runs first). Never while a sheet is open or you're seated. */
+function autoUnstick(rec, now) {
+  var W = rec.walk, k = (rec.ginPanel ? 'p' : '') + (W.seat ? 's' : '') + (W.beach ? 'b' : '');
+  if (k !== W._uk) { if (W._uk != null && !rec.ginPanel && !W.seat) W._ut = now + 600; W._uk = k }
+  if (W._ut && now >= W._ut) { if (rec.ginPanel || W.seat || W.glide || (rec.tw && rec.tw.walk)) { W._ut = now + 300; return } W._ut = 0; if (stuck(rec)) unstick(rec) }
+  if (W._ut) req(rec);
+}
 function frame(rec) {
   var now = performance.now(), more = false;
   Object.keys(rec.tw || {}).forEach(function (n) {
@@ -883,10 +894,11 @@ function frame(rec) {
   });
   if (rec.spin && !REDUCE) { rec.c.az += rec.spin; rec.spin *= 0.93; if (Math.abs(rec.spin) < 0.02) rec.spin = 0; else more = true }
   applyView(rec);
-  if (rec.walk) { if (walkStep(rec, now)) more = true; walkApply(rec); if (rec.walk && rec.walk.beach && beachTick(rec, now)) more = true } else camApply(rec);
+  if (rec.walk) { autoUnstick(rec, now); if (walkStep(rec, now)) more = true; walkApply(rec); if (rec.walk && rec.walk.beach && beachTick(rec, now)) more = true } else camApply(rec);
   if (rec.walk || ACT.cur) actPoll(rec, now);
   for (var hk = 0; hk < HOOKS.length; hk++) { try { if (HOOKS[hk](rec, now)) more = true } catch (e) { if (!HOOKS['e' + hk]) { HOOKS['e' + hk] = 1; console.warn('house3d hook', e) } } }   /* add-ons (97f-finds): per-frame, no extra frames unless they ask */
   rec.renderer.render(rec.scene, rec.cam);
+  for (var ak = 0; ak < AFTER.length; ak++) { try { AFTER[ak](rec) } catch (e) { if (!AFTER['e' + ak]) { AFTER['e' + ak] = 1; console.warn('house3d after', e) } } }
   placeLabels(rec);
   rec.still = false;
   if (more) req(rec);
@@ -1109,8 +1121,19 @@ function wireInput(rec, wrap) {
     if (!h || e.target.closest('button')) return; e.preventDefault(); e.stopPropagation();
     if (h[0] === 'r') rec.c.r *= h[1]; else rec.c[h[0]] += h[1]; clampC(); req(rec);
   });
+  /* focus can fall off the stage (a panel rebuilds its chips under your click, a click on the page): keep the walk keys
+     working by handing keys that land on <body> to the stage while you're walking and the view is on screen */
+  ['keydown', 'keyup'].forEach(function (t) {
+    window.addEventListener(t, function (e) {
+      if (!rec.walk || (e.target !== document.body && e.target !== document.documentElement) || !st.isConnected) return;
+      var b = st.getBoundingClientRect(); if (!S.fs && (b.bottom < 80 || b.top > innerHeight - 80)) return;
+      if (t === 'keydown') try { st.focus({ preventScroll: true }) } catch (x) { }
+      if (!st.dispatchEvent(new KeyboardEvent(t, { key: e.key, code: e.code, shiftKey: e.shiftKey, repeat: e.repeat, cancelable: true }))) e.preventDefault();
+    });
+  });
   rec.clampC = clampC;
   /* on-screen pad for phones: up/down walks, left/right turns */
+  var jb = wrap.querySelector('.h3-jump'); if (jb) jb.addEventListener('pointerdown', function (e) { e.preventDefault(); e.stopPropagation(); SJ.buzz && SJ.buzz(5); jump(rec) });
   var joy = wrap.querySelector('.h3-joy'), knob = joy && joy.firstElementChild, jid = null;
   function jset(e) {
     var r = joy.getBoundingClientRect(), x = (e.clientX - r.left - r.width / 2) / (r.width / 2), y = (e.clientY - r.top - r.height / 2) / (r.height / 2), d = Math.hypot(x, y);
@@ -1142,9 +1165,9 @@ var STOPS = [
   { id: 'kitchen', l: 'f2', u: -3.075, v: -2.05, yaw: 0, pitch: -7, t: 'Kitchen · upstairs galley', s: 'Honey wood cabinets, tile counters, white tile splash. Range and fridge on the left; microwave, double sink and coffee maker on the right; louvred door at the end, shown open.' },
   { id: 'f2r1', l: 'f2', u: -3.75, v: -2.78, yaw: 150, pitch: -10, t: 'Upstairs Room 1 · king', s: 'King on a white slatted headboard with floating shelves, the street window ahead.' },
   { id: 'f2r3', l: 'f2', u: 2.4, v: 3.45, yaw: -18, pitch: -2, t: 'Upstairs Room 3 · 2 bunks', s: 'Two grey metal twin-over-twin bunks (4 twins), teal dresser.' },
-  { id: 'patio', l: 'f1', u: -0.05, v: 8.1, yaw: -28, pitch: -8, t: 'Patio', s: 'Out the back door: beer pong on the left, the grill on the wall, a cooler of Medallas by the table. Walk up to anything.' },
+  { id: 'patio', l: 'f1', u: -0.05, v: 8.1, yaw: -28, pitch: -8, t: 'Patio', s: 'Out the back door: the grill on the wall, a cooler of Medallas by the table. Beer pong on the left: Team 21 (3 v 3) or Solo 10. Dominoes at the gazebo table. Patty\'s out here.' },
   { id: 'gazebo', l: 'f1', u: 3.95, v: 9.0, yaw: -58, pitch: -9, t: 'Gazebo', s: 'Pergola on a turf pad: 3 wicker tub chairs round a small table, a fabric shade on its north side.' },
-  { id: 'pool', l: 'f1', u: 3.0, v: 15.7, yaw: -52, pitch: -10, t: 'Pool', s: 'Through the fence gate: the pool and the peacock mural. The pong float is in the pool: hold to toss a ring from the edge. Loungers on the right.' }
+  { id: 'pool', l: 'f1', u: 3.0, v: 15.7, yaw: -52, pitch: -10, t: 'Pool', s: 'Through the fence gate: the pool and the peacock mural. Get in at the edge for pool pong on the float, or face the float to toss a ring. Loungers on the right.' }
 ];
 function inStair(u, v) { return u > STAIR.u0 && u < STAIR.u1 && v > STAIR.v0 && v < STAIR.hi }
 function stairY(v) { return 0.175 + Math.max(0, Math.min(1, (v - STAIR.lo) / (STAIR.hi - STAIR.lo))) * (M.f2 - 0.15) }
@@ -1175,17 +1198,108 @@ function inHouse(u, v) { var B = M.body, St = M.stone; return (u > B.u0 && u < B
 function groundY(u, v, lvl) { if (inStair(u, v)) return stairY(v); if (lvl === 'f2') return M.f2 + 0.025; return inHouse(u, v) ? 0.175 : 0.08 }
 function walkList(rec, lvl) {
   rec.wl = rec.wl || {};
-  if (!rec.wl[lvl]) rec.wl[lvl] = lvl === 'f2' ? rec.walls.f2.concat(rec.solid.f2 || []) : rec.walls.f1.concat(rec.solid.f1 || [], rec.walls.site || []);
+  if (!rec.wl[lvl]) {
+    [rec.walls[lvl] || [], lvl === 'f1' ? rec.walls.site || [] : []].forEach(function (L) { L.forEach(function (b) { if (b.top == null && !b.party) b.top = 99 }) });   /* walls, boundary walls, annex, fence, hedges: never jumped over */
+    rec.wl[lvl] = lvl === 'f2' ? rec.walls.f2.concat(rec.solid.f2 || []) : rec.walls.f1.concat(rec.solid.f1 || [], rec.walls.site || []);
+  }
   return rec.wl[lvl];
 }
+function pen(list, u, v, r) { var s = 0; for (var i = 0; i < list.length; i++) { var b = list[i]; if (u > b[0] - r && u < b[1] + r && v > b[2] - r && v < b[3] + r) s += Math.min(u - b[0] + r, b[1] + r - u, v - b[2] + r, b[3] + r - v) } return s }   /* how deep (m) you sit inside solids */
+/* ---------- get unstuck: the nearest free spot on your level (spiral, 5 cm steps, ≤2 m, never through a wall), else the nearest tour stop ---------- */
+function walkFree(rec, lvl, u, v) { var lot = M.lot; return u > lot.u0 + 0.05 && u < lot.u1 - 0.05 && v > M.walk.v0 && v < lot.v1 - 0.05 && !hits(walkList(rec, lvl), u, v, 0.22) }
+function wallBetween(rec, lvl, u0, v0, u1, v1) { var L = lvl === 'f2' ? rec.walls.f2 : rec.walls.f1, d = Math.hypot(u1 - u0, v1 - v0); for (var s = 0; s <= d; s += 0.04) { if (hits(L, u0 + (u1 - u0) * s / d, v0 + (v1 - v0) * s / d, 0.01)) return true } return false }
+function freeNear(rec, lvl, u, v, max) {
+  if (walkFree(rec, lvl, u, v)) return [u, v];
+  for (var rr = 0.05; rr <= (max || 2) + 1e-6; rr += 0.05) {
+    var n = Math.max(8, Math.ceil(2 * Math.PI * rr / 0.05)), a0 = Math.random() * 0.01;
+    for (var i = 0; i < n; i++) { var a = a0 + i / n * 2 * Math.PI, uu = u + Math.sin(a) * rr, vv = v + Math.cos(a) * rr; if (walkFree(rec, lvl, uu, vv) && !wallBetween(rec, lvl, u, v, uu, vv)) return [uu, vv] }
+  }
+  return null;
+}
+function stuck(rec) { var W = rec && rec.walk; return !!(W && !W.beach && !W.over && !W.seat && !W.glide && !W.air && !(rec.tw && rec.tw.walk) && blockedBy(rec, walkList(rec, W.lvl), W.u, W.v, 0.22, W.y, W.lvl)) }
+function unstick(rec, loud) {
+  var W = rec && rec.walk; if (!W || W.beach || W.over) return false;
+  if (W.seat) { standUp(W); }
+  delete (rec.tw || {}).walk; W.glide = null; W.target = null; W.keys = {}; W.joy = null;
+  W.air = false; W.vy = 0; W.carry = 0;
+  if (!blockedBy(rec, walkList(rec, W.lvl), W.u, W.v, 0.22, W.y, W.lvl)) { if (loud) sayLine('Not stuck.'); return false }
+  var p = freeNear(rec, W.lvl, W.u, W.v, 2);
+  if (p) { W.u = p[0]; W.v = p[1] }
+  else {   /* nothing free nearby: the nearest tour stop (same level first) */
+    var best = null, bd = 1e9; STOPS.forEach(function (st) { var d = Math.hypot(st.u - W.u, st.v - W.v) + (st.l === W.lvl ? 0 : 50); if (d < bd) { bd = d; best = st } });
+    W.u = best.u; W.v = best.v; W.lvl = best.l;
+  }
+  W.y = groundY(W.u, W.v, W.lvl);
+  if (W.mode !== 'free') W.mode = 'free';
+  var wr = rec.stage.closest('.h3-wrap'); if (wr) paintWalk(wr);
+  if (loud) sayLine('Unstuck.');
+  W.last = performance.now(); req(rec); return true;
+}
+/* ---------- jumping: box tops (house frame y, lazily raycast once per box), feet-aware collision, support height ---------- */
+var JUMP = { g: 10, v0: 3.0, step: 0.08, mantle: 0.25, coyote: 100, buffer: 100, carry: 0.9 }, PHYS = { ground: null, surf: null, respawn: null }, rayDn = null, meshL = null, meshT = 0;
+function meshList(rec) {   /* everything solid-looking in the house, both floors (the other floor's group may be hidden in walk mode) */
+  var t = performance.now(); if (meshL && t - meshT < 1500) return meshL; meshL = []; meshT = t;
+  (function walkT(o) { if (!o.visible && o !== rec.groups.f1 && o !== rec.groups.f2) return; if (rec.beach && o === rec.beach.group) return; if (o.isMesh && !o.isInstancedMesh) meshL.push(o); for (var i = 0; i < o.children.length; i++) walkT(o.children[i]) })(rec.root);
+  return meshL;
+}
+function boxTop(rec, b, lvl) {
+  if (b.top != null) return b.top;
+  var T = rec.T, y0 = (lvl === 'f2' ? M.f2 : 0) + 2.2, best = -1, ys = [], L = meshList(rec), pts = [[0.5, 0.5], [0.2, 0.2], [0.8, 0.2], [0.2, 0.8], [0.8, 0.8]];
+  rayDn = rayDn || new T.Raycaster(); rec.root.updateMatrixWorld();
+  var o = new T.Vector3(), d = new T.Vector3(0, -1, 0).transformDirection(rec.root.matrixWorld);
+  for (var i = 0; i < pts.length; i++) {
+    var u = b[0] + (b[1] - b[0]) * pts[i][0], v = b[2] + (b[3] - b[2]) * pts[i][1];
+    o.set(u, y0, -v).applyMatrix4(rec.root.matrixWorld); rayDn.set(o, d); rayDn.far = 2.6;
+    var h = rayDn.intersectObjects(L, false)[0]; ys.push(h ? rec.root.worldToLocal(h.point.clone()).y : -1);
+  }
+  ys.sort(function (a, c) { return a - c }); best = ys[2];   /* median of 5: the mattress, not the headboard; the seat, not the chair back */
+  var fl = lvl === 'f2' ? M.f2 : 0.175;
+  b.top = best < fl + 0.03 ? 99 : best > y0 - 0.05 ? 99 : best;   /* nothing but floor under a solid (the ray started inside something tall) or touching the start: treat as tall */
+  return b.top;
+}
+function feetY(W) { return W.y }
+function blockedBy(rec, list, u, v, r, fy, lvl) {   /* a box blocks you unless your feet are above its top */
+  for (var i = 0; i < list.length; i++) { var b = list[i]; if (u > b[0] - r && u < b[1] + r && v > b[2] - r && v < b[3] + r && boxTop(rec, b, lvl) > fy + JUMP.step) return true }
+  if (PHYS.surf) for (var j = 0; j < PHYS.surf.length; j++) { var q = PHYS.surf[j]; if (u > q.u0 - r && u < q.u1 + r && v > q.v0 - r && v < q.v1 + r && q.top > fy + JUMP.step) return true }
+  return false;
+}
+function supportY(rec, W, u, v) {   /* highest thing under your feet you could be standing on */
+  var g = W.beach && rec.beach && !inLot(u, v) ? rec.beach.ground(u, v) : groundY(u, v, W.lvl), fy = W.y + (W.air ? JUMP.mantle - JUMP.step : 0), r = 0.18;
+  if (!W.beach || inLot(u, v)) { var list = walkList(rec, W.lvl); for (var i = 0; i < list.length; i++) { var b = list[i]; if (u > b[0] - r && u < b[1] + r && v > b[2] - r && v < b[3] + r) { var t = boxTop(rec, b, W.lvl); if (t < 90 && t <= fy + JUMP.step && t > g) g = t } } }
+  if (PHYS.surf) for (var j = 0; j < PHYS.surf.length; j++) { var q = PHYS.surf[j]; if (u > q.u0 - r && u < q.u1 + r && v > q.v0 - r && v < q.v1 + r && q.top <= fy + JUMP.step && q.top > g) g = q.top }
+  if (PHYS.ground) { try { var cg = PHYS.ground(u, v, fy); if (cg != null && cg <= fy + JUMP.step && cg > g) g = cg } catch (e) { } }
+  return g;
+}
+function canJump(rec) { var W = rec.walk; return !!(W && !ownPhys(rec) && !W.seat && !W.over && !W.glide && !rec.ginPanel && !ACT.held && !(rec.tw && rec.tw.walk) && !rec.inGame && !(window.SJIn && SJIn.panel && SJIn.panel.id) && !(rec.stage.closest('.h3-wrap') || { classList: { contains: function () { } } }).classList.contains('hx-game') && !(window.SJPoolPong && SJPoolPong.on && SJPoolPong.on())) }   /* hx-game: a pong game at the table (97h-sys) */
+function jump(rec) {
+  var W = rec && rec.walk; if (!W) return false;
+  var now = performance.now();
+  if (!canJump(rec)) return false;
+  if (W.air && !(W.coyote && now - W.coyote < JUMP.coyote)) { W.jbuf = now; return false }   /* pressed a touch early: jump on landing */
+  if (W.mode !== 'free') { W.mode = 'free'; var wr = rec.stage.closest('.h3-wrap'); if (wr) paintWalk(wr) }
+  W.target = null; W.air = true; W.vy = JUMP.v0; W.coyote = 0; W.jbuf = 0;
+  var k = W.keys, f = (k.w || k.arrowup ? 1 : 0) - (k.s || k.arrowdown ? 1 : 0) + (W.joy ? -W.joy.y : 0);
+  W.carry = 0;   /* parkour-build: no fixed carry any more; the walk velocity (W.vu, W.vv) carries into the jump, so a run goes farther (f kept for readers) */
+  W.last = now; req(rec); return true;
+}
+function sayLine(m) { if (window.SJIn && SJIn.say) SJIn.say(m, 1600); else if (SJ.toast) SJ.toast(m) }
 function hits(list, u, v, r) { for (var i = 0; i < list.length; i++) { var b = list[i]; if (u > b[0] - r && u < b[1] + r && v > b[2] - r && v < b[3] + r) return true } return false }
 function walkMove(rec, du, dv) {
   var W = rec.walk, list = walkList(rec, W.lvl), r = 0.22, lot = M.lot, B = W.beach && rec.beach;
   function ok(u, v) {
     if (B) return !hits(rec.walls.site, u, v, r) && !inHouse2(u, v, r) && (inLot(u, v) || B.ok(u, v, r));
-    return u > lot.u0 + 0.05 && u < lot.u1 - 0.05 && v > M.walk.v0 && v < lot.v1 - 0.05 && !hits(list, u, v, r);
+    return u > lot.u0 + 0.05 && u < lot.u1 - 0.05 && v > M.walk.v0 && v < lot.v1 - 0.05 && !blockedBy(rec, list, u, v, r, W.y + (W.air ? JUMP.mantle - JUMP.step : 0), W.lvl);   /* in the air you can pull yourself up onto a ledge ~25 cm above your feet */
   }
   var moved = false;
+  /* already inside something (a station stepped you in close, a solid was added under you, a stand-up put you in a chair):
+     let any move that digs you less deep go through, so you can always walk back out the way you came (bughunt) */
+  if (!B && !ok(W.u, W.v)) {
+    var bl = list.filter(function (b) { return boxTop(rec, b, W.lvl) > W.y + JUMP.step }), p0 = pen(bl, W.u, W.v, r);
+    function out(a, b) { var u = W.u + a, v = W.v + b; return p0 > 0 && pen(bl, u, v, r) <= p0 + 1e-6 && u > lot.u0 && u < lot.u1 && v > M.walk.v0 && v < lot.v1 }
+    if (out(du, dv)) { W.u += du; W.v += dv; moved = true } else if (du && out(du, 0)) { W.u += du; moved = true } else if (dv && out(0, dv)) { W.v += dv; moved = true }
+    if (!B && inStair(W.u, W.v)) W.lvl = stairY(W.v) > 1.65 ? 'f2' : 'f1';
+    return moved;
+  }
   if (ok(W.u + du, W.v + dv)) { W.u += du; W.v += dv; moved = true }
   else if (du && ok(W.u + du, W.v)) { W.u += du; moved = true }
   else if (dv && ok(W.u, W.v + dv)) { W.v += dv; moved = true }
@@ -1194,19 +1308,19 @@ function walkMove(rec, du, dv) {
 }
 function walkStep(rec, now) {
   var W = rec.walk; var dt = Math.min(0.06, (now - (W.last || now)) / 1000); W.last = now;
-  if (W.glide) return glideStep(rec, now, dt);
-  if (W.mode !== 'free' || rec.tw && rec.tw.walk) return false;
+  if (W.glide) { W.vu = W.vv = 0; return glideStep(rec, now, dt) }
+  if (W.mode !== 'free' || rec.tw && rec.tw.walk) { W.vu = W.vv = 0; return false }
   var k = W.keys, f = 0, st = 0, tn = 0;
   if (k.w || k.arrowup) f += 1; if (k.s || k.arrowdown) f -= 1;
   if (k.d) st += 1; if (k.a) st -= 1; if (k.arrowright || k.e) tn += 1; if (k.arrowleft || k.q) tn -= 1;
   var lk = (k.r || k.pageup ? 1 : 0) - (k.f || k.pagedown ? 1 : 0);
   if (W.joy) { f += -W.joy.y; tn += W.joy.x * 0.9 }
-  if (W.seat) { if ((f || st) && W.seat.stand) { W.seat.stand(); return true } f = 0; st = 0; W.target = null }
+  if (W.seat) { if ((f || st) && W.seat.stand) { W.seat.stand(); return true } f = 0; st = 0; W.target = null; W.vu = W.vv = 0 }
   if (W.edge && !R.ginPanel && (S.fs || aimOn())) tn += W.edge * 0.9 * (W.edgeK || 1);
   var sp = (W.beach ? (k.shift ? 10 : 5) : (k.shift ? 4.5 : 2.6)) * dt, active = !!(f || st || tn || lk);
   W.yaw += tn * 95 * dt; W.pitch = Math.max(-PMAX, Math.min(PMAX, W.pitch + lk * 70 * dt));   /* movement below stays level whatever the pitch */
   var sy = Math.sin(W.yaw * DEG), cy = Math.cos(W.yaw * DEG);
-  if (f || st) { walkMove(rec, (sy * f + cy * st) * sp, (cy * f - sy * st) * sp); W.target = null }
+  if (f || st || (W.vu || W.vv)) { if (f || st) W.target = null; if (momentum(rec, W, k, f, st, sy, cy, dt)) active = true }
   else if (W.target) {
     var du = W.target[0] - W.u, dv = W.target[1] - W.v, dd = Math.hypot(du, dv);
     if (dd < 0.12 || !walkMove(rec, du / dd * Math.min(sp, dd), dv / dd * Math.min(sp, dd))) {
@@ -1215,8 +1329,63 @@ function walkStep(rec, now) {
     } else active = true;
   }
   var ar = W.beach && rec.beach ? (inLot(W.u, W.v) ? 'Front gate' : rec.beach.area(W.u, W.v)) : areaAt(W.u, W.v, W.lvl); if (ar !== W.area) { W.area = ar; paintWalk(rec.stage.closest('.h3-wrap')) }
-  var gy = walkGround(rec, W); W.y += (gy - W.y) * Math.min(1, dt * 12);
-  return active || Math.abs(gy - W.y) > 0.003;
+  return vert(rec, W, dt, now) || active;
+}
+/* momentum (parkour-build): the walk velocity (W.vu, W.vv, m/s, house frame) eases toward what the keys / pad ask for.
+   Indoors it's near-instant (accel 30, brake 40: no slipping); outside it builds, and in the air you only steer a little,
+   so a run carries into a jump. Shift = sprint (pong's Shift bounce is pong's own key hook, which runs first). An area
+   can pass its own profile as rec.beach.move (the rooftops do) and its own air state as rec.beach.air(). No head bob
+   (Griffin: no bob or sway from movement); only the landing dip. */
+var MOVE = { house: { walk: 2.6, run: 4.5, acc: 30, dec: 40, air: 6 }, beach: { walk: 5, run: 10, acc: 16, dec: 22, air: 5 } };
+function momentum(rec, W, k, f, st, sy, cy, dt) {
+  var B = W.beach && rec.beach, P = (B && B.move) || (B ? MOVE.beach : MOVE.house);
+  var air = B && B.physics === 'own' ? !!(B.air && B.air()) : !!W.air;
+  var mag = Math.min(1, Math.hypot(f, st)), du = sy * f + cy * st, dv = cy * f - sy * st, dl = Math.hypot(du, dv) || 1;
+  var wr = rec.stage.closest('.h3-wrap'), inG = rec.inGame || !!(wr && wr.classList.contains('hx-game'));   /* at the pong table Shift is pong's bounce, not a sprint */
+  var runK = k.shift && !inG ? 1 : P.joyRun && W.joy && -W.joy.y > 0.3 ? Math.max(0, Math.min(1, (Math.hypot(W.joy.x, W.joy.y) - 0.8) / 0.15)) : 0;   /* phones: push the pad to the rim (forward-ish, even while steering) to run */
+  var tsp = (P.walk + (P.run - P.walk) * runK) * mag, tu = du / dl * tsp, tv = dv / dl * tsp;
+  var vu = W.vu || 0, vv = W.vv || 0, sp = Math.hypot(vu, vv);
+  var rate = air ? P.air : tsp < 0.01 || vu * tu + vv * tv < 0 ? P.dec : sp > P.walk * 0.95 ? (P.accHi || P.acc) : P.acc;
+  var eu = tu - vu, ev = tv - vv, el = Math.hypot(eu, ev), stp = rate * dt;
+  if (el <= stp) { vu = tu; vv = tv } else { vu += eu / el * stp; vv += ev / el * stp }
+  if (Math.hypot(vu, vv) < 0.02 && tsp < 0.01) { vu = vv = 0 }
+  var u0 = W.u, v0 = W.v, mu = vu * dt, mv = vv * dt;
+  if (mu || mv) {
+    walkMove(rec, mu, mv);
+    if (Math.abs(W.u - u0) < Math.abs(mu) * 0.5) vu = 0;   /* blocked on that axis: lose that part of the speed, slide along the wall */
+    if (Math.abs(W.v - v0) < Math.abs(mv) * 0.5) vv = 0;
+  }
+  W.vu = vu; W.vv = vv; sp = Math.hypot(vu, vv);
+  return !!(vu || vv);
+}
+/* feet: gravity while in the air (jump or walking off a table), smooth follow of floor / stairs on the ground */
+function ownPhys(rec) { var W = rec.walk; return !!(W && W.beach && rec.beach && rec.beach.physics === 'own') }   /* r3-world's parkour runs its own jump + gravity inside ground() */
+function vert(rec, W, dt, now) {
+  if (ownPhys(rec)) { W.air = false; var og = walkGround(rec, W); W.y += (og - W.y) * Math.min(1, dt * 12); return Math.abs(og - W.y) > 0.003 }
+  if (W.seat) { W.air = false; return false }
+  if (W.air) {
+    if (W.carry) { var sy = Math.sin(W.yaw * DEG), cy = Math.cos(W.yaw * DEG); walkMove(rec, sy * W.carry * dt, cy * W.carry * dt) }
+    W.y += W.vy * dt - 0.5 * JUMP.g * dt * dt; W.vy -= JUMP.g * dt;   /* exact under constant gravity, so the apex holds at any frame rate */
+    var gs = supportY(rec, W, W.u, W.v);
+    if (W.vy <= 0 && W.y <= gs) {   /* land */
+      W.y = gs; W.air = false; W.vy = 0; W.carry = 0; W.coyote = 0;
+      if (!REDUCE) W.dip = { t0: now, a: 0.07 };
+      if (W.jbuf && now - W.jbuf < JUMP.buffer) { W.jbuf = 0; jump(rec) }
+    }
+    if (W.y < -8) physRespawn(rec);
+    return true;
+  }
+  var gy = supportY(rec, W, W.u, W.v);
+  if (gy < W.y - 0.2 && !inStair(W.u, W.v)) { W.air = true; W.vy = 0; W.carry = 0; W.coyote = now; return true }   /* walked off something: fall (and a moment to still jump) */
+  W.y += (gy - W.y) * Math.min(1, dt * 12);
+  return Math.abs(gy - W.y) > 0.003 || !!W.dip;
+}
+function physRespawn(rec, p) {
+  var W = rec.walk; if (!W) return; p = p || PHYS.respawn;
+  W.air = false; W.vy = 0; W.carry = 0; W.vu = W.vv = 0;
+  if (p) { W.u = p.u; W.v = p.v; if (p.yaw != null) W.yaw = p.yaw; W.y = p.y != null ? p.y : supportY(rec, W, p.u, p.v) }
+  else { W.y = groundY(W.u, W.v, W.lvl); unstick(rec) }
+  req(rec);
 }
 /* beach tour: glide along the real route (streets, not through buildings), turning with the path, then face the stop */
 function glideStep(rec, now, dt) {
@@ -1234,7 +1403,7 @@ function glideStep(rec, now, dt) {
 }
 function angDiff(a, b) { return ((b - a) % 360 + 540) % 360 - 180 }
 function angLerp(a, b, k) { return a + angDiff(a, b) * k }
-var BEACH_V = 8, bP = null;
+var BEACH_V = 9, bP = null;
 function loadBeach(rec) {
   if (rec.beach) return Promise.resolve(rec.beach);
   if (bP) return bP;
@@ -1300,6 +1469,7 @@ function walkApply(rec) {
     }
   }
   var ey = W.seat ? W.seat.eye : W.y + EYE;   /* seated: eye at the seat's height (97g-in-sit) */
+  if (W.dip && !W.seat) { var dk = (performance.now() - W.dip.t0) / 260; if (dk >= 1) W.dip = null; else ey -= W.dip.a * Math.sin(dk * Math.PI) }   /* soft landing dip */
   var p = new T.Vector3(W.u, ey, -W.v).applyMatrix4(rec.root.matrixWorld);
   var q = new T.Vector3(W.u + Math.sin(yw) * Math.cos(pt), ey + Math.sin(pt), -(W.v + Math.cos(yw) * Math.cos(pt))).applyMatrix4(rec.root.matrixWorld);
   rec.cam.position.copy(p); rec.cam.lookAt(q);
@@ -1326,6 +1496,7 @@ function walkEnter(wrap, beach) {
   }
   try { wrap.querySelector('.h3-stage').focus({ preventScroll: true }) } catch (e) { }
   if (S.fs) lockFs(R); else if (aimOn()) aimLock(R);
+  R.walk._ut = performance.now() + 700; req(R);   /* auto-unstick check once the entry tween lands */
 }
 function walkGo(wrap, i, first) {
   var rec = R, W = rec && rec.walk; if (!W) return;
@@ -1339,7 +1510,7 @@ function walkGo(wrap, i, first) {
     } else W.glide = { s0: s0, s1: bs.s, t0: performance.now(), ms: Math.max(700, Math.min(4500, Math.abs(bs.s - s0) / 18 * 1000)), yaw1: bs.yaw, pitch1: bs.pitch };
     W.last = performance.now(); paintWalk(wrap); req(rec); return;
   }
-  standUp(W);
+  standUp(W); W.air = false; W.vy = 0; W.carry = 0;
   i = Math.max(0, Math.min(STOPS.length - 1, i)); W.i = i; W.mode = 'tour'; W.target = null; W.keys = {};
   var s = STOPS[i], to = { u: s.u, v: s.v, y: groundY(s.u, s.v, s.l), yaw: s.yaw, pitch: s.pitch };
   var d = ((to.yaw - W.yaw) % 360 + 540) % 360 - 180; to.yaw = W.yaw + d;
@@ -1366,7 +1537,7 @@ function paintWalk(wrap) {
   var free = W.mode === 'free', B = W.beach && R.beach, SL = B ? B.stops : STOPS, s = SL[W.i];
   wrap.classList.toggle('wfree', free);
   hud.querySelector('.h3-wt').textContent = free ? (W.area || (B ? '' : areaAt(W.u, W.v, W.lvl)) || 'Walking freely') : s.t;
-  hud.querySelector('.h3-ws').textContent = free ? (COARSE ? 'Thumb on the pad to walk and turn. Drag the view to look around, up and down. Tap the ground to walk there. ' + (B ? 'Buildings stop you.' : 'Walls stop you.') : 'W/S or ↑/↓ walk · A/D step · ←/→ turn · R/F look up/down · Shift = faster · ' + (aimOn() ? (document.pointerLockElement === (R && R.canvas) ? 'move the mouse to look, click to use what the dot is on, Esc for the cursor' : 'move the mouse to look, the edges keep turning, click to use what the dot is on') : S.fs ? (document.pointerLockElement === (R && R.canvas) ? 'move to look, two-finger scroll to walk, Esc for the cursor' : 'move the cursor to look, push it to the left/right edge to keep turning, two-finger scroll to walk') : 'drag to look around · full screen: just move the cursor to look, two-finger scroll to walk') + ' · tap the ground to walk there') : (B ? s.x : s.s);
+  hud.querySelector('.h3-ws').textContent = free ? (COARSE ? 'Pad to walk · drag to look · ⤒ jump · tap the pill to use' : 'WASD walk · Space jump · E use · C cursor · U unstuck · Esc exit') : (B ? s.x : s.s);
   hud.querySelector('.h3-wn').textContent = free ? '' : (W.i + 1) + ' / ' + SL.length;
   hud.querySelector('[data-h3w=back]').disabled = !free && W.i === 0;
   hud.querySelector('[data-h3w=next]').disabled = !free && W.i === SL.length - 1;
@@ -1375,8 +1546,12 @@ function paintWalk(wrap) {
 }
 function walkKeys(wrap, e, down) {
   var W = R && R.walk; if (!W) return false;
-  var k = e.key.toLowerCase(); if (k === ' ') return false;
+  var k = e.key.toLowerCase();
+  if (k === ' ') { if (e.target.closest && e.target.closest('button,input,textarea,select')) return false; if (down && !e.repeat) return jump(R) || canJump(R) || !!W.air; return !!(R && canJump(R)) }   /* Space = jump; in a game / sheet it's left alone */
   if (k === 'home' && down) { W.pitch = 0; W.last = performance.now(); req(R); return true }
+  if (k === '?' || (k === '/' && e.shiftKey)) { if (down && !e.repeat) capWake(wrap, true); return true }
+  if (k === 'c' && !e.ctrlKey && !e.metaKey && !e.altKey && !R.ginPanel) { if (down && !e.repeat && FINE) { var ab = wrap.querySelector('[data-h3w=aim]'); if (ab) ab.click() } return true }   /* C = cursor / crosshair (dot) toggle */
+  if (k === 'u' && !W.beach) { if (down && !e.repeat && W.mode === 'free' && !R.ginPanel) unstick(R, true); return true }
   if (['w', 'a', 's', 'd', 'q', 'e', 'r', 'f', 'pageup', 'pagedown', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright', 'shift'].indexOf(k) < 0) return false;
   if (e.target.closest && e.target.closest('button') && k.indexOf('arrow') === 0) return false;
   if (down && W.mode !== 'free' && k !== 'shift') { W.mode = 'free'; W.glide = null; paintWalk(wrap) }
@@ -1493,7 +1668,9 @@ function paintSun(wrap) {
 /* full screen walk with a mouse/trackpad: lock the pointer so the cursor hides and looking never hits the screen edge.
    Esc gives the cursor back (to press Back/Next); clicking the view locks it again. Needs a click, so call from one. */
 function lockFs(rec) {
-  if (!rec || !rec.walk || !S.fs || !matchMedia('(pointer:fine)').matches || document.pointerLockElement === rec.canvas) return false;
+  /* only in crosshair mode: a locked pointer turns every click into "use what the dot is on", so with the cursor shown
+     (crosshair off) a click on Next at La Placita ran the E pill (Uber home) instead of the button */
+  if (!rec || !rec.walk || !S.fs || !S.aim || !matchMedia('(pointer:fine)').matches || document.pointerLockElement === rec.canvas) return false;
   try { var pl = rec.canvas.requestPointerLock(); if (pl && pl.catch) pl.catch(function () { }) } catch (e) { }
   return true;
 }
@@ -1504,7 +1681,7 @@ function aimLock(rec) {
 }
 function paintAim(wrap) {
   var on = aimOn(); wrap.classList.toggle('waim', on);
-  var b = wrap.querySelector('[data-h3w=aim]'); if (b) { b.setAttribute('aria-pressed', S.aim ? 'true' : 'false'); b.textContent = S.aim ? 'Cursor' : 'Crosshair'; b.setAttribute('aria-label', S.aim ? 'Show the cursor again' : 'Hide the cursor, aim with a dot in the centre') }
+  var b = wrap.querySelector('[data-h3w=aim]'); if (b) { b.setAttribute('aria-pressed', S.aim ? 'true' : 'false'); b.textContent = S.aim ? 'Cursor' : 'Crosshair'; b.setAttribute('aria-label', S.aim ? 'Show the cursor again' : 'Hide the cursor, aim with a dot in the centre'); b.title = (S.aim ? 'Show the cursor' : 'Crosshair: hide the cursor') + ' (C)' }
   try { document.dispatchEvent(new CustomEvent('sj:h3aim', { detail: { on: on } })) } catch (e) { }
 }
 function setFs(wrap, on) {
@@ -1515,7 +1692,23 @@ function setFs(wrap, on) {
   if (R) setTimeout(function () { resize(R) }, 30);
 }
 
+/* the walk caption is one line of help: it fades after 5 s, back on hover, on ? and whenever its text changes
+   (a new stop, a knock, a bed tag) */
+function capWake(wrap, toggle) {
+  var top = wrap.querySelector('.h3-wtop'); if (!top) return;
+  if (toggle && !top.classList.contains('quiet')) { clearTimeout(top._qt); top.classList.add('quiet'); return }
+  top.classList.remove('quiet'); clearTimeout(top._qt);
+  top._qt = setTimeout(function () { if (!top.matches(':hover')) top.classList.add('quiet') }, 5000);
+}
+function capWire(wrap) {
+  var top = wrap.querySelector('.h3-wtop'), ws = wrap.querySelector('.h3-ws'); if (!top || !ws) return;
+  var last = '';
+  new MutationObserver(function () { if (ws.textContent !== last) { last = ws.textContent; capWake(wrap) } }).observe(ws, { childList: true, characterData: true, subtree: true });
+  top.addEventListener('mouseenter', function () { capWake(wrap) });
+  top.addEventListener('mouseleave', function () { clearTimeout(top._qt); top._qt = setTimeout(function () { top.classList.add('quiet') }, 1500) });
+}
 function wire(wrap) {
+  capWire(wrap);
   wrap.addEventListener('click', function (e) {
     var t;
     if ((t = e.target.closest('.h3-load'))) { SJ.buzz && SJ.buzz(6); start(wrap); return }
@@ -1529,6 +1722,7 @@ function wire(wrap) {
       if (W.over && (a2 === 'next' || a2 === 'back' || a2 === 'free')) { W.over = false; wrap.classList.remove('wover'); var ob = wrap.querySelector('[data-h3w=over]'); ob.textContent = 'Map'; ob.setAttribute('aria-pressed', 'false') }
       if (a2 === 'exit') { walkExit(wrap); return }
       if (a2 === 'over') { W.over = !W.over; t.setAttribute('aria-pressed', W.over); t.textContent = W.over ? 'Street view' : 'Map'; wrap.classList.toggle('wover', W.over); paintAim(wrap); req(R); return }
+      if (a2 === 'unstick') { unstick(R, true); try { wrap.querySelector('.h3-stage').focus({ preventScroll: true }) } catch (x) { } return }
       if (a2 === 'stand') { if (W.seat && W.seat.stand) W.seat.stand(); else standUp(W); req(R); return }
       if (a2 === 'aim') { S.aim = !S.aim; SJ.LS.set('sjH3Aim', S.aim ? 1 : 0); paintAim(wrap); if (S.aim) { if (W.mode !== 'free') { W.mode = 'free'; delete (R.tw || {}).walk } aimLock(R) } else if (document.pointerLockElement === R.canvas && !S.fs) try { document.exitPointerLock() } catch (x) { } paintWalk(wrap); return }
       if (a2 === 'look') { if (W.mode !== 'free') { W.mode = 'free'; delete (R.tw || {}).walk; paintWalk(wrap) } try { var pl = R.canvas.requestPointerLock(); if (pl && pl.catch) pl.catch(function () { }) } catch (x) { } return }
@@ -1570,6 +1764,20 @@ function wire(wrap) {
   }
   document.addEventListener('sj:who', function () { if (R) { paintLabels(R); paintSel(R) } paintInfo(wrap) });
   document.addEventListener('sj:tab', function () { if (S.fs && SJ.cur && SJ.cur() !== 'lodging') setFs(wrap, false); if (R) setTimeout(function () { resize(R) }, 40) });
+  /* back on Lodging mid-walk: SJ.go opens every tab at the top, so the walk sat off screen and keys fell on <body>
+     (the body→stage key relay only works with the view on screen). Once SJ.go's scroll is done, bring the view back. */
+  document.addEventListener('sj:tab', function () {
+    if (!R || !R.walk || !SJ.cur || SJ.cur() !== 'lodging') return;
+    function show() {
+      var st = wrap.querySelector('.h3-stage'); if (!st || !R.walk || SJ.cur() !== 'lodging') return;
+      var b = st.getBoundingClientRect(), tb = document.querySelector('.topbar'), off = tb ? tb.getBoundingClientRect().bottom : 0;
+      if (b.height && (b.top < off - 2 || b.bottom > innerHeight + 2)) window.scrollTo({ top: Math.max(0, scrollY + b.top - off - 8), behavior: 'instant' });
+      var a = document.activeElement; if (!a || a === document.body || a === document.documentElement) try { st.focus({ preventScroll: true }) } catch (x) { }
+    }
+    var you = false, mine = function () { you = true };   /* you scrolled yourself: hands off */
+    window.addEventListener('wheel', mine, { once: true, passive: true }); window.addEventListener('touchmove', mine, { once: true, passive: true });
+    [300, 900, 1600].forEach(function (ms) { setTimeout(function () { if (!you) show() }, ms) });   /* the tab's lower blocks settle late and shift the view */
+  });
 }
 
 function whoSig() { return L.floors.map(function (f) { return f.rooms.map(function (r) { return r.who || '' }).join('|') }).join('/') }
@@ -1601,6 +1809,7 @@ window.SJHouse3D = {
   beach: function (i) { var w = document.getElementById('sjHouse3d'); if (!w || !R) return Promise.resolve(null); return loadBeach(R).then(function () { walkEnter(w, true); if (i != null) walkGo(w, i, true); return R.beach.stats }) }, walkExit: function () { var w = document.getElementById('sjHouse3d'); if (w) walkExit(w) }, STOPS: STOPS,
   reach: function () { return R ? reach(R) : null },
   hook: function (fn) { HOOKS.push(fn); if (R) req(R) },
+  after: function (fn) { AFTER.push(fn); if (R) req(R) },   /* fn(rec) after each frame's render (overlay passes) */
   aim: function () { return aimOn() },
   /* a mini-game panel (burger, bar, fridge, TV…) opened/closed: free the cursor while it's open, take it back after */
   ui: function (on) {
@@ -1610,7 +1819,11 @@ window.SJHouse3D = {
     paintAim(w);
     if (!on) setTimeout(function () { if (R && R.walk && FINE && !R.ginPanel) { if (S.aim) aimLock(R); else if (S.fs) lockFs(R) } }, 0);   /* not if another panel opened right after (fridge → mix) */
   },
-  act: function (fn) { ACTS.push(fn); if (R) req(R) },
+  act: function (fn, o) { if (o && o.beach) fn.beach = 1; ACTS.push(fn); if (R) req(R) },   /* o.beach: also polled on the beach walk / other areas */
+  walkTo: function (u, v, yaw, pitch) {   /* jump the walker (house or beach mode) to (u, v), facing yaw; free mode */
+    var W = R && R.walk; if (!W) return; delete (R.tw || {}).walk; W.glide = null; W.target = null; W.mode = 'free'; W.u = u; W.v = v; if (yaw != null) W.yaw = yaw; if (pitch != null) W.pitch = pitch;
+    W.air = false; W.vy = 0; W.carry = 0; W.vu = W.vv = 0; W.y = walkGround(R, W);   /* a jump never carries across a teleport (no 3 m fall after a walkTo) */
+    var wr = R.stage.closest('.h3-wrap'); if (wr) paintWalk(wr); req(R) },
   key: function (fn) { KEYS.push(fn) },   /* fn(e, down) → true consumes the key (walk mode only) */
   solid: function (u0, u1, v0, v1, lvl) { var b = [Math.min(u0, u1), Math.max(u0, u1), Math.min(v0, v1), Math.max(v0, v1), lvl || 'f1']; if (R) addSolid(R, b); else SOLQ.push(b); return b },
   unsolid: function (b) { if (!R || !b) return; [R.walls.site, R.solid.f2 || []].forEach(function (L) { var i = L.indexOf(b); if (i >= 0) L.splice(i, 1) }); R.wl = {} },
@@ -1624,5 +1837,18 @@ window.SJHouse3D = {
   ray: function (e) { /* shared centre raycast: a Raycaster from the dot in crosshair mode, else from the event's point */
     if (!R) return null; var T = R.T, r = R.canvas.getBoundingClientRect(), p = window.SJHouse3D.aimXY(e) || [r.left + r.width / 2, r.top + r.height / 2], rc = new T.Raycaster();
     rc.setFromCamera(new T.Vector2((p[0] - r.left) / r.width * 2 - 1, -((p[1] - r.top) / r.height) * 2 + 1), R.cam); return rc }, req: function () { if (R) req(R) },
+  /* jumping (bughunt): r3-world's parkour area can add surfaces / a ground callback / a respawn point */
+  physics: {
+    jump: function () { return R ? jump(R) : false }, onGround: function () { var W = R && R.walk; return !!(W && !W.air) },
+    setSurfaces: function (list) { PHYS.surf = list && list.length ? list : null },   /* [{u0,u1,v0,v1,top}] house frame, top = absolute y; stand on them, and taller ones block */
+    setGround: function (fn) { PHYS.ground = fn || null },   /* fn(u, v, feetY) → surface height under you or null */
+    respawn: function (p) { if (p && p.set) { PHYS.respawn = p.set === true ? { u: p.u, v: p.v, y: p.y, yaw: p.yaw } : null; return } if (R) physRespawn(R, p) },   /* respawn({u,v,y,yaw}) now; respawn({set:true,u,v,…}) = where a fall sends you */
+    setInGame: function (on) { if (R) R.inGame = !!on }, JUMP: JUMP
+  },
+  unstick: function () { return R ? unstick(R, true) : false }, stuck: function () { return stuck(R) },
+  free: function (u, v, lvl) { return R ? walkFree(R, lvl || (R.walk && R.walk.lvl) || 'f1', u, v) : true },   /* is (u, v) a spot the walker can stand on? */
+  freeNear: function (u, v, lvl, max) { return R ? freeNear(R, lvl || (R.walk && R.walk.lvl) || 'f1', u, v, max || 2) : [u, v] },
+  _tops: function (lvl) { if (!R) return []; var L = walkList(R, lvl || 'f1'); return L.map(function (b) { return [b[0], b[1], b[2], b[3], boxTop(R, b, lvl || 'f1')] }) },
+  _clear: function () { var W = R && R.walk; if (!W || W.beach) return null; var L = walkList(R, W.lvl); return { hit: hits(L, W.u, W.v, 0.22), pen: +pen(L, W.u, W.v, 0.22).toFixed(3) } },   /* test hook: is the walker inside a solid? */
   sunAt: sunAt, M: M, _S: S, get _R() { return R }
 };

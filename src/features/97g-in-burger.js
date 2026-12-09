@@ -56,7 +56,7 @@ function paint(all) {
 }
 function add(k) {
   if (rated) { stack = []; rated = ''; paint(true) }
-  if (stack.length >= 14) { I.say('That won\'t fit in a mouth. It doesn\'t fit on the plate either.'); return }
+  if (stack.length >= 14) { I.say('That\'s the limit. 14 layers.'); return }
   var y = topY(), m = layerMesh(k), y1 = y + (k === 'bunT' || k === 'onion' ? 0 : L[k].h / 2);
   stack.push(k); S.pile.add(m); m.position.y = y1 + (I.REDUCE ? 0 : 0.12);
   anim = { m: m, y1: y1, t0: performance.now(), kind: 'drop' }; I.snd('plop'); SJ.buzz && SJ.buzz(4);
@@ -68,22 +68,22 @@ function count(k) { return stack.filter(function (x) { return x === k }).length 
 function rate() {
   var s = stack, n = s.length, notes = [], sc = 7, pat = count('patty'), first = s[0], last = s[n - 1], bun = { bunB: 1, bunT: 1 };
   var buns = count('bunB') + count('bunT');
-  if (!pat && buns === n) return 'Bread. 1/10.';
-  if (!pat) { notes.push('No patty. That\'s a salad with a hat.'); sc = 3 }
-  if (pat >= 4) { notes.push('That\'s not a burger, that\'s a dare.'); sc = 5 } else if (pat >= 2) { notes.push('Double. Respect.'); sc += 1 }
-  if (first === 'bunT' && last === 'bunB') { notes.push('Built upside down. It still counts.'); sc -= 1 }
+  if (!pat && buns === n) return 'That\'s just bread. 1/10.';
+  if (!pat) { notes.push('No patty.'); sc = 3 }
+  if (pat >= 4) { notes.push('Four patties. Jesus.'); sc = 5 } else if (pat >= 2) { notes.push('Double patty.'); sc += 1 }
+  if (first === 'bunT' && last === 'bunB') { notes.push('Built upside down.'); sc -= 1 }
   else if (first === 'bunT') { notes.push('Top bun on the bottom.'); sc -= 2 }
-  else if (!bun[first]) { notes.push('No bottom bun. The plate\'s doing the work.'); sc -= 2 }
+  else if (!bun[first]) { notes.push('No bottom bun.'); sc -= 2 }
   var pi = s.indexOf('patty'), ci = s.indexOf('cheese');
-  if (pat && ci >= 0) { if (ci === pi + 1 || s[ci - 1] === 'patty') { notes.push('Cheese on the patty. Correct.'); sc += 1 } else if (ci < pi) { notes.push('Cheese under the patty. Bold.'); sc -= 1 } }
-  if (s[1] === 'lettuce' && first === 'bunB') notes.push('Lettuce on the bottom bun. Some people swear by it.');
-  if (count('bunB') + count('bunT') > 2) notes.push('Extra bun in the middle. Club style.');
-  if (!count('cheese') && !count('lettuce') && !count('tomato') && !count('onion') && !count('sauce') && pat) { notes.push('Meat and bread. Honest.'); sc -= 1 }
+  if (pat && ci >= 0) { if (ci === pi + 1 || s[ci - 1] === 'patty') { notes.push('Cheese on the patty.'); sc += 1 } else if (ci < pi) { notes.push('Cheese under the patty.'); sc -= 1 } }
+  if (s[1] === 'lettuce' && first === 'bunB') notes.push('Lettuce on the bottom bun.');
+  if (count('bunB') + count('bunT') > 2) notes.push('Extra bun in the middle.');
+  if (!count('cheese') && !count('lettuce') && !count('tomato') && !count('onion') && !count('sauce') && pat) { notes.push('Meat and bread.'); sc -= 1 }
   if (count('sauce') >= 3) { notes.push('That\'s a lot of sauce.'); sc -= 1 }
-  if (n > 11) { notes.push('Won\'t fit in a mouth.'); sc -= 1 }
-  if (!notes.length) notes.push(sc >= 7 ? 'Standard issue. No notes.' : 'It\'s food.');
+  if (n > 11) { notes.push('Way too tall.'); sc -= 1 }
+  if (!notes.length) notes.push(sc >= 7 ? 'Solid.' : 'Meh.');
   sc = Math.max(1, Math.min(9, sc));
-  var tail = sc === 9 ? '9/10. Nobody gets a 10.' : sc + '/10.';
+  var tail = sc === 9 ? '9/10.' : sc + '/10.';
   return (notes.slice(0, 2).join(' ') + ' ' + tail).trim();
 }
 function eat() {
@@ -91,7 +91,7 @@ function eat() {
   anim = { t0: performance.now(), kind: 'eat' }; eaten++; I.snd('sip'); SJHouse3D.req();
   setTimeout(function () {
     stack = []; rated = ''; paint(true); I.panel.paint();
-    I.say(eaten === 1 ? 'Gone. Plate goes in the sink, not next to it.' : eaten === 2 ? 'Burger number two. Pace yourself.' : 'Burger number ' + eaten + '. The grill outside is for everyone.', 3000);
+    I.say(eaten === 1 ? 'Done. Plate in the sink.' : eaten === 2 ? 'Burger number two.' : 'Burger number ' + eaten + '.', 3000);
   }, I.REDUCE ? 0 : 640);
 }
 I.tick(function (r, now) {
@@ -118,7 +118,7 @@ function open() {
   I.look(S.r, { tu: AT.u, tv: AT.v, ty: I.f1y(S.r) + BAR + 0.06, su: kitchen ? AT.u : null, sv: kitchen ? AT.v + 0.72 : null });
   I.panel.open('burger', {
     title: function () { return rated ? 'Rated' : stack.length ? 'Burger · ' + stack.length + ' layer' + (stack.length === 1 ? '' : 's') : 'Make a burger' },
-    line: function () { return rated || (stack.length ? stack.map(function (k) { return L[k].label.toLowerCase() }).join(' · ') : 'Any order. Top bun goes on last, usually.') },
+    line: function () { return rated || (stack.length ? stack.map(function (k) { return L[k].label.toLowerCase() }).join(' · ') : 'Any order. Top bun last.') },
     chips: function () {
       if (rated) return [{ k: 'eat', label: 'Eat it', pri: 1 }, { k: 'again', label: 'Start over' }];
       return ORDER.map(function (k) { return { k: k, label: L[k].label, sw: L[k].sw } }).concat(stack.length ? [{ k: 'again', label: 'Start over' }] : []);

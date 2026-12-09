@@ -48,7 +48,7 @@ var SANS = '"Outfit", system-ui, sans-serif', SERIF = '"Fraunces", Georgia, seri
 
 /* ---------- sound (only with Night sounds on) ---------- */
 var ac = null;
-function soundOn() { try { return !!(window.SJCoqui && SJCoqui.playing()) } catch (e) { return false } }
+function soundOn() { try { return !!(window.SJSound && SJSound.on()) } catch (e) { return false } }
 function snd(kind) {
   if (!soundOn()) return;
   try {
@@ -84,18 +84,19 @@ function say(msg, ms) {
 }
 
 /* ---------- panel: chips at a station ---------- */
-var P = null;   /* { id, el, opts } */
+var P = null, closedT = -1e9;   /* { id, el, opts }; closedT: when a sheet last closed (a station handing straight to another keeps the first home) */
 function panelEl() {
   var st = document.querySelector('#sjHouse3d .h3-stage'); if (!st) return null;
   var el = st.querySelector('.gi-panel');
   if (!el) {
     el = document.createElement('div'); el.className = 'gi-panel'; el.hidden = true;
-    el.innerHTML = '<div class="gi-ph"><b class="gi-pt"></b><button type="button" class="gi-px tap" aria-label="Close">✕</button></div><div class="gi-pl"></div><div class="gi-pc"></div>';
+    el.innerHTML = '<div class="gi-ph"><b class="gi-pt"></b><button type="button" class="gi-px tap" aria-label="Close">✕</button></div><div class="gi-pl"></div><div class="gi-pk" hidden></div><div class="gi-pc"></div><div class="gi-pf">Esc or ✕ to close · or just walk away</div>';
     el.addEventListener('pointerdown', function (e) { e.stopPropagation() });
     el.addEventListener('click', function (e) {
       e.stopPropagation(); var b = e.target.closest('button'); if (!b || !P) return;
       if (b.classList.contains('gi-px')) { close(); return }
       if (b.dataset.k && !b.disabled) { SJ.buzz && SJ.buzz(5); var o = P.opts; o.pick && o.pick(b.dataset.k) }
+      try { st.focus({ preventScroll: true }) } catch (x) { }   /* the chips get rebuilt under the click; keep WASD / Esc on the view */
     });
     st.appendChild(el);
   }
@@ -112,24 +113,31 @@ function paint() {
   if (!P) return; var o = P.opts, el = P.el;
   el.querySelector('.gi-pt').textContent = typeof o.title === 'function' ? o.title() : o.title;
   var line = typeof o.line === 'function' ? o.line() : (o.line || ''); el.querySelector('.gi-pl').textContent = line; el.querySelector('.gi-pl').hidden = !line;
+  var hx = typeof o.html === 'function' ? o.html() : (o.html || ''), pk = el.querySelector('.gi-pk'); if (pk._h !== hx) { pk._h = hx; pk.innerHTML = hx } pk.hidden = !hx;   /* optional rich block (e.g. the leaderboard table); caller escapes */
   var chips = (typeof o.chips === 'function' ? o.chips() : o.chips) || [], fine = !(window.matchMedia && matchMedia('(pointer:coarse)').matches);
   var h = chips.map(function (c, i) {
     return '<button type="button" class="gi-chip tap' + (c.pri ? ' pri' : '') + (c.on ? ' on' : '') + (c.cls ? ' ' + c.cls : '') + '" data-k="' + SJ.esc(c.k) + '"' + (c.off ? ' disabled' : '') + '>' +
-      (c.sw ? '<i class="gi-sw" style="background:' + c.sw + '"></i>' : '') + SJ.esc(c.label) + (fine && i < 9 ? '<kbd>' + (i + 1) + '</kbd>' : '') + '</button>';
+      (c.sw ? '<i class="gi-sw" style="background:' + c.sw + '"></i>' : '') + SJ.esc(c.label) + (fine && i < 10 ? '<kbd>' + ((i + 1) % 10) + '</kbd>' : '') + '</button>';
   }).join('');
   var pc = el.querySelector('.gi-pc'); if (pc._h !== h) { pc._h = h; pc.innerHTML = h }
 }
 function close(silent) {
   if (!P) return; var o = P.opts; P.el.hidden = true; P.el.parentNode.classList.remove('gi-open'); P = null; var r = rec(); if (r) r.ginPanel = null;
   SJHouse3D.ui && SJHouse3D.ui(false);
+  closedT = performance.now(); if (!P) setTimeout(function () { if (!P) stepBack() }, 0);   /* not when one station hands straight to another (fridge → mix) */
   if (!silent && o.close) { try { o.close() } catch (e) { } }
 }
 /* Esc with a sheet open closes only the sheet (not the walk, not full screen): window capture runs before everything */
-window.addEventListener('keydown', function (e) { if (P && e.key === 'Escape') { close(); e.preventDefault(); e.stopImmediatePropagation() } }, true);
+window.addEventListener('keydown', function (e) {
+  if (e.key !== 'Escape') return;
+  if (P) { close(); e.preventDefault(); e.stopImmediatePropagation(); return }
+  /* the sheet closed itself a moment ago (Done, you walked off): a second Esc meant for the sheet shouldn't throw you out of the walk */
+  if (performance.now() - closedT < 900 && inHouseWalk(walk())) { e.preventDefault(); e.stopImmediatePropagation() }
+}, true);
 SJHouse3D && SJHouse3D.key && SJHouse3D.key(function (e, down) {
   if (!P) return false;
-  if (/^[1-9]$/.test(e.key)) {
-    if (down && !e.repeat) { var b = P.el.querySelectorAll('.gi-chip')[+e.key - 1]; if (b && !b.disabled) b.click() }
+  if (/^[0-9]$/.test(e.key)) {   /* 1–9, and 0 for a 10th chip (Mix: Dump it) */
+    if (down && !e.repeat) { var b = P.el.querySelectorAll('.gi-chip')[e.key === '0' ? 9 : +e.key - 1]; if (b && !b.disabled) b.click() }
     return true;
   }
   return P.opts.key ? P.opts.key(e, down) : false;
@@ -138,7 +146,7 @@ SJHouse3D && SJHouse3D.key && SJHouse3D.key(function (e, down) {
 tickers.push(function (r, now) {
   if (!P) return false;
   if (now - (P.t || 0) < 250) return false; P.t = now;
-  var w = r.walk; if (!inHouseWalk(w) || (P.opts.near && !P.opts.near(r, w))) close();
+  var w = r.walk; if (!(P.opts.beach ? !!(w && !w.over) : inHouseWalk(w)) || (P.opts.near && !P.opts.near(r, w))) close();   /* opts.beach: a sheet out on the beach walk / La Placita (r3-world) */
   return false;
 });
 
@@ -202,8 +210,8 @@ function labelMat(r, k, bg, fg, text, sub, slim) {   /* a can/bottle wrap: plain
   var t = tex(r, 'lbl_' + k, 256, 128, function (g, w, h) {
     g.fillStyle = bg; g.fillRect(0, 0, w, h);
     g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.font = '800 ' + (text.length > 9 ? 26 : 34) + 'px ' + SANS; g.fillText(text, w * 0.25, h * 0.45); g.fillText(text, w * 0.75, h * 0.45);
-    if (sub) { g.font = '600 15px ' + SANS; g.fillText(sub, w * 0.25, h * 0.72); g.fillText(sub, w * 0.75, h * 0.72) }
+    g.font = '800 34px ' + SANS; var fz = Math.max(14, Math.min(34, Math.floor(34 * 96 / (g.measureText(text).width || 96)))); g.font = '800 ' + fz + 'px ' + SANS; g.fillText(text, w * 0.25, h * 0.45); g.fillText(text, w * 0.75, h * 0.45);   /* fit ~96 px: a can shows about a third of its wrap (r3-world) */
+    if (sub) { g.font = '600 ' + Math.max(10, Math.min(15, Math.floor(15 * 100 / (g.measureText(sub).width || 100)))) + 'px ' + SANS; g.fillText(sub, w * 0.25, h * 0.72); g.fillText(sub, w * 0.75, h * 0.72) }
   });
   return mat(r, 'lblm_' + k, '#ffffff', { map: t, r: 0.35, m: 0.25 });
 }
@@ -223,10 +231,30 @@ function can(r, kind) {
 
 /* ---------- look at a station: glide to a spot (unless seated) and aim so the thing sits in the top half, above the sheet ---------- */
 var lookA = null, DEG = Math.PI / 180;
+var lookHome = null;   /* where you stood before a station stepped you in */
+/* a free spot for a station's stand point: the nearest one that isn't inside a solid */
+function freeSpot(lvl, u, v, tu, tv) {
+  var H = window.SJHouse3D; if (!H || !H.free || H.free(u, v, lvl)) return [u, v];
+  return H.freeNear(u, v, lvl, 2) || [u, v];   /* nearest free spot (the fridge aisle is narrow: backing straight off would put you in the counter) */
+}
+function stepBack() {
+  var r = rec(), W = r && r.walk, h = lookHome; lookHome = null;
+  if (W && h && !W.seat && (W.lvl !== h.lvl || Math.hypot(W.u - h.tu, W.v - h.tv) > 0.4)) {   /* you walked off yourself: stay put, but lift your eyes off the counter */
+    if (W.pitch < -25) { lookA = { t0: performance.now(), ms: REDUCE ? 0 : 220, a: { u: W.u, v: W.v, yaw: W.yaw, pitch: W.pitch }, b: { u: W.u, v: W.v, yaw: W.yaw, pitch: -15 }, look: 1 }; SJHouse3D.req() }
+    return;
+  }
+  if (!W || !h || W.seat) return;
+  if (window.SJHouse3D && SJHouse3D.free && !SJHouse3D.free(h.u, h.v, h.lvl)) { var fn = SJHouse3D.freeNear(h.u, h.v, h.lvl, 2); if (fn) { h.u = fn[0]; h.v = fn[1] } }   /* land on a free spot */
+  lookA = { t0: performance.now(), ms: REDUCE ? 0 : 220, a: { u: W.u, v: W.v, yaw: W.yaw, pitch: W.pitch }, b: { u: h.u, v: h.v, yaw: W.yaw, pitch: Math.max(-20, Math.min(10, W.pitch)) } };
+  SJHouse3D.req();
+}
 function look(r, o) {   /* o: { tu, tv, ty (absolute y), su, sv (where to stand; skipped when seated), drop (deg below the target, default 13) } */
   var W = r && r.walk; if (!W) return;
   delete (r.tw || {}).walk; W.target = null;
   var seated = !!W.seat, u = seated || o.su == null ? W.u : o.su, v = seated || o.sv == null ? W.v : o.sv, eye = seated ? W.seat.eye : W.y + 1.6;
+  if (!seated && o.su != null) { var fs = freeSpot(W.lvl, u, v, o.tu, o.tv); u = fs[0]; v = fs[1] }   /* never stand you inside the counter / fridge (bughunt) */
+  /* a station that steps you in close (into the counter, up to the cup) puts you back where you stood when it closes */
+  if (u !== W.u || v !== W.v) { if (!((P || performance.now() - closedT < 60) && lookHome)) lookHome = { u: W.u, v: W.v, lvl: W.lvl, tu: u, tv: v }; else { lookHome.tu = u; lookHome.tv = v } } else if (!P) lookHome = null;
   var yaw = Math.atan2(o.tu - u, o.tv - v) / DEG, dist = Math.hypot(o.tu - u, o.tv - v), pitch = Math.atan2(o.ty - eye, dist) / DEG - (o.drop == null ? 13 : o.drop);
   yaw = W.yaw + (((yaw - W.yaw) % 360 + 540) % 360 - 180);
   lookA = { t0: performance.now(), ms: REDUCE ? 0 : 260, a: { u: W.u, v: W.v, yaw: W.yaw, pitch: W.pitch }, b: { u: u, v: v, yaw: yaw, pitch: Math.max(-70, pitch) } };
@@ -235,12 +263,12 @@ function look(r, o) {   /* o: { tu, tv, ty (absolute y), su, sv (where to stand;
 tickers.push(function (r, now) {
   if (!lookA) return false; var W = r.walk; if (!W) { lookA = null; return false }
   var t = lookA.ms ? Math.min(1, (now - lookA.t0) / lookA.ms) : 1, e = 1 - Math.pow(1 - t, 3), a = lookA.a, b = lookA.b;
-  W.u = a.u + (b.u - a.u) * e; W.v = a.v + (b.v - a.v) * e; W.yaw = a.yaw + (b.yaw - a.yaw) * e; W.pitch = a.pitch + (b.pitch - a.pitch) * e;
+  if (!lookA.look) { W.u = a.u + (b.u - a.u) * e; W.v = a.v + (b.v - a.v) * e; W.yaw = a.yaw + (b.yaw - a.yaw) * e } W.pitch = a.pitch + (b.pitch - a.pitch) * e;   /* look:1 = eyes only, keep walking */
   if (t >= 1) { lookA = null; return false } return true;
 });
 
 window.SJIn = {
-  look: look,
+  look: look, lookCancel: function () { lookA = null; lookHome = null },
   ready: function (b) { builders.push(b); var r = rec(); if (r && r._gin) { try { b(r, r.T) } catch (e) { console.warn(e) } SJHouse3D.req() } },
   tick: function (fn) { tickers.push(fn) }, rec: rec, walk: walk, inHouseWalk: inHouseWalk, dark: dark, REDUCE: REDUCE,
   mat: mat, tex: tex, snd: snd, say: say, SANS: SANS, SERIF: SERIF,

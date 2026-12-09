@@ -1,0 +1,31 @@
+/* 97i-play: "Walk around the house" Home card */
+.pl-card{position:relative;overflow:hidden;background:linear-gradient(160deg,color-mix(in srgb,var(--turq) 14%,var(--card)),var(--card) 60%)!important;border:1.5px solid color-mix(in srgb,var(--turq) 40%,var(--line))!important}
+.pl-h{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:4px}
+.pl-h h3{margin:0}
+.pl-n{font:800 14px var(--sans);color:var(--turq);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pl-p{margin:4px 0 10px;color:var(--soft);font:500 14px/1.4 var(--sans)}
+.pl-qh{font:800 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 2px}
+.pl-q{list-style:none;margin:0 0 12px;padding:0}
+.pl-q li{display:flex;gap:10px;align-items:flex-start;padding:8px 2px;border-top:1px dashed var(--line)}
+.pl-q li:first-child{border-top:0}
+.pl-q b{display:block;font:650 14px/1.3 var(--sans);color:var(--ink)}
+.pl-q i{display:block;font:500 12.5px/1.35 var(--sans);font-style:normal;color:var(--muted);margin-top:2px}
+.pl-b{flex:none;margin-top:1px;width:18px;height:18px;border-radius:50%;border:2px dashed color-mix(in srgb,var(--turq) 60%,var(--line))}
+.pl-go{display:flex;gap:8px;flex-wrap:wrap}
+.pl-btn{flex:1 1 auto;min-height:48px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card2);color:var(--ink);font:700 15px var(--sans);display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+.pl-btn.pri{flex:2 1 auto;border:0;background:var(--accent);color:#fff;box-shadow:0 4px 0 color-mix(in srgb,var(--accent) 70%,#000)}
+[data-theme="dark"] .pl-btn.pri{color:#05201C}
+.pl-btn.pri:active{transform:translateY(3px);box-shadow:0 1px 0 color-mix(in srgb,var(--accent) 70%,#000)}
+.pl-btn:focus-visible{outline:2px solid var(--turq);outline-offset:2px}
+/* top bar Play: same shape as Tell Griffin, filled accent so it reads as the fun button */
+.pl-top{background:var(--accent)!important;color:#fff!important;border-color:transparent!important}
+.pl-top .sji{fill:currentColor;stroke:none}
+[data-theme="dark"] .pl-top{color:#05201C!important}
+.pl-lb{list-style:none;margin:0 0 12px;padding:0}
+.pl-lb li{display:flex;align-items:center;gap:8px;padding:6px 2px;border-top:1px dashed var(--line);font:500 13.5px var(--sans);font-variant-numeric:tabular-nums}
+.pl-lb li:first-child{border-top:0}
+.pl-lb li.me{font-weight:700;color:var(--ink)}
+.pl-lb i{width:9px;height:9px;border-radius:50%;flex:none}
+.pl-lb b{flex:1;font-weight:650;color:var(--ink)}
+.pl-lb span{color:var(--muted)}
+.pl-lb .pl-lr{width:16px;color:var(--muted);font-weight:800}

@@ -35,6 +35,7 @@ try {
     await sleep(500);
     res = await ev(`(function(){ if (!window.SJHouse3D) return null; var w = document.getElementById('sjHouse3d');
       if (w && !window.SJHouse3D._R) { window.SJHouse3D.start(); return null }
+      var R0 = window.SJHouse3D._R; if ((window.SJIn && !R0._gin) || (window.SJOut && !R0._gout)) return null;   /* wait for the party pieces (97g-in / 97g-out) to add their solids */
       var r = window.SJHouse3D.reach(); return r ? JSON.stringify(r) : null })()`);
   }
   if (!res) throw new Error('3D never started (no SJHouse3D / WebGL?)');

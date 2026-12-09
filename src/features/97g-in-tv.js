@@ -6,21 +6,21 @@
 var SJ = window.SJ, I = window.SJIn; if (!SJ || !I || !window.SJHouse3D || !SJHouse3D.act) return;
 var MOVIES = [
   ['Jaws', 1975, 124, 'Beach · thriller', 'A shark eats a beach town\'s summer. The mayor keeps the beaches open anyway.', '#0E3A52'],
-  ['Ocean\'s Eleven', 2001, 116, 'Heist', 'Eleven guys rob the vault under three Las Vegas casinos in one night. Good suits.', '#3B2A14'],
+  ['Ocean\'s Eleven', 2001, 116, 'Heist', 'Eleven guys rob the vault under three Las Vegas casinos in one night.', '#3B2A14'],
   ['Point Break', 1991, 122, 'Surf · heist', 'An FBI agent learns to surf to catch bank robbers who surf.', '#123E4A'],
   ['Forgetting Sarah Marshall', 2008, 111, 'Vacation · comedy', 'He gets dumped, flies to Hawaii to get over it, and she\'s at the same resort.', '#1F4A3A'],
   ['Pirates of the Caribbean: The Curse of the Black Pearl', 2003, 143, 'Caribbean · adventure', 'A blacksmith and a drunk pirate chase cursed pirates around the Caribbean.', '#2A2338'],
-  ['The Italian Job', 2003, 111, 'Heist', 'A crew steals its gold back from the guy who stole it from them. Mostly with Minis.', '#3A1E1E'],
+  ['The Italian Job', 2003, 111, 'Heist', 'A crew steals its gold back from the guy who stole it from them.', '#3A1E1E'],
   ['Into the Blue', 2005, 110, 'Bahamas · thriller', 'Divers in the Bahamas find a shipwreck and, nearby, a plane full of cocaine.', '#0B4660'],
-  ['Mamma Mia!', 2008, 108, 'Greek island · musical', 'A bride on a Greek island invites three men who might be her dad. Then ABBA.', '#4A2D52'],
+  ['Mamma Mia!', 2008, 108, 'Greek island · musical', 'A bride on a Greek island invites the three guys who might be her dad. All ABBA songs.', '#4A2D52'],
   ['Fast Five', 2011, 130, 'Heist', 'The crew drags a bank vault through Rio with two cars. Most of "Rio" was shot in Puerto Rico.', '#2B2B2B'],
   ['Blue Crush', 2002, 104, 'Surf', 'A surfer on Oahu\'s North Shore trains for one big contest at Pipeline.', '#0F4F5C'],
-  ['Couples Retreat', 2009, 113, 'Vacation · comedy', 'Four couples book a tropical resort. The couples therapy is not optional.', '#2F4A2B'],
-  ['The Talented Mr. Ripley', 1999, 139, 'Italian coast · thriller', 'He\'s paid to bring a rich kid home from Italy. He doesn\'t.', '#3D3220'],
+  ['Couples Retreat', 2009, 113, 'Vacation · comedy', 'Four couples book a tropical resort that turns out to be couples therapy.', '#2F4A2B'],
+  ['The Talented Mr. Ripley', 1999, 139, 'Italian coast · thriller', 'He\'s paid to bring a rich kid home from Italy and takes over his life instead.', '#3D3220'],
   ['Baby Driver', 2017, 113, 'Heist', 'A getaway driver times every job to whatever\'s in his headphones.', '#3A1427'],
   ['Fool\'s Gold', 2008, 112, 'Caribbean · treasure', 'A broke treasure hunter and his ex chase a sunken Spanish fortune around the Caribbean.', '#14485A'],
-  ['Now You See Me', 2013, 115, 'Heist', 'Four magicians rob a bank on stage, in front of an audience, and the FBI is annoyed.', '#1E2540'],
-  ['The Beach', 2000, 119, 'Thailand · drama', 'A backpacker finds a secret island commune. It goes badly.', '#1C4A48']
+  ['Now You See Me', 2013, 115, 'Heist', 'Four magicians rob a bank on stage, in front of an audience, and the FBI goes after them.', '#1E2540'],
+  ['The Beach', 2000, 119, 'Thailand · drama', 'A backpacker finds a secret island commune and it all falls apart.', '#1C4A48']
 ];
 var S = null, idx = 0, on = false, playing = null;
 
@@ -79,7 +79,7 @@ function flip(d) { playing = null; idx = (idx + d + MOVIES.length) % MOVIES.leng
 function play() {
   if (!on) show(true);
   playing = idx; repaint(); I.panel.paint(); SJ.buzz && SJ.buzz(8);
-  var m = MOVIES[idx]; I.say(m[0].length > 34 ? 'Now playing. Nobody leaves for ' + rt(m[2]) + '.' : m[0] + '. ' + rt(m[2]) + '. Nobody touch the remote.', 3000);
+  var m = MOVIES[idx]; I.say(m[0].length > 34 ? 'Now playing. ' + rt(m[2]) + '.' : m[0] + '. ' + rt(m[2]) + '.', 3000);
 }
 
 function inLiving(W) { return W.lvl === 'f1' && W.u < -0.4 && W.u > -4.2 && W.v > -5.5 && W.v < -1.2 }
@@ -90,7 +90,7 @@ function offer(r, W, ctx) {
   if (!seated && (W.seat || !inLiving(W) && !(W.lvl === 'f1' && W.u < 0 && W.v > -1.3 && W.v < 1.6))) return null;   /* the kitchen sees the TV too */
   if (!seated && SJHouse3D.facing(W, S.u, S.v) > 32) return null;
   if (ctx.aim && !seated) { var h = ctx.hit(); if (!h || (h.object !== S.scr && h.object !== S.scr.parent)) return null }
-  return { id: 'tv', label: on ? 'Remote' : 'Watch something', d: seated ? 0.5 : 0.6 + SJHouse3D.facing(W, S.u, S.v) / 60, run: open };
+  return { id: 'tv', label: on ? 'Remote' : 'Watch something', d: seated ? 0.5 : 1.1 + SJHouse3D.facing(W, S.u, S.v) / 60, run: open };   /* a chair right in front of you wins over the TV across the room */
 }
 function open() {
   var r = I.rec(), W = r && r.walk;

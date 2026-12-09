@@ -43,7 +43,9 @@ function applyRemote(m) {
   if (ch) { A[me] = mine; LS.set('sjEggs', eg); LS.set('sjSecrets', A) }
   return ch;
 }
-function reloadOnce(tag) { if (ss().getItem('sjSecretsReload') === tag) return; ss().setItem('sjSecretsReload', tag); location.reload() }
+/* never yank someone out of the 3D walk: wait until they've left it (and no game sheet is open) before reloading */
+function busyNow() { var H = window.SJHouse3D; return !!((H && H._R && H._R.walk) || document.querySelector('.h3-wrap.walking,.gi-open')) }
+function reloadOnce(tag) { if (ss().getItem('sjSecretsReload') === tag) return; if (busyNow()) { setTimeout(function () { reloadOnce(tag) }, 2000); return } ss().setItem('sjSecretsReload', tag); location.reload() }
 var busy = false;
 function push() {
   var me = SJ.who(); if (!me || busy) return Promise.resolve();

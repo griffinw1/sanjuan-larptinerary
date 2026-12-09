@@ -1,0 +1,30 @@
+/* 97h-sys-health: the health row under the drunk meter, the hit flash, the blackout tunnel */
+.hh-pair{display:flex;flex-direction:column;gap:4px;pointer-events:auto}
+.hh-pair .hx-meter{flex:none}
+.hh-meter{pointer-events:auto;min-height:24px;display:flex;align-items:center;gap:10px;padding:3px 10px;border-radius:10px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 90%,transparent);color:var(--ink);cursor:pointer;text-align:left;box-shadow:0 2px 10px rgba(0,0,0,.12);font-family:var(--sans)}
+.hh-lab{flex:none;min-width:58px;font:700 10px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.hh-bar{display:block;flex:1;height:4px;border-radius:2px;background:color-mix(in srgb,var(--ink) 12%,transparent);overflow:hidden}
+.hh-bar i{display:block;height:100%;width:100%;transform-origin:left;border-radius:2px;background:#3E9E5C;transition:transform .4s var(--ease,ease),background-color .4s}
+.hh-meter[data-l="1"] .hh-bar i{background:#D9A33A}
+.hh-meter[data-l="2"] .hh-bar i{background:#E8705A}
+.hh-meter[data-l="3"] .hh-bar i{background:#C0392B}
+.hh-meter[data-l="2"] .hh-lab,.hh-meter[data-l="3"] .hh-lab{color:var(--coral,#E8705A)}
+.hh-meter:focus-visible{outline:2px solid var(--turq);outline-offset:2px}
+.hh-meter.hh-ow{animation:hhOw .45s ease}
+@keyframes hhOw{0%,100%{transform:none}25%{transform:translateX(-3px)}60%{transform:translateX(2px)}}
+.hh-hit{position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 50%,transparent 50%,rgba(170,20,20,.38))}
+.hh-hit.on{animation:hhHit .5s ease-out}
+@keyframes hhHit{0%{opacity:1}100%{opacity:0}}
+.hh-out{position:absolute;inset:0;z-index:8;pointer-events:none;display:grid;place-items:center;visibility:hidden}
+.hh-out.on{pointer-events:auto;visibility:visible}
+.hh-tun{position:absolute;inset:0;opacity:0;--r:62%;background:radial-gradient(circle at 50% 50%,rgba(0,0,0,0) var(--r),#000 calc(var(--r) + 22%))}
+.hh-out.rm .hh-tun{background:#000}
+.hh-out span{position:relative;color:#e7ecef;font:600 15px var(--sans);letter-spacing:.04em;opacity:0;transition:opacity .5s}
+.hh-out.txt span{opacity:.9}
+@media(max-width:560px){
+  .hh-pair{flex:1;min-width:110px;gap:3px}
+  .hh-pair .hx-meter{min-height:30px}
+  .hh-meter{min-height:20px;padding:2px 8px;gap:8px}
+  .hh-lab{min-width:52px;font-size:9.5px}
+}
+@media(prefers-reduced-motion:reduce){.hh-bar i,.hh-out span{transition:none}.hh-meter.hh-ow,.hh-hit.on{animation:none}}

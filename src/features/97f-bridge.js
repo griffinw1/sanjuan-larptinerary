@@ -21,7 +21,8 @@ function walkIn(kind) {
     if (w && window.SJHouse3D) {
       if (!SJHouse3D._R) SJHouse3D.start();
       if (SJHouse3D._R) {
-        w.scrollIntoView({ block: 'start', behavior: 'instant' });
+        var tb = document.querySelector('.topbar'), th = tb ? tb.getBoundingClientRect().bottom : 0;   /* below the sticky top bar, not under it */
+        window.scrollTo({ top: Math.max(0, w.getBoundingClientRect().top + window.scrollY - Math.max(0, th) - 6), behavior: 'instant' });
         if (kind === 'b') SJHouse3D.beach(0); else SJHouse3D.walk(0);
         return;
       }

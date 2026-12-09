@@ -4,12 +4,12 @@
    Hit boxes live on layer 5 (never drawn, skipped by other raycasts) at the doorA / doorB label spots; no per-frame work beyond the caption hold. */
 var SJ = window.SJ; if (!SJ) return;
 var G = null, ac = null, hold = null;
-function sound() { try { return !!(window.SJCoqui && SJCoqui.playing()) } catch (e) { return false } }
+function sound() { try { return !!(window.SJSound && SJSound.on()) } catch (e) { return false } }
 function line() {
   var C = SJ.T.countdown || {}, now = SJ.now ? +SJ.now() : Date.now(), s = Date.parse(C.start), e = Date.parse(C.end);
   var q = /[?&]now=([^&]+)/.exec(location.search); if (q) { var t = Date.parse(decodeURIComponent(q[1])); if (!isNaN(t)) now = t }
   if (now >= e) return 'Checked out.';
-  if (now >= s) return 'It\'s open. You live here now.';
+  if (now >= s) return 'It\'s open.';
   var h = Math.floor((s - now) / 36e5), d = Math.floor(h / 24); h -= d * 24;
   return 'Nobody\'s home. ' + d + ' day' + (d === 1 ? '' : 's') + ', ' + h + ' hour' + (h === 1 ? '' : 's') + '.';
 }

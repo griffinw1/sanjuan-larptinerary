@@ -8,8 +8,8 @@ var SJ = window.SJ, I = window.SJIn; if (!SJ || !I || !window.SJHouse3D || !SJHo
 var DEG = Math.PI / 180, DIRY = { N: 0, S: 180, E: 90, W: -90 }, OPP = { N: 'S', S: 'N', E: 'W', W: 'E' };
 var SEATS = null, cur = null, anim = null;
 var LINE = {
-  stool: 'Bar stool. Good posture, briefly.', chair: 'Sat down.', sofa: 'Couch. You might not get up.', futon: 'The futon. It\'s fine.',
-  ottoman: 'On the ottoman. Bold.', tub: 'Tub chair, in the shade.', lounger: 'Lounger. Sunscreen is your problem.'
+  stool: 'Bar stool.', chair: 'Sat down.', sofa: 'Couch.', futon: 'The futon.',
+  ottoman: 'Ottoman.', tub: 'Tub chair, in the shade.', lounger: 'Lounger.'
 };
 var LABEL = { stool: 'Sit at the bar', chair: 'Sit down', sofa: 'Sit on the couch', futon: 'Sit on the futon', ottoman: 'Sit on the ottoman', tub: 'Sit in the shade', lounger: 'Take a lounger' };
 

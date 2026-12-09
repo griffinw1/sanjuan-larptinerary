@@ -1,0 +1,124 @@
+/* 97h-sys: one HUD for the house walk. Top right: clock + drunk meter + quests. Bottom centre: hotbar above the walk bar. */
+.hx-hud{position:absolute;z-index:4;right:8px;top:60px;width:232px;display:flex;flex-direction:column;gap:6px;pointer-events:none;font-family:var(--sans)}
+.hx-hud[hidden],.hx-hot[hidden]{display:none}
+.hx-top{display:flex;gap:6px;align-items:stretch;justify-content:flex-end;pointer-events:auto}
+.hx-clock{flex:1;display:grid;place-items:center;min-height:36px;min-width:64px;padding:0 9px;white-space:nowrap;border-radius:12px;background:color-mix(in srgb,var(--card) 90%,transparent);border:1px solid var(--line);color:var(--ink);font:700 12px var(--sans);font-variant-numeric:tabular-nums;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.hx-meter{pointer-events:auto;min-height:32px;display:flex;flex-direction:row;align-items:center;gap:10px;padding:6px 10px;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 90%,transparent);color:var(--ink);cursor:pointer;text-align:left;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.hx-mbar{display:block;flex:1;height:6px;border-radius:3px;background:color-mix(in srgb,var(--ink) 12%,transparent);overflow:hidden}
+.hx-mbar i{display:block;height:100%;width:100%;transform-origin:left;border-radius:3px;background:linear-gradient(90deg,#3FB8AF,#E9B949 45%,#E8705A 75%,#C0392B);background-size:212px 100%;transition:transform .4s var(--ease,ease)}
+.hx-mlab{flex:none;min-width:58px;font:700 11px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.hx-meter[data-l="3"] .hx-mlab,.hx-meter[data-l="4"] .hx-mlab{color:var(--coral,#E8705A)}
+.hx-q{pointer-events:auto;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 90%,transparent);box-shadow:0 2px 10px rgba(0,0,0,.12);overflow:hidden}
+.hx-qh{display:flex;align-items:center;gap:8px;width:100%;min-height:36px;padding:0 10px;border:0;background:transparent;color:var(--ink);cursor:pointer;font:700 12px var(--sans);letter-spacing:.04em;text-transform:uppercase}
+.hx-qh b{font-weight:800}
+.hx-qs{display:none;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-transform:none;letter-spacing:0;font-weight:600;color:var(--ink);text-align:left}
+.hx-q.shut .hx-qs{display:block}
+.hx-qn{margin-left:auto;color:var(--soft);font-variant-numeric:tabular-nums}
+.hx-qc{width:8px;height:8px;border-right:2px solid var(--soft);border-bottom:2px solid var(--soft);transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}
+.hx-q.shut .hx-qc{transform:rotate(-45deg)}
+.hx-q.shut .hx-ql{display:none}
+.hx-ql{list-style:none;margin:0;padding:0 10px 8px;display:flex;flex-direction:column;gap:6px}
+.hx-ql li{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:8px;row-gap:3px;padding-top:6px;border-top:1px dashed var(--line);cursor:pointer;font:600 13px/1.25 var(--sans);color:var(--ink)}
+.hx-ql li:first-child{border-top:0;padding-top:0}
+.hx-qt{grid-column:1/-1}
+.hx-qp{display:block;height:4px;border-radius:2px;background:color-mix(in srgb,var(--ink) 12%,transparent);overflow:hidden}
+.hx-qp i{display:block;height:100%;background:var(--turq,#2BB3A8);transform-origin:left;transition:transform .35s var(--ease,ease)}
+.hx-qk{font:700 11px var(--sans);color:var(--soft);font-variant-numeric:tabular-nums}
+.hx-ql li.bump .hx-qt{animation:hxBump .6s ease}
+@keyframes hxBump{30%{color:var(--turq,#2BB3A8)}}
+.hx-qall{cursor:default!important;color:var(--soft)!important}
+
+.hx-hot{position:absolute;z-index:4;left:50%;bottom:62px;transform:translateX(-50%);display:flex;gap:4px;align-items:flex-end;padding:4px;border-radius:16px;background:color-mix(in srgb,var(--card) 82%,transparent);border:1px solid var(--line);box-shadow:0 4px 18px rgba(0,0,0,.18)}
+.hx-hot::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 4px);transform:translateX(-50%);white-space:nowrap;font:600 12px var(--sans);color:var(--ink);background:color-mix(in srgb,var(--card) 92%,transparent);padding:3px 8px;border-radius:8px;opacity:0;transition:opacity .15s;pointer-events:none}
+.hx-hot:hover::after{opacity:1}
+.hx-hot[data-tip=""]::after{display:none}
+.h3-stage:has(.h3-act:not([hidden])) .hx-hot::after{display:none}   /* never over the action pill (bughunt) */
+.hx-hot.game{opacity:0;pointer-events:none;transform:translate(-50%,12px);transition:opacity .2s,transform .2s}
+.h3-wrap.hx-on.hx-game .h3-act{bottom:70px}
+.hx-slot{position:relative;width:44px;height:44px;border-radius:11px;border:1.5px solid transparent;background:color-mix(in srgb,var(--ink) 7%,transparent);display:grid;place-items:center;cursor:pointer;color:var(--ink);padding:0}
+.hx-slot.empty{background:color-mix(in srgb,var(--ink) 4%,transparent);border-color:color-mix(in srgb,var(--ink) 12%,transparent)}
+.hx-slot.sel{border-color:var(--ink);background:color-mix(in srgb,var(--card) 100%,transparent)}
+.hx-slot.pop{animation:hxPop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes hxPop{0%{transform:scale(.7)}100%{transform:scale(1)}}
+.hx-ic{width:26px;height:26px;display:block}
+.hx-ic.sm{width:18px;height:18px;display:inline-block;vertical-align:-4px;margin-right:4px}
+.hx-n{position:absolute;right:3px;bottom:2px;font:800 11px/1 var(--sans);color:var(--ink);font-variant-numeric:tabular-nums}
+.hx-slot kbd{position:absolute;left:4px;top:3px;font:700 9px/1 var(--sans);color:var(--soft);background:none}
+.hx-bagb{margin-left:4px;background:transparent;border:1.5px dashed var(--line)}
+.hx-hand{max-width:150px;min-height:44px;padding:4px 10px;border-radius:11px;border:1.5px solid color-mix(in srgb,var(--coral,#E8705A) 55%,var(--line));background:color-mix(in srgb,var(--card) 100%,transparent);color:var(--ink);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;cursor:pointer;text-align:left;margin-right:4px}
+.hx-hand small{font:700 9px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.hx-hand span{font:600 12px/1.2 var(--sans);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:130px}
+.hx-slot:focus-visible,.hx-hand:focus-visible,.hx-meter:focus-visible,.hx-qh:focus-visible{outline:2px solid var(--turq);outline-offset:2px}
+
+.hx-toast{position:absolute;z-index:6;left:50%;top:140px;transform:translate(-50%,-8px);min-width:220px;max-width:min(380px,calc(100% - 24px));padding:10px 16px 11px;border-radius:14px;background:var(--card);border:1px solid color-mix(in srgb,var(--turq,#2BB3A8) 60%,var(--line));box-shadow:0 10px 30px rgba(0,0,0,.25);display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.hx-toast.on{opacity:1;transform:translate(-50%,0)}
+.hx-tk{font:800 10px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--turq,#2BB3A8)}
+.hx-toast b{font:700 15px/1.25 var(--sans);color:var(--ink)}
+.hx-ts{font:600 13px var(--sans);color:var(--soft)}
+
+/* make room: the action pill + finds toast + 97g say line sit above the hotbar */
+.h3-wrap.hx-on .h3-act{bottom:126px}
+.h3-wrap.hx-on .ff-toast{bottom:126px}
+.h3-stage.fs .hx-hot{bottom:calc(62px + env(safe-area-inset-bottom,0px))}
+.h3-wrap.hx-on .h3-stage.fs .h3-act{bottom:calc(122px + env(safe-area-inset-bottom,0px))}
+.h3-stage.fs .hx-hud{top:calc(60px + env(safe-area-inset-top,0px))}
+.h3-wrap.wseat .hx-hot{display:none}
+
+/* the 97f curb card sits above the hotbar */
+.h3-wrap.hx-on .fc-card{bottom:126px}
+
+/* sleep fade */
+.hx-fade{position:absolute;inset:0;z-index:7;background:#05080c;opacity:0;pointer-events:none;transition:opacity .9s ease;display:grid;place-items:center}
+.hx-fade.on{opacity:1;pointer-events:auto}
+.hx-fade span{color:#e7ecef;font:600 15px var(--sans);letter-spacing:.04em;opacity:0;transition:opacity .5s .3s}
+.hx-fade.on span{opacity:.9}
+
+/* sunglasses / drunk vignette */
+.hx-tint{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .5s}
+.hx-tint.shades{opacity:1;background:radial-gradient(ellipse at 50% 50%,rgba(60,40,10,.10),rgba(25,15,0,.38));mix-blend-mode:multiply}
+.hx-blur{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity 1.2s;background:radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(20,10,30,.35))}
+.hx-blur.on{opacity:1}
+
+@media(pointer:coarse){
+  .hx-slot kbd,.hx-bagb kbd{display:none}
+  .h3-wrap.hx-on .h3-act{bottom:118px}
+  .h3-wrap.hx-on.wfree .h3-joy{bottom:116px}
+  .h3-wrap.hx-on.wfree .h3-jump,.h3-wrap.hx-on.wfree .h3-stage.fs .h3-jump{bottom:calc(240px + env(safe-area-inset-bottom,0px))}   /* above the raised pad, not on it */
+  .h3-wrap.hx-on.wfree .ff-toast{bottom:240px}
+}
+@media(max-width:560px){
+  .hx-hud{right:6px;left:6px;width:auto;gap:4px;flex-direction:row;flex-wrap:wrap;align-items:stretch}
+  .hx-top{flex:none}
+  .hx-meter{flex:1;min-width:110px}
+  .hx-q{flex:1 0 100%}
+  .hx-ql{max-height:24vh;overflow-y:auto;overscroll-behavior:contain}
+  .h3-wrap.hx-on .fc-card{bottom:172px}
+  .hx-clock{font-size:11px;min-width:0;padding:0 7px}
+  .hx-meter{min-height:32px;padding:5px 8px}
+  .hx-qh{min-height:36px;font-size:11px;gap:6px}
+  .h3-wrap.hx-on .h3-act{bottom:116px;right:10px;left:auto;transform:none;max-width:calc(100% - 150px)}
+  .hx-hot{gap:3px;padding:3px;bottom:58px}
+  .hx-bagb{margin-left:2px}
+  .hx-hand{max-width:66px;padding:4px 6px;margin-right:2px}.hx-hand span{max-width:54px;font-size:11px}
+  .hx-slot,.hx-bagb{width:40px;height:40px}   /* hand chip + 6 slots + bag fit in 390 */
+  .hx-hot{max-width:calc(100% - 12px);overflow-x:auto;scrollbar-width:none}.hx-hot::-webkit-scrollbar{display:none}
+  .hx-ql li{font-size:12px}
+  .hx-toast{top:calc(var(--hx-b,150px) + 50px);min-width:0}
+  .h3-wrap.hx-on .gi-say{top:var(--hx-b,92px)}
+  .h3-stage.fs .hx-hot{bottom:calc(58px + env(safe-area-inset-bottom,0px))}
+}
+}
+body:not([data-x]) [data-theme="dark"] .hx-slot.sel{border-color:var(--turq)}
+@media(prefers-reduced-motion:reduce){.hx-mbar i,.hx-qp i,.hx-toast,.hx-fade,.hx-fade span,.hx-tint,.hx-blur{transition:none}.hx-slot.pop,.hx-ql li.bump .hx-qt{animation:none}}
+
+/* the finds chip (97f) inside the stack */
+.hx-top .ff-chip{position:static;min-height:36px;min-width:48px;padding:0 7px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.12);font-size:13px}
+/* the 97f "Leaving the house" card moves to the left under the caption (the stack owns the top right) */
+.h3-wrap.hx-on .fd-card{right:auto;left:8px;top:var(--cap-b,104px);transform:translateX(-12px)}
+.h3-wrap.hx-on .fd-card.on{transform:none}
+@media(max-width:560px){.h3-wrap.hx-on .fd-card{top:var(--hx-b,150px);max-height:calc(100% - var(--hx-b,150px) - 130px)}}
+
+/* the site's Request-a-room button doesn't float over the full-screen 3D */
+body:has(.h3-stage.fs) .tg-fab{display:none}
+/* phones: quest toasts land under the say line, not on it */
+@media(max-width:560px){.hx-toast{top:calc(var(--hx-b,150px) + 78px)}}

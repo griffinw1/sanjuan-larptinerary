@@ -64,6 +64,7 @@ function wireTap(r) {
 
 /* ---------- say ---------- */
 function say(txt, ms) {
+  txt = String(txt).replace(/([^.])\.\.(?!\.)/g, '$1.');   /* "Anna N." + ". " → one period */
   if (window.SJIn && SJIn.say) { SJIn.say(txt, ms || 2200); return }   /* one say line for indoor + outdoor (party-in's .gi-say) */
   var st = document.querySelector('#sjHouse3d .h3-stage'); if (!st) { SJ.toast && SJ.toast(txt); return }
   if (!sayEl || !st.contains(sayEl)) { sayEl = document.createElement('div'); sayEl.className = 'g-say'; sayEl.setAttribute('role', 'status'); sayEl.setAttribute('aria-live', 'polite'); st.appendChild(sayEl) }
@@ -73,7 +74,7 @@ function say(txt, ms) {
 
 /* ---------- sound: only when the site's sound (Night sounds) is on ---------- */
 var ac = null;
-function soundOn() { try { return !!(window.SJCoqui && SJCoqui.playing()) } catch (e) { return false } }
+function soundOn() { try { return !!(window.SJSound && SJSound.on()) } catch (e) { return false } }
 function ctx() { if (!soundOn()) return null; try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); return ac } catch (e) { return null } }
 function blip(f, ms, type, vol, f2) {
   var a = ctx(); if (!a) return; var t = a.currentTime, o = a.createOscillator(), g = a.createGain();

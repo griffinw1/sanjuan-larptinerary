@@ -110,7 +110,7 @@ function summary() {
   if (!p.length && !d.length) return '';
   var pl = p.length ? avg(p[0]) : 2, pw = p.length ? worst(p[0]) : 0;
   var dl = d.length ? avg(d[0]) : 2;
-  if (pw > 1.4) return 'Burgers are charred. Someone will eat them anyway.';
+  if (pw > 1.4) return 'Burgers are charred.';
   if (pl < 0.2 && dl < 0.2) return 'Still raw. Give it a minute.';
   if (ready()) return 'Done. Plate them.';
   return 'Burgers ' + word(pl) + ', dogs ' + word(dl) + '.';
@@ -154,9 +154,9 @@ O.tick(function (r, now) {
   var heavy = items.some(function (i) { return !i.plated && worst(i) > 1.2 }), t = now / 1000;
   for (var s = 0; s < smoke.length; s++) {
     var sm = smoke[s], ud = sm.userData, k = O.REDUCE ? ud.ph : (t * 0.22 + ud.ph) % 1;
-    sm.position.set(UC + ud.x + Math.sin(t * 0.7 + s) * 0.08 * k, BQ.h + 0.18 + k * 1.3, -(VC + ud.z + k * 0.25));
-    var sc = 0.18 + k * 0.55; sm.scale.set(sc, sc, sc);
-    sm.material.opacity = (O.dark() ? 0.42 : 0.34) * Math.sin(k * Math.PI) * (heavy ? 1.6 : 1) * (out ? 1 : 0);
+    sm.position.set(UC + ud.x * 0.6 + Math.sin(t * 0.7 + s) * 0.06 * k, BQ.h + 0.15 + k * 0.9, -(VC + ud.z + k * 0.25));
+    var sc = 0.1 + k * 0.26;   /* thin wisps, not fog patches (r3-world) */ sm.scale.set(sc, sc, sc);
+    sm.material.opacity = (O.dark() ? 0.3 : 0.24) * Math.sin(k * Math.PI) * (heavy ? 1.4 : 1) * (out ? 1 : 0);
     sm.material.color.copy(heavy ? cols.smokeH : cols.smoke);
   }
   G.coal.emissiveIntensity = O.dark() ? 1.1 + Math.sin(t * 3.1) * 0.15 : 0.7;
