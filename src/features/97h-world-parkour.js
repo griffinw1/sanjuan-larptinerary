@@ -484,6 +484,10 @@ function hitFlag(i, now) {
   I.say('Stage ' + s.k + ' · ' + fmt(s.ms) + (d != null ? ' · ' + vs(d) : ''), 1600);
   paintHud(true);
 }
+/* the best rooftop run of anyone else (synced): what you're chasing */
+var OTH = null;
+function roofLoad() { try { var G = window.SJGames; G && G.stats && G.stats.board(function (rs) { OTH = rs.filter(function (x) { return !x.me && x.s && x.s.x && x.s.x.roof }).sort(function (a, b) { return a.s.x.roof - b.s.x.roof })[0] || null }) } catch (e) { } }
+function roofRec(ms) { if (!OTH) return ''; var t = OTH.s.x.roof; return ms < t ? ' Fastest in the house.' : ' ' + OTH.name + ' has the record: ' + fmt(t) + '.' }
 function finish(now) {
   var R0 = PS.run, s = split(7, now), m = mine(), ms = Math.round(now - R0.t0), old = m.best, oldSplits = (m.bsplits || []).slice(), pb = old == null || ms < old;
   m.runs = (m.runs || 0) + 1; if (pb) { m.best = ms; m.bsplits = R0.splits.slice() } saveMine(m);
@@ -495,7 +499,7 @@ function finish(now) {
   I.snd && I.snd('ice'); SJ.buzz && SJ.buzz(12);
   var rows = R0.splits.map(function (t, i) { var ref = oldSplits[i]; return [String(i + 1), STAGES[i], fmt(t), ref != null ? fmt(ref) : '–', ref != null ? fmtD(t - ref) : '', ref != null && t < ref] });
   rows.push(['', 'Total', fmt(ms), old != null ? fmt(old) : '–', old != null ? fmtD(ms - old) : '', pb && old != null]);
-  finSheet('Rooftop run · ' + fmt(ms), (pb ? (old == null ? 'First full run.' : 'New PB. ' + vs(ms - old) + '.') : vs(ms - old) + ' than your PB.') + ' ' + n + '/3 adoquines.', rows, 'full', 0);
+  finSheet('Rooftop run · ' + fmt(ms), (pb ? (old == null ? 'First full run.' : 'New PB. ' + vs(ms - old) + '.') : vs(ms - old) + ' than your PB.') + ' ' + n + '/3 adoquines.' + roofRec(ms), rows, 'full', 0);
   paintHud(true);
 }
 function finishStage(s) {
@@ -658,7 +662,7 @@ function go() {
       if (r.walk) SJHouse3D.walkExit();
       r.beach = P; PS.y = 10; PS.vy = 0; PS.on = null; PS.onS = null; resetRun(); paintGems();
       SJHouse3D.beach(0).then(function () {
-        hudOn(true); keepFs(fs0); light(r, true); SJHouse3D.req();
+        hudOn(true); keepFs(fs0); light(r, true); SJHouse3D.req(); roofLoad();
         setTimeout(function () { fade(false); going = false; var m = mine(); I.say(m.best != null ? 'PB ' + fmt(m.best) + '.' : 'Seven stages. Turquoise is the route. Shift runs.', 2600) }, 250);
         try { document.dispatchEvent(new CustomEvent('sj:world', { detail: { id: 'parkour', ev: 'arrive' } })) } catch (e) { }
         var m2 = mine(); m2.visited = 1; saveMine(m2);

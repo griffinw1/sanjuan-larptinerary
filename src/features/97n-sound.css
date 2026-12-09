@@ -1,3 +1,0 @@
-.snd-chip{display:inline-flex;align-items:center;justify-content:center;min-height:36px;min-width:40px;padding:0 8px;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 92%,transparent);color:var(--ink);box-shadow:0 2px 10px rgba(0,0,0,.12);cursor:pointer;pointer-events:auto}
-.snd-chip.off{color:var(--muted)}
-.snd-chip:focus-visible{outline:2px solid var(--turq);outline-offset:2px}

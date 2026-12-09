@@ -22,15 +22,18 @@ var ENDS = [{ id: 'A', u: TB.u, v: TB.v0 - 0.48, yaw: 0, at: 'B', sg: 1 }, { id:
 var MODES = {   /* racks: a side may CALL a re-rack when its cups exactly make one of these (once per count) */
   team: { name: 'Team 21', tag: '3 v 3', rows: [6, 5, 4, 3, 2, 1], per: 3, size: 3, wash: true, island: false, elec: false, untilMiss: false, racks: { 15: [5, 4, 3, 2, 1], 10: [4, 3, 2, 1], 6: [3, 2, 1], 3: [2, 1], 1: [1] } },
   duo: { name: '2 v 2', tag: '10 cups', rows: [4, 3, 2, 1], per: 2, size: 2, wash: false, island: true, untilMiss: true, once: true, racks: null },
+  king: { name: 'King of the table', tag: '1 v 1', rows: [3, 2, 1], per: 2, size: 1, wash: false, island: true, untilMiss: true, once: true, racks: null },   /* 6 cups; win and the next one steps up (better every time), lose and it's over */
   solo: { name: 'Solo 10', tag: '1 v 1', rows: [4, 3, 2, 1], per: 2, size: 1, wash: false, island: true, untilMiss: true, once: true, racks: null }
 };
 /* normal pong (2 v 2, Solo): ONE re-rack per side per game, called any time, into the tightest shape for what's left
    (rows alternate so they stagger); at 2 cups everyone gets gents: an automatic front-back line, centred, free */
 var SHAPES = { 9: [4, 3, 2], 8: [3, 2, 3], 7: [2, 3, 2], 6: [3, 2, 1], 5: [3, 2], 4: [1, 2, 1], 3: [2, 1] };
 var GENTS = [1, 1]; GENTS.line = 1;
-MODES.duo.racks = MODES.solo.racks = SHAPES;
+MODES.duo.racks = MODES.solo.racks = MODES.king.racks = SHAPES;
 var NS = 21, WASH = 42;   /* slots: A 0..20, B 21..41, wash 42 */
 var cups = [], P = null, ball = null, ring = null, aim = null, hold = null, fly = null, sideOf = null, GM = null, arcV = null;
+/* pong talks through its scoreboard only: no pop-ups over the table */
+function hush() { }
 var G = 9.8, BR = 0.02, Gm = function () { return window.SJGames };
 
 for (var i0 = 0; i0 < 43; i0++) cups.push({ s: i0 < NS ? 'A' : i0 < 2 * NS ? 'B' : 'W', u: TB.u, v: VC, on: i0 === WASH, out: 0, fu: 0, fv: 0, tu: 0, tv: 0 });
@@ -105,7 +108,7 @@ function paintCups() {
   O.rec() && SJHouse3D.req(); return more;
 }
 function left(s) { var n = 0; for (var i = 0; i < cups.length; i++) if (cups[i].s === s && cups[i].on) n++; return n }
-function rerack(quiet) { fly = null; endGame(true); fullRack('team'); if (!quiet) O.say('Re-racked. 21 a side.') }
+function rerack(quiet) { fly = null; endGame(true); fullRack('team'); if (!quiet) hush('Re-racked. 21 a side.') }
 /* do the cups on side s already sit in this formation? */
 function formed(s, rows) { var base = s === 'A' ? 0 : NS, n = 0; rackPos(s, rows, POS);
   for (var i = 0; i < NS; i++) { var c = cups[base + i]; if (!c.on) continue; n++; var ok = false; for (var j = 0; j < POS.length; j++) if (Math.hypot(POS[j][0] - c.u, POS[j][1] - c.v) < 0.01) { ok = true; break } if (!ok) return false }
@@ -116,7 +119,7 @@ function aiWants(n) { return !GM.M.once || n === 6 || n === 4 || n === 3 }   /* 
 function gents() {   /* 2 cups left on a side: automatic front-back line, centred (doesn't use the one re-rack) */
   if (!GM || GM.phase === 'over') return; ['A', 'B'].forEach(function (s) {
     if (left(s) !== 2 || GM.racked[s].g || formed(s, GENTS)) return; GM.racked[s].g = 1; rackSide(s, GENTS, true); paintCups();
-    O.say('Gents: ' + (s === GM.mine ? 'your' : 'their') + ' last two, lined up front to back.', 2200); O.blip(700, 60, 'triangle', 0.05);
+    hush('Gents: ' + (s === GM.mine ? 'your' : 'their') + ' last two, lined up front to back.', 2200); O.blip(700, 60, 'triangle', 0.05);
   });
 }
 
@@ -150,7 +153,7 @@ var picker = { rules: 0, lad: 0 };
 function above() { var S = Gm(); if (!S || !S.ladder) return null; var L = S.ladder(), i = L.findIndex(function (x) { return x.me }); return i > 0 ? L[i - 1] : null }
 function ladLine() {   /* matches the table below: only people who've actually played are ranked */
   var S = Gm(); if (!S || !S.ladder) return ''; var up = above();
-  var played = (LB || []).map(function (x) { var s = x.s || {}, p = s.p || {}, q = s.q || {}; return { me: x.me, r: s.r || 0, g: (p.g || 0) + (q.g || 0), w: p.w || 0 } }).filter(function (y) { return y.g })
+  var played = (LB || []).map(function (x) { var s = x.s || {}, p = s.p || {}; return { me: x.me, r: s.r || 0, g: p.g || 0, w: p.w || 0 } }).filter(function (y) { return y.g })
     .sort(function (a, b) { return b.r - a.r || b.w - a.w }), k = played.findIndex(function (y) { return y.me });
   var head = !LB ? '' : k < 0 ? 'Play a game to get on the board. ' : k === 0 ? 'You\'re #1 of ' + played.length + ' who\'ve played (' + played[0].r + '). ' : 'You\'re #' + (k + 1) + ' of ' + played.length + ' who\'ve played (' + played[k].r + '). ';
   return head + (up ? 'Next to beat: ' + up.name + '. Beating people above you counts more.' : '');
@@ -159,14 +162,23 @@ function ladLine() {   /* matches the table below: only people who've actually p
 var LB = null;
 function lbLoad() { var S = Gm(); if (!S || !S.stats) return; S.stats.board(function (rows) { LB = rows; if (picker.lad && window.SJIn && SJIn.panel) SJIn.panel.paint() }) }
 function lbHtml() {
-  if (!LB) return '<p class="lb-n">Loading…</p>'; var e = SJ.esc, pct = function (a, b) { return b ? Math.round(100 * a / b) + '%' : '–' };
-  var R = LB.map(function (x) { var s = x.s || {}, p = s.p || {}, q = s.q || {}; return { x: x, r: s.r || 0, p: p, q: q, g: (p.g || 0) + (q.g || 0) } })
-    .sort(function (a, b) { return (b.g ? 1 : 0) - (a.g ? 1 : 0) || b.r - a.r || (b.p.w || 0) - (a.p.w || 0) });
-  return '<table class="lb-t"><thead><tr><th>#</th><th>Player</th><th>Rating</th><th>W–L</th><th>Cups</th><th>Hit</th><th class="lb-x">Best run</th><th class="lb-x">Pool</th></tr></thead><tbody>' +
-    R.map(function (y, i) { var p = y.p, q = y.q, x = y.x;
-      return '<tr class="' + (x.me ? 'me' : '') + (y.g ? '' : ' none') + '"><td>' + (y.g ? i + 1 : '') + '</td><td><i class="lb-d" style="background:' + e(x.color || '#888') + '"></i>' + e(x.me ? 'You' : x.name) + '</td>' +
-        (y.g ? '<td>' + (y.r || '–') + '</td><td>' + (p.w || 0) + '–' + ((p.g || 0) - (p.w || 0)) + '</td><td>' + (p.c || 0) + '</td><td>' + pct(p.h || 0, p.t || 0) + '</td><td class="lb-x">' + (p.b || 0) + '</td><td class="lb-x">' + (q.g ? (q.w || 0) + '–' + (q.g - (q.w || 0)) : '–') + '</td>'
-          : '<td colspan="6" class="lb-n">no games yet</td>') + '</tr>' }).join('') + '</tbody></table>';
+  if (!LB) return '<p class="lb-n">Loading…</p>';
+  return '<p class="lb-h">Beer pong</p>' + lbGame('p', 'r') + '<p class="lb-h">Pool pong</p>' + lbGame('q', 'rq') + lbMore();
+}
+function lbGame(k, rk) {   /* one game's table; table pong and pool pong never mix */
+  var e = SJ.esc, R = LB.map(function (x) { var s = x.s || {}; return { x: x, r: s[rk] || 0, p: s[k] || {} } }).filter(function (y) { return y.p.g })
+    .sort(function (a, b) { return b.r - a.r || (b.p.w || 0) - (a.p.w || 0) });
+  if (!R.length) return '<p class="lb-n">No games yet.</p>';
+  return '<table class="lb-t"><thead><tr><th>#</th><th>Player</th><th>Rating</th><th>W–L</th><th>Cups</th><th>Hit</th><th class="lb-x">Best run</th></tr></thead><tbody>' +
+    R.map(function (y, i) { var p = y.p, x = y.x;
+      return '<tr class="' + (x.me ? 'me' : '') + '"><td>' + (i + 1) + '</td><td><i class="lb-d" style="background:' + e(x.color || '#888') + '"></i>' + e(x.me ? 'You' : x.name) + '</td><td>' + (y.r || '–') + '</td><td>' + (p.w || 0) + '–' + (p.g - (p.w || 0)) + '</td><td>' + (p.c || 0) + '</td><td>' + (p.t ? Math.round(100 * (p.h || 0) / p.t) + '%' : '–') + '</td><td class="lb-x">' + (p.b || 0) + '</td></tr>' }).join('') + '</tbody></table>';
+}
+function roofFmt(ms) { var c = Math.floor(ms / 10), m = Math.floor(c / 6000); c -= m * 6000; var s = (c / 100).toFixed(2); return m + ':' + (s.length < 5 ? '0' : '') + s }
+function lbMore() {   /* below pong: best rooftop runs, and who's been knocking people out */
+  var e = SJ.esc, X = function (x, k) { return (x.s && x.s.x && x.s.x[k]) || 0 }, T = function (title, k, f, up) {
+    var R = LB.filter(function (x) { return X(x, k) }).sort(function (a, b) { return up ? X(a, k) - X(b, k) : X(b, k) - X(a, k) }); if (!R.length) return '';
+    return '<table class="lb-t lb-two"><thead><tr><th>#</th><th>' + title + '</th><th></th></tr></thead><tbody>' + R.map(function (x, i) { return '<tr class="' + (x.me ? 'me' : '') + '"><td>' + (i + 1) + '</td><td><i class="lb-d" style="background:' + e(x.color || '#888') + '"></i>' + e(x.me ? 'You' : x.name) + '</td><td>' + f(X(x, k)) + '</td></tr>' }).join('') + '</tbody></table>' };
+  return T('Rooftop run', 'roof', roofFmt, 1) + T('King of the table', 'king', function (n) { return n + ' in a row' }, 0) + T('King of the pool', 'pking', function (n) { return n + ' in a row' }, 0) + T('Knockouts', 'ko', String, 0);
 }
 function challenge(e) {   /* Solo vs whoever is right above you on the ladder */
   var up = above(), S = Gm(); if (!up || !S) return false; var L = lineup(), p = S.people().filter(function (x) { return x.slug === up.slug })[0]; if (!p || !L) return false;
@@ -181,7 +193,7 @@ function openPicker(e) {
     line: pickerLine,
     html: function () { return picker.lad ? lbHtml() : '' },
     chips: function () {
-      var c = [{ k: 'team', label: 'Team 21 · 3 v 3', pri: 1 }, { k: 'duo', label: '2 v 2 · 10 cups', pri: 1 }, { k: 'solo', label: 'Solo 10 · 1 v 1', pri: 1 }, { k: 'faces', label: 'New faces' }, { k: 'pool', label: 'Pool pong →' }, { k: 'lad', label: picker.lad ? 'Lineup' : 'Leaderboard', on: !!picker.lad }, { k: 'rules', label: picker.rules ? 'Lineup' : 'House rules', on: !!picker.rules }];
+      var c = [{ k: 'team', label: 'Team 21 · 3 v 3', pri: 1 }, { k: 'duo', label: '2 v 2 · 10 cups', pri: 1 }, { k: 'solo', label: 'Solo 10 · 1 v 1', pri: 1 }, { k: 'king', label: 'King of the table', pri: 1 }, { k: 'faces', label: 'New faces' }, { k: 'pool', label: 'Pool pong →' }, { k: 'lad', label: picker.lad ? 'Lineup' : 'Leaderboard', on: !!picker.lad }, { k: 'rules', label: picker.rules ? 'Lineup' : 'House rules', on: !!picker.rules }];
       var up = above(); if (picker.lad && up) c.splice(0, 0, { k: 'chal', label: 'Challenge ' + up.name + ' · 1 v 1', pri: 1 });
       if (GM && GM.phase !== 'over') c.unshift({ k: 'keep', label: 'Keep playing' }), c.push({ k: 'quit', label: 'Quit game' });
       return c;
@@ -193,14 +205,17 @@ function openPicker(e) {
       if (k === 'pool') { if (window.SJPoolPong && SJPoolPong.go) { SJIn.panel.close(true); SJPoolPong.go() } return }   /* go() ends a table game itself and glides you into the water */
       if (k === 'chal') { if (!challenge(e)) SJIn.panel.paint(); return }
       if (k === 'keep') { SJIn.panel.close(true); return }
-      if (k === 'quit') { SJIn.panel.close(true); endGame(true); fullRack('team'); O.say('Game called off.'); return }
+      if (k === 'quit') { SJIn.panel.close(true); endGame(true); fullRack('team'); hush('Game called off.'); return }
       SJIn.panel.close(true); startGame(k, e);
     },
     near: function (r, w) { return nearTable(w) < 2.4 }
   });
 }
-function mkPl(p, me) { return { p: p, me: !!me, sk: Gm() ? Gm().skill(p.slug) : { p: 0.33 }, fig: null, drank: 0, isl: 0 } }
-function startGame(mode, e) {
+var KING = { n: 0 }, kingT = 0;
+function mkPl(p, me) { return { p: p, me: !!me, sk: Gm() ? Gm().skill(p.slug) : { p: 0.33 }, fig: null, drank: 0, isl: 0, heat: 0 } }
+function startGame(mode, e, next) {
+  clearTimeout(kingT); if (mode === 'king' && !next) KING.n = 0;
+  if (mode === 'king') { var KS = Gm(), KM = KS.me(), KL = KS.people().filter(function (x) { return x.slug !== KM.slug }).sort(function (a, b) { return KS.skill(a.slug).p - KS.skill(b.slug).p }); LINEUP = { us: [KM], them: [KL[Math.min(KING.n, KL.length - 1)]] } }
   if (window.SJPoolPong && SJPoolPong.on()) SJPoolPong.out();
   if (window.SJDom) SJDom.end();
   var L = lineup(), M = MODES[mode]; if (!L) L = { us: [{ name: 'You', slug: 'you', color: '#E8705A' }], them: [{ name: 'Someone', slug: 'x', color: '#7A8A99' }] };
@@ -211,10 +226,10 @@ function startGame(mode, e) {
   for (var k = 0; k < M.size; k++) { if (L.us[k]) GM.us.push(mkPl(L.us[k], k === 0)); if (L.them[k]) GM.them.push(mkPl(L.them[k])) }
   LINEUP = null; fullRack(mode); placeFigs(); startTurn('us', true);
   var opp = GM.them.map(function (x) { return x.p.name });
-  O.say(mode === 'team' ? 'Team 21. You, ' + GM.us[1].p.name + ' and ' + GM.us[2].p.name + ' vs ' + opp.join(', ') + '. You shoot first.' : mode === 'duo' ? '2 v 2. You and ' + GM.us[1].p.name + ' vs ' + opp.join(' and ') + '. One ball each. You first.' : 'Solo 10. You vs ' + opp[0] + '. Two balls a turn. You first.', 3400);
+  hush(mode === 'team' ? 'Team 21. You, ' + GM.us[1].p.name + ' and ' + GM.us[2].p.name + ' vs ' + opp.join(', ') + '. You shoot first.' : mode === 'duo' ? '2 v 2. You and ' + GM.us[1].p.name + ' vs ' + opp.join(' and ') + '. One ball each. You first.' : mode === 'king' ? (KING.n ? 'Next up: ' + opp[0] + '.' : 'King of the table. Win and you stay on. First up: ' + opp[0] + '.') + ' Six cups.' : 'Solo 10. You vs ' + opp[0] + '. Two balls a turn. You first.', 3400);
   talk('start', 'them');
 }
-function endGame(silent) { clearTimeout(aiT); clearTimeout(pullT); GM = null; PULL(null); acts(); if (P && P.figs) P.figs.forEach(function (f) { f.g.visible = false }); var S = Gm(); S && S.board(null); stageCls(false); if (!silent) paintBoard() }
+function endGame(silent) { clearTimeout(kingT); clearTimeout(aiT); clearTimeout(pullT); GM = null; PULL(null); acts(); if (P && P.figs) P.figs.forEach(function (f) { f.g.visible = false }); var S = Gm(); S && S.board(null); stageCls(false); if (!silent) paintBoard() }
 function placeFigs() {
   if (!P || !P.figs || !P.figs.length || !GM) return;
   var e = GM.end, o = e === ENDS[0] ? ENDS[1] : ENDS[0], used = 0;
@@ -227,14 +242,14 @@ function placeFigs() {
   for (var k = used; k < P.figs.length; k++) P.figs[k].g.visible = false;
   SJHouse3D.req();
 }
-function shooter() { if (!GM) return null; var T = GM[GM.team]; if (GM.mode === 'solo') return T[0]; return T[GM.shot % T.length] }
+function shooter() { if (!GM) return null; var T = GM[GM.team]; return T[GM.M.size === 1 ? 0 : GM.shot % T.length] }
 function perTurn() { return GM.phase === 'redemption' ? (GM.M.untilMiss ? 99 : GM[GM.team].length) : GM.M.per }
 function targetSide(team) { return team === 'us' ? GM.theirs : GM.mine }
 function startTurn(team, first) {
   GM.team = team; GM.shot = 0; GM.hits = 0; GM.rr = null; GM.isl = -1; GM.aiDelay = 0; GM.aiSkip = -1;
   var s = targetSide(team), rows = rackable(s);
   if (rows) {
-    if (team === 'us') { GM.rr = { s: s, rows: rows }; O.say('Re-rack is on: ' + rows.join('-') + '. Call it (R) or shoot as is.', 2600) }
+    if (team === 'us') { GM.rr = { s: s, rows: rows }; hush('Re-rack is on: ' + rows.join('-') + '. Call it (R) or shoot as is.', 2600) }
     else if (!aiWants(left(s))) { }
     else if (Math.random() < 0.8) { doRack(s, rows); talk('rerack', 'them'); GM.aiDelay = 700 }
     else { talk('forgot', 'them'); GM.aiSkip = left(s) }
@@ -243,12 +258,12 @@ function startTurn(team, first) {
 }
 function doRack(s, rows) {
   GM.racked[s][left(s)] = 1; if (GM.M.once) GM.racked[s].once = 1; rackSide(s, rows, true); paintCups();
-  O.say((s === GM.mine ? 'They call a re-rack on yours: ' : 'Re-rack called: ') + rows.join('-') + '.', 2200); O.blip(700, 60, 'triangle', 0.05);
+  hush((s === GM.mine ? 'They call a re-rack on yours: ' : 'Re-rack called: ') + rows.join('-') + '.', 2200); O.blip(700, 60, 'triangle', 0.05);
 }
 function callRack() {   /* you (R / button): any time during your team's turn while no ball is in the air (mid-round in Team 21) */
   if (!GM || GM.team !== 'us' || fly || hold || GM.pull) return false;   /* any time it's your side's turn and no ball is up: before your shot, between balls, or while a teammate lines up */
   var s0 = targetSide('us'), rows0 = rackable(s0); GM.rr = null;
-  if (!rows0) { O.say(GM.M.once && GM.racked[s0].once ? 'Already used your re-rack this game.' : left(s0) + ' cups can\'t re-rack.', 1800); acts(); return false }
+  if (!rows0) { flash(GM.M.once && GM.racked[s0].once ? 'Re-rack already used' : left(s0) + ' cups can\'t re-rack.', 1800); acts(); return false }
   doRack(s0, rows0); ST({ rr: 1 }); flash('Re-rack'); talk('rerackMe', 'us'); acts(); paintBoard(); return true;
 }
 var aiT = 0;
@@ -260,12 +275,12 @@ function nextShot(first) {
     var w = O.W(); if (!GM || fly || hold || GM.pull) { if (GM && !fly && !GM.pull) nextShot(); return }
     if (!w || atEnd(w) !== GM.end) { aiT = setTimeout(function () { nextShot() }, 700); return }   /* paused while you're away from your end */
     aiThrow(sh);
-  }, (O.REDUCE ? 500 : first ? 900 : 750) + dl);
+  }, (O.REDUCE ? 500 : first ? 900 : GM.team === 'us' ? 380 : 600) + dl);
 }
 function paintBoard() {
   var S = Gm(); if (!S) return;
   if (!GM) { S.board(null); return }
-  var sh = shooter(), name = sh ? (sh.me ? 'Your shot' : sh.p.name + '\'s shot') : '';
+  var sh = shooter(), name = sh ? (sh.me ? 'Your shot' : sh.p.name + '\'s shot') + (sh.heat >= 3 ? ' · on fire' : '') : '';
   if (GM.pull) name = 'Pick one more';
   var note = GM.phase === 'over' ? GM.result : GM.pull ? 'Pick a cup to pull: ←/→ then E, or tap one' : GM.phase === 'redemption' ? 'Redemption: ' + (GM.M.untilMiss ? 'shoot until you miss' : 'one each, clear them all') : (GM.ot ? 'Overtime' + (GM.ot > 1 ? ' ' + GM.ot : '') + ' · ' : '') + (GM.bb ? 'Balls back · ' : '') + 'Ball ' + Math.min(GM.shot + 1, GM.M.per) + ' of ' + GM.M.per;
   var now = performance.now(), tk = GM.talk && now < GM.talk.until ? GM.talk : null, fl = GM.flash && now < GM.flash.until ? GM.flash.text : '';
@@ -282,18 +297,26 @@ function after(res) {
   if (!GM || GM.phase === 'over') return;
   var sh = shooter(); GM.n.throws++; if (sh && sh.me) { GM.n.mine++; ST({ t: 1, h: res.hit ? 1 : 0, c: res.hit ? res.cups || 1 : 0 }) }
   if (res.hit) GM.hits++;
+  /* heat: makes in a row, across turns. 2 = heating up, 3 = on fire; on fire in the 10-cup games = keep shooting until you miss */
+  var hot = false;
+  if (sh && !res.wash) {
+    if (res.hit) { sh.heat++; hot = sh.heat >= 3 && GM.mode !== 'team' && GM.phase === 'play'; if (sh.heat === 2) flash(sh.me ? 'Heating up' : sh.p.name + ' is heating up'); else if (sh.heat === 3) { flash(sh.me ? 'On fire' : sh.p.name + ' is on fire'); if (GM.mode !== 'team') hush(sh.me ? 'On fire. Shoot until you miss.' : sh.p.name + ' is on fire. Shoots until they miss.', 2600) } }
+    else { if (sh.heat >= 3) hush(sh.me ? 'Cooled off.' : sh.p.name + ' cooled off.', 1500); sh.heat = 0 }
+    if (hot) { GM.shot--; GM.hits-- }
+  }
+  if (res.hit) crowd(GM.team === 'us' ? 0.05 : 0.025, 420);
   gents();
   var tgt = targetSide(GM.team);
   if (!left(tgt)) { cleared(); return }
   GM.shot++;
   if (GM.phase === 'redemption') {
     var miss = !res.hit;
-    if (res.hit) { GM.shot--; var rs = shooter(); O.say((rs && rs.me ? 'You hit' : (rs ? rs.p.name : 'They') + ' hits') + '. Ball back.', 1600) }   /* redemption: hit = your ball back, same shooter again */
+    if (res.hit) { GM.shot--; var rs = shooter(); hush((rs && rs.me ? 'You hit' : (rs ? rs.p.name : 'They') + ' hits') + '. Ball back.', 1600) }   /* redemption: hit = your ball back, same shooter again */
     if (GM.M.untilMiss ? miss : GM.shot >= GM[GM.team].length) { finish(GM.team === 'us' ? false : true); return }
     nextShot(); return;
   }
   if (GM.shot >= perTurn()) {
-    if (GM.hits >= perTurn()) { O.say('Balls back. ' + (GM.team === 'us' ? 'Your team' : 'They') + ' go again.', 2400); flash('Balls back'); talk('ballsback', GM.team); cheer(GM.team); startTurn(GM.team); GM.bb = 1; paintBoard(); return }
+    if (GM.hits >= perTurn()) { hush('Balls back. ' + (GM.team === 'us' ? 'Your team' : 'They') + ' go again.', 2400); flash('Balls back'); talk('ballsback', GM.team); cheer(GM.team); startTurn(GM.team); GM.bb = 1; paintBoard(); return }
     GM.bb = 0; startTurn(GM.team === 'us' ? 'them' : 'us'); return;
   }
   midRack();
@@ -302,18 +325,18 @@ function after(res) {
 /* a re-rack can be called mid-round, between any two balls of the shooting team's turn (Team 21: each triangle; normal: the one per game) */
 function midRack() {
   var s = targetSide(GM.team), rows = rackable(s); if (!rows) { GM.rr = null; return }
-  if (GM.team === 'us') { var fresh = !GM.rr; GM.rr = { s: s, rows: rows }; if (fresh) O.say('Re-rack is on: ' + rows.join('-') + '. Call it (R) or keep shooting.', 2400) }
+  if (GM.team === 'us') { var fresh = !GM.rr; GM.rr = { s: s, rows: rows }; if (fresh) hush('Re-rack is on: ' + rows.join('-') + '. Call it (R) or keep shooting.', 2400) }
   else if (GM.aiSkip !== left(s) && aiWants(left(s))) { if (Math.random() < 0.8) { doRack(s, rows); talk('rerack', 'them'); GM.aiDelay = 700 } else GM.aiSkip = left(s) }
 }
 function cleared() {   /* the shooting team just hit the last cup */
   if (GM.phase === 'redemption') {   /* redemption cleared the rest: overtime, 3 cups each */
     GM.ot++; GM.phase = 'play'; var M = { rows: [2, 1] };
     rackSide('A', M.rows); rackSide('B', M.rows); paintCups(); GM.racked = { A: { 3: 1 }, B: { 3: 1 } };
-    O.say((GM.team === 'us' ? 'You made it. ' : 'They made it. ') + 'Overtime: 3 cups each.', 3000); flash('Overtime'); cheer(GM.team);
+    hush((GM.team === 'us' ? 'You made it. ' : 'They made it. ') + 'Overtime: 3 cups each.', 3000); flash('Overtime'); cheer(GM.team);
     startTurn(GM.team === 'us' ? 'them' : 'us'); return;
   }
   var winners = GM.team; GM.phase = 'redemption'; GM.redeemFor = winners;
-  O.say(winners === 'us' ? 'Last cup. They get redemption.' : 'Your last cup. Redemption: ' + (GM.M.untilMiss ? 'shoot until you miss.' : 'one shot each. Clear them all.'), 3000);
+  hush(winners === 'us' ? 'Last cup. They get redemption.' : 'Your last cup. Redemption: ' + (GM.M.untilMiss ? 'shoot until you miss.' : 'one shot each. Clear them all.'), 3000);
   flash('Redemption'); talk('rebuttal', winners === 'us' ? 'them' : 'us'); GM.bb = 0;
   startTurn(winners === 'us' ? 'them' : 'us');
 }
@@ -322,19 +345,24 @@ function finish(won) {
   var mineLeft = left(GM.mine), theirsLeft = left(GM.theirs), opp = GM.them.map(function (x) { return x.p.slug });
   if (won) {
     GM.result = GM.n.mine + ' throws from you · ' + mineLeft + ' of yours still standing';
-    O.say('You win. ' + (GM.them.length > 1 ? 'They finish what\'s left.' : GM.them[0].p.name + ' finishes what\'s left.') + ' Tap the table for another.', 4200); talk('lose', 'them');
+    hush('You win. ' + (GM.them.length > 1 ? 'They finish what\'s left.' : GM.them[0].p.name + ' finishes what\'s left.') + ' Tap the table for another.', 4200); talk('lose', 'them');
     cheer('us'); S && S.confetti(P.r, P.g, TB.u, TB.h + 0.3, -(GM.end.id === 'A' ? TB.v0 + 0.3 : TB.v1 - 0.3), GM.us.map(function (x) { return x.p.color }).concat(['#FFFFFF', '#F6D46B']));
     S && S.quest('pong', 1);
   } else {
     GM.result = theirsLeft + ' of theirs left · finish your cup';
-    O.say('You lose. ' + theirsLeft + ' of theirs still standing. Finish your cup. Tap the table for a rematch.', 4200); cheer('them'); talk('win', 'them');
+    hush('You lose. ' + theirsLeft + ' of theirs still standing. Finish your cup. Tap the table for a rematch.', 4200); cheer('them'); talk('win', 'them');
     S && S.drink(0.6, 'pong loss');
   }
   S && S.record.add(opp, won); S && S.give && won && S.give('pongball', 1);
   if (S && S.ladAdd) { var lr = S.ladAdd(GM.us.map(function (x) { return x.p.slug }), opp, won); GM.ladder = lr;
-    if (lr.to && lr.to !== lr.from) setTimeout(function () { O.say('Ladder: #' + lr.from + ' → #' + lr.to + (lr.to === 1 ? '. Top of the house.' : '.'), 3200) }, 4400);
+    if (lr.to && lr.to !== lr.from) setTimeout(function () { hush('Ladder: #' + lr.from + ' → #' + lr.to + (lr.to === 1 ? '. Top of the house.' : '.'), 3200) }, 4400);
     else if (lr.to) GM.result += ' · ladder #' + lr.to + ' (' + (lr.d >= 0 ? '+' : '') + lr.d + ')' }
   ST({ won: !!won });
+  if (GM.mode === 'king') {
+    if (won) { KING.n++; try { S.stats.x('king', KING.n) } catch (e) { }
+      GM.result = KING.n + ' in a row'; if (KING.n < 11) { hush('You beat ' + GM.them[0].p.name + '. ' + KING.n + ' in a row. Next one\'s stepping up.', 3000); kingT = setTimeout(function kn() { var w = O.W(); if (!GM || GM.mode !== 'king' || GM.phase !== 'over') return; if (!w || atEnd(w) !== GM.end || (window.SJIn && SJIn.panel && SJIn.panel.id)) { kingT = setTimeout(kn, 800); return } startGame('king', GM.end, true) }, 4200) } else { hush('You beat everyone. All eleven.', 4200); GM.result = 'Beat the whole house' } }
+    else { GM.result = KING.n ? 'You beat ' + KING.n + ' before that' : 'First one got you'; hush(GM.them[0].p.name + ' takes the table. ' + (KING.n ? 'You beat ' + KING.n + '.' : ''), 3600) }
+  }
   try { document.dispatchEvent(new CustomEvent('sj:game', { detail: { game: GM.mode === 'team' ? 'pong21' : GM.mode === 'duo' ? 'pong2v2' : 'pong10', ev: won ? 'win' : 'loss' } })) } catch (e) { }
   GM.rr = null; GM.isl = -1; PULL(null); acts(); paintBoard(); SJHouse3D.req();
 }
@@ -365,6 +393,7 @@ var DECK = {};
 function line(k) { var L = LINES[k]; if (!L) return ''; var d = DECK[k]; if (!d || !d.length) { d = DECK[k] = L.map(function (_, i) { return i }); var S = Gm(); S && S.shuffle(d); if (DECK[k + '_last'] === d[d.length - 1] && d.length > 1) d.unshift(d.pop()) } var i = d.pop(); DECK[k + '_last'] = i; return L[i] }
 /* team: 'us' = one of your teammates (never you), 'them' = an opponent; pl = a specific speaker */
 function talk(k, team, pl) {
+  return;   /* people don't narrate the game */
   if (!GM) return; var L = team === 'us' ? GM.us.filter(function (x) { return !x.me }) : GM.them; if (!pl) { if (!L.length) return; pl = L[Math.floor(Math.random() * L.length)] }
   if (!pl || pl.me) return; var t = line(k); if (!t) return;
   GM.talk = { name: pl.p.name, color: pl.p.color, text: t, until: performance.now() + 3200 }; paintBoard();
@@ -382,7 +411,7 @@ O.act(function (r, w) {
     if (!GM || GM.phase === 'over' || GM.end !== e) return { id: 'pongpick', label: GM && GM.phase === 'over' ? 'Play again' : 'Pick a game', d: d, run: function () { openPicker(e) } };
     if (GM.pull) return { id: 'pongpull', label: 'Pull this cup', d: d, run: function () { pullPick(GM.pull.sel) } };
     var sh = shooter();
-    if (!sh || !sh.me || fly) return { id: 'pongwait', label: fly ? 'Ball\'s in the air' : sh.p.name + '\'s shot', d: d, run: function () { O.say('Not your shot. ' + sh.p.name + ' is up.', 1600) } };
+    if (!sh || !sh.me || fly) return { id: 'pongwait', label: fly ? 'Ball\'s in the air' : sh.p.name + '\'s shot', d: d, run: function () { hush('Not your shot. ' + sh.p.name + ' is up.', 1600) } };
     return { id: 'pong', label: hold ? 'Let go' : bounceOn(w) ? 'Hold to bounce it' : 'Hold to throw', d: d, down: down, up: up };
   }
   if (d > 1.1 || O.facing(w, TB.u, Math.max(TB.v0, Math.min(TB.v1, w.v))) < 0.5) return null;
@@ -395,7 +424,7 @@ function stepUp() {
 }
 
 /* ---------- your throw ---------- */
-var DMIN = 1.55, DMAX = 3.45, PERIOD = 3400, SPINM = 0.16;
+var DMIN = 1.55, DMAX = 3.45, PERIOD = 2800, SPINM = 0.16;
 var L0 = { u: 0, v: 0, y: 0 }, LP = { u: 0, v: 0 }, YH = new Float32Array(16), YT = new Float32Array(16);
 /* drunk (SJDrunk via SJGames.tipsy 0..1): the aim lags behind your turning, the power bar drifts, a rare hiccup or overshoot */
 var LY = 0, AW = { u: 0, v: 0, y: 0, yaw: 0 };
@@ -435,7 +464,7 @@ function throwIt(w, p, spin, bnc) {
   var y = w.yaw * Math.PI / 180, k = lvl(), fx = '';
   if (GM && k > 0.25 && Math.random() < 0.1 * k) { var j = (Math.random() < 0.5 ? -1 : 1) * (0.06 + Math.random() * 0.08); LP.u += Math.cos(y) * j; LP.v -= Math.sin(y) * j; fx = 'Hiccup mid-throw.' }
   else if (GM && k > 0.2 && Math.random() < 0.14 * k) { var o = 0.12 + Math.random() * 0.16; LP.u += Math.sin(y) * o; LP.v += Math.cos(y) * o; fx = 'Overshot it.' }
-  if (fx) O.say(fx, 1400);
+  if (fx) hush(fx, 1400);
   var isl = -1; if (GM && GM.isl >= 0) { isl = GM.isl; var me = GM.us[0]; me.isl = 1; GM.isl = -1 }
   if (GM) { GM.rr = null; GM.bnc = 0; acts() }
   mkFly(L0.u, L0.y, L0.v, LP.u, LP.v, GM ? GM.theirs : (sideOf ? sideOf.at : 'B'), spin || 0, Math.cos(y), -Math.sin(y), null, { bounce: !!bnc, isl: isl });
@@ -447,7 +476,7 @@ function mkFly(x0, y0, z0, lu, lv, target, spin, cx, cz, who, o) {
   o = o || {}; if (GM) GM.rr = null;
   var D = Math.hypot(lu - x0, lv - z0), tf = 0.42 + 0.13 * D, cu = spin * SPINM;
   var su = lu - cx * cu, sv = lv - cz * cu;   /* straight-line end (the curve adds the rest) */
-  fly = { t0: performance.now(), tf: tf, x0: x0, z0: z0, y0: y0, vx: (su - x0) / tf, vz: (sv - z0) / tf, vy: (RIM_Y - y0 + 0.5 * G * tf * tf) / tf,
+  fly = { t0: clk(), tf: tf, x0: x0, z0: z0, y0: y0, vx: (su - x0) / tf, vz: (sv - z0) / tf, vy: (RIM_Y - y0 + 0.5 * G * tf * tf) / tf,
     x: x0, y: y0, z: z0, ph: 'arc', bounced: 0, sunk: -1, end: 0, target: target, said: 0, lp: { u: lu, v: lv }, spin: spin, cx: cx * cu, cz: cz * cu, who: who, rimmed: -1, isl: o.isl == null ? -1 : o.isl, bshot: !!o.bounce };
   if (o.bounce) {   /* leg 1 to the bounce spot (no spin on a bounce shot) */
     var bu = x0 + (lu - x0) * 0.6, bv = z0 + (lv - z0) * 0.6, t1 = 0.3 + 0.1 * D * 0.6, yb = TB.h + BR;
@@ -471,7 +500,7 @@ function sink(i, bounce, f) {
   var c = cups[i], sh = shooter(), S = Gm(), byMe = !!(sh && sh.me), name = sh ? (sh.me ? 'You' : sh.p.name) : 'You';
   if (i === WASH) {
     O.blip(420, 120, 'sine', 0.1, 160);
-    if (byMe) { S && S.water(1.5); O.say('Wash cup. Drink water.', 2400) } else O.say(name + ' hit the wash cup. Water for ' + (GM && GM.team === 'us' ? 'your side.' : 'their side.'), 2400);
+    if (byMe) { S && S.water(1.5); hush('Wash cup. Drink water.', 2400) } else hush(name + ' hit the wash cup. Water for ' + (GM && GM.team === 'us' ? 'your side.' : 'their side.'), 2400);
     return { hit: false, wash: true };
   }
   var removed = 1, extra = '', pull = 0;
@@ -481,20 +510,22 @@ function sink(i, bounce, f) {
   if (elec && byMe) ST({ e: 1 });
   if (elec) { cups[f.rimmed].on = false; cups[f.rimmed].out = c.out; removed = 2; extra = 'Electricity. '; flash('Electricity'); talk('elec', GM && GM.team === 'us' ? 'us' : 'them', GM && GM.team === 'them' ? sh : null) }
   else if ((bounce || isl) && GM && left(c.s) > 0) { if (byMe) ST(bounce ? { bn: 1 } : { i: 1 }); pull = 1; removed = 2; extra = bounce ? 'Bounce. ' : 'Island. '; flash(bounce ? 'Bounce · 2 cups' : 'Island · 2 cups'); if (GM.team === 'them') talk(bounce ? 'bounce' : 'island', 'them', sh) }
-  paintCups(); O.blip(320, 140, 'sine', 0.14, 110); O.noise(120, 700, 0.06, 1.2); SJ.buzz && SJ.buzz([8, 30, 12]);
+  splash(c.u, c.v, removed > 1 || left(c.s) === 0); paintCups(); O.blip(320, 140, 'sine', 0.14, 110); O.noise(120, 700, 0.06, 1.2);
+  if (byMe) { var ht = Math.min(6, sh.heat); O.blip(523 * Math.pow(1.122, ht * 2), 110, 'triangle', 0.07); if (ht) setTimeout(function () { O.blip(659 * Math.pow(1.122, ht * 2), 140, 'triangle', 0.06) }, 90) }
+  SJ.buzz && SJ.buzz([8, 30, 12]);
   if (sh && sh.fig) sh.fig.cheer();
   var n = left(c.s) - pull, two = removed === 2 ? 'Two cups. ' : '';
   if (GM && c.s === GM.mine) {   /* your side got hit: someone on your team drinks (rotates; you're in it) */
     var d = GM.us[GM.rot++ % GM.us.length]; d.drank += removed;
-    if (d.me) { S && S.drink(0.4 * removed, 'pong cup'); O.say(extra + two + name + ' hits. You drink' + (removed > 1 ? ' twice' : '') + '. ' + n + ' left.', 2600) }
-    else { O.say(extra + two + name + ' hits. ' + d.p.name + ' drinks. ' + n + ' left.', 2400); S && S.sip && S.sip(d.p.slug, 0.04 * removed) }
+    if (d.me) { S && S.drink(0.4 * removed, 'pong cup'); hush(extra + two + name + ' hits. You drink' + (removed > 1 ? ' twice' : '') + '. ' + n + ' left.', 2600) }
+    else { hush(extra + two + name + ' hits. ' + d.p.name + ' drinks. ' + n + ' left.', 2400); S && S.sip && S.sip(d.p.slug, 0.04 * removed) }
     if (!extra) talk('theyHit', 'them', sh && !sh.me ? sh : null);
   } else if (GM) {
     var dd = GM.them[GM.n.throws % GM.them.length]; dd.drank += removed; S && S.sip && S.sip(dd.p.slug, 0.04 * removed);
-    O.say(extra + two + (elec ? '' : byMe ? SINK[Math.floor(Math.random() * SINK.length)] + ' ' : name + ' hits. ') + dd.p.name + ' drinks. ' + n + ' left.', 2400);
+    hush(extra + two + (elec ? '' : byMe ? SINK[Math.floor(Math.random() * SINK.length)] + ' ' : name + ' hits. ') + dd.p.name + ' drinks. ' + n + ' left.', 2400);
     if (!extra) { if (byMe) talk(Math.random() < 0.5 ? 'myHit' : 'mateHit', Math.random() < 0.5 || GM.us.length < 2 ? 'them' : 'us', null); else talk('mateHit', 'us') }
     if (byMe) { S && S.quest('cups', removed); try { document.dispatchEvent(new CustomEvent('sj:game', { detail: { game: 'pong', ev: 'cup', n: removed } })) } catch (e) { } }
-  } else O.say(SINK[0] + ' ' + n + ' left.');
+  } else hush(SINK[0] + ' ' + n + ' left.');
   if (GM && n === 1 && !pull && GM.phase === 'play') talk('lastcup', c.s === GM.mine ? 'us' : 'them');
   return { hit: true, cups: removed, pull: pull ? c.s : null, near: i };
 }
@@ -506,7 +537,7 @@ function startPull(res, then) {
   if (!L.length) { then(); return }
   {   /* both sides: the second cup comes off on its own (the back-most, tidiest rack). Picking by hand read as 'bounce only took one' */
     var best = L[0]; L.forEach(function (i) { if (Math.abs(cups[i].v - VC) > Math.abs(cups[best].v - VC)) best = i }), us = GM.team === 'us';
-    setTimeout(function () { if (!GM) return; cups[best].on = false; cups[best].out = performance.now(); paintCups(); O.say((us ? 'Second cup pulled. ' : 'They pull one more. ') + left(s) + ' left.', 1800); acts(); paintBoard(); then() }, 650); return;
+    setTimeout(function () { if (!GM) return; cups[best].on = false; cups[best].out = performance.now(); paintCups(); hush((us ? 'Second cup pulled. ' : 'They pull one more. ') + left(s) + ' left.', 1800); acts(); paintBoard(); then() }, 650); return;
   }
   var nb = cupAt(cups[res.near].u, cups[res.near].v, 9, s); GM.pull = { s: s, sel: nb.i >= 0 ? nb.i : L[0], then: then };
   pullT = setTimeout(function () { if (GM && GM.pull) pullPick(GM.pull.sel) }, 15000);   /* never wait forever */
@@ -520,7 +551,7 @@ function pullStep(dir) {   /* ←/→ cycles across the live cups, left to right
 function pullPick(i) {
   if (!GM || !GM.pull) return; var p = GM.pull; if (!cups[i] || !cups[i].on || cups[i].s !== p.s) return;
   PULL(null); cups[i].on = false; cups[i].out = performance.now(); paintCups(); O.blip(520, 80, 'triangle', 0.06);
-  O.say('Pulled. ' + left(p.s) + ' left.', 1600); acts(); paintBoard(); p.then();
+  hush('Pulled. ' + left(p.s) + ' left.', 1600); acts(); paintBoard(); p.then();
 }
 function settle(res, ms) { setTimeout(function () { if (!GM) return; if (res.pull) startPull(res, function () { after(res) }); else after(res) }, ms) }
 function missLine(f) {
@@ -535,7 +566,7 @@ function who(f) { var sh = shooter(); return sh && !sh.me ? sh.p.name + ' ' : ''
 function missed(f) { if (!GM) return; if (who(f)) { if (f.target === GM.theirs) talk('mateMiss', 'us'); return } if (Math.random() < 0.6) talk(Math.random() < 0.75 || GM.us.length < 2 ? 'miss' : 'mateMiss', 'them') }
 function resolveInstant() {
   var f = fly, h = cupAt(f.lp.u, f.lp.v, CUP.rt * 1.05, f.target); fly = null; ball.visible = false;
-  var res = h.i >= 0 ? sink(h.i, f.bshot && onTable(f.bp.u, f.bp.v), f) : (O.say(who(f) ? who(f) + 'misses.' : missLine(f)), missed(f), { hit: false });
+  var res = h.i >= 0 ? sink(h.i, f.bshot && onTable(f.bp.u, f.bp.v), f) : (hush(who(f) ? who(f) + 'misses.' : missLine(f)), missed(f), { hit: false });
   settle(res, 350);
 }
 /* the defending side gets a short window to swat a ball that bounced: you (Space / Swat button) or the AI (by skill) */
@@ -561,11 +592,11 @@ function swatIt(f, pl) {
   var rim = f.rimmed >= 0; f.swat = null; f.swatted = 1; f.ph = 'free'; f.leg = 0; var a = (Math.random() < 0.5 ? -1 : 1);
   f.vx = a * (1.6 + Math.random()); f.vz = (f.target === 'B' ? -1 : 1) * 0.6; f.vy = 1.4; f.said = 1; f.miss = 0;
   O.blip(260, 70, 'square', 0.08); SJ.buzz && SJ.buzz(10);
-  if (pl) { O.say(pl.p.name + (rim ? ' swats it off the rim. No electricity.' : ' swats it off the table. No cups.'), 2000); talk('swat', 'them', pl); flash('Swatted') }
-  else { ST({ sw: 1 }); O.say(rim ? 'Swatted off the rim. No electricity.' : 'Swatted. No cups.', 1800); flash('Swatted'); talk('swatted', 'them', shooter()) }
+  if (pl) { hush(pl.p.name + (rim ? ' swats it off the rim. No electricity.' : ' swats it off the table. No cups.'), 2000); talk('swat', 'them', pl); flash('Swatted') }
+  else { ST({ sw: 1 }); hush(rim ? 'Swatted off the rim. No electricity.' : 'Swatted. No cups.', 1800); flash('Swatted'); talk('swatted', 'them', shooter()) }
   acts(); return true;
 }
-function trySwat() { if (!fly || !fly.swat || !GM) return false; var now = performance.now(); if (now > fly.swat.until) return false; return swatIt(fly, null) }
+function trySwat() { if (!fly || !fly.swat || !GM) return false; var now = clk(); if (now > fly.swat.until) return false; return swatIt(fly, null) }
 function flyStep(now, dt) {
   var f = fly;
   if (f.swat && now > f.swat.until) { f.swat = null; acts() }
@@ -593,7 +624,7 @@ function flyStep(now, dt) {
   if (f.ph === 'drop') {
     var k = Math.min(1, (now - f.tD) / 140), c2 = cups[f.sunk];
     ball.position.set(c2.u, RIM_Y - k * 0.06, -c2.v);
-    if (k >= 1) { var b = f.bounced, sp = f.spun; endFly(true); if (sp && !who(f)) O.say('Spun in off the rim.', 1400); var res = sink(f.sunk, b && !f.swatted, f); settle(res, sp ? 600 : 250) }
+    if (k >= 1) { var b = f.bounced, sp = f.spun; endFly(true); if (sp && !who(f)) hush('Spun in off the rim.', 1400); var res = sink(f.sunk, b && !f.swatted, f); settle(res, sp ? 600 : 250) }
     return;
   }
   var sub = 3, h2 = dt / sub;
@@ -604,10 +635,10 @@ function flyStep(now, dt) {
       f.y = TB.h + BR; f.vy = -f.vy * 0.55; f.vx *= 0.82; f.vz *= 0.82; if (!f.swatted) bounced(f, now); else O.blip(1900, 30, 'square', 0.04);
       if (f.bounced === 1 && !f.said) { f.said = 1; f.miss = 1 }
     }
-    if (f.y < 0.08 + BR) { f.y = 0.08 + BR; f.vy = Math.abs(f.vy) * 0.45; f.vx *= 0.7; f.vz *= 0.7; if (!f.end) { f.end = now; if (!f.swatted) { O.say(f.rimSaid ? (who(f) ? who(f) + 'rims out.' : 'Rimmed out.') : who(f) ? who(f) + 'misses.' : missLine(f)); missed(f) } } }
+    if (f.y < 0.08 + BR) { f.y = 0.08 + BR; f.vy = Math.abs(f.vy) * 0.45; f.vx *= 0.7; f.vz *= 0.7; if (!f.end) { f.end = now; if (!f.swatted) { hush(f.rimSaid ? (who(f) ? who(f) + 'rims out.' : 'Rimmed out.') : who(f) ? who(f) + 'misses.' : missLine(f)); missed(f) } } }
   }
   ball.position.set(f.x, f.y, -f.z);
-  if ((f.end && now - f.end > 700) || now - f.t0 > 4500) endFly();
+  if ((f.end && now - f.end > 380) || now - f.t0 > 4500) endFly();
 }
 function endFly(sunk) { var f = fly; fly = null; if (ball) ball.visible = false; acts(); SJHouse3D.req(); if (f && !sunk) setTimeout(function () { after({ hit: false }) }, 200) }
 
@@ -617,7 +648,8 @@ function aiThrow(sh) {
   if (!GM || !sh || !sh.fig) { after({ hit: false }); return }
   var tgt = targetSide(GM.team), list = cups.filter(function (c) { return c.on && c.s === tgt }); if (!list.length) return;
   var c = list[Math.floor(Math.random() * list.length)], pr = Math.max(0.1, sh.sk.p - sh.drank * 0.012 - (Gm() && Gm().level ? Gm().level(sh.p.slug) * 0.12 : 0)), isl = -1;
-  if (GM.M.island && !sh.isl && GM.phase === 'play') { var I = islands(tgt); if (I.length && Math.random() < 0.5) { isl = I[Math.floor(Math.random() * I.length)]; c = cups[isl]; sh.isl = 1; talk('island', GM.team === 'us' ? 'us' : 'them', sh); O.say(sh.p.name + ' calls island.', 1600); flash('Island called') } }
+  if (sh.heat >= 2) pr += 0.06;
+  if (GM.M.island && !sh.isl && GM.phase === 'play') { var I = islands(tgt); if (I.length && Math.random() < 0.5) { isl = I[Math.floor(Math.random() * I.length)]; c = cups[isl]; sh.isl = 1; talk('island', GM.team === 'us' ? 'us' : 'them', sh); hush(sh.p.name + ' calls island.', 1600); flash('Island called') } }
   var bnc = isl < 0 && (FORCE.bounce || Math.random() < 0.12);
   var hit = FORCE.hit != null ? !!FORCE.hit : Math.random() < pr * (bnc ? 0.8 : 1), a = Math.random() * Math.PI * 2, off = hit ? Math.random() * 0.015 : 0.06 + Math.random() * 0.22;
   if (!hit && Math.random() < 0.3) off = CUP.rt * (1.0 + Math.random() * 0.3);   /* sometimes a rim-out */
@@ -631,9 +663,9 @@ var FORCE = {};   /* test hook: SJPong.force({ bounce: 1, hit: 1 }) for the AI's
 function myShotNow() { var sh = shooter(); return !!(GM && GM.phase !== 'over' && GM.team === 'us' && sh && sh.me && !fly && !hold && !GM.pull) }
 function islandCall() {
   if (!GM || !GM.M.island || !myShotNow() || GM.us[0].isl || GM.phase !== 'play') return false;
-  var I = islands(GM.theirs); if (!I.length) { O.say('No island. Every cup has a neighbour.', 1600); return false }
+  var I = islands(GM.theirs); if (!I.length) { hush('No island. Every cup has a neighbour.', 1600); return false }
   var k = I.indexOf(GM.isl); GM.isl = I[(k + 1) % I.length];
-  if (k < 0) { O.say('Island called. Sink that one: two cups. Once a game.', 2200); talk('islandMe', 'them') } else O.say('Island moved.', 900);
+  if (k < 0) { hush('Island called. Sink that one: two cups. Once a game.', 2200); talk('islandMe', 'them') } else hush('Island moved.', 900);
   acts(); paintBoard(); SJHouse3D.req(); return true;
 }
 SJHouse3D.key(function (e, down) {
@@ -668,12 +700,12 @@ function acts() {
     else if (GM.pull) { B.push(['pl', '◀', 0]); B.push(['pk', K('Pull this one · E'), 1]); B.push(['pr', '▶', 0]) }
     else if (GM.team === 'us' && !fly && !hold) {
       if (rackable(targetSide('us'))) B.push(['rr', K('Call re-rack · R'), 1]);
-      if (!myShotNow()) B.push(['mn', TOUCH ? 'Menu' : 'Menu · quit', 0]);
+      if (TOUCH && !myShotNow()) B.push(['mn', TOUCH ? 'Menu' : 'Menu · quit', 0]);
     }
     if (here && GM.phase !== 'over' && !(fly && fly.swat) && !GM.pull && myShotNow()) {
       if (GM.M.island && !GM.us[0].isl && islands(GM.theirs).length) B.push(['isl', K(GM.isl >= 0 ? 'Island called · I moves it' : 'Call island · I'), GM.isl >= 0 ? 2 : 0]);
       B.push(['bnc', GM.bnc ? 'Bounce shot: on' : K('Bounce shot · Shift'), GM.bnc ? 2 : 0]);
-      B.push(['mn', TOUCH ? 'Menu' : 'Menu · quit', 0]);   /* mid-game the table is the only other way back to the picker, and fullscreen clicks are throws */
+      if (TOUCH) B.push(['mn', 'Menu', 0]);   /* mid-game the table is the only other way back to the picker, and fullscreen clicks are throws */
     }
   }
   var h = B.map(function (b) { return '<button type="button" data-k="' + b[0] + '" class="' + (b[2] === 1 ? 'pri' : b[2] === 2 ? 'on' : '') + '">' + b[1] + '</button>' }).join('');
@@ -742,9 +774,45 @@ function step(r, now, dt) {
   if (GM && now - (P.aT || 0) > 250) { P.aT = now; acts() }
   if (Gm() && Gm().confTick(now)) more = true;
   if (P && cups.some(moving) && paintCups()) more = true;
-  if (fly && !O.REDUCE) { more = true; flyStep(now, dt) }
+  var slow = 1;
+  if (fly && !O.REDUCE) { more = true; slow = slowRate(fly); if (slow < 1) SLO += dt * 1000 * (1 - slow); flyStep(clk(), dt * slow) }
+  if (fxStep(r, now, dt, at, slow)) more = true;
   return more;
 }
+/* ---------- feel: the ball runs on its own clock so a ball dropping at the last cup can slow down; the view leans in while you aim; a trail, a splash, the yard reacting ---------- */
+var SLO = 0, ZM = 1, SHK = 0, SPL = [], TR = [], trT = 0;
+function clk() { return performance.now() - SLO }
+function slowRate(f) {
+  if (!GM || f.ph === 'drop' && left(f.target) !== 1) return 1; if (left(f.target) > 1 && GM.phase !== 'redemption') return 1;
+  var k = f.ph === 'arc' && f.leg !== 1 ? (clk() - f.t0) / 1000 / f.tf : 0, c = cupAt(f.lp.u, f.lp.v, CUP.rt * 1.8, f.target);
+  return f.ph === 'drop' || (c.i >= 0 && (k > 0.55 || (f.rimmed >= 0 && f.y > RIM_Y - 0.03))) ? 0.28 : 1;
+}
+function crowd(v, ms) { O.noise(ms, 900, v, 0.4); setTimeout(function () { O.noise(ms * 0.7, 1500, v * 0.6, 0.5) }, 60) }
+function splash(u, v, big, y) {
+  if (O.REDUCE || !P) return; var y0 = y == null ? RIM_Y - 0.01 : y; for (var i = 0; i < (big ? 26 : 14); i++) { var a = Math.random() * 6.283, s = 0.25 + Math.random() * 0.55; SPL.push({ x: u, y: y0, f: y0 - 0.13, z: -v, vx: Math.cos(a) * s, vy: 1.1 + Math.random() * 1.1, vz: Math.sin(a) * s, t: performance.now() }) }
+  if (SPL.length > 40) SPL.splice(0, SPL.length - 40); if (y == null) SHK = performance.now();
+}
+var EXT = null;   /* pool pong borrows the trail and the lean-in: { t, zoom, pos: [u, y, v] | null, hot } each frame */
+function fxBuild() {
+  var T = P.T, sg = new T.SphereGeometry(0.0065, 6, 4), hot = function () { var sh = GM && shooter(); return sh && sh.heat >= 3 };
+  P.spl = new T.InstancedMesh(sg, new T.MeshBasicMaterial({ color: '#E9BC5E' }), 40); P.tr = new T.InstancedMesh(new T.SphereGeometry(BR * 0.8, 8, 6), new T.MeshBasicMaterial({ color: '#FFFFFF', transparent: true, opacity: 0.35, depthWrite: false }), 14); P.hot = hot;
+  [P.spl, P.tr].forEach(function (m) { m.frustumCulled = false; m.visible = false; P.g.add(m) }); P.fr = P.r; P.fd = new T.Object3D();
+}
+function fxStep(r, now, dt, at, slow) {
+  if (!P || !P.T) return false; if (P.fr !== P.r || !P.spl) fxBuild(); var more = false, d = P.fd, i;
+  /* lean in: while you hold a throw, and on the slow ones */
+  var X = EXT && now - EXT.t < 150 ? EXT : null, tz = X ? X.zoom : slow < 1 ? 1.3 : hold && at ? 1.22 : 1; if (Math.abs(tz - ZM) > 0.002) { ZM += (tz - ZM) * Math.min(1, dt * 7); if (Math.abs(tz - ZM) < 0.003) ZM = tz; r.cam.zoom = ZM; r.cam.updateProjectionMatrix(); more = true }
+  if (now - SHK < 160 && GM && at && !O.REDUCE) { r.cam.rotateX(Math.sin((now - SHK) / 18) * 0.004 * (1 - (now - SHK) / 160)); more = true }
+  /* trail */
+  if (X && X.pos && !O.REDUCE) { if (now - trT > 16) { trT = now; TR.unshift([X.pos[0], X.pos[1], -X.pos[2]]); if (TR.length > 14) TR.pop() } } else if (fly && !O.REDUCE && fly.ph !== 'drop') { if (now - trT > 16) { trT = now; TR.unshift([fly.x, fly.y, -fly.z]); if (TR.length > 14) TR.pop() } } else if (TR.length && now - trT > 16) { trT = now; TR.pop() }
+  if (TR.length) { more = true; P.tr.visible = true; var ht = X ? X.hot : P.hot(); P.tr.material.color.set(ht ? '#FF7A2E' : '#FFFFFF'); P.tr.material.opacity = ht ? 0.6 : 0.3;
+    for (i = 0; i < 14; i++) { var q = TR[i], s = q ? (1 - i / 14) * (ht ? 1.25 : 0.9) : 0; if (q) d.position.set(q[0], q[1], q[2]); d.rotation.set(0, 0, 0); d.scale.set(s, s, s); d.updateMatrix(); P.tr.setMatrixAt(i, d.matrix) } P.tr.instanceMatrix.needsUpdate = true } else if (P.tr.visible) P.tr.visible = false;
+  /* splash */
+  if (SPL.length) { more = true; P.spl.visible = true; SPL = SPL.filter(function (o) { return now - o.t < 620 && o.y > o.f });
+    for (i = 0; i < 40; i++) { var o = SPL[i], k = o ? 1 - (now - o.t) / 620 : 0; if (o) { o.vy -= G * dt; o.x += o.vx * dt; o.y += o.vy * dt; o.z += o.vz * dt; d.position.set(o.x, o.y, o.z) } d.rotation.set(0, 0, 0); d.scale.set(k, k, k); d.updateMatrix(); P.spl.setMatrixAt(i, d.matrix) } P.spl.instanceMatrix.needsUpdate = true } else if (P.spl.visible) P.spl.visible = false;
+  return more;
+}
+setInterval(function () { if (ZM !== 1 && ((!GM && !(EXT && performance.now() - EXT.t < 500)) || !O.W())) { ZM = 1; try { P.r.cam.zoom = 1; P.r.cam.updateProjectionMatrix() } catch (e) { } } }, 500);
 function moving(c) { return c.out || c.sl }
 function isIn(fg) { if (!GM) return false; for (var i = 0; i < GM.us.length; i++) if (GM.us[i].fig === fg) return true; for (var j = 0; j < GM.them.length; j++) if (GM.them[j].fig === fg) return true; return false }
 O.tick(step);
@@ -775,7 +843,7 @@ function spinEl(sp, on) {
 }
 function meterPaint(p, sp) { O.meter.paint(p); spinEl(sp, true) }
 
-window.SJPong = { board: function () { var w = O.W(); if (!w) return; openPicker(nearEnd(w)); picker.lad = 1; lbLoad(); if (window.SJIn && SJIn.panel) SJIn.panel.paint() }, end: function () { if (GM) { fly = null; endGame(true); fullRack('team') } }, rerack: rerack, cups: function () { return cups }, left: left, TB: TB, ENDS: ENDS, game: function () { return GM }, start: startGame, picker: openPicker,
+window.SJPong = { fx: function (o) { EXT = o }, splash: splash, _gm: function () { return GM }, _king: function () { return KING.n }, _start: startGame, _throw: function (w, p) { throwIt(w, p, 0, false) }, board: function () { var w = O.W(); if (!w) return; openPicker(nearEnd(w)); picker.lad = 1; lbLoad(); if (window.SJIn && SJIn.panel) SJIn.panel.paint() }, end: function () { if (GM) { fly = null; endGame(true); fullRack('team') } }, rerack: rerack, cups: function () { return cups }, left: left, TB: TB, ENDS: ENDS, game: function () { return GM }, start: startGame, picker: openPicker,
   test: function (side, p, spin, bnc) { var w = O.W(); if (!w) return; sideOf = side === 'A' ? ENDS[1] : ENDS[0]; throwIt(w, p, spin || 0, !!bnc) },
   force: function (o) { FORCE = o || {} }, swat: trySwat, island: islandCall, call: callRack, pull: function (d) { if (d === 'pick') { if (GM && GM.pull) pullPick(GM.pull.sel) } else pullStep(d || 1) },
   skipAI: function () { clearTimeout(aiT); var sh = shooter(); if (sh && !sh.me && !fly) aiThrow(sh) } };

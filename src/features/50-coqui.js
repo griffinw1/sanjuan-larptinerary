@@ -97,6 +97,6 @@ sync();
    Night sounds still turns on everything, anywhere. */
 var game = SJ.LS.get('sjGameSound', true) !== false;
 function in3d() { return !!document.querySelector('#sjHouse3d.walking') }
-window.SJSound = { on: function () { return playing || (game && in3d()) }, game: function () { return game },
+window.SJSound = { on: function () { return in3d() ? game : playing }, game: function () { return game },
   set: function (v) { game = !!v; SJ.LS.set('sjGameSound', game); try { document.dispatchEvent(new CustomEvent('sj:sound', { detail: game })) } catch (e) { } } };
 window.SJCoqui = { start: function () { want = true; start() }, stop: function () { want = false; stop() }, playing: function () { return playing } };

@@ -42,8 +42,8 @@ O.build(function (r, T) {
   var grv = new T.Mesh(puff(T, rrect(T, W - 0.2, L - 0.2, 0.12, [W - 0.24, L - 0.24, 0.1]), 0.002, 0.004), seam); grv.position.y = top - 0.004; g.add(grv);
   [-1, 1].forEach(function (s2) { var sm = new T.Mesh(new T.BoxGeometry(W - 0.24, 0.006, 0.014), seam); sm.position.set(0, top + 0.001, s2 * 0.31); g.add(sm) });
   /* cooler well (open ring) in the middle, ice, cans, bottles */
-  var well = new T.Mesh(puff(T, rrect(T, 0.5, 0.52, 0.08, [0.4, 0.42, 0.05]), 0.07, 0.025), vinyl); well.position.y = top - 0.01; well.castShadow = true; g.add(well);
-  var ice = new T.Mesh(new T.PlaneGeometry(0.4, 0.42), O.mat(r, 'fIce', '#DDF1F8', { r: 0.15 })); ice.rotation.x = -Math.PI / 2; ice.position.y = top + 0.05; g.add(ice);
+  var well = new T.Mesh(puff(T, rrect(T, 0.5, 0.52, 0.08, [0.4, 0.42, 0.05]), 0.07, 0.025), vinyl); well.position.y = top - 0.01; well.castShadow = true; g.add(well); COOLER.push(well);
+  var ice = new T.Mesh(new T.PlaneGeometry(0.4, 0.42), O.mat(r, 'fIce', '#DDF1F8', { r: 0.15 })); ice.rotation.x = -Math.PI / 2; ice.position.y = top + 0.05; g.add(ice); COOLER.push(ice);
   var cubeG = new T.BoxGeometry(0.035, 0.03, 0.035), cubes = new T.InstancedMesh(cubeG, O.mat(r, 'fCube', '#F2FBFF', { r: 0.05, op: 0.85, dw: 1 }), 26), dm = new T.Object3D();
   for (var i = 0; i < 26; i++) { dm.position.set((Math.random() - 0.5) * 0.36, top + 0.06 + Math.random() * 0.012, (Math.random() - 0.5) * 0.38); dm.rotation.set(Math.random(), Math.random() * 3, Math.random()); dm.updateMatrix(); cubes.setMatrixAt(i, dm.matrix) }
   g.add(cubes);
@@ -190,26 +190,26 @@ function tossStep(r, now) {
   if (hit) {
     stat.hits++; c.n++; O.blip(660, 90, 'triangle', 0.08); O.blip(990, 120, 'triangle', 0.06); SJ.buzz && SJ.buzz([6, 30, 10]);
     toss.visible = false;
-    O.say('Ringer. ' + stat.hits + ' for ' + stat.tries + '.');
+    void('Ringer. ' + stat.hits + ' for ' + stat.tries + '.');
     if (window.SJGames) SJGames.quest('ringer', 1); try { document.dispatchEvent(new CustomEvent('sj:game', { detail: { game: 'ringtoss', ev: 'ringer' } })) } catch (e) { }
     /* park it on the cone */
     var m = rings.length < 6 ? new r.T.Mesh(toss.geometry, r.goutMats['fRingToss'].clone()) : rings[rings.length - 1];
     m.material.color.copy(toss.material.color); m.position.set(c.x, c.m.position.y - 0.1 + Math.min(4, c.n) * 0.018, c.z); m.rotation.set(Math.PI / 2, 0, 0); G.add(m); if (rings.indexOf(m) < 0) rings.push(m);
   } else {
     O.blip(220, 80, 'sine', 0.06); O.noise(160, 500, 0.05);
-    O.say(tossT0deck ? 'Off the cone. On the deck.' : stat.tries > 5 && stat.hits === 0 ? 'Missed. In the pool again.' : 'Off the cone. In the pool.');
+    void(tossT0deck ? 'Off the cone. On the deck.' : stat.tries > 5 && stat.hits === 0 ? 'Missed. In the pool again.' : 'Off the cone. In the pool.');
     setTimeout(function () { toss.visible = false; SJHouse3D.req() }, 1400);
   }
   SJHouse3D.req(); return false;
 }
 function cupOn(c, on) { if (!FC) return; c.on = on; FC.dm.position.set(c.x, c.y, c.z); FC.dm.rotation.set(0, 0, 0); FC.dm.scale.set(1, 1, 1); FC.dm.updateMatrix(); FC.m.setMatrixAt(c.i, on ? FC.dm.matrix : FC.zero); FC.m.instanceMatrix.needsUpdate = true; SJHouse3D.req() }
-/* pool pong re-racks: put a side's cups at deck spots pts [[x, z]..] (back row first, apex toward the middle); the rest go.
-   rackPts(side, rows) builds those spots: rows like [3, 2, 1], or rows.line = a front-back line, centred. reset(): the 9-9 rack. */
-var L2 = 1.85 / 2;
-function rackPts(side, rows) {
-  var sg = side === 'red' ? 1 : -1, zb = sg * (L2 - 0.16), out = [], step = rows.line ? 0.125 : 0.13;
-  for (var k = 0; k < rows.length; k++) for (var j = 0; j < rows[k]; j++) out.push([(j - (rows[k] - 1) / 2) * 0.125, zb - sg * (0.07 + k * step)]);
-  return out;
+/* pool pong re-racks: cups only ever sit in the float's real holders (4-3-2-1 from the back, the apex is the cone's).
+   rackPts(side, n): the holders to use for n cups, as [row, column]; 2 = gents (front-back down the middle). */
+var L2 = 1.85 / 2, HOLD = { 9: [[0, 0], [0, 1], [0, 2], [0, 3], [1, 0], [1, 1], [1, 2], [2, 0], [2, 1]], 8: [[0, 1], [0, 2], [1, 0], [1, 1], [1, 2], [2, 0], [2, 1], [3, 0]], 7: [[0, 1], [0, 2], [1, 0], [1, 1], [1, 2], [2, 0], [2, 1]],
+  6: [[1, 0], [1, 1], [1, 2], [2, 0], [2, 1], [3, 0]], 5: [[1, 0], [1, 1], [1, 2], [2, 0], [2, 1]], 4: [[1, 1], [2, 0], [2, 1], [3, 0]], 3: [[2, 0], [2, 1], [3, 0]], 2: [[1, 1], [3, 0]], 1: [[1, 1]] };
+function rackPts(side, n) {
+  var sg = side === 'red' ? 1 : -1, zb = sg * (L2 - 0.16);
+  return (HOLD[n] || HOLD[9]).map(function (h) { return [(h[1] - (3 - h[0]) / 2) * 0.125, zb - sg * (0.07 + h[0] * 0.13)] });
 }
 function rack(side, pts) { var n = 0; CUPS.forEach(function (c) { if (c.side !== side) return; var p = pts[n++]; if (p) { c.x = p[0]; c.z = p[1]; cupOn(c, true) } else cupOn(c, false) }) }
 function reset() { CUPS.forEach(function (c) { c.x = c.x0; c.z = c.z0; cupOn(c, true) }) }

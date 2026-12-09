@@ -198,6 +198,7 @@ function loop(on) {
     ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume();
     var step = 0, spb = 60 / 96 / 4;   /* 96 BPM, 16ths: kick on 1 + 3, the dembow snare on the 'a' of 1 and the 'and' of 2 */
     beat = setInterval(function () {
+      if (!soundOn()) return;
       var t0 = ac.currentTime + 0.05;
       for (var k = 0; k < 4; k++, step++) {
         var s = step % 16, t = t0 + k * spb;
@@ -215,7 +216,7 @@ function hit(t, k) {
 function toggleSpeaker() {
   S.play = !S.play; loop(S.play);
   if (!S.play) S.ringM.color.set('#3A3F44');
-  I.say(S.play ? (soundOn() ? 'Playing.' : 'Playing, but sound is off. Tap the speaker up top.') : 'Off.', 2800);
+  I.say(S.play ? (soundOn() ? 'Playing.' : 'Playing, but sound is off.') : 'Off.', 2800);
   SJHouse3D.req();
 }
 var GAMEL = { uno: 'Uno.', jenga: 'Jenga.', cards: 'A deck of cards. Solo cups are downstairs if you play kings cup.',

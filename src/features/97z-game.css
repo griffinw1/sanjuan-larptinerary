@@ -1,0 +1,111 @@
+/* 97z-game: the game screen. Quest line top left, sound + menu top right, one prompt, a small hotbar. Dark glass, white text, both themes. */
+.h3-wrap:not(.walking) :is(.gx-q,.gx-done,.gx-pin,.gx-tip,.gx-tr,.gx-wait,.gx-pause){display:none}
+/* gone from the screen while you play: it's in the menu */
+.h3-wrap.walking.wfree:not(.wover) :is(.h3-wtop,.ka-btn,.fb-tags,.fd-card,.fc-card,.mm-z,.hx-clock,.hx-top,.hx-q,.h3-comp){display:none!important}
+.h3-wrap.walking.wfree:not(.wover) .h3-wbar>*{display:none!important}
+.h3-wrap.walking.wfree.wseat:not(.wover) .h3-wbar>.h3-wstand,.h3-wrap.walking.wfree.gx-stuck:not(.wover):not(.wpk) .h3-wbar>.h3-wun{display:inline-block!important}
+.h3-wrap.walking .h3-wbar :is([data-h3w=exit],.fb-btn,.h3-wun:not(.x)){display:none}
+.h3-wrap.walking:not(.wfree) :is(.gx-q,.gx-pin,.hx-hot,.hx-hud,.mm-wrap,.ka-btn){display:none!important}
+.h3-wrap.walking .ka-btn{display:none!important}
+.h3-wrap.walking .hx-meter,.h3-wrap.walking .hh-meter{display:none}
+.h3-wrap.gx-drunk .hx-meter,.h3-wrap.gx-hurt .hh-meter{display:flex}
+.hx-hud{width:170px}
+
+.gx-q{position:absolute;z-index:4;left:140px;top:16px;display:flex;align-items:flex-start;gap:10px;max-width:min(340px,calc(100% - 420px));padding:10px 16px 11px 12px;border-radius:12px;background:rgba(14,20,24,.66);color:#fff;font-family:var(--sans);pointer-events:none;transition:opacity .2s}
+.gx-q b{display:block;font:700 17px/1.2 var(--sans);letter-spacing:-.01em}
+.gx-q small{display:block;margin-top:3px;font:500 13px/1.3 var(--sans);color:rgba(255,255,255,.78)}
+.gx-q small:empty{display:none}
+.gx-dia{flex:none;width:11px;height:11px;margin:5px 2px 0;background:#FFC440;transform:rotate(45deg);border-radius:2px}
+.gx-q.in{animation:gxIn .45s cubic-bezier(.2,.9,.3,1)}
+@keyframes gxIn{from{opacity:0;transform:translateX(-18px)}}
+.h3-stage:not(.mm-on) .gx-q{left:14px}
+.h3-stage.fs .gx-q{top:calc(16px + env(safe-area-inset-top,0px))}
+.h3-wrap.wpk .gx-q,.h3-wrap.wover .gx-q,.h3-stage.gi-open .gx-q,.h3-stage.gm-on .gx-q,.h3-stage:has(.gx-done.on) .gx-q{opacity:0}
+
+.gx-done{position:absolute;z-index:8;left:50%;top:17%;transform:translate(-50%,-10px) scale(.94);display:flex;align-items:center;gap:14px;padding:14px 24px 14px 16px;border-radius:16px;background:rgba(14,20,24,.86);color:#fff;opacity:0;pointer-events:none;transition:opacity .22s,transform .32s cubic-bezier(.2,1.4,.4,1);max-width:calc(100% - 28px)}
+.gx-done.on{opacity:1;transform:translate(-50%,0)}
+.gx-done b{display:block;font:700 20px/1.2 var(--sans)}
+.gx-done small{display:block;margin-top:2px;font:600 14px var(--sans);color:#FFC440}
+.gx-done svg{flex:none;width:46px;height:46px;fill:none;stroke:#FFC440;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.gx-done circle{stroke-dasharray:66;stroke-dashoffset:66}.gx-done path{stroke-width:2.6;stroke-dasharray:16;stroke-dashoffset:16}
+.gx-done.on circle{animation:gxDraw .5s .05s ease-out forwards}.gx-done.on path{animation:gxDraw .25s .45s ease-out forwards}
+@keyframes gxDraw{to{stroke-dashoffset:0}}
+
+.gx-pin{position:absolute;z-index:3;left:0;top:0;width:0;height:0;pointer-events:none;opacity:0}
+.gx-pin.on{opacity:1}
+.gx-pin i{position:absolute;left:-7px;top:-7px;width:14px;height:14px}
+.gx-pin i::before{content:"";position:absolute;inset:1px;background:#FFC440;transform:rotate(45deg);border-radius:3px;box-shadow:0 0 0 2px rgba(14,20,24,.55)}
+.gx-pin.off i::before{inset:auto;left:-2px;top:-3px;width:0;height:0;background:none;box-shadow:none;border-radius:0;transform:none;border:10px solid transparent;border-left:16px solid #FFC440;border-right:0;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+.gx-pin span{position:absolute;top:12px;left:0;transform:translateX(-50%);white-space:nowrap;font:700 13px var(--sans);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.9);font-variant-numeric:tabular-nums}
+
+.gx-tip{position:absolute;z-index:6;left:50%;top:64%;transform:translateX(-50%);padding:12px 20px;border-radius:12px;background:rgba(14,20,24,.8);color:#fff;font:700 18px var(--sans);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .25s}
+.gx-tip.on{opacity:1}
+.h3-wrap.wwait .gx-tip,.h3-stage.gx-on .gx-tip,.h3-stage.gi-open .gx-tip,.h3-stage:has(.gx-done.on) .gx-tip{opacity:0}
+@media(max-width:560px){.gx-tip{font-size:15px;top:56%}}
+
+.gx-tr{position:absolute;z-index:6;right:12px;top:12px;display:flex;gap:8px}
+.gx-tr button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 13px;border:0;border-radius:12px;background:rgba(14,20,24,.66);color:#fff;font:700 13px var(--sans);cursor:pointer}
+.gx-tr svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.gx-tr kbd{font:700 11px var(--sans);padding:3px 6px;border-radius:5px;background:rgba(255,255,255,.18);color:#fff}
+.gx-snd.off{color:rgba(255,255,255,.62)!important}
+.gx-tr button:focus-visible{outline:2px solid #FFC440;outline-offset:2px}
+.h3-stage.fs .gx-tr{top:calc(12px + env(safe-area-inset-top,0px))}
+
+.gx-wait{position:absolute;inset:0;z-index:7;display:none;place-items:center;pointer-events:none}
+.gx-wait b{margin-top:120px;padding:8px 16px;border-radius:10px;background:rgba(14,20,24,.5);color:rgba(255,255,255,.85);font:600 15px var(--sans)}
+.h3-wrap.walking.wwait .h3-stage:not(.gx-on):not(.ka-open) .gx-wait{display:grid;animation:gxLate .25s .9s both}
+@keyframes gxLate{from{opacity:0}}
+.h3-wrap.waim .h3-cv{cursor:none}.h3-wrap.wwait .h3-cv,.h3-wrap.wnolock .h3-cv{cursor:default}
+
+.gx-pause{position:absolute;inset:0;z-index:30;display:grid;place-items:center;background:rgba(8,12,15,.55);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.gx-pause[hidden]{display:none}
+.gx-box{width:min(340px,calc(100% - 28px));max-height:calc(100% - 28px);overflow:auto;padding:22px 20px 18px;border-radius:18px;background:#12191D;color:#fff;display:flex;flex-direction:column;gap:6px}
+.gx-box h3{margin:0;font:700 26px/1.1 var(--serif);color:#fff}
+.gx-box p{margin:0 0 8px;font:500 13px var(--sans);color:rgba(255,255,255,.66)}
+.gx-b{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none;min-height:46px;padding:0 14px;border:0;border-radius:10px;background:rgba(255,255,255,.07);color:#fff;font:650 15px var(--sans);text-align:left;cursor:pointer}
+.gx-b:hover{background:rgba(255,255,255,.14)}.gx-b:focus-visible{outline:2px solid #FFC440;outline-offset:1px}
+.gx-b.pri{background:#FFC440;color:#1A1405}.gx-b.on{box-shadow:inset 0 0 0 2px #FFC440}
+.gx-b em{font:600 12px var(--sans);opacity:.7;text-align:right}
+.gx-list{display:flex;flex-direction:column;gap:6px;overflow:auto;max-height:44vh}
+.gx-box dl{display:grid;grid-template-columns:auto 1fr;gap:9px 16px;margin:8px 0 12px;font:500 14px/1.3 var(--sans)}
+.gx-box dt{font-weight:700;color:#FFC440;white-space:nowrap}.gx-box dd{margin:0}
+
+/* the prompt: right under the dot on desktop */
+@media(pointer:fine){
+  .h3-wrap.walking .h3-act,.h3-wrap.hx-on .h3-act,.h3-wrap.hx-on .h3-stage.fs .h3-act{bottom:auto;top:calc(50% + 46px);min-height:38px;padding:0 14px 0 6px;border:0;border-radius:10px;background:rgba(14,20,24,.74);color:#fff;box-shadow:none;font-size:15px}
+  .h3-wrap.walking .h3-act kbd{width:27px;height:27px;border-radius:7px;background:#fff;color:#12191D}
+  .h3-wrap.walking .h3-stage.gm-on .h3-act{top:auto;bottom:40px}
+  .h3-wrap.walking .h3-dot{transition:transform .12s}
+  .h3-wrap.walking .h3-stage:has(.h3-act:not([hidden])) .h3-dot{transform:scale(1.5);background:#FFC440}
+  .h3-wrap.walking .gm-acts,.h3-wrap.hx-on .gm-acts{bottom:92px}
+  .h3-wrap.walking .h3-stage .g-meter{right:auto;left:50%;transform:translateX(-50%);bottom:92px;width:260px}
+}
+.h3-wrap.walking :is(.hx-hot,.ff-toast,.fc-card,.fd-card,.hx-toast,.h3-hint),html.sj-h3fs #toast{display:none!important}
+.gx-item{position:absolute;z-index:5;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));padding:8px 14px;border:0;border-radius:10px;background:rgba(14,20,24,.66);color:#fff;font:700 14px var(--sans);opacity:0;pointer-events:none;transition:opacity .2s}
+.gx-item.on{opacity:1}
+.h3-wrap:not(.walking) .gx-item,.h3-wrap:not(.wfree) .gx-item{display:none}
+/* mid-game: the score, its buttons, the dot */
+.h3-wrap.walking .h3-stage.gm-on :is(.mm-wrap,.gx-q,.gx-pin,.gx-item,.gx-tip,.hx-hud,.fb-tags){display:none!important}
+.h3-stage.gm-on .gx-tr{opacity:.55}.h3-stage.gm-on .gx-tr:hover{opacity:1}.h3-stage.gm-on .gx-tr :is(span,kbd){display:none}
+@media(pointer:fine){.h3-wrap.walking.gx-pro .h3-stage.gm-on .h3-act{display:none}}
+@media(pointer:coarse){.gx-item.on{pointer-events:auto;min-height:44px}.gx-item{right:auto;left:50%;transform:translateX(-50%)}}
+/* one message at a time */
+.h3-stage:has(.gx-done.on) :is(.gi-say,.ff-toast,.hx-toast),.h3-stage:has(.gi-say.on) .ff-toast{opacity:0!important}
+.h3-wrap.hx-on:not(.wpk) .gi-say,.h3-wrap.hx-on:not(.wpk) .h3-stage.fs .gi-say{top:calc(84px + env(safe-area-inset-top,0px))}
+.h3-stage.gm-on .gi-say{top:calc(120px + env(safe-area-inset-top,0px))!important}
+
+@media(max-width:560px),(pointer:coarse){
+  .gx-tr{right:8px;top:8px;gap:6px}.gx-tr .gx-menu span{display:none}.gx-tr button{padding:0 11px}.gx-tr .gx-snd{font-size:12px}
+  .h3-stage.fs .gx-tr{top:calc(8px + env(safe-area-inset-top,0px))}
+  .gx-q,.h3-stage.fs .gx-q{left:94px;top:calc(60px + env(safe-area-inset-top,0px));max-width:calc(100% - 106px);padding:7px 12px 8px 9px}
+  .h3-stage:not(.mm-on) .gx-q{left:8px}
+  .gx-q b{font-size:14px}.gx-q small{font-size:12px}
+  .h3-wrap.hx-on:not(.wpk) .gi-say,.h3-wrap.hx-on:not(.wpk) .h3-stage.fs .gi-say{top:calc(126px + env(safe-area-inset-top,0px))}
+  .gx-done b{font-size:17px}.gx-done{top:20%;width:max-content}
+}
+#gxLoad{position:fixed;inset:0;z-index:9998;display:grid;place-content:center;justify-items:center;gap:16px;background:#12191D;color:#fff;transition:opacity .3s}
+#gxLoad.off{opacity:0;pointer-events:none}
+#gxLoad b{font:700 22px var(--sans)}
+#gxLoad i{width:150px;height:4px;border-radius:2px;background:linear-gradient(90deg,transparent,#FFC440,transparent) -150px 0/150px 100% no-repeat,rgba(255,255,255,.14);animation:gxLd 1.1s linear infinite}
+@keyframes gxLd{to{background-position:150px 0,0 0}}
+@media(prefers-reduced-motion:reduce){.gx-q.in{animation:none}.gx-done{transition:opacity .2s}.gx-done.on circle,.gx-done.on path{animation:none;stroke-dashoffset:0}#gxLoad i{animation:none}}

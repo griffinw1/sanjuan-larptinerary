@@ -17,7 +17,7 @@
 .gi-chip.gm-tile:disabled{opacity:.35}
 @media(max-width:560px){.gm-board{min-width:0;padding:4px 10px 5px;top:8px}.gm-bm{display:none}.gm-bn{display:none}.gm-bt b{font-size:17px}.gm-bturn{font-size:12.5px}.gm-bd i{width:7px;height:7px}}
 /* bug-out: pong calls (re-rack / island / bounce / swat / pull), banner flash, trash talk */
-.gm-bf{margin-top:4px;font:900 15px/1.1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--coral,#E8705A);animation:gmFl .35s var(--ease,ease-out)}
+.gm-bf{margin-top:6px;font:900 24px/1.1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--coral,#E8705A);animation:gmFl .35s var(--ease,ease-out)}
 .gm-btk{margin-top:4px;padding-top:4px;border-top:1px solid var(--line);font:600 12.5px/1.25 var(--sans);color:var(--ink);max-width:340px;margin-left:auto;margin-right:auto}
 .gm-btk i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:1px}
 .gm-btk b{font-weight:800;filter:saturate(1.1) brightness(.85)}
@@ -29,7 +29,7 @@
 .gm-acts button.pri{background:var(--coral,#E8705A);border-color:transparent;color:#fff}
 .gm-acts button.on{background:color-mix(in srgb,#F2C14E 30%,var(--card));border-color:#F2C14E}
 .gm-acts button:focus-visible{outline:2px solid var(--coral,#E8705A);outline-offset:2px}
-@media(max-width:560px){.gm-btk{font-size:11.5px;max-width:250px}.gm-bf{font-size:13px}.gm-acts{bottom:150px;gap:6px}.gm-acts button{padding:0 11px;font-size:12px}}
+@media(max-width:560px){.gm-btk{font-size:11.5px;max-width:250px}.gm-bf{font-size:18px}.gm-acts{bottom:150px;gap:6px}.gm-acts button{padding:0 11px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){.gm-bf{animation:none}}
 /* the hotbar lifts the E pill to ~126px; keep the pong buttons clear of it */
 .h3-wrap.hx-on .gm-acts{bottom:184px}
@@ -38,3 +38,4 @@
 
 /* phones: call buttons stack bottom-right above the pill + meter (pong place()), clear of the walk pad */
 .gm-acts.gm-side{left:auto;right:10px;transform:none;flex-direction:column-reverse;flex-wrap:nowrap;align-items:flex-end;max-width:62%}
+@media(max-width:560px){.gm-board{left:10px;transform:none;max-width:calc(100% - 122px)}}

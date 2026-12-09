@@ -91,7 +91,7 @@ I.tick(function (r, now) {
   if (!anim) return false;
   var W = r.walk; if (!W || !W.seat) { anim = null; cur = null; return false }
   var t = anim.ms ? Math.min(1, (now - anim.t0) / anim.ms) : 1, e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2, a = anim.from, b = anim.to;
-  W.u = a.u + (b.u - a.u) * e; W.v = a.v + (b.v - a.v) * e; W.seat.eye = a.eye + (b.eye - a.eye) * e; W.yaw = a.yaw + (b.yaw - a.yaw) * e; W.pitch = a.pitch + (b.pitch - a.pitch) * e;
+  W.u = a.u + (b.u - a.u) * e; W.v = a.v + (b.v - a.v) * e; W.seat.eye = a.eye + (b.eye - a.eye) * e; if ((W.lookT || 0) < anim.t0 && !anim.up) { W.yaw = a.yaw + (b.yaw - a.yaw) * e; W.pitch = a.pitch + (b.pitch - a.pitch) * e }
   if (t >= 1) { var up = anim.up, done = anim.cb; anim = null; if (up) { W.seat = null; cur = null; W.last = performance.now() } if (done) setTimeout(done, 0); return false }   /* cb once you're down, however slow the frames */
   return true;
 });

@@ -8,7 +8,7 @@
      so paths go through real doorways and never through furniture. NPCs add NO solids: the player walks through them,
      and standing / walking ones step aside (≤0.5 m) when you get close. Seated / lying ones hide if your eye is in them.
    - People in a running pong / pool pong / dominoes lineup are hidden here (the game draws them at the table).
-   - Walk up + E / tap → "Talk to <name>" → a short dry line. Kitchen hands you a water if you're Drunk (6+); the
+   - Walk up + E / tap (kitchen only): hands you a water if you're Drunk (6+); the
      griller nudges the burger quest; grabs at the fridge / cooler call SJGames.sip(slug, 0.05).
    - Shared geometry (SJGames.figure + one can/spatula geometry), no per-frame allocation, meshes don't take raycasts.
      Phones: 7 NPCs, no shadows, ~30 fps animation. Reduced motion: nobody walks, no idle motion.
@@ -211,7 +211,7 @@ function legsStand(n, th) {   /* legs swing from the hip (0.81 m), shoes follow 
 }
 function groundY(u, v, lvl) { var g = N.r.groups; if (lvl === 'f2') return g.f2.position.y; return inHouse(u, v) ? g.f1.position.y : 0.08 }
 function place(n) {
-  var ro = n.role; n.path = null; n.st = 'dwell'; n.ax = n.av = 0; n.can.visible = !!ro.can; n.sp.visible = ro.act === 'flip';
+  var ro = n.role; n.ko = 0; n.koK = 0; n.path = null; n.st = 'dwell'; n.ax = n.av = 0; n.can.visible = !!ro.can; n.sp.visible = ro.act === 'flip';
   n.ri = Math.floor(Math.random() * (ro.route ? ro.route.length : 1));
   if (ro.bed) {
     var b = bedFor(n.slug); if (!b) { n.P.visible = false; n.hide = true; return }
@@ -273,7 +273,7 @@ function animate(n, W, now, dt, eye) {
   /* level culling: indoor people on the other floor aren't drawn */
   var indoor = n.lvl === 'f2' || inHouse(n.u, n.v), vis = !(indoor && n.lvl !== W.lvl) && !(n.lvl === 'f2' && !N.r.groups.f2.visible);
   /* walking: move along the path; dwell over → next leg */
-  if (!REDUCE && ro.pose === 'walk') { if (n.st === 'walk') stepWalk(n, dt, now); else if (now > n.tEnd) nextLeg(n, now) }
+  if (!REDUCE && ro.pose === 'walk' && !n.ko) { if (n.st === 'walk') stepWalk(n, dt, now); else if (now > n.tEnd) nextLeg(n, now) }
   /* the player: step aside (standing / walking), or hide if your eye is inside a seated / lying one */
   var px = W.u - n.u, pv = W.v - n.v, pd = Math.hypot(px, pv), same = W.lvl === n.lvl, tu = 0, tv = 0;
   if (same && (n.pose === 'stand' || n.pose === 'walk') && pd < 0.8 && pd > 1e-3) {
@@ -288,6 +288,15 @@ function animate(n, W, now, dt, eye) {
   var ka = n.kbT ? (now - n.kbT) / 1000 : 9, ke = ka < 0.12 ? ka / 0.12 : ka < 2.2 ? 1 - (ka - 0.12) / 2.08 : 0; ke = ke > 0 ? ke * ke * (3 - 2 * ke) : 0;
   P.position.set(n.u + n.ax + (n.kbU || 0) * ke, n.y, -(n.v + n.av + (n.kbV || 0) * ke));
   if (!REDUCE) n.f.g.rotation.x = ka < 0.7 ? Math.sin(ka / 0.7 * Math.PI) * 0.3 : 0;
+  /* knocked out: over backwards in 0.4 s, down for KO_MS, then back up (or sooner if you help) */
+  if (n.ko) {
+    var kt = now - n.ko, up = kt - KO_MS, kk = REDUCE ? (up > 0 ? 0 : 1) : up > 0 ? Math.max(0, 1 - up / 700) : Math.min(1, kt / 420); kk = up > 0 ? kk * kk * (3 - 2 * kk) : kk * kk;
+    if (kt < 0 || up > 700) { n.ko = 0; n.koK = 0; n.kbT = 0; n.hits = 0; g.rotation.set(0, 0, 0); g.position.set(0, 0, 0); f.tag.position.set(0, 1.95, 0); n.tEnd = now + 4000; if (n.role.can) n.can.visible = true }
+    else {
+      n.koK = kk; g.rotation.set(n.koD * Math.PI / 2 * kk, 0, 0); g.position.set(0, 0.16 * kk, 0); f.tag.position.set(0, 1.95 - 0.95 * kk, (n.koD < 0 ? 0.7 : -0.7) * kk);
+      legsStand(n, 0); f.armL.rotation.set(0, 0, -0.12 - 0.9 * kk); f.armR.rotation.set(0, 0, 0.12 + 0.9 * kk); f.head.rotation.set(0, 0, 0); P.rotation.y = n.yaw; return;
+    }
+  }
   /* talking: turn to you for ~4 s */
   var talking = now < n.talkT, lv = SJGames.level ? SJGames.level(n.slug) : 0;
   if (talking && (n.pose === 'stand')) n.tyaw = face(px, pv);
@@ -328,41 +337,40 @@ function animate(n, W, now, dt, eye) {
 }
 
 /* ---------- talk ---------- */
-function talk(n, W) {
-  var ro = n.role, L = LINES[ro.act] || LINES.roam, nm = first(n.name), line;
-  if (n.talkN === 0 && PERSON[n.slug]) line = PERSON[n.slug];
-  else line = L[(n.talkN + (PERSON[n.slug] ? -1 : 0) + L.length * 4) % L.length];
-  n.talkN++; n.talkT = performance.now() + 4000;
-  var D = window.SJDrunk, I = window.SJInv, Q = window.SJQuest;
-  try {
-    if (ro.act === 'chop' && D && D.get && D.get() >= 6 && I && I.add) { I.add('water', 1); line = '"Here, drink a water. Seriously."' }
-    else if (ro.act === 'flip' && Q && Q.isDone && Q.active && Q.active().indexOf('burgers') >= 0 && !Q.isDone('burgers')) line = '"Flip four if you want the burger thing. Spatula\'s right there."';
-    else if (ro.act === 'nap' && n.talkN > 3) line = '"Okay I\'m up. Thanks."';
-  } catch (e) { }
-  say(nm + ': ' + line, 3200); H.req();
-}
+function talk(n) { n.talkT = performance.now() + 4000; try { SJInv.add('water', 1) } catch (e) { } H.req() }
 H.act(function (r, W, ctx) {
   if (!N || N.r !== r || W.beach || W.seat && W.seat.kind === 'pool') return null;
   var best = null, bd = 9, lim = ctx && ctx.aim ? 14 : 34;
   for (var i = 0; i < N.list.length; i++) {
     var n = N.list[i]; if (!n.role || n.hide || n.lvl !== W.lvl) continue;
+    if (n.ko) { if (n.ko + KO_MS - performance.now() > 300 && Math.hypot(W.u - n.u, W.v - n.v) < 2.2 && H.facing(W, n.u, n.v) < 60) { var down = n; return { id: 'npcup-' + n.slug, label: 'Help ' + first(n.name) + ' up', d: 0.3, run: function () { helpUp(down) } } } continue }
     var u = n.u + n.ax, v = n.v + n.av, d = Math.hypot(W.u - u, W.v - v), reach = n.pose === 'lie' || n.pose === 'float' ? 2.6 : 2.1;
     if (d > reach || d < 0.15 || H.facing(W, u, v) > (d < 0.8 ? lim * 1.8 : lim)) continue;
     if (d < bd) { bd = d; best = n }
   }
   if (!best) return null; var b = best;
-  return { id: 'npc-' + b.slug, label: 'Talk to ' + first(b.name), d: bd + 0.25, run: function () { talk(b, W) } };
+  var dk = 0; try { dk = window.SJDrunk && SJDrunk.get ? SJDrunk.get() : 0 } catch (e) { } if (b.role.act !== 'chop' || dk < 6) return null;   /* no small talk: people are there to play with, not to read */
+  return { id: 'npc-' + b.slug, label: 'Get a water from ' + first(b.name), d: bd + 0.25, run: function () { talk(b, W) } };
 });
 
 /* ---------- punching: X (or the Punch button) on whoever you're facing within arm's reach. They stagger, drop their
    can, and get annoyed; keep going and they hit back (your health). Drunk you misses sometimes. ---------- */
-var PUNCH = { t: 0, btn: null, tgt: null }, OUCH = ['"Ow, what the hell."', '"Dude."', '"Bro what."', '"Hey."', '"Ow, fuck."', '"Why."'],
-  MAD = ['"Do that again."', '"Bro stop."', '"I swear to god."'], BACK = ['"How\'s that feel."', '"Now we\'re even."', '"Done?"'],
-  LOW = ['"I was sleeping."', '"Dude I\'m lying down."', '"Seriously?"'], WET = ['"I\'m in the pool, what are you doing."', '"You\'re gonna fall in."'];
+var PUNCH = { t: 0, btn: null, tgt: null };
+/* knockouts: five clean hits without letting up 20 s. They go down for 9 s, the count goes on the leaderboard */
+var KO_N = 5, KO_MS = 9000;
+function ko(n, W, now) {
+  var du = n.u - W.u, dv = n.v - W.v, d = Math.hypot(du, dv) || 1;
+  n.yaw = n.tyaw = face(-du, -dv); n.koD = H.free(n.u + du / d * 1.3, n.v + dv / d * 1.3, n.lvl) ? -1 : 1;   /* backwards, unless there's a wall there */
+  n.ko = now; n.path = null; n.st = 'dwell'; n.act = 0; n.talkT = 0; n.can.visible = false; n.ax = n.av = 0; if (n.pose === 'walk') setPose(n, 'stand'); n.tEnd = now + KO_MS + 5000;
+  snd(70, 260, 'sine', 0.16, 38); SJ.buzz && SJ.buzz([30, 40, 60]); try { SJGames.stats.x('ko', 1) } catch (e) { }
+  H.req();
+  setTimeout(function () { if (n.ko === now) H.req(); }, KO_MS + 50);
+}
+function helpUp(n) { if (!n.ko) return; n.ko = performance.now() - KO_MS; H.req() }
 function punchTarget(W) {
   if (!N || W.beach || W.seat || W.over) return null; var best = null, bd = 9;
   for (var i = 0; i < N.list.length; i++) {
-    var n = N.list[i]; if (!n.role || n.hide || n.lvl !== W.lvl) continue;
+    var n = N.list[i]; if (!n.role || n.hide || n.ko || n.lvl !== W.lvl) continue;
     var u = n.u + n.ax, v = n.v + n.av, d = Math.hypot(W.u - u, W.v - v), reach = n.pose === 'lie' || n.pose === 'float' ? 1.9 : 1.35;
     if (d > reach || d < 0.1 || H.facing(W, u, v) > (d < 0.7 ? 50 : 28)) continue;
     if (d < bd) { bd = d; best = n }
@@ -372,32 +380,28 @@ function punchTarget(W) {
 function snd(f, ms, type, vol, f2) { try { window.SJOut && SJOut.blip && SJOut.blip(f, ms, type, vol, f2) } catch (e) { } }
 function punch() {
   var r = rec(), W = r && r.walk, now = performance.now(); if (!W || now - PUNCH.t < 550) return false; PUNCH.t = now;
-  if (!REDUCE) { W.pitch = (W.pitch || 0) - 1.2; H.req() }   /* tiny camera jab */
   SJ.buzz && SJ.buzz(12);
   var n = punchTarget(W); if (!n) { snd(180, 60, 'sine', 0.04); return true }
   var D = window.SJDrunk, lv = D && D.level ? D.level() : 0;
-  if (lv > 0.6 && Math.random() < (lv - 0.5) * 0.9) { say('You swung at ' + first(n.name) + ' and missed.', 1800); snd(160, 80, 'sine', 0.05); return true }
-  var nm = first(n.name); n.hits = (n.hits || 0) + 1; n.talkT = now + 5000; snd(110, 90, 'square', 0.09, 60);
+  if (lv > 0.6 && Math.random() < (lv - 0.5) * 0.9) { snd(160, 80, 'sine', 0.05); return true }
+  var nm = first(n.name); if (now - (n.hitAt || 0) > 20000) n.hits = n.hitN = 0; n.hitAt = now; n.hitN = (n.hitN || 0) + 1; n.hits = (n.hits || 0) + 1; n.talkT = now + 5000; snd(110, 90, 'square', 0.09, 60);
   try { window.SJOut && SJOut.noise && SJOut.noise(60, 500, 0.08, 1) } catch (e) { }
+  if (n.hitN >= KO_N && (n.pose === 'stand' || n.pose === 'walk')) { n.hitN = 0; ko(n, W, now); return true }
   if (n.pose === 'stand' || n.pose === 'walk') {
     var du = n.u - W.u, dv = n.v - W.v, d = Math.hypot(du, dv) || 1, push = H.free(n.u + du / d * 0.4, n.v + dv / d * 0.4, n.lvl) ? 0.4 : 0.12;
     n.kbU = du / d * push; n.kbV = dv / d * push; n.kbT = now;
-    if (n.can && n.can.visible) { n.can.visible = false; setTimeout(function () { say(nm + ' dropped their drink.', 1600) }, 900) }
+    if (n.can && n.can.visible) { n.can.visible = false; }
     if (n.st === 'walk' && n.path) { n.st = 'dwell'; n.path = null; setPose(n, 'stand'); n.tEnd = now + 6000 }
   }
-  var line;
-  if (n.pose === 'float') line = WET[n.hits % WET.length];
-  else if (n.pose === 'lie' || n.pose === 'sit') line = LOW[n.hits % LOW.length];
-  else if (n.hits >= 3) {   /* they hit back */
-    line = BACK[n.hits % BACK.length]; n.hits = 0;
+  if (n.hits >= 3 && (n.pose === 'stand' || n.pose === 'walk')) {   /* they hit back */
+    n.hits = 0;
     setTimeout(function () {
       try { window.SJHealth && SJHealth.hurt && SJHealth.hurt(8, 'punched by ' + nm) } catch (e) { }
-      if (!REDUCE && W) { W.yaw = (W.yaw || 0) + (Math.random() < 0.5 ? -9 : 9); H.req() }
       snd(90, 120, 'square', 0.1, 50); SJ.buzz && SJ.buzz([20, 40, 20]);
       var st = document.querySelector('#sjHouse3d .h3-stage'); if (st && !REDUCE) { st.classList.remove('np-hit'); void st.offsetWidth; st.classList.add('np-hit') }
     }, 380);
-  } else line = n.hits === 2 ? MAD[Math.floor(Math.random() * MAD.length)] : OUCH[Math.floor(Math.random() * OUCH.length)];
-  say(nm + ': ' + line, 2600); H.req(); return true;
+  }
+  H.req(); return true;
 }
 H.key(function (e, down) {
   var k = (e.key || '').toLowerCase(); if (k !== 'x' || e.ctrlKey || e.metaKey || e.altKey) return false;
@@ -415,7 +419,7 @@ setInterval(function () {
     st.appendChild(b); PUNCH.btn = b;
   }
   var lbl = n ? 'Punch ' + first(n.name) + (COARSE ? '' : ' · X') : '';
-  if (PUNCH.btn.textContent !== lbl) PUNCH.btn.textContent = lbl; if (PUNCH.btn.hidden !== !n) PUNCH.btn.hidden = !n;
+  if (PUNCH.btn.textContent !== lbl) PUNCH.btn.textContent = lbl; var hid = !n || !COARSE; if (PUNCH.btn.hidden !== hid) PUNCH.btn.hidden = hid;
 }, 250);
 
 /* ---------- wiring ---------- */

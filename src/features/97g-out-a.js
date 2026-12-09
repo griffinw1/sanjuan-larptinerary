@@ -100,7 +100,7 @@ function ease(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2 
 var glide = null;
 function goTo(u, v, yaw, pitch, done) {
   var w = W(); if (!w) return;
-  w.mode = 'tour'; w.target = null; w.keys = {}; w.joy = null; w.glide = null;
+  w.mode = 'free'; w.vu = w.vv = 0; w.target = null; w.keys = {}; w.joy = null; w.glide = null;
   if (REDUCE) { w.u = u; w.v = v; w.yaw = yaw; w.pitch = pitch; done && done(); SJHouse3D.req(); return }
   var dy = ((yaw - w.yaw) % 360 + 540) % 360 - 180;
   glide = { t0: performance.now(), ms: Math.min(900, 380 + Math.hypot(u - w.u, v - w.v) * 160), fr: { u: w.u, v: w.v, yaw: w.yaw, pitch: w.pitch }, to: { u: u, v: v, yaw: w.yaw + dy, pitch: pitch }, done: done };
@@ -109,7 +109,7 @@ function goTo(u, v, yaw, pitch, done) {
 tickers.push(function (r, now) {
   if (!glide) return false; var w = r.walk; if (!w) { glide = null; return false }
   var t = Math.min(1, (now - glide.t0) / glide.ms), e = ease(t), f = glide.fr, to = glide.to;
-  w.u = f.u + (to.u - f.u) * e; w.v = f.v + (to.v - f.v) * e; w.yaw = f.yaw + (to.yaw - f.yaw) * e; w.pitch = f.pitch + (to.pitch - f.pitch) * e;
+  w.u = f.u + (to.u - f.u) * e; w.v = f.v + (to.v - f.v) * e; w.vu = w.vv = 0; if ((w.lookT || 0) < glide.t0) { w.yaw = f.yaw + (to.yaw - f.yaw) * e; w.pitch = f.pitch + (to.pitch - f.pitch) * e }   /* moving the mouse takes the view back */
   if (t >= 1) { var d = glide.done; glide = null; d && d(); return false }
   return true;
 });
@@ -135,7 +135,7 @@ function tri(t0, now, period) { var t = ((now - t0) % period) / period; return t
 /* ~30 fps ambient frames (bobbing, smoke, speaker) while you're out back; never when hidden / off screen / reduced motion */
 var ambT = 0;
 function ambient(r) { if (REDUCE || ambT || document.hidden || r.vis === false) return; ambT = setTimeout(function () { ambT = 0; SJHouse3D.req() }, 33) }
-function look(u, y, v, ms) { var w = W(); if (!w || !window.SJHouse3D || !SJHouse3D.lookAt) return; var d = Math.hypot(u - w.u, v - w.v); SJHouse3D.lookAt(u, y - 0.14 * d, v, ms) }
+function look(u, y, v, ms) { var w = W(); if (matchMedia('(pointer:fine)').matches || !w || !window.SJHouse3D || !SJHouse3D.lookAt) return; var d = Math.hypot(u - w.u, v - w.v); SJHouse3D.lookAt(u, y - 0.14 * d, v, ms) }
 
 /* a hold pill released in under ~150 ms: say how it works instead of throwing */
 function quick(t0) { if (performance.now() - t0 > 150) return false; say('Hold it, then let go.', 1800); return true }

@@ -76,12 +76,17 @@ function snd(kind) {
 }
 
 /* ---------- say: one short line in the stage ---------- */
-var sayT = 0;
-function say(msg, ms) {
-  var st = document.querySelector('#sjHouse3d .h3-stage'); if (!st) { SJ.toast && SJ.toast(msg); return }
-  var el = st.querySelector('.gi-say'); if (!el) { el = document.createElement('div'); el.className = 'gi-say'; el.setAttribute('aria-live', 'polite'); st.appendChild(el) }
-  el.textContent = msg; el.classList.add('on'); clearTimeout(sayT); sayT = setTimeout(function () { el.classList.remove('on') }, ms || 2600);
+/* quiet by default. say() only gets through when something blocked you (or it's how a game ended); anything else goes nowhere.
+   SJSayImportant(msg, ms) always counts: one at a time, 2 s at most, never two within 3 s (the newest waits its turn). */
+var sayT = 0, sayQ = 0, SAYS = /^(Out of|Already|Too shallow|Need |Not your|No island|Nothing here|You win|You lose|Last cup|Your last cup|Overtime|Balls back|Ladder)|empty\.|\bfull\.|limit|can't|missed the button|wrong button|is up\.|at the table first/i;
+function important(msg, ms) {
+  var st = document.querySelector('#sjHouse3d .h3-stage'); if (!st) return; var now = performance.now(), wait = (important.at || -1e9) + 3000 - now; clearTimeout(sayQ);
+  if (wait > 0) { sayQ = setTimeout(function () { important(msg, ms) }, wait + 20); return }
+  important.at = now; var el = st.querySelector('.gi-say'); if (!el) { el = document.createElement('div'); el.className = 'gi-say'; el.setAttribute('aria-live', 'polite'); st.appendChild(el) }
+  el.textContent = msg; el.classList.add('on'); clearTimeout(sayT); sayT = setTimeout(function () { el.classList.remove('on') }, Math.min(2000, ms || 2000));
 }
+window.SJSayImportant = important;
+function say(msg, ms) { if (SAYS.test(String(msg))) important(String(msg), ms) }
 
 /* ---------- panel: chips at a station ---------- */
 var P = null, closedT = -1e9;   /* { id, el, opts }; closedT: when a sheet last closed (a station handing straight to another keeps the first home) */
@@ -249,7 +254,7 @@ function stepBack() {
   SJHouse3D.req();
 }
 function look(r, o) {   /* o: { tu, tv, ty (absolute y), su, sv (where to stand; skipped when seated), drop (deg below the target, default 13) } */
-  var W = r && r.walk; if (!W) return;
+  var W = r && r.walk; if (!W) return; if (matchMedia('(pointer:fine)').matches && !o.force) { W.target = null; lookHome = null; return }   /* with a mouse, opening a panel never moves your view */
   delete (r.tw || {}).walk; W.target = null;
   var seated = !!W.seat, u = seated || o.su == null ? W.u : o.su, v = seated || o.sv == null ? W.v : o.sv, eye = seated ? W.seat.eye : W.y + 1.6;
   if (!seated && o.su != null) { var fs = freeSpot(W.lvl, u, v, o.tu, o.tv); u = fs[0]; v = fs[1] }   /* never stand you inside the counter / fridge (bughunt) */

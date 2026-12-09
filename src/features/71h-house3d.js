@@ -127,9 +127,10 @@ function compass(b) { return ['north', 'NNE', 'NE', 'ENE', 'east', 'ESE', 'SE', 
 
 /* ---------- state ---------- */
 var VIEWS = { out: 'Outside', lift: 'Lift floors', f2: 'Upstairs', f1: 'Downstairs' };
-var S = { view: SJ.LS.get('sjH3View', 'out'), sel: null, sun: SJ.LS.get('sjH3Sun', 16), built: false, loading: false, failed: false, fs: false, aim: SJ.LS.get('sjH3Aim', 0) === 1 };
+var S = { view: SJ.LS.get('sjH3View', 'out'), sel: null, sun: SJ.LS.get('sjH3Sun', 16), built: false, loading: false, failed: false, fs: false, ui: false, nolock: false, escT: -1e9, selfExit: false };   /* ui: something on screen needs the cursor; nolock: this browser won't lock the pointer → drag to look */
 var FINE = !!(window.matchMedia && matchMedia('(pointer:fine)').matches) && !COARSE;
-function aimOn() { return !!(FINE && R && R.walk && !R.walk.over && !R.ginPanel && (S.aim || document.pointerLockElement === R.canvas)) }   /* a locked pointer always gets the dot; an open mini-game panel gives the cursor back */   /* crosshair mode: no cursor, a dot in the centre, everything targets the centre */
+function gameMouse() { var W = R && R.walk; return !!(FINE && W && W.mode === 'free' && !W.over && !R.ginPanel && !S.ui) }   /* playing with a mouse: captured look, the dot aims, a click = E */
+function aimOn() { return gameMouse() }
 if (!VIEWS[S.view]) S.view = 'out';
 if (!SUNS.some(function (s) { return s[0] === S.sun })) S.sun = 16;
 var R = null; /* the live renderer record */
@@ -156,7 +157,7 @@ function build() {
     '<div class="h3-walk" hidden><div class="h3-wtop"><b class="h3-wt"></b><span class="h3-ws"></span><span class="h3-wd" hidden><i class="h3-wdbar"><i></i></i><span class="h3-wdt"></span></span></div>' +
     '<div class="h3-joy" aria-hidden="true"><i></i></div><button type="button" class="h3-jump tap" aria-label="Jump">⤒<span>Jump</span></button>' +
     '<div class="h3-wbar"><button type="button" class="h3-wb tap" data-h3w="back" aria-label="Previous stop">‹ Back</button><span class="h3-wn"></span>' +
-    '<button type="button" class="h3-wb tap pri" data-h3w="next" aria-label="Next stop">Next ›</button><button type="button" class="h3-wb tap" data-h3w="free">Walk freely</button><button type="button" class="h3-wb tap h3-wlk" data-h3w="look" aria-label="Mouse look (Esc to stop)">Mouse look</button><button type="button" class="h3-wb tap pri h3-wstand" data-h3w="stand">Stand up</button><button type="button" class="h3-wb tap h3-wun" data-h3w="unstick" title="Get unstuck (U)" aria-label="Get unstuck (U)"><span class="h3-wunl">Get unstuck</span><span class="h3-wuns" aria-hidden="true">Unstuck</span></button><button type="button" class="h3-wb tap h3-waim" data-h3w="aim" aria-pressed="false" title="Cursor or a crosshair dot in the centre">Crosshair</button><button type="button" class="h3-wb tap h3-wov" data-h3w="over" aria-pressed="false">Map</button>' +
+    '<button type="button" class="h3-wb tap pri" data-h3w="next" aria-label="Next stop">Next ›</button><button type="button" class="h3-wb tap" data-h3w="free">End tour</button><button type="button" class="h3-wb tap pri h3-wstand" data-h3w="stand">Stand up</button><button type="button" class="h3-wb tap h3-wun" data-h3w="unstick" title="Get unstuck (U)" aria-label="Get unstuck (U)"><span class="h3-wunl">Get unstuck</span><span class="h3-wuns" aria-hidden="true">Unstuck</span></button><button type="button" class="h3-wb tap h3-wov" data-h3w="over" aria-pressed="false">Map</button>' +
     '<button type="button" class="h3-wb tap" data-h3w="exit" aria-label="Leave the walk-through">✕</button></div></div>' +
     '<div class="h3-cams"><button type="button" class="h3-cb tap h3-cbw" data-h3c="walk">Walk through</button><button type="button" class="h3-cb tap" data-h3c="front">Street</button><button type="button" class="h3-cb tap" data-h3c="yard">Yard</button><button type="button" class="h3-cb tap" data-h3c="top">Top</button></div>' +
     '<div class="h3-hint" aria-live="polite"></div>' +
@@ -870,10 +871,10 @@ function actPoll(rec, now) {
   if (el._l !== lab) { el._l = lab; el.hidden = !cur; if (cur) { el.querySelector('span').textContent = lab; el.setAttribute('aria-label', lab) } }
 }
 function actDown(src) { var c = ACT.cur; if (!c) return false; if (c.down) { if (ACT.held) return true; ACT.held = c; try { c.down(src) } catch (e) { console.warn(e) } } return true }
-function actUp(src) { var c = ACT.held; if (c) { ACT.held = null; try { c.up && c.up(false, src) } catch (e) { console.warn(e) } return true } if (ACT.cur && !ACT.cur.down) { try { ACT.cur.run && ACT.cur.run(src) } catch (e) { console.warn(e) } ACT.t = 0; if (R) req(R); return true } return false }
+function actUp(src) { if (ACT.held || ACT.cur) try { document.dispatchEvent(new CustomEvent('sj:h3act')) } catch (e) { } var c = ACT.held; if (c) { ACT.held = null; try { c.up && c.up(false, src) } catch (e) { console.warn(e) } return true } if (ACT.cur && !ACT.cur.down) { try { ACT.cur.run && ACT.cur.run(src) } catch (e) { console.warn(e) } ACT.t = 0; if (R) req(R); return true } return false }
 function standUp(W) { if (W && W.seat) { var st = W.seat; W.seat = null; try { st.off && st.off() } catch (e) { } } }
 function addSolid(rec, b) { b.party = 1; var l = b[4] === 'f2' ? 'f2' : 'f1', L = l === 'f2' ? (rec.solid.f2 = rec.solid.f2 || []) : rec.walls.site; L.push(b); rec.wl = rec.wl || {}; delete rec.wl[l]; return b }
-function req(rec) { if (!rec || rec.raf || rec.dead) return; rec.raf = requestAnimationFrame(function () { rec.raf = 0; frame(rec) }) }
+function req(rec) { if (!rec || rec.raf || rec.dead) return; rec.raf = requestAnimationFrame(function (ts) { rec.raf = 0; rec.ts = ts; frame(rec) }) }
 /* auto-unstick: shortly after a station sheet closes, you stand up, or the walk (re)starts, a walker left inside a solid
    is moved to the nearest free spot (the station's own step-back runs first). Never while a sheet is open or you're seated. */
 function autoUnstick(rec, now) {
@@ -1003,8 +1004,13 @@ function wireInput(rec, wrap) {
   cv.addEventListener('contextmenu', function (e) { e.preventDefault() });
   /* crosshair mode: every mouse press / click on the canvas is retargeted to the centre dot (plus any drag), before any
      other handler sees it (wrap capture runs first), so add-ons' own raycasts aim at the dot without knowing about it */
-  var aimD = null;
+  var aimD = null, relock = false;
   function retarget(e) {
+    /* playing but the mouse isn't captured yet (just hit Play, or back from Esc): this click only captures it */
+    if (e.target === cv && (!e.pointerType || e.pointerType === 'mouse')) {
+      if (e.type === 'pointerdown') { relock = false; if (gameMouse() && document.pointerLockElement !== cv) { aimLock(rec, true); if (!S.nolock) relock = true; try { st.focus({ preventScroll: true }) } catch (x) { } } }
+      if (relock && e.type !== 'pointermove') { e.preventDefault(); e.stopPropagation(); return }
+    }
     if (e.target !== cv || !aimOn() || (e.pointerType && e.pointerType !== 'mouse')) return;
     if (e.type === 'pointermove' && !e.buttons) return;
     var r = cv.getBoundingClientRect(), lock = document.pointerLockElement === cv;
@@ -1014,8 +1020,6 @@ function wireInput(rec, wrap) {
   }
   ['pointerdown', 'pointermove', 'pointerup', 'click'].forEach(function (t) { wrap.addEventListener(t, retarget, true) });
   cv.addEventListener('pointerdown', function (e) {
-    if (rec.walk && S.fs && e.pointerType === 'mouse' && document.pointerLockElement !== cv && !aimOn() && lockFs(rec)) { e.preventDefault(); return }
-    if (aimOn() && e.pointerType === 'mouse' && document.pointerLockElement !== cv) aimLock(rec);
     pts[e.pointerId] = { x: e.clientX, y: e.clientY };
     if (rec.walk) { if (aimOn() && e.pointerType === 'mouse' && ACT.cur && ACT.cur.down) actDown('aim'); start = { x: e.clientX, y: e.clientY, t: performance.now() }; moved = 0; rec.dragging = true; try { cv.setPointerCapture(e.pointerId) } catch (x) { } return }
     var ids = Object.keys(pts);
@@ -1028,6 +1032,7 @@ function wireInput(rec, wrap) {
     if (!pts[e.pointerId]) return;
     var p = pts[e.pointerId], dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
     if (rec.walk) {
+      if (e.pointerType === 'mouse' && gameMouse()) return;   /* the mousemove above does it */
       if (!start) return; moved = Math.max(moved, Math.hypot(e.clientX - start.x, e.clientY - start.y)); if (moved < 4) return;
       var kk = e.pointerType === 'touch' ? 0.32 : 0.22; delete (rec.tw || {}).walk;
       rec.walk.yaw -= dx * kk; rec.walk.pitch = Math.max(-PMAX, Math.min(PMAX, rec.walk.pitch + dy * kk * 0.8)); req(rec); e.preventDefault(); return;
@@ -1054,7 +1059,7 @@ function wireInput(rec, wrap) {
   });
   function up(e) {
     if (!pts[e.pointerId]) return; delete pts[e.pointerId];
-    if (rec.walk) { rec.dragging = false; if (ACT.held && e.pointerType === 'mouse') { actUp('aim'); eatTap(rec); start = null; return } if (start && moved < 7 && e.type === 'pointerup') { if (aimOn() && e.pointerType === 'mouse' && ACT.cur && !rec.noTap) { actUp('aim'); eatTap(rec) } else walkTap(rec, e.clientX, e.clientY) } start = null; req(rec); return }
+    if (rec.walk) { rec.dragging = false; if (ACT.held && e.pointerType === 'mouse') { actUp('aim'); eatTap(rec); start = null; return } if (start && moved < 7 && e.type === 'pointerup') { if (aimOn() && e.pointerType === 'mouse' && ACT.cur && !rec.noTap) { actUp('aim'); eatTap(rec) } else if (!(e.pointerType === 'mouse' && gameMouse())) walkTap(rec, e.clientX, e.clientY) } start = null; req(rec); return }
     if (Object.keys(pts).length < 2) rec.pinch = null;
     if (Object.keys(pts).length) return;
     rec.dragging = false; req(rec);
@@ -1076,47 +1081,42 @@ function wireInput(rec, wrap) {
     ae.addEventListener('pointerup', function (e) { e.stopPropagation(); if (ACT.held) actUp('tap') });
     ae.addEventListener('pointercancel', function () { if (ACT.held) actUp('tap') });
     ae.addEventListener('click', function (e) { e.stopPropagation(); if (ACT.cur && !ACT.cur.down) { SJ.buzz && SJ.buzz(6); actUp('tap') } }) }
-  /* mouse look (pointer lock): mouse right/left turns, up/down tilts; Esc (or leaving the walk) releases */
+  /* the mouse has two states. PLAY (gameMouse): moving it looks around, captured or not yet; a click or key captures it.
+     MENU (a panel, the pause menu, the map): the cursor is yours and the view holds still. Nothing else moves the view. */
+  var skip = 0, skipT = 0, fresh = true;
+  function settle() { skip = 1; skipT = performance.now() }   /* the browser can report one big jump when the mouse is captured / let go / comes back */
   document.addEventListener('mousemove', function (e) {
-    if (!rec.walk || document.pointerLockElement !== cv) return;
-    delete (rec.tw || {}).walk; rec.walk.yaw += e.movementX * 0.14; rec.walk.pitch = Math.max(-PMAX, Math.min(PMAX, rec.walk.pitch - e.movementY * 0.14)); req(rec);
+    if (!gameMouse()) return; var lk = document.pointerLockElement === cv; if (!lk && e.target !== cv) return;
+    if (fresh) { fresh = false; if (!lk) aimLock(rec) }
+    if (skip) { skip = 0; return } if (performance.now() - skipT < 60) return;
+    var mx = e.movementX, my = e.movementY; if (Math.abs(mx) > 400 || Math.abs(my) > 400) return;
+    mx = Math.max(-160, Math.min(160, mx)); my = Math.max(-160, Math.min(160, my)); if (!mx && !my) return;
+    var W = rec.walk; delete (rec.tw || {}).walk; W.lookT = performance.now(); W.yaw += mx * 0.11; W.pitch = Math.max(-PMAX, Math.min(PMAX, W.pitch - my * 0.11)); req(rec);
   });
-  document.addEventListener('pointerlockchange', function () { wrap.classList.toggle('wlock', document.pointerLockElement === cv); paintAim(wrap); if (rec.walk) paintWalk(wrap) });
-  /* full screen walk on a trackpad/mouse: just move the cursor to look (no drag); hold it near the left/right edge to keep
-     turning; two-finger scroll walks (up/down = forward/back, sideways = step). Buttons stay clickable (no pointer lock). */
-  var hov = null, hovFx = 0.5;
-  cv.addEventListener('pointermove', function (e) {
-    var W = rec.walk; if (!W || rec.ginPanel || !(S.fs || aimOn()) || e.pointerType !== 'mouse' || e.buttons || document.pointerLockElement === cv || W.glide) { hov = null; if (W) W.edge = 0; return }
-    var r = cv.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width;
-    W.edge = fx < 0.12 ? -1 : fx > 0.88 ? 1 : 0; W.edgeK = W.edge ? Math.min(1, 0.45 + (fx < 0.5 ? 0.12 - fx : fx - 0.88) * 6) : 0; hovFx = fx;
-    if (hov) {
-      var dx = e.clientX - hov[0], dy = e.clientY - hov[1];
-      if (dx || dy) { delete (rec.tw || {}).walk; W.yaw += dx * 0.16; W.pitch = Math.max(-PMAX, Math.min(PMAX, W.pitch - dy * 0.12)); req(rec) }
+  document.addEventListener('pointerlockchange', function () {
+    var on = document.pointerLockElement === cv, was = wrap.classList.contains('wlock'); wrap.classList.toggle('wlock', on); settle();
+    if (on) { S.nolock = false; S.selfExit = false; if (!gameMouse()) unlock() }   /* a panel opened while the browser was still capturing */
+    else if (was) {
+      var self = S.selfExit; S.selfExit = false; rec.dragging = false; pts = {}; start = null; relock = false;
+      if (!self && gameMouse()) setTimeout(function () {   /* Esc → pause. Switched windows → nothing: the next click or key picks it back up */
+        if (!document.hasFocus() || document.hidden || !gameMouse() || document.pointerLockElement === cv) return; S.escT = performance.now(); pauseAsk() }, 120);
     }
-    hov = [e.clientX, e.clientY]; if (W.edge) { if (W.mode !== 'free') { W.mode = 'free'; paintWalk(wrap) } W.last = performance.now(); req(rec) }
-  });
-  /* the cursor can't go past the window edge, so leaving through the left/right side keeps turning until it comes back */
-  cv.addEventListener('pointerleave', function () {
-    hov = null; var W = rec.walk; if (!W) return;
-    if (S.fs && !rec.ginPanel && document.pointerLockElement !== cv && (hovFx < 0.2 || hovFx > 0.8)) { W.edge = hovFx < 0.5 ? -1 : 1; W.edgeK = 1; W.last = performance.now(); req(rec) } else W.edge = 0;
-  });
-  cv.addEventListener('pointerenter', function () { if (rec.walk) rec.walk.edge = 0 });
-  window.addEventListener('blur', function () { if (rec.walk) rec.walk.edge = 0 });
+    paintAim(wrap) });
+  window.addEventListener('focus', function () { fresh = true; S.nolock = false; settle(); aimLock(rec) });
+  cv.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && document.pointerLockElement !== cv) { settle(); aimLock(rec) } });
+  function letGo() { if (rec.walk) { rec.walk.keys = {}; rec.walk.joy = null } if (ACT.held) actUp('key') }
+  window.addEventListener('blur', letGo); document.addEventListener('visibilitychange', letGo);   /* no keys stuck down after switching windows */
   cv.addEventListener('wheel', function (e) {
     var W = rec.walk; if (!W || !S.fs || e.ctrlKey || W.glide) return;
-    e.preventDefault(); e.stopImmediatePropagation();
-    if (W.mode !== 'free') { W.mode = 'free'; delete (rec.tw || {}).walk; paintWalk(wrap) }
-    var px = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1, m = (W.beach ? 0.03 : 0.014) * px;
-    var f = Math.max(-1.2, Math.min(1.2, e.deltaY * m)), st2 = Math.max(-1.2, Math.min(1.2, e.deltaX * m));
-    var sy = Math.sin(W.yaw * DEG), cy = Math.cos(W.yaw * DEG);
-    walkMove(rec, sy * f + cy * st2, cy * f - sy * st2); W.target = null; W.last = performance.now(); req(rec);
+    e.preventDefault(); e.stopImmediatePropagation();   /* the page never scrolls under the game */
   }, { passive: false, capture: true });
   st.addEventListener('blur', function () { if (rec.walk) { rec.walk.keys = {}; rec.walk.joy = null } }, true);
   st.addEventListener('keydown', function (e) {
+    if (rec.walk && !e.repeat && e.key !== 'Escape' && gameMouse() && document.pointerLockElement !== cv && !S.nolock) aimLock(rec);
     if (rec.walk) { for (var kh = 0; kh < KEYS.length; kh++) { try { if (KEYS[kh](e, true)) { e.preventDefault(); e.stopPropagation(); return } } catch (x) { } }
       if ((e.key === 'e' || e.key === 'E') && !e.repeat && ACT.cur && !(e.target.closest && e.target.closest('input,textarea'))) { actDown('key'); if (!ACT.cur.down) actUp('key'); delete rec.walk.keys.e; e.preventDefault(); e.stopPropagation(); return }
       if ((e.key === 'e' || e.key === 'E') && ACT.held) { e.preventDefault(); return }
-      if (e.key === 'Escape') { if (document.pointerLockElement === cv) { document.exitPointerLock(); e.stopPropagation(); return } walkExit(wrap); e.stopPropagation(); return } if (walkKeys(wrap, e, true)) { e.preventDefault(); e.stopPropagation() } return }
+      if (e.key === 'Escape') { if (document.pointerLockElement === cv) { document.exitPointerLock(); e.stopPropagation(); return } pauseAsk(); e.stopPropagation(); return } if (walkKeys(wrap, e, true)) { e.preventDefault(); e.stopPropagation() } return }
     var k = e.key, h = { ArrowLeft: ['az', 8], ArrowRight: ['az', -8], ArrowUp: ['pol', -5], ArrowDown: ['pol', 5], '+': ['r', 0.85], '=': ['r', 0.85], '-': ['r', 1.18] }[k];
     if (!h || e.target.closest('button')) return; e.preventDefault(); e.stopPropagation();
     if (h[0] === 'r') rec.c.r *= h[1]; else rec.c[h[0]] += h[1]; clampC(); req(rec);
@@ -1218,7 +1218,15 @@ function freeNear(rec, lvl, u, v, max) {
 }
 function stuck(rec) { var W = rec && rec.walk; return !!(W && !W.beach && !W.over && !W.seat && !W.glide && !W.air && !(rec.tw && rec.tw.walk) && blockedBy(rec, walkList(rec, W.lvl), W.u, W.v, 0.22, W.y, W.lvl)) }
 function unstick(rec, loud) {
-  var W = rec && rec.walk; if (!W || W.beach || W.over) return false;
+  var W = rec && rec.walk; if (!W || W.over) return false;
+  if (W.beach) {   /* beach walk + Island areas: back onto the path, at the point nearest you (the rooftops have their own resets) */
+    var Bc = rec.beach; if (!Bc || ownPhys(rec)) return false;
+    if (W.seat || Bc.ok(W.u, W.v, 0.25)) { if (loud) sayLine('Not stuck.'); return false }
+    var pr = Bc.project(W.u, W.v), q = Bc.at(pr.s), x, ok = false;
+    for (var si = 0; si <= 20 && !ok; si++) [si, -si].forEach(function (k) { if (ok) return; x = Bc.at(Math.max(0, Math.min(Bc.total, pr.s + k))); if (Bc.ok(x[0], x[1], 0.25)) { q = [x[0], x[1]]; ok = true } });
+    W.u = q[0]; W.v = q[1]; W.vu = W.vv = 0; W.glide = null; W.target = null; W.keys = {}; W.joy = null; delete (rec.tw || {}).walk; if (W.mode !== 'free') W.mode = 'free';
+    if (loud) sayLine('Unstuck.'); W.last = performance.now(); req(rec); return true;
+  }
   if (W.seat) { standUp(W); }
   delete (rec.tw || {}).walk; W.glide = null; W.target = null; W.keys = {}; W.joy = null;
   W.air = false; W.vy = 0; W.carry = 0;
@@ -1307,16 +1315,16 @@ function walkMove(rec, du, dv) {
   return moved;
 }
 function walkStep(rec, now) {
-  var W = rec.walk; var dt = Math.min(0.06, (now - (W.last || now)) / 1000); W.last = now;
+  var W = rec.walk, ts = rec.ts || now, gap = ts - (W.ts || 0);
+  var dt = gap > 120 || gap < 0 ? 1 / 60 : Math.min(0.06, gap / 1000); W.ts = ts; W.last = now;   /* the frame clock, so key repeats and taps can't make you stutter */
   if (W.glide) { W.vu = W.vv = 0; return glideStep(rec, now, dt) }
   if (W.mode !== 'free' || rec.tw && rec.tw.walk) { W.vu = W.vv = 0; return false }
   var k = W.keys, f = 0, st = 0, tn = 0;
   if (k.w || k.arrowup) f += 1; if (k.s || k.arrowdown) f -= 1;
-  if (k.d) st += 1; if (k.a) st -= 1; if (k.arrowright || k.e) tn += 1; if (k.arrowleft || k.q) tn -= 1;
+  if (k.d) st += 1; if (k.a) st -= 1; if (k.arrowright) tn += 1; if (k.arrowleft) tn -= 1;
   var lk = (k.r || k.pageup ? 1 : 0) - (k.f || k.pagedown ? 1 : 0);
   if (W.joy) { f += -W.joy.y; tn += W.joy.x * 0.9 }
   if (W.seat) { if ((f || st) && W.seat.stand) { W.seat.stand(); return true } f = 0; st = 0; W.target = null; W.vu = W.vv = 0 }
-  if (W.edge && !R.ginPanel && (S.fs || aimOn())) tn += W.edge * 0.9 * (W.edgeK || 1);
   var sp = (W.beach ? (k.shift ? 10 : 5) : (k.shift ? 4.5 : 2.6)) * dt, active = !!(f || st || tn || lk);
   W.yaw += tn * 95 * dt; W.pitch = Math.max(-PMAX, Math.min(PMAX, W.pitch + lk * 70 * dt));   /* movement below stays level whatever the pitch */
   var sy = Math.sin(W.yaw * DEG), cy = Math.cos(W.yaw * DEG);
@@ -1490,14 +1498,16 @@ function walkEnter(wrap, beach) {
     rec.v = JSON.parse(JSON.stringify(VT.out)); delete (rec.tw || {}).view; delete (rec.tw || {}).cam;
     walkFloors(rec, true);
     wrap.classList.add('walking'); S.sel = null; paintSel(rec); paintInfo(wrap);
-    if (phone() && !S.fs) { rec.walkFs = true; setFs(wrap, true) }   /* phones: walk full screen */
+    if (!S.fs) { rec.walkFs = true; setFs(wrap, true) }   /* the game fills the window */
+    S.ui = false;
     if (beach) beachOn(rec, true);
     walkGo(wrap, 0, true);
   }
   try { wrap.querySelector('.h3-stage').focus({ preventScroll: true }) } catch (e) { }
-  if (S.fs) lockFs(R); else if (aimOn()) aimLock(R);
+  aimLock(R);
   R.walk._ut = performance.now() + 700; req(R);   /* auto-unstick check once the entry tween lands */
 }
+function freeNow(wrap) { var W = R && R.walk; if (!W) return; W.mode = 'free'; W.glide = null; paintWalk(wrap); paintAim(wrap); aimLock(R); req(R) }
 function walkGo(wrap, i, first) {
   var rec = R, W = rec && rec.walk; if (!W) return;
   if (W.beach && rec.beach) {
@@ -1523,7 +1533,7 @@ function walkExit(wrap) {
   var rec = R; if (!rec || !rec.walk) return;
   standUp(rec.walk); delete (rec.tw || {}).walk; if (rec.walk.beach) beachOn(rec, false); rec.walk = null; wrap.classList.remove('walking', 'wfree', 'wbeach', 'wover');
   var ov = wrap.querySelector('[data-h3w=over]'); if (ov) { ov.textContent = 'Map'; ov.setAttribute('aria-pressed', 'false') }
-  if (document.pointerLockElement === rec.canvas) try { document.exitPointerLock() } catch (e) { }
+  unlock(); S.ui = false; wrap.classList.remove('waim', 'wnolock', 'wwait');
   rec.cam.near = 0.5; rec.cam.far = 600; rec.cam.fov = 38; rec.cam.updateProjectionMatrix();
   walkFloors(rec, false);
   if (rec.walkFs) { rec.walkFs = false; if (S.fs) setFs(wrap, false) }
@@ -1537,26 +1547,26 @@ function paintWalk(wrap) {
   var free = W.mode === 'free', B = W.beach && R.beach, SL = B ? B.stops : STOPS, s = SL[W.i];
   wrap.classList.toggle('wfree', free);
   hud.querySelector('.h3-wt').textContent = free ? (W.area || (B ? '' : areaAt(W.u, W.v, W.lvl)) || 'Walking freely') : s.t;
-  hud.querySelector('.h3-ws').textContent = free ? (COARSE ? 'Pad to walk · drag to look · ⤒ jump · tap the pill to use' : 'WASD walk · Space jump · E use · C cursor · U unstuck · Esc exit') : (B ? s.x : s.s);
+  hud.querySelector('.h3-ws').textContent = free ? '' : (B ? s.x : s.s);
   hud.querySelector('.h3-wn').textContent = free ? '' : (W.i + 1) + ' / ' + SL.length;
   hud.querySelector('[data-h3w=back]').disabled = !free && W.i === 0;
   hud.querySelector('[data-h3w=next]').disabled = !free && W.i === SL.length - 1;
   var wd = hud.querySelector('.h3-wd'); wd.hidden = !B; if (B) { wd._k = ''; paintDist(R) }
-  hud.querySelector('[data-h3w=free]').textContent = free ? 'Tour' : 'Walk freely';
+  hud.querySelector('[data-h3w=free]').textContent = free ? 'Tour' : 'End tour';
 }
 function walkKeys(wrap, e, down) {
   var W = R && R.walk; if (!W) return false;
   var k = e.key.toLowerCase();
   if (k === ' ') { if (e.target.closest && e.target.closest('button,input,textarea,select')) return false; if (down && !e.repeat) return jump(R) || canJump(R) || !!W.air; return !!(R && canJump(R)) }   /* Space = jump; in a game / sheet it's left alone */
+  if (k === 'e' || k === 'q') return true;   /* E is interact, nothing else; neither turns you */
   if (k === 'home' && down) { W.pitch = 0; W.last = performance.now(); req(R); return true }
   if (k === '?' || (k === '/' && e.shiftKey)) { if (down && !e.repeat) capWake(wrap, true); return true }
-  if (k === 'c' && !e.ctrlKey && !e.metaKey && !e.altKey && !R.ginPanel) { if (down && !e.repeat && FINE) { var ab = wrap.querySelector('[data-h3w=aim]'); if (ab) ab.click() } return true }   /* C = cursor / crosshair (dot) toggle */
-  if (k === 'u' && !W.beach) { if (down && !e.repeat && W.mode === 'free' && !R.ginPanel) unstick(R, true); return true }
-  if (['w', 'a', 's', 'd', 'q', 'e', 'r', 'f', 'pageup', 'pagedown', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright', 'shift'].indexOf(k) < 0) return false;
+  if (k === 'u' && !ownPhys(R)) { if (down && !e.repeat && W.mode === 'free' && !R.ginPanel) unstick(R, true); return true }
+  if (['w', 'a', 's', 'd', 'pageup', 'pagedown', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright', 'shift'].indexOf(k) < 0) return false;
   if (e.target.closest && e.target.closest('button') && k.indexOf('arrow') === 0) return false;
-  if (down && W.mode !== 'free' && k !== 'shift') { W.mode = 'free'; W.glide = null; paintWalk(wrap) }
+  if (down && W.mode !== 'free' && k !== 'shift') { W.mode = 'free'; W.glide = null; paintWalk(wrap); aimLock(R) }
   if (down) W.keys[k] = 1; else delete W.keys[k];
-  W.last = performance.now(); req(R); return true;
+  req(R); return true;
 }
 function eatTap(rec) { rec.noTap = 1; setTimeout(function () { rec.noTap = 0 }, 0) }   /* the pill used this click: 97f finds (stage pointerup, later in the same dispatch) skip it */
 function walkTap(rec, cx, cy) { /* tap / click the floor → walk there */
@@ -1648,7 +1658,7 @@ function start(wrap) {
 function beachGo(wrap) {
   function go() {
     var rec = R; hint(wrap, 'Loading the street…'); wrap.classList.add('bload');
-    loadBeach(rec).then(function () { wrap.classList.remove('bload'); var h = wrap.querySelector('.h3-hint'); if (h) h.classList.remove('on'); walkEnter(wrap, true) })
+    loadBeach(rec).then(function () { wrap.classList.remove('bload'); var h = wrap.querySelector('.h3-hint'); if (h) h.classList.remove('on'); walkEnter(wrap, true); freeNow(wrap) })
       .catch(function (err) { wrap.classList.remove('bload'); hint(wrap, 'The street model couldn\'t load (' + (err && err.message || 'network') + ').') });
   }
   if (R) return go();
@@ -1665,29 +1675,32 @@ function paintSun(wrap) {
   wrap.querySelectorAll('.h3-sb').forEach(function (b) { var on = +b.dataset.h3s === S.sun; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on) });
   wrap.classList.toggle('h3-night', dark());
 }
-/* full screen walk with a mouse/trackpad: lock the pointer so the cursor hides and looking never hits the screen edge.
-   Esc gives the cursor back (to press Back/Next); clicking the view locks it again. Needs a click, so call from one. */
-function lockFs(rec) {
-  /* only in crosshair mode: a locked pointer turns every click into "use what the dot is on", so with the cursor shown
-     (crosshair off) a click on Next at La Placita ran the E pill (Uber home) instead of the button */
-  if (!rec || !rec.walk || !S.fs || !S.aim || !matchMedia('(pointer:fine)').matches || document.pointerLockElement === rec.canvas) return false;
+/* one mode: while you're playing with a mouse the pointer is captured. Anything that needs the cursor calls SJHouse3D.ui(true)
+   and gets it back; closing it captures again. Chrome refuses for ~1.3 s after you press Esc, so a refused try repeats once. */
+var lockT = 0, lockFrom = 0;
+function unlock() { if (R && document.pointerLockElement === R.canvas) { S.selfExit = true; try { document.exitPointerLock() } catch (e) { } } }
+function pauseAsk() { try { document.dispatchEvent(new CustomEvent('sj:h3pause')) } catch (e) { } }
+function aimLock(rec, tapped) {
+  if (!rec || !gameMouse() || document.pointerLockElement === rec.canvas || !rec.canvas.requestPointerLock) { if (rec && rec.canvas && !rec.canvas.requestPointerLock) S.nolock = true; return }
+  var now = performance.now(); if (now - lockFrom < 300 && !tapped) return; lockFrom = now;
   try { var pl = rec.canvas.requestPointerLock(); if (pl && pl.catch) pl.catch(function () { }) } catch (e) { }
-  return true;
-}
-/* crosshair mode asks for pointer lock (real Chrome grants it); where it's refused, hover-look + edge turning still work */
-function aimLock(rec) {
-  if (!rec || !rec.walk || !FINE || document.pointerLockElement === rec.canvas) return;
-  try { var pl = rec.canvas.requestPointerLock(); if (pl && pl.catch) pl.catch(function () { }) } catch (e) { }
+  clearTimeout(lockT); var soon = now - S.escT < 1500;
+  lockT = setTimeout(function () {
+    if (!gameMouse() || document.pointerLockElement === rec.canvas) return;
+    if (soon) { lockFrom = 0; S.escT = -1e9; aimLock(rec, tapped); return }
+    if (tapped) S.nolock = true;   /* you clicked and it still wouldn't: no capture here, drag to look instead */
+    paintAim(rec.stage.closest('.h3-wrap'));
+  }, soon ? Math.max(200, 1450 - (now - S.escT)) : 700);
 }
 function paintAim(wrap) {
-  var on = aimOn(); wrap.classList.toggle('waim', on);
-  var b = wrap.querySelector('[data-h3w=aim]'); if (b) { b.setAttribute('aria-pressed', S.aim ? 'true' : 'false'); b.textContent = S.aim ? 'Cursor' : 'Crosshair'; b.setAttribute('aria-label', S.aim ? 'Show the cursor again' : 'Hide the cursor, aim with a dot in the centre'); b.title = (S.aim ? 'Show the cursor' : 'Crosshair: hide the cursor') + ' (C)' }
+  if (!wrap) return; var on = aimOn(), lk = !!(R && document.pointerLockElement === R.canvas); wrap.classList.toggle('waim', on);
+  wrap.classList.toggle('wnolock', on && !lk && S.nolock); wrap.classList.toggle('wwait', on && !lk && !S.nolock);
   try { document.dispatchEvent(new CustomEvent('sj:h3aim', { detail: { on: on } })) } catch (e) { }
 }
 function setFs(wrap, on) {
   S.fs = on; var st = wrap.querySelector('.h3-stage'); st.classList.toggle('fs', on); document.documentElement.classList.toggle('sj-h3fs', on);
-  if (on && R && R.walk) lockFs(R);
-  if (!on && R && document.pointerLockElement === R.canvas) try { document.exitPointerLock() } catch (e) { }
+  if (on && R && R.walk) aimLock(R);
+  if (!on) unlock();
   if (on) { try { st.focus({ preventScroll: true }) } catch (e) { } }
   if (R) setTimeout(function () { resize(R) }, 30);
 }
@@ -1716,17 +1729,15 @@ function wire(wrap) {
     if ((t = e.target.closest('.h3-sb'))) { S.sun = +t.dataset.h3s; SJ.LS.set('sjH3Sun', S.sun); SJ.buzz && SJ.buzz(5); paintSun(wrap); if (R) setSun(R, S.sun); return }
     if ((t = e.target.closest('.h3-x'))) { setFs(wrap, false); if (R && R.walkFs) { R.walkFs = false; walkExit(wrap) } return }
     if ((t = e.target.closest('[data-h3c=beach]'))) { SJ.buzz && SJ.buzz(6); beachGo(wrap); return }
-    if ((t = e.target.closest('[data-h3c=walk]'))) { SJ.buzz && SJ.buzz(6); if (!R) { start(wrap); var tries = 0, iv = setInterval(function () { if (R || ++tries > 80) { clearInterval(iv); if (R) walkEnter(wrap) } }, 150) } else walkEnter(wrap); return }
+    if ((t = e.target.closest('[data-h3c=walk]'))) { SJ.buzz && SJ.buzz(6); if (!R) { start(wrap); var tries = 0, iv = setInterval(function () { if (R || ++tries > 80) { clearInterval(iv); if (R) { walkEnter(wrap); freeNow(wrap) } } }, 150) } else { walkEnter(wrap); freeNow(wrap) } return }
     if ((t = e.target.closest('.h3-wb'))) {
       SJ.buzz && SJ.buzz(5); var W = R && R.walk; if (!W) return; var a2 = t.dataset.h3w;
       if (W.over && (a2 === 'next' || a2 === 'back' || a2 === 'free')) { W.over = false; wrap.classList.remove('wover'); var ob = wrap.querySelector('[data-h3w=over]'); ob.textContent = 'Map'; ob.setAttribute('aria-pressed', 'false') }
       if (a2 === 'exit') { walkExit(wrap); return }
-      if (a2 === 'over') { W.over = !W.over; t.setAttribute('aria-pressed', W.over); t.textContent = W.over ? 'Street view' : 'Map'; wrap.classList.toggle('wover', W.over); paintAim(wrap); req(R); return }
+      if (a2 === 'over') { W.over = !W.over; t.setAttribute('aria-pressed', W.over); t.textContent = W.over ? 'Street view' : 'Map'; wrap.classList.toggle('wover', W.over); paintAim(wrap); if (W.over) unlock(); else aimLock(R); req(R); return }
       if (a2 === 'unstick') { unstick(R, true); try { wrap.querySelector('.h3-stage').focus({ preventScroll: true }) } catch (x) { } return }
       if (a2 === 'stand') { if (W.seat && W.seat.stand) W.seat.stand(); else standUp(W); req(R); return }
-      if (a2 === 'aim') { S.aim = !S.aim; SJ.LS.set('sjH3Aim', S.aim ? 1 : 0); paintAim(wrap); if (S.aim) { if (W.mode !== 'free') { W.mode = 'free'; delete (R.tw || {}).walk } aimLock(R) } else if (document.pointerLockElement === R.canvas && !S.fs) try { document.exitPointerLock() } catch (x) { } paintWalk(wrap); return }
-      if (a2 === 'look') { if (W.mode !== 'free') { W.mode = 'free'; delete (R.tw || {}).walk; paintWalk(wrap) } try { var pl = R.canvas.requestPointerLock(); if (pl && pl.catch) pl.catch(function () { }) } catch (x) { } return }
-      if (a2 === 'free') { if (W.mode === 'free') walkGo(wrap, W.i); else { W.mode = 'free'; W.glide = null; delete (R.tw || {}).walk; paintWalk(wrap); try { wrap.querySelector('.h3-stage').focus({ preventScroll: true }) } catch (x) { } } return }
+      if (a2 === 'free') { if (W.mode === 'free') walkGo(wrap, W.i); else { delete (R.tw || {}).walk; freeNow(wrap); try { wrap.querySelector('.h3-stage').focus({ preventScroll: true }) } catch (x) { } } return }
       if (W.mode === 'free' && W.beach && R.beach) { /* beach: the stop at or before where you are along the route, then on */
         var ps = R.beach.project(W.u, W.v).s, BS = R.beach.stops, bj = 0; BS.forEach(function (s2, i) { if (s2.s <= ps + 1.5) bj = i });
         walkGo(wrap, a2 === 'next' ? bj + 1 : (Math.abs(BS[bj].s - ps) < 2 ? bj - 1 : bj)); return;
@@ -1750,7 +1761,7 @@ function wire(wrap) {
   });
   wrap.addEventListener('keydown', function (e) {
     if (e.defaultPrevented) return;
-    if (e.key === 'Escape' && S.fs) { setFs(wrap, false); return }
+    if (e.key === 'Escape' && S.fs) { if (R && R.walk) pauseAsk(); else setFs(wrap, false); return }
     var seg = e.target.closest && e.target.closest('.h3-seg');
     if (seg && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
       e.preventDefault(); e.stopPropagation(); var ks = Object.keys(VIEWS), i = ks.indexOf(S.view) + (e.key === 'ArrowRight' ? 1 : -1);
@@ -1804,9 +1815,10 @@ window.SJHouse3D = {
   view: function (k) { var w = document.getElementById('sjHouse3d'); if (w && VIEWS[k]) setView(w, k, true) },
   pick: function (id) { var w = document.getElementById('sjHouse3d'); S.sel = id; if (R) paintSel(R); if (w) paintInfo(w) },
   cam: function (k) { if (R) camGo(R, k) }, look: function (c, ms) { if (R) tween(R, 'cam', R.c, c, ms || 0) }, sun: function (h) { S.sun = h; if (R) setSun(R, h) },
-  walk: function (i) { var w = document.getElementById('sjHouse3d'); if (!w || !R) return; walkEnter(w); if (i != null) walkGo(w, i, true) },
+  walk: function (i) { var w = document.getElementById('sjHouse3d'); if (!w || !R) return; walkEnter(w); if (i != null) walkGo(w, i, true); freeNow(w) },
+  tour: function (i) { var w = document.getElementById('sjHouse3d'); if (!w || !R || !R.walk) return; unlock(); walkGo(w, i || 0); paintAim(w) },
   beachMap: function (on) { var w = document.getElementById('sjHouse3d'), b = w && w.querySelector('[data-h3w=over]'); if (R && R.walk && R.walk.beach && !!R.walk.over !== !!on) b.click() },
-  beach: function (i) { var w = document.getElementById('sjHouse3d'); if (!w || !R) return Promise.resolve(null); return loadBeach(R).then(function () { walkEnter(w, true); if (i != null) walkGo(w, i, true); return R.beach.stats }) }, walkExit: function () { var w = document.getElementById('sjHouse3d'); if (w) walkExit(w) }, STOPS: STOPS,
+  beach: function (i) { var w = document.getElementById('sjHouse3d'); if (!w || !R) return Promise.resolve(null); return loadBeach(R).then(function () { walkEnter(w, true); if (i != null) walkGo(w, i, true); freeNow(w); return R.beach.stats }) }, walkExit: function () { var w = document.getElementById('sjHouse3d'); if (w) walkExit(w) }, STOPS: STOPS,
   reach: function () { return R ? reach(R) : null },
   hook: function (fn) { HOOKS.push(fn); if (R) req(R) },
   after: function (fn) { AFTER.push(fn); if (R) req(R) },   /* fn(rec) after each frame's render (overlay passes) */
@@ -1814,10 +1826,10 @@ window.SJHouse3D = {
   /* a mini-game panel (burger, bar, fridge, TV…) opened/closed: free the cursor while it's open, take it back after */
   ui: function (on) {
     var w = document.getElementById('sjHouse3d'); if (!R || !w) return;
-    if (R.walk) R.walk.edge = 0;
-    if (on && document.pointerLockElement === R.canvas) try { document.exitPointerLock() } catch (e) { }
+    S.ui = !!on; if (R.walk) R.walk.keys = {};
+    if (on) unlock();
     paintAim(w);
-    if (!on) setTimeout(function () { if (R && R.walk && FINE && !R.ginPanel) { if (S.aim) aimLock(R); else if (S.fs) lockFs(R) } }, 0);   /* not if another panel opened right after (fridge → mix) */
+    if (!on) setTimeout(function () { aimLock(R) }, 0);   /* not if another panel opened right after (fridge → mix): gameMouse() says */
   },
   act: function (fn, o) { if (o && o.beach) fn.beach = 1; ACTS.push(fn); if (R) req(R) },   /* o.beach: also polled on the beach walk / other areas */
   walkTo: function (u, v, yaw, pitch) {   /* jump the walker (house or beach mode) to (u, v), facing yaw; free mode */

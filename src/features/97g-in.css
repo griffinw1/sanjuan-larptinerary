@@ -30,6 +30,7 @@
 /* rich block in a panel: the pong leaderboard */
 .gi-pk{max-height:min(46vh,340px);overflow:auto;margin:0 0 8px;border-radius:10px;scrollbar-width:thin}
 .lb-t{width:100%;border-collapse:collapse;font:500 12.5px/1.25 var(--sans);font-variant-numeric:tabular-nums}
+.lb-h{margin:12px 0 2px;font:800 13px var(--sans)}.lb-h:first-child{margin-top:0}
 .lb-t th{font:700 10.5px var(--sans);letter-spacing:.08em;text-transform:uppercase;opacity:.6;text-align:right;padding:4px 6px;position:sticky;top:0;background:var(--card)}
 .lb-t th:nth-child(-n+2),.lb-t td:nth-child(-n+2){text-align:left}
 .lb-t td{text-align:right;padding:5px 6px;border-top:1px solid var(--line)}

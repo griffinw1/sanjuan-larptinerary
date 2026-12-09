@@ -144,6 +144,7 @@ html.sj-h3fs,html.sj-h3fs body{overflow:hidden}
 .h3-stage.fs .h3-wbar{bottom:calc(10px + env(safe-area-inset-bottom,0px))}
 .h3-wrap.walking .h3-stage.fs .h3-x{display:none}
 html.sj-h3fs #sjHouse3d{content-visibility:visible!important;contain:none!important} /* content-visibility:auto (template) contains fixed children: full screen would stay in the card */
+html.sj-h3fs{overflow:hidden}
 html.sj-h3fs .topbar,html.sj-h3fs .bottombar,html.sj-h3fs #prog,html.sj-h3fs .palm,html.sj-h3fs .iguana{visibility:hidden}
 .h3-wrap.walking .h3-stage.fs .h3-tools{display:none}
 /* mouse look (pointer lock) only where there's a mouse */
@@ -196,7 +197,7 @@ html.sj-h3fs .topbar,html.sj-h3fs .bottombar,html.sj-h3fs #prog,html.sj-h3fs .pa
 
 /* Get unstuck (bughunt): free walk only, not seated / not on the beach / not on the map; U on a keyboard */
 .h3-wun{display:none;white-space:nowrap}
-.h3-wrap.walking.wfree:not(.wseat):not(.wbeach):not(.wover) .h3-wun{display:inline-block}
+.h3-wrap.walking.wfree:not(.wseat):not(.wpk):not(.wover) .h3-wun{display:inline-block}
 .h3-wuns{display:none}
 @media(max-width:560px){.h3-wunl{display:none}.h3-wuns{display:inline}}
 

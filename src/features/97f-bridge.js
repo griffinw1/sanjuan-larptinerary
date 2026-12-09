@@ -13,7 +13,15 @@ function paint() {
   var b = document.createElement('button'); b.type = 'button'; b.className = 'fbr-go tap'; b.dataset.fbr = L[0]; b.textContent = L[1];
   body.appendChild(b);
 }
+function cover(on) {   /* Play → the game straight away, not a scroll down the Lodging page */
+  var c = document.getElementById('gxLoad');
+  if (!on) { if (c) { c.classList.add('off'); setTimeout(function () { c.remove() }, 350) } return }
+  if (c) return; c = document.createElement('div'); c.id = 'gxLoad'; c.innerHTML = '<b>Loading the house</b><i></i>'; document.body.appendChild(c);
+}
 function walkIn(kind) {
+  if (SJ.cur && SJ.cur() !== 'lodging') window.SJBridge.from = SJ.cur(); cover(true);
+  /* take the mouse now, while the click still counts: the house can need longer to load than the browser allows. The game's canvas takes it over once it's up */
+  if (kind !== 'b' && matchMedia('(hover:hover) and (pointer:fine)').matches) { try { var pl = document.documentElement.requestPointerLock(); if (pl && pl.catch) pl.catch(function () { }) } catch (e) { } }
   SJ.go && SJ.go('lodging');
   var t0 = Date.now();
   (function wait() {
@@ -23,11 +31,12 @@ function walkIn(kind) {
       if (SJHouse3D._R) {
         var tb = document.querySelector('.topbar'), th = tb ? tb.getBoundingClientRect().bottom : 0;   /* below the sticky top bar, not under it */
         window.scrollTo({ top: Math.max(0, w.getBoundingClientRect().top + window.scrollY - Math.max(0, th) - 6), behavior: 'instant' });
-        if (kind === 'b') SJHouse3D.beach(0); else SJHouse3D.walk(0);
+        if (kind === 'b') SJHouse3D.beach(0).then(function () { cover(false) }, function () { cover(false) });
+        else { SJHouse3D.walk(kind === 'front' ? 0 : 11); setTimeout(function () { cover(false) }, 250) }   /* out back: the pong table, the pool, everybody */
         return;
       }
     }
-    if (Date.now() - t0 < 20000) setTimeout(wait, 200); else SJ.toast && SJ.toast('The 3D house didn\'t load. Try it from the Lodging tab.');
+    if (Date.now() - t0 < 20000) setTimeout(wait, 200); else cover(false), document.exitPointerLock && document.exitPointerLock(), SJ.toast && SJ.toast('The 3D house didn\'t load. Try it from the Lodging tab.');
   })();
 }
 document.addEventListener('click', function (e) {

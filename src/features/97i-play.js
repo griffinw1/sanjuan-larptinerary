@@ -20,12 +20,14 @@ function lbMini() {
   var G = window.SJGames; if (!G || !G.stats) return '';
   if (!LBR || Date.now() - lbAt > 60000) { lbAt = Date.now(); G.stats.board(function (rows) { LBR = rows; soon() }) }
   if (!LBR) return '';
-  var R = LBR.map(function (x) { var s = x.s || {}, p = s.p || {}, q = s.q || {}; return { x: x, r: s.r || 0, w: (p.w || 0) + (q.w || 0), g: (p.g || 0) + (q.g || 0), c: p.c || 0 } })
-    .filter(function (y) { return y.g }).sort(function (a, b) { return b.r - a.r || b.w - a.w });
-  if (!R.length) return '<div class="pl-qh">Pong leaderboard</div><p class="pl-p">Nobody has played yet. The table is out back.</p>';
-  var mi = R.findIndex(function (y) { return y.x.me }), show = R.slice(0, 5); if (mi >= 5) show.push(R[mi]);
-  return '<div class="pl-qh">Pong leaderboard</div><ol class="pl-lb">' + show.map(function (y) { var i = R.indexOf(y);
-    return '<li class="' + (y.x.me ? 'me' : '') + '"><span class="pl-lr">' + (i + 1) + '</span><i style="background:' + esc(y.x.color || '#888') + '"></i><b>' + esc(y.x.me ? 'You' : y.x.name) + '</b><span>' + y.w + '–' + (y.g - y.w) + ' · ' + y.c + ' cups · ' + y.r + '</span></li>' }).join('') + '</ol>';
+  return lbList('Beer pong leaderboard', 'p', 'r', 5) + lbList('Pool pong leaderboard', 'q', 'rq', 3);
+}
+function lbList(title, k, rk, n) {   /* table pong and pool pong are separate */
+  var R = LBR.map(function (x) { var s = x.s || {}, p = s[k] || {}; return { x: x, r: s[rk] || 0, w: p.w || 0, g: p.g || 0, c: p.c || 0 } }).filter(function (y) { return y.g }).sort(function (a, b) { return b.r - a.r || b.w - a.w });
+  if (!R.length) return k === 'q' ? '' : '<div class="pl-qh">' + title + '</div><p class="pl-p">Nobody has played yet. The table is out back.</p>';
+  var mi = R.findIndex(function (y) { return y.x.me }), show = R.slice(0, n); if (mi >= n) show.push(R[mi]);
+  return '<div class="pl-qh">' + title + '</div><ol class="pl-lb">' + show.map(function (y) { var i = R.indexOf(y);
+    return '<li class="' + (y.x.me ? 'me' : '') + '"><span class="pl-lr">' + (i + 1) + '</span><i style="background:' + esc(y.x.color || '#888') + '"></i><b>' + esc(y.x.me ? 'You' : y.x.name) + '</b><span>' + y.w + '–' + (y.g - y.w) + ' · ' + y.c + ' cups</span></li>' }).join('') + '</ol>';
 }
 function render() {
   var s = me(), anchor = document.getElementById('sjQuests');
@@ -36,13 +38,13 @@ function render() {
   var q = quests();
   card.hidden = false;
   card.innerHTML =
-    '<div class="pl-h"><div><div class="eyebrow">The house · playable</div><h3>Walk around the house</h3></div>' +
+    '<div class="pl-h"><div><div class="eyebrow">The game</div><h3>Play the house</h3></div>' +
     (q && q.done ? '<span class="pl-n">' + q.done + ' done</span>' : '') + '</div>' +
-    '<p class="pl-p">The real house in 3D. Beer pong, a stocked fridge, the grill, your bed, the walk to the beach, La Placita.</p>' +
+    '<p class="pl-p">It\'s a game of the actual house. Walk around, play pong against everybody, do the quests.</p>' +
     (q && q.open.length ? '<div class="pl-qh">Quests</div><ul class="pl-q">' + q.open.map(function (x) {
       return '<li><span class="pl-b" aria-hidden="true"></span><span><b>' + esc(x.t) + '</b>' + (x.hint ? '<i>' + esc(x.hint) + '</i>' : '') + '</span></li>' }).join('') + '</ul>' : '') +
     lbMini() +
-    '<div class="pl-go"><button type="button" class="pl-btn pri tap" data-pl="h">Walk in <span aria-hidden="true">→</span></button>' +
+    '<div class="pl-go"><button type="button" class="pl-btn pri tap" data-pl="h">Play <span aria-hidden="true">→</span></button>' +
     '<button type="button" class="pl-btn tap" data-pl="b">Walk to the beach</button></div>';
 }
 card.addEventListener('click', function (e) {
@@ -60,7 +62,7 @@ window.SJPlay = { render: render };
   var tr = document.querySelector('.topbar .top-right'), who = document.getElementById('whoPill');
   if (!tr || document.getElementById('playBtn')) return;
   var b = document.createElement('button'); b.className = 'talkbtn tap pl-top'; b.id = 'playBtn'; b.type = 'button';
-  b.setAttribute('aria-label', 'Walk around the house in 3D'); b.title = 'Walk around the house in 3D';
+  b.setAttribute('aria-label', 'Play the house game'); b.title = 'Play the house game';
   b.innerHTML = '<svg class="sji" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg><span class="tl-lbl">Play</span>';
   b.addEventListener('click', function () { SJ.buzz && SJ.buzz(6); if (window.SJBridge) SJBridge.walkIn('h'); else SJ.go && SJ.go('lodging') });
   tr.insertBefore(b, who || tr.firstChild);

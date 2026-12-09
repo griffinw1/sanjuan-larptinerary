@@ -17,7 +17,10 @@ function now() { var t = TT[me()]; if (!t) { t = TT[me()] = { d: 0, h: (SJHouse3
 function saveT() { LS.set('sjH3Time', TT) }
 function dark() { return document.documentElement.getAttribute('data-theme') === 'dark' }
 function fmt(h) { var hh = Math.floor(h), mm = Math.round((h - hh) * 60); if (mm === 60) { hh++; mm = 0 } hh = ((hh % 24) + 24) % 24; return (((hh + 11) % 12) + 1) + ':' + (mm < 10 ? '0' : '') + mm + ' ' + (hh >= 12 ? 'PM' : 'AM') }
-function label() { var t = now(); return (DAYS[t.d] || 'Sat Mar 6') + ' · ' + fmt(t.h) }
+function label() {
+  /* out on the Island: the day that place is on the plan, not the house's clock */
+  try { var A = window.SJArea, id = A && A.here(), pl = id && A.places.filter(function (p) { return p.k === id })[0]; if (pl && pl.day && DAYS.indexOf(pl.day) >= 0) return pl.day } catch (e) { }
+  var t = now(); return (DAYS[t.d] || 'Sat Mar 6') + ' · ' + fmt(t.h) }
 function applySun() { var t = now(); SJHouse3D.sun(t.h < 5 ? t.h + 24 : t.h) }   /* after sunset the sun sits below the horizon (dim); dark mode stays the site's night */   /* the sun table only knows the day; night stays dusk-lit */
 
 /* the HUD clock chip shows the trip day + time (overrides the core's sun-hour readout) */
