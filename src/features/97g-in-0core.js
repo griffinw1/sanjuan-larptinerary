@@ -122,7 +122,7 @@ function paint() {
   var chips = (typeof o.chips === 'function' ? o.chips() : o.chips) || [], fine = !(window.matchMedia && matchMedia('(pointer:coarse)').matches);
   var h = chips.map(function (c, i) {
     return '<button type="button" class="gi-chip tap' + (c.pri ? ' pri' : '') + (c.on ? ' on' : '') + (c.cls ? ' ' + c.cls : '') + '" data-k="' + SJ.esc(c.k) + '"' + (c.off ? ' disabled' : '') + '>' +
-      (c.sw ? '<i class="gi-sw" style="background:' + c.sw + '"></i>' : '') + SJ.esc(c.label) + (fine && i < 10 ? '<kbd>' + ((i + 1) % 10) + '</kbd>' : '') + '</button>';
+      (c.img ? '<img class="gi-pic" src="' + c.img + '" alt="">' : c.sw ? '<i class="gi-sw" style="background:' + c.sw + '"></i>' : '') + SJ.esc(c.label) + (fine && i < 10 ? '<kbd>' + ((i + 1) % 10) + '</kbd>' : '') + '</button>';
   }).join('');
   var pc = el.querySelector('.gi-pc'); if (pc._h !== h) { pc._h = h; pc.innerHTML = h }
 }

@@ -494,7 +494,7 @@ function finish(now) {
   if (pb && PS.gh && PS.gh.length) { var gs = store(GSK); gs[me()] = { ms: ms, s: PS.gh.join(',') }; try { localStorage.setItem(GSK, JSON.stringify(gs)) } catch (e) { } }
   PS.run = null; PS.done = true; PS.gh = null; if (P) P.ghost.visible = false;
   var n = Object.keys(m.got).length;
-  try { window.SJQuest && SJQuest.progress('rooftops'); if (ms < FAST_MS) SJQuest.progress('rooftopsfast') } catch (e) { }
+  try { window.SJQuest && SJQuest.progress('rooftops'); if (ms < FAST_MS) SJQuest.progress('rooftopsfast'); if (ms < 135000 && window.SJMaster) SJMaster.hit('m_roof', 1) } catch (e) { }
   try { document.dispatchEvent(new CustomEvent('sj:world', { detail: { id: 'parkour', ev: 'finish', ms: ms, best: m.best, splits: R0.splits.slice() } })) } catch (e) { }
   I.snd && I.snd('ice'); SJ.buzz && SJ.buzz(12);
   var rows = R0.splits.map(function (t, i) { var ref = oldSplits[i]; return [String(i + 1), STAGES[i], fmt(t), ref != null ? fmt(ref) : '–', ref != null ? fmtD(t - ref) : '', ref != null && t < ref] });

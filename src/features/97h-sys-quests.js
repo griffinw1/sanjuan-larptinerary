@@ -109,7 +109,7 @@ function pattyBuild(r) {
 if (window.SJIn && SJIn.ready) SJIn.ready(function (r) { setTimeout(function () { pattyBuild(r) }, 0) });
 setTimeout(function () { var r = I.rec(); if (r) pattyBuild(r) }, 3000);
 window.SJNpcPatty = function () { return pf };
-/* bug-out: while Patty is in a game lineup (pong / pool pong / dominoes) she's that figure, so the patio one steps out */
+/* bug-out: while Patty is in a game lineup (pong / pool pong / dominoes) he's that figure, so the patio one steps out */
 function inLineup(o, d) {
   if (!o || typeof o !== 'object' || d > 3 || o.isObject3D || o.nodeType) return false;
   if (o.slug === 'patty') return true;

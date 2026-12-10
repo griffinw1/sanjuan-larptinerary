@@ -1085,8 +1085,15 @@ function wireInput(rec, wrap) {
      MENU (a panel, the pause menu, the map): the cursor is yours and the view holds still. Nothing else moves the view. */
   var skip = 0, skipT = 0, fresh = true;
   function settle() { skip = 1; skipT = performance.now() }   /* the browser can report one big jump when the mouse is captured / let go / comes back */
+  /* two fingers on the trackpad do nothing in the walk: no page bounce, no swipe back, and no look jitter from the fingers (a list in a panel still scrolls) */
+  var whT = -1e9;
+  wrap.addEventListener('wheel', function (e) {
+    if (!rec.walk || !(S.fs || document.pointerLockElement === cv)) return;
+    for (var n = e.target; n && n !== st && n.nodeType === 1; n = n.parentNode) { var o = getComputedStyle(n); if ((/auto|scroll/.test(o.overflowY) && n.scrollHeight > n.clientHeight + 1) || (/auto|scroll/.test(o.overflowX) && n.scrollWidth > n.clientWidth + 1)) return }
+    e.preventDefault(); whT = performance.now();
+  }, { passive: false, capture: true });
   document.addEventListener('mousemove', function (e) {
-    if (!gameMouse()) return; var lk = document.pointerLockElement === cv; if (!lk && e.target !== cv) return;
+    if (!gameMouse() || performance.now() - whT < 160) return; var lk = document.pointerLockElement === cv; if (!lk && e.target !== cv) return;
     if (fresh) { fresh = false; if (!lk) aimLock(rec) }
     if (skip) { skip = 0; return } if (performance.now() - skipT < 60) return;
     var mx = e.movementX, my = e.movementY; if (Math.abs(mx) > 400 || Math.abs(my) > 400) return;

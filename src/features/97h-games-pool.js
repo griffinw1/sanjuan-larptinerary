@@ -9,7 +9,7 @@
    - King of the pool · 1 v 1, 6 cups: win and the next one gets in (better every time); lose and it's over.
    - Island (I): once per player per game, call a cup with no neighbour; sink it = 2 cups. Skip shot (Shift / button): off the water, then in = 2 cups,
      but they can swat it (and you can swat theirs: Space). 3 in a row = on fire: shoot until you miss.
-   - 9 cups a side (4-3-2), two balls a turn (2 v 2: one each). Both in = balls back. One re-rack per side per game, any time in your turn (R);
+   - 10 cups a side (4-3-2-1), two balls a turn (2 v 2: one each). Both in = balls back. One re-rack per side per game, any time in your turn (R);
      gents at 2 cups is automatic (front-back line, centred). Clear their cups → redemption: hit and you get the ball back,
      miss and the next one shoots; clear the rest in redemption → overtime, 3 cups each.
    - The float drifts (faster while you play). The landing ring shows where the ball comes down; a ball headed for the
@@ -347,6 +347,7 @@ function sunk(f) {
 }
 function next(f, hit) {
   if (!PP || PP.phase === 'over') return; var side = f.target, sh0 = f.pl, hot = false;
+  if (!sh0.me) { try { S_().npc.add('pool', sh0.p.slug, { t: 1, h: hit ? 1 : 0 }) } catch (e) { } }
   if (hit) { sh0.heat++; hot = sh0.heat >= 3 && PP.phase === 'play'; if (sh0.heat === 2) flash(sh0.me ? 'Heating up' : sh0.p.name + ' is heating up'); else if (sh0.heat === 3) flash(sh0.me ? 'On fire · shoot until you miss' : sh0.p.name + ' is on fire') } else sh0.heat = 0;
   if (PP.phase === 'redemption') {
     if (hit) { if (!left(side)) { overtime(); return } var rs = shooter(); say2((rs && rs.me ? 'You hit' : (rs ? rs.p.name : 'They') + ' hits') + '. Ball back.', 1600); paint(); acts(); queueAI(); return }
@@ -375,10 +376,10 @@ function over(won) {
   var us = PP.us.map(function (x) { return x.p.slug }), them = PP.them.map(function (x) { return x.p.slug }), lad = null;
   if (S) {
     (won ? PP.them : PP.us).forEach(function (d) { if (d.me) S.drink(0.6, 'pool pong loss'); else S.sip(d.p.slug, 0.06) });
-    S.stats && S.stats.add('pool', { won: !!won });
+    S.stats && S.stats.add('pool', { won: !!won }); PP.us.concat(PP.them).forEach(function (x) { if (!x.me && S.npc) S.npc.add('pool', x.p.slug, { g: 1, w: (PP.us.indexOf(x) >= 0) === !!won ? 1 : 0 }) });
     try { lad = S.ladAdd ? S.ladAdd(us, them, !!won, 'pool') : null } catch (e) { }
     S.record.add(them, won, 'pool');
-    if (won) { S.quest('pong_pool_win', 1); S.confetti(R3.r, R3.yard, SP[0], 1.0, -SP[1] - 0.8, PP.them.map(function (x) { return x.p.color }).concat(['#FFFFFF', '#F6D46B', '#1F4FA8'])) }
+    if (won) { if (left('red') >= 7 && PP.mode !== 'king') { try { window.SJMaster && SJMaster.hit('m_pool', 1) } catch (e) { } } S.quest('pong_pool_win', 1); S.confetti(R3.r, R3.yard, SP[0], 1.0, -SP[1] - 0.8, PP.them.map(function (x) { return x.p.color }).concat(['#FFFFFF', '#F6D46B', '#1F4FA8'])) }
   }
   var names = PP.them.map(function (x) { return x.p.name }).join(' and '), lt = lad && lad.d ? ' Ladder ' + (lad.d > 0 ? '+' : '') + lad.d + (lad.to !== lad.from ? ', now #' + lad.to : '') + '.' : '';
   say2((won ? 'You win. ' + PP.mine + ' throws. ' + names + ' finish' + (PP.them.length > 1 ? '' : 'es') + ' the cooler.' : names + ' win' + (PP.them.length > 1 ? '' : 's') + '. You drink what\'s left.') + lt, 3800);
@@ -464,11 +465,11 @@ O.tick(function (r, now) {
   if (hold && w) {
     if (!myShot()) { hold = null; O.meter.show(false); ring.visible = false; arcV && arcV.show(false) }
     else {
-      hold.p = O.tri(hold.t0, now, PER); O.meter.paint(hold.p); landAt(w, hold.p, now, LP);
+      hold.p = O.tri(hold.t0, now, window.SJMaster && SJMaster.on() ? PER * 0.7 : PER); O.meter.paint(hold.p); landAt(w, hold.p, now, LP);
       Fl().local(LP[0], LP[1], A2); var onDeck = onDeckL(A2), c = onDeck && cupNear(LP[0], LP[1], 'blue', 0.046);
       ring.visible = true; ring.position.set(LP[0], WATER + (onDeck ? Fl().TOP + (c ? 0.05 : 0.004) : 0.006), -LP[1]);
       var col = c ? RING_ON : RING_C; if (ring.material.userData.c !== col) { ring.material.userData.c = col; ring.material.color.set(col) }
-      if (arcV && PP.bnc) arcV.show(false); else if (arcV && PP.mine > 0) { from(w, L0); var D = Math.hypot(LP[0] - L0[0], LP[1] - L0[1]), tf = 0.38 + 0.12 * D, yT = WATER + Fl().TOP + 0.06, vy = (yT - L0[2] + 0.5 * GRAV * tf * tf) / tf;
+      if (arcV && (PP.bnc || (window.SJMaster && SJMaster.on()))) arcV.show(false); else if (arcV && PP.mine > 0) { from(w, L0); var D = Math.hypot(LP[0] - L0[0], LP[1] - L0[1]), tf = 0.38 + 0.12 * D, yT = WATER + Fl().TOP + 0.06, vy = (yT - L0[2] + 0.5 * GRAV * tf * tf) / tf;
         arcV.set(function (q, o) { var t = q * tf; o[0] = L0[0] + (LP[0] - L0[0]) * q; o[1] = L0[2] + vy * t - 0.5 * GRAV * t * t; o[2] = -(L0[1] + (LP[1] - L0[1]) * q) }, AP); arcV.show(true) }
       more = true;
     }

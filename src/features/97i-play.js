@@ -20,14 +20,18 @@ function lbMini() {
   var G = window.SJGames; if (!G || !G.stats) return '';
   if (!LBR || Date.now() - lbAt > 60000) { lbAt = Date.now(); G.stats.board(function (rows) { LBR = rows; soon() }) }
   if (!LBR) return '';
-  return lbList('Beer pong leaderboard', 'p', 'r', 5) + lbList('Pool pong leaderboard', 'q', 'rq', 3);
+  return lbList('Beer pong leaderboard', 'p', 'r', 5) + lbPerf() + lbList('Pool pong leaderboard', 'q', 'rq', 3);
+}
+function lbPerf() {
+  var R = LBR.filter(function (x) { return x.s && x.s.x && x.s.x.perf }).sort(function (a, b) { return b.s.x.perf - a.s.x.perf }); if (!R.length) return '';
+  return '<div class="pl-qh">Perfect games</div><ol class="pl-lb">' + R.map(function (x, i) { return '<li class="' + (x.me ? 'me' : '') + '"><span class="pl-lr">' + (i + 1) + '</span><i style="background:' + esc(x.color || '#888') + '"></i><b>' + esc(x.me ? 'You' : x.name) + '</b><span>' + x.s.x.perf + '</span></li>' }).join('') + '</ol>';
 }
 function lbList(title, k, rk, n) {   /* table pong and pool pong are separate */
   var R = LBR.map(function (x) { var s = x.s || {}, p = s[k] || {}; return { x: x, r: s[rk] || 0, w: p.w || 0, g: p.g || 0, c: p.c || 0 } }).filter(function (y) { return y.g }).sort(function (a, b) { return b.r - a.r || b.w - a.w });
   if (!R.length) return k === 'q' ? '' : '<div class="pl-qh">' + title + '</div><p class="pl-p">Nobody has played yet. The table is out back.</p>';
   var mi = R.findIndex(function (y) { return y.x.me }), show = R.slice(0, n); if (mi >= n) show.push(R[mi]);
   return '<div class="pl-qh">' + title + '</div><ol class="pl-lb">' + show.map(function (y) { var i = R.indexOf(y);
-    return '<li class="' + (y.x.me ? 'me' : '') + '"><span class="pl-lr">' + (i + 1) + '</span><i style="background:' + esc(y.x.color || '#888') + '"></i><b>' + esc(y.x.me ? 'You' : y.x.name) + '</b><span>' + y.w + '–' + (y.g - y.w) + ' · ' + y.c + ' cups</span></li>' }).join('') + '</ol>';
+    return '<li class="' + (y.x.me ? 'me' : '') + '"><span class="pl-lr">' + (i + 1) + '</span><i style="background:' + esc(y.x.color || '#888') + '"></i><b>' + esc(y.x.me ? 'You' : y.x.name) + (y.x.s && y.x.s.x && y.x.s.x.mast ? ' <em class="lb-m">Master</em>' : '') + '</b><span>' + y.w + '–' + (y.g - y.w) + ' · ' + y.c + ' cups</span></li>' }).join('') + '</ol>';
 }
 function render() {
   var s = me(), anchor = document.getElementById('sjQuests');

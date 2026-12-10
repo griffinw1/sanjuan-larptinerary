@@ -207,6 +207,24 @@ var MODELS = {
     g.add(mesh(r, G(r, 'straw', function (T) { return new T.CylinderGeometry(0.003, 0.003, 0.08, 6) }), M(r, 'straw', '#2BB3A8', { r: 0.5 }), 0.014, 0.16, 0, 0, 0, -0.3));
     return { g: g, h: 0.19, k: 0.85, rot: [0.15, -0.3, 0.08], anim: 'eat' };
   },
+  chiringa: function (r) {   /* a diamond kite: two colours, cross sticks, a tail with bows */
+    var g = new r.T.Group(), tri = function (k, x, c) { g.add(mesh(r, G(r, 'kt' + k, function (T) { var s = new T.Shape(); s.moveTo(0, 0.06); s.lineTo(x, 0.015); s.lineTo(0, -0.075); return new T.ShapeGeometry(s) }), M(r, 'kt' + k, c, { ds: 1, r: 0.7 }), 0, 0, 0)) };
+    tri('a', -0.05, '#E8705A'); tri('b', 0.05, '#F2C14E');
+    var st = M(r, 'kts', '#8A6A4A', { r: 0.8 }); g.add(mesh(r, G(r, 'kts1', function (T) { return new T.CylinderGeometry(0.0014, 0.0014, 0.135, 6) }), st, 0, -0.0075, 0.001)); g.add(mesh(r, G(r, 'kts2', function (T) { return new T.CylinderGeometry(0.0014, 0.0014, 0.1, 6) }), st, 0, 0.015, 0.001, 0, 0, Math.PI / 2));
+    for (var i = 0; i < 4; i++) g.add(mesh(r, G(r, 'ktb', function (T) { return new T.OctahedronGeometry(0.007) }), M(r, 'ktb' + i % 2, i % 2 ? '#2BB3A8' : '#FFFFFF', { r: 0.8 }), Math.sin(i * 1.4) * 0.008, -0.085 - i * 0.017, 0));
+    return { g: g, h: 0.07, k: 1, rot: [0.55, -0.6, 0.1], anim: 'flick' };
+  },
+  napkin: function (r) {   /* folded napkin with a number on it */
+    var g = new r.T.Group(); g.add(mesh(r, G(r, 'nk', function (T) { return new T.BoxGeometry(0.1, 0.1, 0.006) }), M(r, 'nk', '#F7F5EF', { r: 0.95 })));
+    var p = plate(r, 'nkT', 0.094, 0.094, TX(r, 'nkT', 128, 128, function (x) { x.fillStyle = '#F7F5EF'; x.fillRect(0, 0, 128, 128); x.strokeStyle = 'rgba(0,0,0,.12)'; x.strokeRect(6, 6, 116, 116); x.fillStyle = '#2A4FA0'; x.font = 'italic 700 30px ' + SERIF; x.textAlign = 'center'; x.save(); x.translate(64, 60); x.rotate(-0.12); x.fillText('787', 0, 0); x.fillText('call me', 0, 34); x.restore() })); p.position.z = 0.0035; g.add(p);
+    return { g: g, h: 0.07, k: 1, rot: [0.55, -0.6, 0.1], anim: 'flick' };
+  },
+  trafficcone: function (r) {
+    var g = new r.T.Group(), o = M(r, 'tcO', '#F26A21', { r: 0.6 }), w = M(r, 'tcW', '#F4F4F0', { r: 0.5 });
+    g.add(mesh(r, G(r, 'tcB', function (T) { return new T.BoxGeometry(0.1, 0.008, 0.1) }), o, 0, -0.056, 0)); g.add(mesh(r, G(r, 'tcC', function (T) { return new T.CylinderGeometry(0.007, 0.038, 0.11, 20) }), o));
+    g.add(mesh(r, G(r, 'tc1', function (T) { return new T.CylinderGeometry(0.0185, 0.0255, 0.024, 20) }), w, 0, 0.005, 0));
+    return { g: g, h: 0.07, k: 1, rot: [0.55, -0.6, 0.1], anim: 'flick' };
+  },
   adoquin: function (r) {   /* blue cobblestone: glazed slag, slightly rounded */
     var g = new r.T.Group(), geo = G(r, 'ado', function (T) {
       var s = new T.BoxGeometry(0.1, 0.07, 0.14, 3, 2, 3), p = s.attributes.position;
@@ -466,7 +484,40 @@ H.after(function (r) {
   ren.render(o.sc, o.cam); ren.autoClear = ac;
 });
 
+/* ---------- item pictures: each model rendered once, small, for the item bar and the bag ---------- */
+var PICS = {}, TH = null, PX = 176;
+function thumb(id) { return PICS[id] || '' }
+function shoot(r, id) {
+  var T = r.T, ren = r.renderer, m = build(r, id), g = m.g.clone(true); g.position.set(0, 0, 0); g.rotation.set(0, 0, 0); g.scale.set(1, 1, 1); g.visible = true;
+  if (!TH || TH.r !== r) {
+    var sc = new T.Scene(), key = new T.DirectionalLight(0xffffff, 2.4), rim = new T.DirectionalLight(0xcfe4ff, 1.1); key.position.set(-0.7, 1.2, 1.4); rim.position.set(1.2, 0.5, -0.8); sc.add(new T.HemisphereLight(0xffffff, 0x8d8578, 1.5), key, rim);
+    var tn = new T.Group(); sc.add(tn);
+    TH = { r: r, sc: sc, turn: tn, cam: new T.PerspectiveCamera(24, 1, 0.01, 20), rt: new T.WebGLRenderTarget(PX, PX, { samples: 4 }) };
+  }
+  var o = TH; o.turn.clear(); var hold = new T.Group(); hold.add(g); o.turn.add(hold);
+  hold.rotation.set(0.3, /^(pass|sticker|napkin|chiringa)$/.test(id) ? 0 : CANK[id] || id === 'water' ? 0.12 : -0.45, /^(sunscreen|torch|water|titos|medalla|surfside|trophy)$/.test(id) ? -0.22 : 0);
+  hold.updateMatrixWorld(true); var bx = new T.Box3().setFromObject(hold), c = bx.getCenter(new T.Vector3()), s = bx.getSize(new T.Vector3());
+  var d = Math.max(s.x, s.y) * 0.54 / Math.tan(12 * Math.PI / 180) + s.z / 2; o.cam.position.set(c.x, c.y, c.z + d); o.cam.near = d / 50; o.cam.far = d * 4; o.cam.lookAt(c); o.cam.updateProjectionMatrix();
+  var rt0 = ren.getRenderTarget(), al = ren.getClearAlpha(), col = ren.getClearColor(new T.Color()), sh = ren.shadowMap.autoUpdate, px = new Uint8Array(PX * PX * 4);
+  try { ren.shadowMap.autoUpdate = false; ren.setRenderTarget(o.rt); ren.setClearColor(0x000000, 0); ren.clear(true, true, true); ren.render(o.sc, o.cam); ren.readRenderTargetPixels(o.rt, 0, 0, PX, PX, px) }
+  finally { ren.setRenderTarget(rt0); ren.setClearColor(col, al); ren.shadowMap.autoUpdate = sh; o.turn.clear() }
+  var cv = document.createElement('canvas'); cv.width = cv.height = PX; var x = cv.getContext('2d'), im = x.createImageData(PX, PX), any = false;
+  for (var j = 0; j < PX; j++) for (var i = 0; i < PX; i++) {   /* the target is linear and premultiplied, bottom row first */
+    var a = ((PX - 1 - j) * PX + i) * 4, b = (j * PX + i) * 4, A = px[a + 3]; if (!A) continue; any = true;
+    for (var k = 0; k < 3; k++) { var v = Math.min(1, px[a + k] / A); im.data[b + k] = 255 * (v <= 0.0031308 ? 12.92 * v : 1.055 * Math.pow(v, 1 / 2.4) - 0.055) } im.data[b + 3] = A;
+  }
+  if (!any) return; x.putImageData(im, 0, 0); PICS[id] = cv.toDataURL('image/png');
+}
+/* one at a time while you're in the walk, so nothing hitches: what you own first, then the rest */
+var shotBad = {};
+setInterval(function () {
+  var r = H._R; if (!r || !r.walk || !r.renderer || document.hidden) return;
+  var own1 = (I.list ? I.list() : []).map(function (x) { return x.id }), id = own1.concat(Object.keys(I.defs)).filter(function (k) { return !PICS[k] && !shotBad[k] })[0]; if (!id) return;
+  try { shoot(r, id) } catch (e) { console.warn('97h-sys-hand pic', id, e) } if (!PICS[id]) shotBad[id] = 1; else I.repaint();
+}, 160);
+
 window.SJHand = {
+  thumb: thumb,
   state: function () { var o = OV; return { want: S.want, key: o && o.curKey, shown: !!(o && o.rig.visible), block: S.block, use: S.use, lvl: +S.lvl.toFixed(2), layout: { x: +S.L.x.toFixed(3), y: +S.L.y.toFixed(3), s: +S.L.s.toFixed(3), ph: !!S.L.ph } } },
   show: function (id) { S.force = id; S.want = decide(); H.req() },
   play: function (k) { play(k || (OV && OV.cur && OV.cur.anim) || 'flick') },

@@ -21,7 +21,7 @@ function people() {
 function meP() { var me = SJ.who && SJ.who(), L = people(); for (var i = 0; i < L.length; i++) if (L[i].slug === me) return L[i]; return { slug: 'you', name: 'You', color: '#E8705A' } }
 function hash(s) { var h = 2166136261; s = String(s); for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) } return (h >>> 0) / 4294967296 }
 var READ = ['Liability', 'Streaky', 'Steady', 'Ringer'];
-function skill(slug) { var k = hash('pong:' + slug); return { p: 0.16 + k * 0.42, read: READ[Math.min(3, Math.floor(k * 4))] } }
+function skill(slug) { var k = hash('pong:' + slug); return { p: window.SJMaster && SJMaster.on() ? 0.5 + k * 0.35 : 0.16 + k * 0.42, read: READ[Math.min(3, Math.floor(k * 4))] } }
 function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t } return a }
 
 /* ---------- r3-sys hooks (drunk meter, quests, inventory): whatever exists, else nothing ---------- */
@@ -69,6 +69,32 @@ function ladAdd(us, them, won, game) {   /* us/them: arrays of slugs (yours firs
   return { from: before ? before.rank : 0, to: after ? after.rank : 0, d: d, r: after ? after.r : 0 };
 }
 
+/* ---------- the NPCs: everyone in the house as the game plays them. Their real throws against you count, and they play each
+   other: 60 games to start with, then one every 45 s while you're in the walk. localStorage sjH3Npc { me: { p: { slug: {t,h,g,w} }, q } };
+   Elo is the ladder's. On this device only. ---------- */
+var NPC_K = 'sjH3Npc', NPCM = null;
+function npcAll() { if (!NPCM) { try { NPCM = JSON.parse(localStorage.getItem(NPC_K) || '{}') || {} } catch (e) { NPCM = {} } } return NPCM }
+function npcMe(game) { var a = npcAll(), me = (SJ.who && SJ.who()) || 'you', m = a[me] = a[me] || {}, k = game === 'pool' ? 'q' : 'p'; return (m[k] = m[k] || {}) }
+var npcT = 0;
+function npcSave() { clearTimeout(npcT); npcT = setTimeout(function () { try { localStorage.setItem(NPC_K, JSON.stringify(npcAll())) } catch (e) { } try { document.dispatchEvent(new CustomEvent('sj:npc')) } catch (e) { } }, 400) }
+function npcAdd(game, slug, o) { var m = npcMe(game), x = m[slug] = m[slug] || { t: 0, h: 0, g: 0, w: 0 }; Object.keys(o).forEach(function (f) { x[f] = (x[f] || 0) + o[f] }); npcSave() }
+function npcSim(game, n) {
+  var all = ladLoad(game), me = (SJ.who && SJ.who()) || 'you', m = all[me] = all[me] || {}, L = people().filter(function (p) { return p.slug !== me }); if (L.length < 2) return;
+  ladder(game).forEach(function (x) { if (m[x.slug] == null) m[x.slug] = x.r });
+  for (var i = 0; i < n; i++) {
+    shuffle(L); var a = L[0].slug, b = L[1].slug, pr = [a, b].map(function (s) { return (0.16 + hash('pong:' + s) * 0.42) * (game === 'pool' ? 0.9 : 1) }), h = [0, 0], t = [0, 0], g = 0, cups = 10;
+    while (h[0] < cups && h[1] < cups && g < 400) { var k = Math.floor(g / 2) % 2; t[k]++; if (Math.random() < pr[k]) h[k]++; g++ }
+    var won = h[0] >= cups ? 1 : 0; npcAdd(game, a, { t: t[0], h: h[0], g: 1, w: won }); npcAdd(game, b, { t: t[1], h: h[1], g: 1, w: 1 - won });
+    var d = Math.round(24 * (won - 1 / (1 + Math.pow(10, (m[b] - m[a]) / 400)))); m[a] += d; m[b] -= d;
+  }
+  try { localStorage.setItem(game === 'pool' ? LAD_Q : LAD_K, JSON.stringify(all)) } catch (e) { }
+}
+function npcRows(game) {   /* Elo order */
+  var m = npcMe(game); if (!Object.keys(m).length) npcSim(game, 60); m = npcMe(game);
+  return ladder(game).filter(function (x) { return !x.me }).map(function (x) { var s = m[x.slug] || {}; return { slug: x.slug, name: x.name, color: x.color, r: x.r, p: { g: s.g || 0, w: s.w || 0, t: s.t || 0, h: s.h || 0 } } });
+}
+setInterval(function () { var r = window.SJHouse3D && SJHouse3D._R; if (r && r.walk && !document.hidden) { npcRows('pong'); npcRows('pool'); npcSim(Math.random() < 0.5 ? 'pool' : 'pong', 1) } }, 45000);
+
 /* ---------- your stats (pong table + pool pong), synced so the leaderboard shows everyone's real numbers.
    localStorage sjH3Stats {slug: S}; KV lpg_<slug> = the same numbers packed (stEnc; debounced; only your own key, only once you've picked who you are).
    S = { p: pong {g games, w wins, t throws, h hits, c cups, s streak, b best streak, e electricity, bn bounces, sw swats, i islands, rr re-racks},
@@ -78,7 +104,7 @@ function stAll() { try { return JSON.parse(localStorage.getItem(ST_K) || '{}') |
 /* the extras: roof = a finished rooftop run (ms, keeps the best), ko = knockouts (adds) */
 function stX(k, n) {
   var me = (SJ.who && SJ.who()) || 'you', a = stAll(), m = a[me] = a[me] || {}, x = m.x = m.x || {};
-  if (k === 'roof') { if (!(n > 0) || (x.roof && x.roof <= n)) return; x.roof = Math.round(n) } else if (k === 'king' || k === 'pking') { if ((x[k] || 0) >= n) return; x[k] = n } else x[k] = (x[k] || 0) + (n || 1);
+  if (k === 'roof') { if (!(n > 0) || (x.roof && x.roof <= n)) return; x.roof = Math.round(n) } else if (k === 'king' || k === 'pking' || k === 'mast') { if ((x[k] || 0) >= n) return; x[k] = n } else x[k] = (x[k] || 0) + (n || 1);
   m.u = Date.now(); try { localStorage.setItem(ST_K, JSON.stringify(a)) } catch (e) { }
   if (SJ.who && SJ.who()) { clearTimeout(stT); stT = setTimeout(stPush, 4000) }
   try { document.dispatchEvent(new CustomEvent('sj:stats', { detail: { x: k } })) } catch (e) { }
@@ -101,7 +127,7 @@ function stAdd(game, patch) {   /* game 'pong' | 'pool'; patch: counters to add,
 /* the KV store refuses JSON in its URL (400 on ':' and '"'), so a record goes up as plain base36 numbers joined by '-':
    1-<rating>-<8 pong counters…>. ST_F is the order; only ever add to the end. Several devices merge by the larger number. */
 var ST_F = [['', 'r'], ['p', 'g'], ['p', 'w'], ['p', 't'], ['p', 'h'], ['p', 'c'], ['p', 's'], ['p', 'b'], ['p', 'e'], ['p', 'bn'], ['p', 'sw'], ['p', 'i'], ['p', 'rr'],
-  ['q', 'g'], ['q', 'w'], ['q', 't'], ['q', 'h'], ['q', 'c'], ['q', 's'], ['q', 'b'], ['x', 'roof'], ['x', 'ko'], ['x', 'king'], ['', 'rq'], ['x', 'pking']];   /* x.roof = best rooftop run (ms, lower wins), x.ko = knockouts */
+  ['q', 'g'], ['q', 'w'], ['q', 't'], ['q', 'h'], ['q', 'c'], ['q', 's'], ['q', 'b'], ['x', 'roof'], ['x', 'ko'], ['x', 'king'], ['', 'rq'], ['x', 'pking'], ['x', 'perf'], ['x', 'mast']];   /* x.roof = best rooftop run (ms, lower wins), x.ko = knockouts */
 function stGet(m, f) { var o = f[0] ? m && m[f[0]] : m; return Math.max(0, Math.round(+(o && o[f[1]]) || 0)) }
 function stEnc(m) { return '1-' + ST_F.map(function (f) { return stGet(m, f).toString(36) }).join('-') }
 function stDec(t) {
@@ -281,5 +307,6 @@ window.SJGames = {
   drink: drink, water: water, tipsy: tipsy, wobble: wobble, quest: quest, give: give,
   record: { add: recAdd, get: recGet },
   level: lvl, sip: sip, ladder: ladder, ladAdd: ladAdd, repaintTags: repaintTags,
+  npc: { add: npcAdd, rows: npcRows },
   stats: { x: stX, _enc: stEnc, _dec: stDec, _merge: stMerge, add: stAdd, mine: stMine, board: stBoard, push: stPush }
 };

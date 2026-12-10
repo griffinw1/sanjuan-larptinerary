@@ -144,6 +144,7 @@ function lineup(reroll) {
 function vsLine(p) { var x = (Gm().record.get()[p.slug]) || null; return x ? ' You vs ' + p.name + ': ' + x[0] + '–' + x[1] + '.' : '' }
 function pickerLine() {
   var L = lineup(); if (!L) return '';
+  if (picker.lad === 2) return 'How everyone plays in the game. They play each other too.';
   if (picker.lad) return ladLine();
   if (picker.rules) return 'Re-racks have to be called (R) at 15/10/6/3/1, any time in your turn (mid-round in Team 21). Everyone hits = balls back. Bounce = 2 cups, but it can be swatted (Space); Shift throws a bounce. Team 21: one ball each, wash cup = water, no electricity. 2 v 2 and Solo: rim one cup into another = electricity, both go; a rimmed ball can be swatted too, if you are fast. Redemption: hit and you get your ball back. One re-rack per game there, any time in your side\'s turn, any shape (R); gents at 2 cups is automatic (front to back, centred); island once per player (I); redemption until you miss.';
   var sk = function (p) { return p.name };   /* skill stays in the AI only: no labels on real friends */
@@ -162,22 +163,31 @@ function ladLine() {   /* matches the table below: only people who've actually p
 var LB = null;
 function lbLoad() { var S = Gm(); if (!S || !S.stats) return; S.stats.board(function (rows) { LB = rows; if (picker.lad && window.SJIn && SJIn.panel) SJIn.panel.paint() }) }
 function lbHtml() {
+  if (picker.lad === 2) return '<p class="lb-h">Beer pong</p>' + npcTab('pong') + '<p class="lb-h">Pool pong</p>' + npcTab('pool');
   if (!LB) return '<p class="lb-n">Loading…</p>';
-  return '<p class="lb-h">Beer pong</p>' + lbGame('p', 'r') + '<p class="lb-h">Pool pong</p>' + lbGame('q', 'rq') + lbMore();
+  return '<p class="lb-h">Beer pong</p>' + lbGame('p', 'r') + lbPerf() + '<p class="lb-h">Pool pong</p>' + lbGame('q', 'rq') + lbMore();
 }
+function mast(x) { var n = x.s && x.s.x && x.s.x.mast; return n ? ' <b class="lb-m">' + (n > 1 ? 'Master ★' : 'Master') + '</b>' : '' }
 function lbGame(k, rk) {   /* one game's table; table pong and pool pong never mix */
   var e = SJ.esc, R = LB.map(function (x) { var s = x.s || {}; return { x: x, r: s[rk] || 0, p: s[k] || {} } }).filter(function (y) { return y.p.g })
     .sort(function (a, b) { return b.r - a.r || (b.p.w || 0) - (a.p.w || 0) });
   if (!R.length) return '<p class="lb-n">No games yet.</p>';
   return '<table class="lb-t"><thead><tr><th>#</th><th>Player</th><th>Rating</th><th>W–L</th><th>Cups</th><th>Hit</th><th class="lb-x">Best run</th></tr></thead><tbody>' +
     R.map(function (y, i) { var p = y.p, x = y.x;
-      return '<tr class="' + (x.me ? 'me' : '') + '"><td>' + (i + 1) + '</td><td><i class="lb-d" style="background:' + e(x.color || '#888') + '"></i>' + e(x.me ? 'You' : x.name) + '</td><td>' + (y.r || '–') + '</td><td>' + (p.w || 0) + '–' + (p.g - (p.w || 0)) + '</td><td>' + (p.c || 0) + '</td><td>' + (p.t ? Math.round(100 * (p.h || 0) / p.t) + '%' : '–') + '</td><td class="lb-x">' + (p.b || 0) + '</td></tr>' }).join('') + '</tbody></table>';
+      return '<tr class="' + (x.me ? 'me' : '') + '"><td>' + (i + 1) + '</td><td><i class="lb-d" style="background:' + e(x.color || '#888') + '"></i>' + e(x.me ? 'You' : x.name) + mast(x) + '</td><td>' + (y.r || '–') + '</td><td>' + (p.w || 0) + '–' + (p.g - (p.w || 0)) + '</td><td>' + (p.c || 0) + '</td><td>' + (p.t ? Math.round(100 * (p.h || 0) / p.t) + '%' : '–') + '</td><td class="lb-x">' + (p.b || 0) + '</td></tr>' }).join('') + '</tbody></table>';
 }
 function roofFmt(ms) { var c = Math.floor(ms / 10), m = Math.floor(c / 6000); c -= m * 6000; var s = (c / 100).toFixed(2); return m + ':' + (s.length < 5 ? '0' : '') + s }
-function lbMore() {   /* below pong: best rooftop runs, and who's been knocking people out */
+function npcTab(game) {
+  var e = SJ.esc, R = Gm().npc.rows(game);
+  return '<table class="lb-t"><thead><tr><th>#</th><th>NPC</th><th>Elo</th><th>W–L</th><th>Hit</th></tr></thead><tbody>' + R.map(function (y, i) { var p = y.p;
+    return '<tr><td>' + (i + 1) + '</td><td><i class="lb-d" style="background:' + e(y.color || '#888') + '"></i>' + e(y.name) + '</td><td>' + y.r + '</td><td>' + p.w + '–' + (p.g - p.w) + '</td><td>' + (p.t ? Math.round(100 * p.h / p.t) + '%' : '–') + '</td></tr>' }).join('') + '</tbody></table>';
+}
+function lbPerf() { return lbMore('perf') }
+function lbMore(only) {   /* below pong: best rooftop runs, and who's been knocking people out */
   var e = SJ.esc, X = function (x, k) { return (x.s && x.s.x && x.s.x[k]) || 0 }, T = function (title, k, f, up) {
     var R = LB.filter(function (x) { return X(x, k) }).sort(function (a, b) { return up ? X(a, k) - X(b, k) : X(b, k) - X(a, k) }); if (!R.length) return '';
-    return '<table class="lb-t lb-two"><thead><tr><th>#</th><th>' + title + '</th><th></th></tr></thead><tbody>' + R.map(function (x, i) { return '<tr class="' + (x.me ? 'me' : '') + '"><td>' + (i + 1) + '</td><td><i class="lb-d" style="background:' + e(x.color || '#888') + '"></i>' + e(x.me ? 'You' : x.name) + '</td><td>' + f(X(x, k)) + '</td></tr>' }).join('') + '</tbody></table>' };
+    return '<table class="lb-t lb-two"><thead><tr><th>#</th><th>' + title + '</th><th></th></tr></thead><tbody>' + R.map(function (x, i) { return '<tr class="' + (x.me ? 'me' : '') + '"><td>' + (i + 1) + '</td><td><i class="lb-d" style="background:' + e(x.color || '#888') + '"></i>' + e(x.me ? 'You' : x.name) + mast(x) + '</td><td>' + f(X(x, k)) + '</td></tr>' }).join('') + '</tbody></table>' };
+  if (only) return T('Perfect game', 'perf', function (n) { return n + (n === 1 ? ' game' : ' games') }, 0);
   return T('Rooftop run', 'roof', roofFmt, 1) + T('King of the table', 'king', function (n) { return n + ' in a row' }, 0) + T('King of the pool', 'pking', function (n) { return n + ' in a row' }, 0) + T('Knockouts', 'ko', String, 0);
 }
 function challenge(e) {   /* Solo vs whoever is right above you on the ladder */
@@ -193,15 +203,17 @@ function openPicker(e) {
     line: pickerLine,
     html: function () { return picker.lad ? lbHtml() : '' },
     chips: function () {
-      var c = [{ k: 'team', label: 'Team 21 · 3 v 3', pri: 1 }, { k: 'duo', label: '2 v 2 · 10 cups', pri: 1 }, { k: 'solo', label: 'Solo 10 · 1 v 1', pri: 1 }, { k: 'king', label: 'King of the table', pri: 1 }, { k: 'faces', label: 'New faces' }, { k: 'pool', label: 'Pool pong →' }, { k: 'lad', label: picker.lad ? 'Lineup' : 'Leaderboard', on: !!picker.lad }, { k: 'rules', label: picker.rules ? 'Lineup' : 'House rules', on: !!picker.rules }];
-      var up = above(); if (picker.lad && up) c.splice(0, 0, { k: 'chal', label: 'Challenge ' + up.name + ' · 1 v 1', pri: 1 });
+      var c = [{ k: 'team', label: 'Team 21 · 3 v 3', pri: 1 }, { k: 'duo', label: '2 v 2 · 10 cups', pri: 1 }, { k: 'solo', label: 'Solo 10 · 1 v 1', pri: 1 }, { k: 'king', label: 'King of the table', pri: 1 }, { k: 'faces', label: 'New faces' }, { k: 'pool', label: 'Pool pong →' }, { k: 'lad', label: picker.lad ? 'Lineup' : 'Leaderboard' }, { k: 'rules', label: picker.rules ? 'Lineup' : 'House rules', on: !!picker.rules }];
+      if (picker.lad) c.unshift({ k: 'lb1', label: 'People', on: picker.lad === 1 }, { k: 'lb2', label: 'NPCs', on: picker.lad === 2 });
+      var up = above(); if (picker.lad === 1 && up) c.splice(2, 0, { k: 'chal', label: 'Challenge ' + up.name + ' · 1 v 1', pri: 1 });
       if (GM && GM.phase !== 'over') c.unshift({ k: 'keep', label: 'Keep playing' }), c.push({ k: 'quit', label: 'Quit game' });
       return c;
     },
     pick: function (k) {
       if (k === 'faces') { lineup(true); SJIn.panel.paint(); return }
       if (k === 'rules') { picker.rules = !picker.rules; picker.lad = 0; SJIn.panel.paint(); return }
-      if (k === 'lad') { picker.lad = !picker.lad; picker.rules = 0; if (picker.lad) lbLoad(); SJIn.panel.paint(); return }
+      if (k === 'lad') { picker.lad = picker.lad ? 0 : 1; picker.rules = 0; if (picker.lad) lbLoad(); SJIn.panel.paint(); return }
+      if (k === 'lb1' || k === 'lb2') { picker.lad = +k[2]; SJIn.panel.paint(); return }
       if (k === 'pool') { if (window.SJPoolPong && SJPoolPong.go) { SJIn.panel.close(true); SJPoolPong.go() } return }   /* go() ends a table game itself and glides you into the water */
       if (k === 'chal') { if (!challenge(e)) SJIn.panel.paint(); return }
       if (k === 'keep') { SJIn.panel.close(true); return }
@@ -293,9 +305,11 @@ function stageCls(on) { var st = document.querySelector('#sjHouse3d .h3-stage');
 
 /* a shot resolved: res = { hit: bool, wash: bool, cups: n removed } */
 function ST(o) { var S = Gm(); try { S && S.stats && S.stats.add('pong', o) } catch (e) { } }
+function NP(pl, o) { try { Gm().npc.add('pong', pl.p.slug, o) } catch (e) { } }
 function after(res) {
   if (!GM || GM.phase === 'over') return;
-  var sh = shooter(); GM.n.throws++; if (sh && sh.me) { GM.n.mine++; ST({ t: 1, h: res.hit ? 1 : 0, c: res.hit ? res.cups || 1 : 0 }) }
+  var sh = shooter(); GM.n.throws++; if (sh && sh.me) { GM.n.mine++; if (!res.hit && !res.wash) GM.n.miss = 1; ST({ t: 1, h: res.hit ? 1 : 0, c: res.hit ? res.cups || 1 : 0 }) }
+  else if (sh && !res.wash) NP(sh, { t: 1, h: res.hit ? 1 : 0 });
   if (res.hit) GM.hits++;
   /* heat: makes in a row, across turns. 2 = heating up, 3 = on fire; on fire in the 10-cup games = keep shooting until you miss */
   var hot = false;
@@ -348,6 +362,7 @@ function finish(won) {
     hush('You win. ' + (GM.them.length > 1 ? 'They finish what\'s left.' : GM.them[0].p.name + ' finishes what\'s left.') + ' Tap the table for another.', 4200); talk('lose', 'them');
     cheer('us'); S && S.confetti(P.r, P.g, TB.u, TB.h + 0.3, -(GM.end.id === 'A' ? TB.v0 + 0.3 : TB.v1 - 0.3), GM.us.map(function (x) { return x.p.color }).concat(['#FFFFFF', '#F6D46B']));
     S && S.quest('pong', 1);
+    if (GM.mode === 'solo' && !GM.n.miss && GM.n.mine) { GM.result = 'Perfect game · ' + GM.n.mine + ' for ' + GM.n.mine; flash('Perfect game'); try { S.stats.x('perf', 1) } catch (e) { } S && S.quest('pong_perfect', 1) }
   } else {
     GM.result = theirsLeft + ' of theirs left · finish your cup';
     hush('You lose. ' + theirsLeft + ' of theirs still standing. Finish your cup. Tap the table for a rematch.', 4200); cheer('them'); talk('win', 'them');
@@ -357,11 +372,12 @@ function finish(won) {
   if (S && S.ladAdd) { var lr = S.ladAdd(GM.us.map(function (x) { return x.p.slug }), opp, won); GM.ladder = lr;
     if (lr.to && lr.to !== lr.from) setTimeout(function () { hush('Ladder: #' + lr.from + ' → #' + lr.to + (lr.to === 1 ? '. Top of the house.' : '.'), 3200) }, 4400);
     else if (lr.to) GM.result += ' · ladder #' + lr.to + ' (' + (lr.d >= 0 ? '+' : '') + lr.d + ')' }
-  ST({ won: !!won });
+  ST({ won: !!won }); GM.us.concat(GM.them).forEach(function (x) { if (!x.me) NP(x, { g: 1, w: (GM.us.indexOf(x) >= 0) === !!won ? 1 : 0 }) });
   if (GM.mode === 'king') {
     if (won) { KING.n++; try { S.stats.x('king', KING.n) } catch (e) { }
       GM.result = KING.n + ' in a row'; if (KING.n < 11) { hush('You beat ' + GM.them[0].p.name + '. ' + KING.n + ' in a row. Next one\'s stepping up.', 3000); kingT = setTimeout(function kn() { var w = O.W(); if (!GM || GM.mode !== 'king' || GM.phase !== 'over') return; if (!w || atEnd(w) !== GM.end || (window.SJIn && SJIn.panel && SJIn.panel.id)) { kingT = setTimeout(kn, 800); return } startGame('king', GM.end, true) }, 4200) } else { hush('You beat everyone. All eleven.', 4200); GM.result = 'Beat the whole house' } }
-    else { GM.result = KING.n ? 'You beat ' + KING.n + ' before that' : 'First one got you'; hush(GM.them[0].p.name + ' takes the table. ' + (KING.n ? 'You beat ' + KING.n + '.' : ''), 3600) }
+    try { window.SJMaster && SJMaster.hit('m_king', KING.n, 1) } catch (e) { }
+    if (!won) { GM.result = KING.n ? 'You beat ' + KING.n + ' before that' : 'First one got you'; hush(GM.them[0].p.name + ' takes the table. ' + (KING.n ? 'You beat ' + KING.n + '.' : ''), 3600) }
   }
   try { document.dispatchEvent(new CustomEvent('sj:game', { detail: { game: GM.mode === 'team' ? 'pong21' : GM.mode === 'duo' ? 'pong2v2' : 'pong10', ev: won ? 'win' : 'loss' } })) } catch (e) { }
   GM.rr = null; GM.isl = -1; PULL(null); acts(); paintBoard(); SJHouse3D.req();
@@ -432,7 +448,8 @@ function lvl() { var S = Gm(); return S ? S.tipsy() : 0 }
 function aimW(w) { AW.u = w.u; AW.v = w.v; AW.y = w.y; AW.yaw = hold ? LY : w.yaw; return AW }
 function bounceOn(w) { return !!(GM && (GM.bnc || (w && w.keys && w.keys.shift))) }
 function launch(w, out) { var y = w.yaw * Math.PI / 180; out.u = w.u + Math.sin(y) * 0.3; out.v = w.v + Math.cos(y) * 0.3; out.y = w.y + 1.6 - 0.32; return out }
-function power(now) { var t = ((now - hold.t0) % PERIOD) / PERIOD, p = t < 0.5 ? t * 2 : 2 - t * 2, k = lvl(); if (k > 0.05) p += Math.sin(now / 520) * 0.07 * k; return Math.max(0, Math.min(1, p)) }
+function hard() { return !!(window.SJMaster && SJMaster.on()) }   /* Master mode: faster meter, no arc preview */
+function power(now) { var T9 = hard() ? PERIOD * 0.7 : PERIOD, t = ((now - hold.t0) % T9) / T9, p = t < 0.5 ? t * 2 : 2 - t * 2, k = lvl(); if (k > 0.05) p += Math.sin(now / 520) * 0.07 * k; return Math.max(0, Math.min(1, p)) }
 /* landing point: power along your aim, + spin sideways, + the drunk wobble (what the ring shows is what you get) */
 function land(w, p, spin, now, out) {
   var y = w.yaw * Math.PI / 180, D = DMIN + (DMAX - DMIN) * p, S = Gm(); launch(w, L0);
@@ -741,7 +758,7 @@ function step(r, now, dt) {
       var bnc = bounceOn(w), ww = aimW(w);
       hold.p = power(now); var sp = bnc ? 0 : spinNow(w, now); land(ww, hold.p, sp, now, LP); w = ww;
       ring.visible = onTable(LP.u, LP.v); ring.position.set(LP.u, (cupAt(LP.u, LP.v, CUP.rt, GM ? GM.theirs : null).i >= 0 ? RIM_Y : TB.h) + 0.004, -LP.v); meterPaint(hold.p, sp);
-      if (arcV && GM && GM.n.mine > 0 && bnc) {   /* bounce preview: down to the table, up into the ring */
+      if (hard()) { arcV && arcV.show(false) } else if (arcV && GM && GM.n.mine > 0 && bnc) {   /* bounce preview: down to the table, up into the ring */
         launch(w, L0); var Bu = L0.u + (LP.u - L0.u) * 0.6, Bv = L0.v + (LP.v - L0.v) * 0.6, yb = TB.h + BR, D1 = Math.hypot(LP.u - L0.u, LP.v - L0.v), t1 = 0.3 + 0.06 * D1, v1 = (yb - L0.y + 0.5 * G * t1 * t1) / t1, t2 = 0.42, v2 = (RIM_Y - yb + 0.5 * G * t2 * t2) / t2;
         arcV.set(function (k, o) { if (k < 0.6) { var a = k / 0.6, t = a * t1; o[0] = L0.u + (Bu - L0.u) * a; o[1] = L0.y + v1 * t - 0.5 * G * t * t; o[2] = -(L0.v + (Bv - L0.v) * a) } else { var b = (k - 0.6) / 0.4, tt = b * t2; o[0] = Bu + (LP.u - Bu) * b; o[1] = yb + v2 * tt - 0.5 * G * tt * tt; o[2] = -(Bv + (LP.v - Bv) * b) } }, AP); arcV.show(true);
       } else if (arcV && GM && GM.n.mine > 0) {   /* the arc preview, once you've thrown one */

@@ -199,6 +199,12 @@ function tossBag(side, p) {
   if (O.REDUCE) ch.fly.t0 = -1e9;
   SJHouse3D.req();
 }
+var chT = 0;
+function chBoard(fl) {   /* score at the top, same board as pong */
+  var S = window.SJGames; if (!S || !S.board) return; clearTimeout(chT);
+  S.board({ mode: 'Cornhole', side: 'a', a: { n: ch.pts, dots: [] }, b: { n: '', dots: [] }, turn: { text: ch.n >= 4 ? 'Round over' : (4 - ch.n) + (ch.n === 3 ? ' bag left' : ' bags left') }, note: '', flash: fl });
+  chT = setTimeout(function () { S.board(null) }, ch.n >= 4 ? 3500 : 6000);
+}
 function chStep(now) {
   var f = ch.fly; if (!f) return false;
   var t = Math.min(1, (now - f.t0) / f.ms), s = f.s, e = f.e, dm = Y.dm;
@@ -209,6 +215,7 @@ function chStep(now) {
   if (f.res === 3) { dm.position.set(0, -5, 0); dm.updateMatrix(); Y.bags.setMatrixAt(f.bi, dm.matrix); Y.bags.instanceMatrix.needsUpdate = true }
   ch.fly = null;
   var line = f.res === 3 ? 'In the hole. 3.' : f.res === 1 ? 'On the board. 1.' : 'Off. 0.';
+  chBoard(f.res === 3 ? 'In the hole · 3' : f.res === 1 ? 'On the board · 1' : 'Miss');
   if (f.res === 3) { O.blip(180, 160, 'sine', 0.1, 90); SJ.buzz && SJ.buzz([6, 30, 10]) } else if (f.res === 1) O.blip(240, 60, 'square', 0.04);
   if (ch.n >= 4) line += ' Round: ' + ch.pts + (ch.pts === 1 ? ' point.' : ' points.') + (ch.pts >= 12 ? ' Four in the hole.' : ch.pts === 0 ? ' Bad round.' : '');
   O.say(line, 2600);

@@ -47,7 +47,9 @@ var IC = {
   bag: '<rect x="4" y="7" width="16" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 7V5a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="1.8" fill="none"/>',
   dot: '<circle cx="12" cy="12" r="6" fill="var(--f)"/>'
 };
-function icon(it, cls) { var d = it && DEFS[it.id]; return '<svg viewBox="0 0 24 24" class="' + (cls || 'hx-ic') + '" style="--f:' + ((d && d.color) || '#9AA0A6') + '" aria-hidden="true">' + (IC[(d && d.icon) || 'dot'] || IC.dot) + '</svg>' }
+function icon(it, cls) { var d = it && DEFS[it.id], pic = it && window.SJHand && SJHand.thumb && SJHand.thumb(it.id);
+  if (pic) return '<img class="hx-pic' + (cls ? ' ' + cls : '') + '" src="' + pic + '" alt="" draggable="false">';   /* a little render of the real model; the drawn icon is the fallback */
+  return '<svg viewBox="0 0 24 24" class="' + (cls || 'hx-ic') + '" style="--f:' + ((d && d.color) || '#9AA0A6') + '" aria-hidden="true">' + (IC[(d && d.icon) || 'dot'] || IC.dot) + '</svg>' }
 
 /* ---------- items ---------- */
 var DEFS = {};   /* id → { id, name, icon, color, kind:'drink'|'food'|'thing'|'trophy', max (stack), use(ctx) → true (consume) | false, line, desc } */
@@ -403,7 +405,7 @@ function openBag(focus) {
         return [{ k: 'use', label: d.verb || 'Use', pri: 1, off: !d.use }, { k: onHot ? 'tobag' : 'tohot', label: onHot ? 'Into the bag' : 'Onto the hotbar' }, { k: 'drop', label: 'Drop it' }, { k: 'give', label: 'Give…' }, { k: 'back', label: 'All items' }];
       }
       var R2 = inv(), all = R2.hot.filter(Boolean).concat(R2.bag), seen = {};
-      return all.filter(function (x) { if (seen[x.id]) return false; seen[x.id] = 1; return true }).map(function (x) { return { k: 'it:' + x.id, label: DEFS[x.id].name + (count(x.id) > 1 ? ' ×' + count(x.id) : ''), sw: DEFS[x.id].color } });
+      return all.filter(function (x) { if (seen[x.id]) return false; seen[x.id] = 1; return true }).map(function (x) { return { k: 'it:' + x.id, label: DEFS[x.id].name + (count(x.id) > 1 ? ' ×' + count(x.id) : ''), sw: DEFS[x.id].color, img: window.SJHand && SJHand.thumb ? SJHand.thumb(x.id) : '' } });
     },
     pick: function (k) {
       if (k === 'back') { if (bagMode) bagMode = ''; else bagSel = null; SJIn.panel.paint(); return }
@@ -449,7 +451,7 @@ function setClock(h) { h = ((h % 24) + 24) % 24; SJHouse3D.sun(h); try { SJ.LS.s
 /* ---------- public API ---------- */
 window.SJInv = {
   def: function (id, o) { DEFS[id] = Object.assign({ id: id, name: id, icon: 'dot', color: '#9AA0A6' }, DEFS[id] || {}, o); paintHot(); return DEFS[id] },
-  get: function (id) { return DEFS[id] }, defs: DEFS,
+  repaint: function () { paintHot() }, get: function (id) { return DEFS[id] }, defs: DEFS,
   add: function (id, n, who) { return add(id, n, who) }, has: function (id, who) { return count(id, who) }, count: count,
   remove: function (id, n, who) { return remove(id, n, who) }, use: use, drop: drop, give: give, on: on,
   spawn: spawn, pickups: function () { return PK }, picked: function (k) { return pickedBy(k) },
@@ -460,6 +462,7 @@ window.SJInv = {
   _reset: function (who) { who = who || me(); delete store[who]; delete picked[who]; delete drops[who]; LS.set('sjH3Inv', store); LS.set('sjH3Picked', picked); LS.set('sjH3Drops', drops); loadDrops(); save() }
 };
 window.SJQuest = {
+  ids: function () { return QORDER.slice() },
   define: define, progress: progress, set: setProgress, done: done, isDone: isDone, active: function () { return active().map(function (d) { return d.id }) },
   get: function (id) { return QD[id] }, state: function () { return qrec() }, toast: toast, repaint: function () { paintQuests() },   /* 97h-sys-health: a quest's when() changed (failed) */
   _reset: function (who) { delete QS[who || me()]; qsave() }

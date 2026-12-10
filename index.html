@@ -4179,6 +4179,9 @@ html.sk-lock,html.sk-lock body{overflow:hidden}
 @media(max-width:560px){.gi-pk{max-height:34vh}.lb-t{font-size:11.5px}.lb-t .lb-x{display:none}}
 @media(pointer:coarse){.h3-stage.gi-open .h3-jump{display:none}}
 
+.lb-m{font:700 .72em var(--sans);color:#B98210;letter-spacing:.02em;margin-left:4px}
+:is(.h3-wrap,.dark,[data-theme=dark]) .lb-m{color:#FFC440}
+
 /* 97g-out.css */
 /* 97g-out: outdoor party pieces in the 3D walk — say line, pong power meter */
 .g-say{position:absolute;z-index:6;left:0;right:0;margin:0 auto;bottom:130px;width:max-content;max-width:calc(100% - 24px);padding:9px 14px;border-radius:14px;background:color-mix(in srgb,var(--card) 94%,transparent);border:1px solid var(--line);box-shadow:var(--shadow);color:var(--ink);font:700 14px/1.35 var(--sans);text-align:center;opacity:0;transform:translateY(6px);pointer-events:none;transition:opacity var(--d-2,.2s) var(--ease,ease),transform var(--d-2,.2s) var(--ease,ease)}
@@ -4400,6 +4403,12 @@ body:not([data-x]) [data-theme="dark"] .hx-slot.sel{border-color:var(--turq)}
 body:has(.h3-stage.fs) .tg-fab{display:none}
 /* phones: quest toasts land under the say line, not on it */
 @media(max-width:560px){.hx-toast{top:calc(var(--hx-b,150px) + 78px)}}
+
+/* rendered item pictures */
+.hx-pic{width:36px;height:36px;display:block;object-fit:contain;pointer-events:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.hx-pic.sm{width:22px;height:22px;display:inline-block;vertical-align:-6px;margin-right:4px}
+.gi-pic{width:28px;height:28px;object-fit:contain;margin:-4px 2px -4px -4px}
+.hx-slot .hx-n{text-shadow:0 1px 3px rgba(0,0,0,.7)}
 
 /* 97h-world-parkour.css */
 /* 97h-world-parkour (r3-world): the rooftops HUD. Timer chip + ↺ (back to the last flag) + a big Jump button, right side,
@@ -5119,7 +5128,7 @@ body.gated .vx-endfrog{display:none}
   .h3-wrap.walking .gm-acts,.h3-wrap.hx-on .gm-acts{bottom:92px}
   .h3-wrap.walking .h3-stage .g-meter{right:auto;left:50%;transform:translateX(-50%);bottom:92px;width:260px}
 }
-.h3-wrap.walking :is(.hx-hot,.ff-toast,.fc-card,.fd-card,.hx-toast,.h3-hint),html.sj-h3fs #toast{display:none!important}
+.h3-wrap.walking :is(.ff-toast,.fc-card,.fd-card,.hx-toast,.h3-hint),html.sj-h3fs #toast{display:none!important}
 .gx-item{position:absolute;z-index:5;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));padding:8px 14px;border:0;border-radius:10px;background:rgba(14,20,24,.66);color:#fff;font:700 14px var(--sans);opacity:0;pointer-events:none;transition:opacity .2s}
 .gx-item.on{opacity:1}
 .h3-wrap:not(.walking) .gx-item,.h3-wrap:not(.wfree) .gx-item{display:none}
@@ -5148,6 +5157,19 @@ body.gated .vx-endfrog{display:none}
 #gxLoad i{width:150px;height:4px;border-radius:2px;background:linear-gradient(90deg,transparent,#FFC440,transparent) -150px 0/150px 100% no-repeat,rgba(255,255,255,.14);animation:gxLd 1.1s linear infinite}
 @keyframes gxLd{to{background-position:150px 0,0 0}}
 @media(prefers-reduced-motion:reduce){.gx-q.in{animation:none}.gx-done{transition:opacity .2s}.gx-done.on circle,.gx-done.on path{animation:none;stroke-dashoffset:0}#gxLoad i{animation:none}}
+
+.h3-wrap.wwait :is(.h3-act,.gm-acts){visibility:hidden}
+
+/* your items, along the bottom: 1 to 6 picks one, again uses it; the last one is the bag. Gone during a game or a panel */
+.h3-wrap.walking .h3-stage .hx-hot{bottom:calc(12px + env(safe-area-inset-bottom,0px));padding:4px;gap:4px;border:0;border-radius:14px;background:rgba(14,20,24,.5);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.h3-wrap.walking .hx-slot{background:rgba(255,255,255,.08);border-color:transparent;color:#fff;border-radius:10px}
+.h3-wrap.walking .hx-slot.empty{background:rgba(255,255,255,.05);border-color:transparent}
+.h3-wrap.walking .hx-slot.sel,body:not([data-x]) [data-theme="dark"] .h3-wrap.walking .hx-slot.sel{border-color:#FFC440;background:rgba(255,255,255,.14)}
+.h3-wrap.walking .hx-slot kbd{color:rgba(255,255,255,.6)}
+.h3-wrap.walking .hx-hand{background:rgba(255,255,255,.12);border-color:transparent;color:#fff}.h3-wrap.walking .hx-hand small{color:rgba(255,255,255,.6)}
+.h3-wrap.walking .hx-hot::after{background:rgba(14,20,24,.74);color:#fff;border:0}
+.h3-wrap.walking .gx-item,.h3-wrap.walking .h3-stage:is(.gm-on,.gi-open,.gx-on) .hx-hot,.h3-wrap.walking.wover .hx-hot{display:none!important}
+.h3-wrap.walking.gx-stuck .hx-hot{display:none!important}
 
 /* 98-money.css */
 /* 98-money: shared tab, balances, settle up */
@@ -9729,8 +9751,15 @@ function wireInput(rec, wrap) {
      MENU (a panel, the pause menu, the map): the cursor is yours and the view holds still. Nothing else moves the view. */
   var skip = 0, skipT = 0, fresh = true;
   function settle() { skip = 1; skipT = performance.now() }   /* the browser can report one big jump when the mouse is captured / let go / comes back */
+  /* two fingers on the trackpad do nothing in the walk: no page bounce, no swipe back, and no look jitter from the fingers (a list in a panel still scrolls) */
+  var whT = -1e9;
+  wrap.addEventListener('wheel', function (e) {
+    if (!rec.walk || !(S.fs || document.pointerLockElement === cv)) return;
+    for (var n = e.target; n && n !== st && n.nodeType === 1; n = n.parentNode) { var o = getComputedStyle(n); if ((/auto|scroll/.test(o.overflowY) && n.scrollHeight > n.clientHeight + 1) || (/auto|scroll/.test(o.overflowX) && n.scrollWidth > n.clientWidth + 1)) return }
+    e.preventDefault(); whT = performance.now();
+  }, { passive: false, capture: true });
   document.addEventListener('mousemove', function (e) {
-    if (!gameMouse()) return; var lk = document.pointerLockElement === cv; if (!lk && e.target !== cv) return;
+    if (!gameMouse() || performance.now() - whT < 160) return; var lk = document.pointerLockElement === cv; if (!lk && e.target !== cv) return;
     if (fresh) { fresh = false; if (!lk) aimLock(rec) }
     if (skip) { skip = 0; return } if (performance.now() - skipT < 60) return;
     var mx = e.movementX, my = e.movementY; if (Math.abs(mx) > 400 || Math.abs(my) > 400) return;
@@ -16796,7 +16825,7 @@ function paint() {
   var chips = (typeof o.chips === 'function' ? o.chips() : o.chips) || [], fine = !(window.matchMedia && matchMedia('(pointer:coarse)').matches);
   var h = chips.map(function (c, i) {
     return '<button type="button" class="gi-chip tap' + (c.pri ? ' pri' : '') + (c.on ? ' on' : '') + (c.cls ? ' ' + c.cls : '') + '" data-k="' + SJ.esc(c.k) + '"' + (c.off ? ' disabled' : '') + '>' +
-      (c.sw ? '<i class="gi-sw" style="background:' + c.sw + '"></i>' : '') + SJ.esc(c.label) + (fine && i < 10 ? '<kbd>' + ((i + 1) % 10) + '</kbd>' : '') + '</button>';
+      (c.img ? '<img class="gi-pic" src="' + c.img + '" alt="">' : c.sw ? '<i class="gi-sw" style="background:' + c.sw + '"></i>' : '') + SJ.esc(c.label) + (fine && i < 10 ? '<kbd>' + ((i + 1) % 10) + '</kbd>' : '') + '</button>';
   }).join('');
   var pc = el.querySelector('.gi-pc'); if (pc._h !== h) { pc._h = h; pc.innerHTML = h }
 }
@@ -17888,7 +17917,7 @@ O.build(function (r, T) {
       var x = (j - (n - 1) / 2) * 0.125, z = zb - sg * (0.07 + k * rowZ);
       dm.position.set(x, top + 0.006, z); dm.rotation.set(0, 0, 0); dm.updateMatrix(); holes.setMatrixAt(hi, dm.matrix);
       dm.position.y = top + 0.012; dm.updateMatrix(); hrings.setMatrixAt(hi++, dm.matrix);
-      if (!(k === 3)) { dm.position.y = top - 0.005; dm.updateMatrix(); fcups.setMatrixAt(ci, dm.matrix); fcups.setColorAt(ci, t[2]); CUPS.push({ i: ci++, side: sg > 0 ? 'red' : 'blue', x: x, z: z, x0: x, z0: z, y: top - 0.005, on: true }) }
+      { dm.position.y = top - 0.005; dm.updateMatrix(); fcups.setMatrixAt(ci, dm.matrix); fcups.setColorAt(ci, t[2]); CUPS.push({ i: ci++, side: sg > 0 ? 'red' : 'blue', x: x, z: z, x0: x, z0: z, y: top - 0.005, on: true, apex: k === 3 }) }
     } }
     for (var q = 0; q < 6; q++) { var u = (Math.random() - 0.5) * 0.6, zz = zb - sg * (0.05 + Math.random() * 0.4); if (Math.abs(u) > 0.42 * (1 - Math.abs(zz - zb) / Math.abs(zt - zb)) - 0.03) continue;
       dm.position.set(u, top + 0.004, zz); dm.rotation.set(0, Math.random() * 6, 0); dm.scale.setScalar(0.5 + Math.random() * 0.6); dm.updateMatrix(); stars.setMatrixAt(si++, dm.matrix); dm.scale.setScalar(1) }
@@ -17898,7 +17927,7 @@ O.build(function (r, T) {
   });
   /* side cup holders, 3 each long side */
   [-1, 1].forEach(function (sx) { [-0.35, 0.05, 0.45].forEach(function (z) { dm.position.set(sx * (W / 2 - 0.06), top + 0.03, z); dm.rotation.set(0, 0, 0); dm.scale.setScalar(0.7); dm.updateMatrix(); holes.setMatrixAt(hi, dm.matrix); hrings.setMatrixAt(hi++, dm.matrix); dm.scale.setScalar(1) }) });
-  holes.count = hrings.count = hi; fcups.count = ci; stars.count = si; FC = { m: fcups, dm: dm, top: top, zero: new T.Matrix4().makeScale(0, 0, 0) };
+  holes.count = hrings.count = hi; fcups.count = ci; stars.count = si; FC = { m: fcups, dm: dm, top: top, zero: new T.Matrix4().makeScale(0, 0, 0) }; CUPS.forEach(function (c) { if (c.apex) cupOn(c, false) });
   [holes, hrings, fcups, stars].forEach(function (m) { g.add(m) });
   /* balls in the corner pockets */
   var balls = new T.InstancedMesh(new T.SphereGeometry(0.02, 10, 6), O.mat(r, 'fBall', '#F28C28', { r: 0.4 }), 6), b = 0;
@@ -18027,7 +18056,8 @@ function reset() { CUPS.forEach(function (c) { c.x = c.x0; c.z = c.z0; cupOn(c, 
 function cupWorld(c, out) { out.set(c.x, c.y + 0.05, c.z); G.updateWorldMatrix(true, false); out.applyMatrix4(G.matrixWorld); G.parent.worldToLocal(out); return out }   /* in the yard frame (x = u, z = -v) */
 function local(u, v, out) { var y = G.rotation.y, du = u - F.u, dz = -v - (-F.v); out[0] = du * Math.cos(y) - dz * Math.sin(y); out[1] = du * Math.sin(y) + dz * Math.cos(y); return out }   /* yard → float deck (x across, z along) */
 function toWorld(lx, lz, out) { var y = G.rotation.y; out[0] = F.u + lx * Math.cos(y) + lz * Math.sin(y); out[1] = F.v - (-lx * Math.sin(y) + lz * Math.cos(y)); return out }   /* float deck → yard (u, v) */
-function showCones(on) { cones.forEach(function (c) { c.m.visible = !!on }); rings.forEach(function (m) { m.visible = !!on }); COOLER.forEach(function (m) { m.visible = !!on });   /* the cans + bottles in the cooler hid the far front cup too */
+function showCones(on) { CUPS.forEach(function (c) { if (c.apex) cupOn(c, !on) });   /* the front holder: a ring-toss cone normally, the tenth cup during pool pong */
+  cones.forEach(function (c) { c.m.visible = !!on }); rings.forEach(function (m) { m.visible = !!on }); COOLER.forEach(function (m) { m.visible = !!on });   /* the cans + bottles in the cooler hid the far front cup too */
   if (window.SJHouse3D) SJHouse3D.req() }   /* pool pong hides the ring-toss cones: they block the cups at water level */
 window.SJFloat = { cones: showCones, cups: function () { return CUPS }, cupOn: cupOn, rack: rack, rackPts: rackPts, reset: reset, cupWorld: cupWorld, local: local, toWorld: toWorld, get group() { return G }, BASE: BASE, TOP: 0.15, poolD: function (w) { return poolD(w) },
   toss: function (p) { var w = O.W(); if (w) throwRing(w, p == null ? 0.5 : p) }, aimAt: function () { return 0.5 }, F: F, stat: stat };
@@ -18210,7 +18240,8 @@ window.SJGrill = { items: function () { return items }, flipAll: function () { i
    sj:stats and every minute while you're in the walk. Walk up + E / tap → the full table in the pong picker. */
 var SJ = window.SJ, O = window.SJOut; if (!SJ || !O) return;
 var WALLU = -4.25, BV = 11.6, BY = 1.55, BW = 1.6, BH = 1.2, CW = 1024, CH = 768;
-var B = null, rows = null, at = 0;
+var B = null, rows = null, at = 0, npc = false;   /* the board turns over every 12 s: people, then NPCs */
+setInterval(function () { var R = window.SJHouse3D && SJHouse3D._R; if (!B || !R || !R.walk || document.hidden || R.walk.beach || !window.SJGames || !SJGames.npc) return; npc = !npc; paint() }, 12000);
 
 O.build(function (r, T) {
   var yard = r.groups.yard, g = new T.Group(); g.name = 'gout-lboard'; yard.add(g);
@@ -18233,26 +18264,29 @@ function paint() {
   x.fillStyle = '#1E2B25'; x.fillRect(0, 0, CW, CH);
   x.fillStyle = 'rgba(255,255,255,.04)'; for (var i = 0; i < 60; i++) x.fillRect((i * 173) % CW, (i * 97) % CH, 90, 2);   /* chalk dust */
   x.fillStyle = '#F2EDE2'; x.font = '800 54px "Outfit", system-ui, sans-serif'; x.textBaseline = 'middle'; x.textAlign = 'left';
-  x.fillText('Leaderboard', 48, 62);
-  if (!rows) { x.fillStyle = 'rgba(242,237,226,.6)'; x.font = '600 30px "Outfit", system-ui, sans-serif'; x.fillText('Loading…', 60, 200); B.tx.needsUpdate = true; return }
+  x.fillText(npc ? 'NPC leaderboard' : 'Leaderboard', 48, 62);
+  if (!rows && !npc) { x.fillStyle = 'rgba(242,237,226,.6)'; x.font = '600 30px "Outfit", system-ui, sans-serif'; x.fillText('Loading…', 60, 200); B.tx.needsUpdate = true; return }
   x.fillStyle = 'rgba(242,237,226,.2)'; x.fillRect(CW / 2 - 1, 110, 2, CH - 190);
   half('Beer pong', 'p', 'r', 48); half('Pool pong', 'q', 'rq', CW / 2 + 28);   /* two games, two boards: they never mix */
   function half(title, k, rk, x0) {
-    var w = CW / 2 - 76, R = rows.map(function (y) { var s = y.s || {}; return { y: y, r: s[rk] || 0, p: s[k] || {} } }).filter(function (z) { return z.p.g }).sort(function (a, b) { return b.r - a.r || (b.p.w || 0) - (a.p.w || 0) });
+    var w = CW / 2 - 76, R = npc ? SJGames.npc.rows(k === 'q' ? 'pool' : 'pong').map(function (y) { return { y: y, r: y.r, p: y.p } }) : rows.map(function (y) { var s = y.s || {}; return { y: y, r: s[rk] || 0, p: s[k] || {} } }).filter(function (z) { return z.p.g }).sort(function (a, b) { return b.r - a.r || (b.p.w || 0) - (a.p.w || 0) });
     x.textAlign = 'left'; x.fillStyle = '#F2B84B'; x.font = '800 34px "Outfit", system-ui, sans-serif'; x.fillText(title, x0, 132);
-    x.textAlign = 'right'; x.fillStyle = 'rgba(242,237,226,.5)'; x.font = '700 20px "Outfit", system-ui, sans-serif'; x.fillText('W–L', x0 + w - 130, 134); x.fillText('HIT', x0 + w - 62, 134); x.fillText('RTG', x0 + w, 134);
+    x.textAlign = 'right'; x.fillStyle = 'rgba(242,237,226,.5)'; x.font = '700 20px "Outfit", system-ui, sans-serif'; x.fillText('W–L', x0 + w - 130, 134); x.fillText('HIT', x0 + w - 62, 134); x.fillText(npc ? 'ELO' : 'RTG', x0 + w, 134);
     x.fillStyle = 'rgba(242,237,226,.25)'; x.fillRect(x0, 158, w, 2);
     if (!R.length) { x.textAlign = 'left'; x.fillStyle = 'rgba(242,237,226,.55)'; x.font = '600 26px "Outfit", system-ui, sans-serif'; x.fillText('No games yet', x0, 200); return }
     var rh = Math.min(46, (CH - 250) / R.length);
     R.forEach(function (z, i) {
       var yy = 164 + rh * (i + 0.5), p = z.p, me = z.y.me;
       if (me) { x.fillStyle = 'rgba(242,184,75,.18)'; x.fillRect(x0 - 8, yy - rh / 2 + 2, w + 16, rh - 4) }
-      x.font = (me ? '800 ' : '600 ') + Math.round(rh * 0.58) + 'px "Outfit", system-ui, sans-serif'; x.textAlign = 'left'; x.fillStyle = '#F2EDE2'; x.fillText((i + 1) + '  ' + (me ? 'You' : z.y.name), x0, yy);
-      x.textAlign = 'right'; x.fillText((p.w || 0) + '–' + (p.g - (p.w || 0)), x0 + w - 130, yy); x.fillText(p.t ? Math.round(100 * (p.h || 0) / p.t) + '%' : '–', x0 + w - 62, yy); x.fillText(String(z.r || '–'), x0 + w, yy);
+      x.font = (me ? '800 ' : '600 ') + Math.round(rh * 0.58) + 'px "Outfit", system-ui, sans-serif'; x.textAlign = 'left'; x.fillStyle = z.y.s && z.y.s.x && z.y.s.x.mast ? '#FFC440' : '#F2EDE2'; x.fillText((i + 1) + '  ' + (me ? 'You' : z.y.name), x0, yy);
+      x.fillStyle = '#F2EDE2'; x.textAlign = 'right'; x.fillText((p.w || 0) + '–' + (p.g - (p.w || 0)), x0 + w - 130, yy); x.fillText(p.t ? Math.round(100 * (p.h || 0) / p.t) + '%' : '–', x0 + w - 62, yy); x.fillText(String(z.r || '–'), x0 + w, yy);
     });
   }
+  if (npc) { B.tx.needsUpdate = true; if (window.SJHouse3D) SJHouse3D.req(); return }
   /* chalked along the bottom: the rooftop record and the most knockouts */
   var bst = function (k, up) { return rows.filter(function (y) { return y.s && y.s.x && y.s.x[k] }).sort(function (a, b) { return up ? a.s.x[k] - b.s.x[k] : b.s.x[k] - a.s.x[k] })[0] }, ro = bst('roof', 1), ko = bst('ko', 0), tx = [];
+  var pf = rows.filter(function (y) { return y.s && y.s.x && y.s.x.perf }).sort(function (a, b) { return b.s.x.perf - a.s.x.perf });
+  if (pf.length) tx.push('Perfect games: ' + pf.slice(0, 3).map(function (y) { return (y.me ? 'You' : y.name) + ' ' + y.s.x.perf }).join(', '));
   if (ro) { var cs = Math.floor(ro.s.x.roof / 10), mn = Math.floor(cs / 6000), sc = ((cs - mn * 6000) / 100).toFixed(2); tx.push('Rooftops: ' + ro.name + ' ' + mn + ':' + (sc.length < 5 ? '0' : '') + sc) }
   if (ko) tx.push('Knockouts: ' + ko.name + ' ' + ko.s.x.ko);
   if (tx.length) { x.fillStyle = 'rgba(242,237,226,.25)'; x.fillRect(48, CH - 68, CW - 96, 2); x.textAlign = 'left'; x.fillStyle = '#F2B84B'; x.font = '700 28px "Outfit", system-ui, sans-serif'; x.fillText(tx.join('    ·    '), 60, CH - 34, CW - 120) }
@@ -18419,6 +18453,7 @@ function lineup(reroll) {
 function vsLine(p) { var x = (Gm().record.get()[p.slug]) || null; return x ? ' You vs ' + p.name + ': ' + x[0] + '–' + x[1] + '.' : '' }
 function pickerLine() {
   var L = lineup(); if (!L) return '';
+  if (picker.lad === 2) return 'How everyone plays in the game. They play each other too.';
   if (picker.lad) return ladLine();
   if (picker.rules) return 'Re-racks have to be called (R) at 15/10/6/3/1, any time in your turn (mid-round in Team 21). Everyone hits = balls back. Bounce = 2 cups, but it can be swatted (Space); Shift throws a bounce. Team 21: one ball each, wash cup = water, no electricity. 2 v 2 and Solo: rim one cup into another = electricity, both go; a rimmed ball can be swatted too, if you are fast. Redemption: hit and you get your ball back. One re-rack per game there, any time in your side\'s turn, any shape (R); gents at 2 cups is automatic (front to back, centred); island once per player (I); redemption until you miss.';
   var sk = function (p) { return p.name };   /* skill stays in the AI only: no labels on real friends */
@@ -18437,22 +18472,31 @@ function ladLine() {   /* matches the table below: only people who've actually p
 var LB = null;
 function lbLoad() { var S = Gm(); if (!S || !S.stats) return; S.stats.board(function (rows) { LB = rows; if (picker.lad && window.SJIn && SJIn.panel) SJIn.panel.paint() }) }
 function lbHtml() {
+  if (picker.lad === 2) return '<p class="lb-h">Beer pong</p>' + npcTab('pong') + '<p class="lb-h">Pool pong</p>' + npcTab('pool');
   if (!LB) return '<p class="lb-n">Loading…</p>';
-  return '<p class="lb-h">Beer pong</p>' + lbGame('p', 'r') + '<p class="lb-h">Pool pong</p>' + lbGame('q', 'rq') + lbMore();
+  return '<p class="lb-h">Beer pong</p>' + lbGame('p', 'r') + lbPerf() + '<p class="lb-h">Pool pong</p>' + lbGame('q', 'rq') + lbMore();
 }
+function mast(x) { var n = x.s && x.s.x && x.s.x.mast; return n ? ' <b class="lb-m">' + (n > 1 ? 'Master ★' : 'Master') + '</b>' : '' }
 function lbGame(k, rk) {   /* one game's table; table pong and pool pong never mix */
   var e = SJ.esc, R = LB.map(function (x) { var s = x.s || {}; return { x: x, r: s[rk] || 0, p: s[k] || {} } }).filter(function (y) { return y.p.g })
     .sort(function (a, b) { return b.r - a.r || (b.p.w || 0) - (a.p.w || 0) });
   if (!R.length) return '<p class="lb-n">No games yet.</p>';
   return '<table class="lb-t"><thead><tr><th>#</th><th>Player</th><th>Rating</th><th>W–L</th><th>Cups</th><th>Hit</th><th class="lb-x">Best run</th></tr></thead><tbody>' +
     R.map(function (y, i) { var p = y.p, x = y.x;
-      return '<tr class="' + (x.me ? 'me' : '') + '"><td>' + (i + 1) + '</td><td><i class="lb-d" style="background:' + e(x.color || '#888') + '"></i>' + e(x.me ? 'You' : x.name) + '</td><td>' + (y.r || '–') + '</td><td>' + (p.w || 0) + '–' + (p.g - (p.w || 0)) + '</td><td>' + (p.c || 0) + '</td><td>' + (p.t ? Math.round(100 * (p.h || 0) / p.t) + '%' : '–') + '</td><td class="lb-x">' + (p.b || 0) + '</td></tr>' }).join('') + '</tbody></table>';
+      return '<tr class="' + (x.me ? 'me' : '') + '"><td>' + (i + 1) + '</td><td><i class="lb-d" style="background:' + e(x.color || '#888') + '"></i>' + e(x.me ? 'You' : x.name) + mast(x) + '</td><td>' + (y.r || '–') + '</td><td>' + (p.w || 0) + '–' + (p.g - (p.w || 0)) + '</td><td>' + (p.c || 0) + '</td><td>' + (p.t ? Math.round(100 * (p.h || 0) / p.t) + '%' : '–') + '</td><td class="lb-x">' + (p.b || 0) + '</td></tr>' }).join('') + '</tbody></table>';
 }
 function roofFmt(ms) { var c = Math.floor(ms / 10), m = Math.floor(c / 6000); c -= m * 6000; var s = (c / 100).toFixed(2); return m + ':' + (s.length < 5 ? '0' : '') + s }
-function lbMore() {   /* below pong: best rooftop runs, and who's been knocking people out */
+function npcTab(game) {
+  var e = SJ.esc, R = Gm().npc.rows(game);
+  return '<table class="lb-t"><thead><tr><th>#</th><th>NPC</th><th>Elo</th><th>W–L</th><th>Hit</th></tr></thead><tbody>' + R.map(function (y, i) { var p = y.p;
+    return '<tr><td>' + (i + 1) + '</td><td><i class="lb-d" style="background:' + e(y.color || '#888') + '"></i>' + e(y.name) + '</td><td>' + y.r + '</td><td>' + p.w + '–' + (p.g - p.w) + '</td><td>' + (p.t ? Math.round(100 * p.h / p.t) + '%' : '–') + '</td></tr>' }).join('') + '</tbody></table>';
+}
+function lbPerf() { return lbMore('perf') }
+function lbMore(only) {   /* below pong: best rooftop runs, and who's been knocking people out */
   var e = SJ.esc, X = function (x, k) { return (x.s && x.s.x && x.s.x[k]) || 0 }, T = function (title, k, f, up) {
     var R = LB.filter(function (x) { return X(x, k) }).sort(function (a, b) { return up ? X(a, k) - X(b, k) : X(b, k) - X(a, k) }); if (!R.length) return '';
-    return '<table class="lb-t lb-two"><thead><tr><th>#</th><th>' + title + '</th><th></th></tr></thead><tbody>' + R.map(function (x, i) { return '<tr class="' + (x.me ? 'me' : '') + '"><td>' + (i + 1) + '</td><td><i class="lb-d" style="background:' + e(x.color || '#888') + '"></i>' + e(x.me ? 'You' : x.name) + '</td><td>' + f(X(x, k)) + '</td></tr>' }).join('') + '</tbody></table>' };
+    return '<table class="lb-t lb-two"><thead><tr><th>#</th><th>' + title + '</th><th></th></tr></thead><tbody>' + R.map(function (x, i) { return '<tr class="' + (x.me ? 'me' : '') + '"><td>' + (i + 1) + '</td><td><i class="lb-d" style="background:' + e(x.color || '#888') + '"></i>' + e(x.me ? 'You' : x.name) + mast(x) + '</td><td>' + f(X(x, k)) + '</td></tr>' }).join('') + '</tbody></table>' };
+  if (only) return T('Perfect game', 'perf', function (n) { return n + (n === 1 ? ' game' : ' games') }, 0);
   return T('Rooftop run', 'roof', roofFmt, 1) + T('King of the table', 'king', function (n) { return n + ' in a row' }, 0) + T('King of the pool', 'pking', function (n) { return n + ' in a row' }, 0) + T('Knockouts', 'ko', String, 0);
 }
 function challenge(e) {   /* Solo vs whoever is right above you on the ladder */
@@ -18468,15 +18512,17 @@ function openPicker(e) {
     line: pickerLine,
     html: function () { return picker.lad ? lbHtml() : '' },
     chips: function () {
-      var c = [{ k: 'team', label: 'Team 21 · 3 v 3', pri: 1 }, { k: 'duo', label: '2 v 2 · 10 cups', pri: 1 }, { k: 'solo', label: 'Solo 10 · 1 v 1', pri: 1 }, { k: 'king', label: 'King of the table', pri: 1 }, { k: 'faces', label: 'New faces' }, { k: 'pool', label: 'Pool pong →' }, { k: 'lad', label: picker.lad ? 'Lineup' : 'Leaderboard', on: !!picker.lad }, { k: 'rules', label: picker.rules ? 'Lineup' : 'House rules', on: !!picker.rules }];
-      var up = above(); if (picker.lad && up) c.splice(0, 0, { k: 'chal', label: 'Challenge ' + up.name + ' · 1 v 1', pri: 1 });
+      var c = [{ k: 'team', label: 'Team 21 · 3 v 3', pri: 1 }, { k: 'duo', label: '2 v 2 · 10 cups', pri: 1 }, { k: 'solo', label: 'Solo 10 · 1 v 1', pri: 1 }, { k: 'king', label: 'King of the table', pri: 1 }, { k: 'faces', label: 'New faces' }, { k: 'pool', label: 'Pool pong →' }, { k: 'lad', label: picker.lad ? 'Lineup' : 'Leaderboard' }, { k: 'rules', label: picker.rules ? 'Lineup' : 'House rules', on: !!picker.rules }];
+      if (picker.lad) c.unshift({ k: 'lb1', label: 'People', on: picker.lad === 1 }, { k: 'lb2', label: 'NPCs', on: picker.lad === 2 });
+      var up = above(); if (picker.lad === 1 && up) c.splice(2, 0, { k: 'chal', label: 'Challenge ' + up.name + ' · 1 v 1', pri: 1 });
       if (GM && GM.phase !== 'over') c.unshift({ k: 'keep', label: 'Keep playing' }), c.push({ k: 'quit', label: 'Quit game' });
       return c;
     },
     pick: function (k) {
       if (k === 'faces') { lineup(true); SJIn.panel.paint(); return }
       if (k === 'rules') { picker.rules = !picker.rules; picker.lad = 0; SJIn.panel.paint(); return }
-      if (k === 'lad') { picker.lad = !picker.lad; picker.rules = 0; if (picker.lad) lbLoad(); SJIn.panel.paint(); return }
+      if (k === 'lad') { picker.lad = picker.lad ? 0 : 1; picker.rules = 0; if (picker.lad) lbLoad(); SJIn.panel.paint(); return }
+      if (k === 'lb1' || k === 'lb2') { picker.lad = +k[2]; SJIn.panel.paint(); return }
       if (k === 'pool') { if (window.SJPoolPong && SJPoolPong.go) { SJIn.panel.close(true); SJPoolPong.go() } return }   /* go() ends a table game itself and glides you into the water */
       if (k === 'chal') { if (!challenge(e)) SJIn.panel.paint(); return }
       if (k === 'keep') { SJIn.panel.close(true); return }
@@ -18568,9 +18614,11 @@ function stageCls(on) { var st = document.querySelector('#sjHouse3d .h3-stage');
 
 /* a shot resolved: res = { hit: bool, wash: bool, cups: n removed } */
 function ST(o) { var S = Gm(); try { S && S.stats && S.stats.add('pong', o) } catch (e) { } }
+function NP(pl, o) { try { Gm().npc.add('pong', pl.p.slug, o) } catch (e) { } }
 function after(res) {
   if (!GM || GM.phase === 'over') return;
-  var sh = shooter(); GM.n.throws++; if (sh && sh.me) { GM.n.mine++; ST({ t: 1, h: res.hit ? 1 : 0, c: res.hit ? res.cups || 1 : 0 }) }
+  var sh = shooter(); GM.n.throws++; if (sh && sh.me) { GM.n.mine++; if (!res.hit && !res.wash) GM.n.miss = 1; ST({ t: 1, h: res.hit ? 1 : 0, c: res.hit ? res.cups || 1 : 0 }) }
+  else if (sh && !res.wash) NP(sh, { t: 1, h: res.hit ? 1 : 0 });
   if (res.hit) GM.hits++;
   /* heat: makes in a row, across turns. 2 = heating up, 3 = on fire; on fire in the 10-cup games = keep shooting until you miss */
   var hot = false;
@@ -18623,6 +18671,7 @@ function finish(won) {
     hush('You win. ' + (GM.them.length > 1 ? 'They finish what\'s left.' : GM.them[0].p.name + ' finishes what\'s left.') + ' Tap the table for another.', 4200); talk('lose', 'them');
     cheer('us'); S && S.confetti(P.r, P.g, TB.u, TB.h + 0.3, -(GM.end.id === 'A' ? TB.v0 + 0.3 : TB.v1 - 0.3), GM.us.map(function (x) { return x.p.color }).concat(['#FFFFFF', '#F6D46B']));
     S && S.quest('pong', 1);
+    if (GM.mode === 'solo' && !GM.n.miss && GM.n.mine) { GM.result = 'Perfect game · ' + GM.n.mine + ' for ' + GM.n.mine; flash('Perfect game'); try { S.stats.x('perf', 1) } catch (e) { } S && S.quest('pong_perfect', 1) }
   } else {
     GM.result = theirsLeft + ' of theirs left · finish your cup';
     hush('You lose. ' + theirsLeft + ' of theirs still standing. Finish your cup. Tap the table for a rematch.', 4200); cheer('them'); talk('win', 'them');
@@ -18632,11 +18681,12 @@ function finish(won) {
   if (S && S.ladAdd) { var lr = S.ladAdd(GM.us.map(function (x) { return x.p.slug }), opp, won); GM.ladder = lr;
     if (lr.to && lr.to !== lr.from) setTimeout(function () { hush('Ladder: #' + lr.from + ' → #' + lr.to + (lr.to === 1 ? '. Top of the house.' : '.'), 3200) }, 4400);
     else if (lr.to) GM.result += ' · ladder #' + lr.to + ' (' + (lr.d >= 0 ? '+' : '') + lr.d + ')' }
-  ST({ won: !!won });
+  ST({ won: !!won }); GM.us.concat(GM.them).forEach(function (x) { if (!x.me) NP(x, { g: 1, w: (GM.us.indexOf(x) >= 0) === !!won ? 1 : 0 }) });
   if (GM.mode === 'king') {
     if (won) { KING.n++; try { S.stats.x('king', KING.n) } catch (e) { }
       GM.result = KING.n + ' in a row'; if (KING.n < 11) { hush('You beat ' + GM.them[0].p.name + '. ' + KING.n + ' in a row. Next one\'s stepping up.', 3000); kingT = setTimeout(function kn() { var w = O.W(); if (!GM || GM.mode !== 'king' || GM.phase !== 'over') return; if (!w || atEnd(w) !== GM.end || (window.SJIn && SJIn.panel && SJIn.panel.id)) { kingT = setTimeout(kn, 800); return } startGame('king', GM.end, true) }, 4200) } else { hush('You beat everyone. All eleven.', 4200); GM.result = 'Beat the whole house' } }
-    else { GM.result = KING.n ? 'You beat ' + KING.n + ' before that' : 'First one got you'; hush(GM.them[0].p.name + ' takes the table. ' + (KING.n ? 'You beat ' + KING.n + '.' : ''), 3600) }
+    try { window.SJMaster && SJMaster.hit('m_king', KING.n, 1) } catch (e) { }
+    if (!won) { GM.result = KING.n ? 'You beat ' + KING.n + ' before that' : 'First one got you'; hush(GM.them[0].p.name + ' takes the table. ' + (KING.n ? 'You beat ' + KING.n + '.' : ''), 3600) }
   }
   try { document.dispatchEvent(new CustomEvent('sj:game', { detail: { game: GM.mode === 'team' ? 'pong21' : GM.mode === 'duo' ? 'pong2v2' : 'pong10', ev: won ? 'win' : 'loss' } })) } catch (e) { }
   GM.rr = null; GM.isl = -1; PULL(null); acts(); paintBoard(); SJHouse3D.req();
@@ -18707,7 +18757,8 @@ function lvl() { var S = Gm(); return S ? S.tipsy() : 0 }
 function aimW(w) { AW.u = w.u; AW.v = w.v; AW.y = w.y; AW.yaw = hold ? LY : w.yaw; return AW }
 function bounceOn(w) { return !!(GM && (GM.bnc || (w && w.keys && w.keys.shift))) }
 function launch(w, out) { var y = w.yaw * Math.PI / 180; out.u = w.u + Math.sin(y) * 0.3; out.v = w.v + Math.cos(y) * 0.3; out.y = w.y + 1.6 - 0.32; return out }
-function power(now) { var t = ((now - hold.t0) % PERIOD) / PERIOD, p = t < 0.5 ? t * 2 : 2 - t * 2, k = lvl(); if (k > 0.05) p += Math.sin(now / 520) * 0.07 * k; return Math.max(0, Math.min(1, p)) }
+function hard() { return !!(window.SJMaster && SJMaster.on()) }   /* Master mode: faster meter, no arc preview */
+function power(now) { var T9 = hard() ? PERIOD * 0.7 : PERIOD, t = ((now - hold.t0) % T9) / T9, p = t < 0.5 ? t * 2 : 2 - t * 2, k = lvl(); if (k > 0.05) p += Math.sin(now / 520) * 0.07 * k; return Math.max(0, Math.min(1, p)) }
 /* landing point: power along your aim, + spin sideways, + the drunk wobble (what the ring shows is what you get) */
 function land(w, p, spin, now, out) {
   var y = w.yaw * Math.PI / 180, D = DMIN + (DMAX - DMIN) * p, S = Gm(); launch(w, L0);
@@ -19016,7 +19067,7 @@ function step(r, now, dt) {
       var bnc = bounceOn(w), ww = aimW(w);
       hold.p = power(now); var sp = bnc ? 0 : spinNow(w, now); land(ww, hold.p, sp, now, LP); w = ww;
       ring.visible = onTable(LP.u, LP.v); ring.position.set(LP.u, (cupAt(LP.u, LP.v, CUP.rt, GM ? GM.theirs : null).i >= 0 ? RIM_Y : TB.h) + 0.004, -LP.v); meterPaint(hold.p, sp);
-      if (arcV && GM && GM.n.mine > 0 && bnc) {   /* bounce preview: down to the table, up into the ring */
+      if (hard()) { arcV && arcV.show(false) } else if (arcV && GM && GM.n.mine > 0 && bnc) {   /* bounce preview: down to the table, up into the ring */
         launch(w, L0); var Bu = L0.u + (LP.u - L0.u) * 0.6, Bv = L0.v + (LP.v - L0.v) * 0.6, yb = TB.h + BR, D1 = Math.hypot(LP.u - L0.u, LP.v - L0.v), t1 = 0.3 + 0.06 * D1, v1 = (yb - L0.y + 0.5 * G * t1 * t1) / t1, t2 = 0.42, v2 = (RIM_Y - yb + 0.5 * G * t2 * t2) / t2;
         arcV.set(function (k, o) { if (k < 0.6) { var a = k / 0.6, t = a * t1; o[0] = L0.u + (Bu - L0.u) * a; o[1] = L0.y + v1 * t - 0.5 * G * t * t; o[2] = -(L0.v + (Bv - L0.v) * a) } else { var b = (k - 0.6) / 0.4, tt = b * t2; o[0] = Bu + (LP.u - Bu) * b; o[1] = yb + v2 * tt - 0.5 * G * tt * tt; o[2] = -(Bv + (LP.v - Bv) * b) } }, AP); arcV.show(true);
       } else if (arcV && GM && GM.n.mine > 0) {   /* the arc preview, once you've thrown one */
@@ -19327,6 +19378,12 @@ function tossBag(side, p) {
   if (O.REDUCE) ch.fly.t0 = -1e9;
   SJHouse3D.req();
 }
+var chT = 0;
+function chBoard(fl) {   /* score at the top, same board as pong */
+  var S = window.SJGames; if (!S || !S.board) return; clearTimeout(chT);
+  S.board({ mode: 'Cornhole', side: 'a', a: { n: ch.pts, dots: [] }, b: { n: '', dots: [] }, turn: { text: ch.n >= 4 ? 'Round over' : (4 - ch.n) + (ch.n === 3 ? ' bag left' : ' bags left') }, note: '', flash: fl });
+  chT = setTimeout(function () { S.board(null) }, ch.n >= 4 ? 3500 : 6000);
+}
 function chStep(now) {
   var f = ch.fly; if (!f) return false;
   var t = Math.min(1, (now - f.t0) / f.ms), s = f.s, e = f.e, dm = Y.dm;
@@ -19337,6 +19394,7 @@ function chStep(now) {
   if (f.res === 3) { dm.position.set(0, -5, 0); dm.updateMatrix(); Y.bags.setMatrixAt(f.bi, dm.matrix); Y.bags.instanceMatrix.needsUpdate = true }
   ch.fly = null;
   var line = f.res === 3 ? 'In the hole. 3.' : f.res === 1 ? 'On the board. 1.' : 'Off. 0.';
+  chBoard(f.res === 3 ? 'In the hole · 3' : f.res === 1 ? 'On the board · 1' : 'Miss');
   if (f.res === 3) { O.blip(180, 160, 'sine', 0.1, 90); SJ.buzz && SJ.buzz([6, 30, 10]) } else if (f.res === 1) O.blip(240, 60, 'square', 0.04);
   if (ch.n >= 4) line += ' Round: ' + ch.pts + (ch.pts === 1 ? ' point.' : ' points.') + (ch.pts >= 12 ? ' Four in the hole.' : ch.pts === 0 ? ' Bad round.' : '');
   O.say(line, 2600);
@@ -19395,7 +19453,7 @@ function people() {
 function meP() { var me = SJ.who && SJ.who(), L = people(); for (var i = 0; i < L.length; i++) if (L[i].slug === me) return L[i]; return { slug: 'you', name: 'You', color: '#E8705A' } }
 function hash(s) { var h = 2166136261; s = String(s); for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) } return (h >>> 0) / 4294967296 }
 var READ = ['Liability', 'Streaky', 'Steady', 'Ringer'];
-function skill(slug) { var k = hash('pong:' + slug); return { p: 0.16 + k * 0.42, read: READ[Math.min(3, Math.floor(k * 4))] } }
+function skill(slug) { var k = hash('pong:' + slug); return { p: window.SJMaster && SJMaster.on() ? 0.5 + k * 0.35 : 0.16 + k * 0.42, read: READ[Math.min(3, Math.floor(k * 4))] } }
 function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t } return a }
 
 /* ---------- r3-sys hooks (drunk meter, quests, inventory): whatever exists, else nothing ---------- */
@@ -19443,6 +19501,32 @@ function ladAdd(us, them, won, game) {   /* us/them: arrays of slugs (yours firs
   return { from: before ? before.rank : 0, to: after ? after.rank : 0, d: d, r: after ? after.r : 0 };
 }
 
+/* ---------- the NPCs: everyone in the house as the game plays them. Their real throws against you count, and they play each
+   other: 60 games to start with, then one every 45 s while you're in the walk. localStorage sjH3Npc { me: { p: { slug: {t,h,g,w} }, q } };
+   Elo is the ladder's. On this device only. ---------- */
+var NPC_K = 'sjH3Npc', NPCM = null;
+function npcAll() { if (!NPCM) { try { NPCM = JSON.parse(localStorage.getItem(NPC_K) || '{}') || {} } catch (e) { NPCM = {} } } return NPCM }
+function npcMe(game) { var a = npcAll(), me = (SJ.who && SJ.who()) || 'you', m = a[me] = a[me] || {}, k = game === 'pool' ? 'q' : 'p'; return (m[k] = m[k] || {}) }
+var npcT = 0;
+function npcSave() { clearTimeout(npcT); npcT = setTimeout(function () { try { localStorage.setItem(NPC_K, JSON.stringify(npcAll())) } catch (e) { } try { document.dispatchEvent(new CustomEvent('sj:npc')) } catch (e) { } }, 400) }
+function npcAdd(game, slug, o) { var m = npcMe(game), x = m[slug] = m[slug] || { t: 0, h: 0, g: 0, w: 0 }; Object.keys(o).forEach(function (f) { x[f] = (x[f] || 0) + o[f] }); npcSave() }
+function npcSim(game, n) {
+  var all = ladLoad(game), me = (SJ.who && SJ.who()) || 'you', m = all[me] = all[me] || {}, L = people().filter(function (p) { return p.slug !== me }); if (L.length < 2) return;
+  ladder(game).forEach(function (x) { if (m[x.slug] == null) m[x.slug] = x.r });
+  for (var i = 0; i < n; i++) {
+    shuffle(L); var a = L[0].slug, b = L[1].slug, pr = [a, b].map(function (s) { return (0.16 + hash('pong:' + s) * 0.42) * (game === 'pool' ? 0.9 : 1) }), h = [0, 0], t = [0, 0], g = 0, cups = 10;
+    while (h[0] < cups && h[1] < cups && g < 400) { var k = Math.floor(g / 2) % 2; t[k]++; if (Math.random() < pr[k]) h[k]++; g++ }
+    var won = h[0] >= cups ? 1 : 0; npcAdd(game, a, { t: t[0], h: h[0], g: 1, w: won }); npcAdd(game, b, { t: t[1], h: h[1], g: 1, w: 1 - won });
+    var d = Math.round(24 * (won - 1 / (1 + Math.pow(10, (m[b] - m[a]) / 400)))); m[a] += d; m[b] -= d;
+  }
+  try { localStorage.setItem(game === 'pool' ? LAD_Q : LAD_K, JSON.stringify(all)) } catch (e) { }
+}
+function npcRows(game) {   /* Elo order */
+  var m = npcMe(game); if (!Object.keys(m).length) npcSim(game, 60); m = npcMe(game);
+  return ladder(game).filter(function (x) { return !x.me }).map(function (x) { var s = m[x.slug] || {}; return { slug: x.slug, name: x.name, color: x.color, r: x.r, p: { g: s.g || 0, w: s.w || 0, t: s.t || 0, h: s.h || 0 } } });
+}
+setInterval(function () { var r = window.SJHouse3D && SJHouse3D._R; if (r && r.walk && !document.hidden) { npcRows('pong'); npcRows('pool'); npcSim(Math.random() < 0.5 ? 'pool' : 'pong', 1) } }, 45000);
+
 /* ---------- your stats (pong table + pool pong), synced so the leaderboard shows everyone's real numbers.
    localStorage sjH3Stats {slug: S}; KV lpg_<slug> = the same numbers packed (stEnc; debounced; only your own key, only once you've picked who you are).
    S = { p: pong {g games, w wins, t throws, h hits, c cups, s streak, b best streak, e electricity, bn bounces, sw swats, i islands, rr re-racks},
@@ -19452,7 +19536,7 @@ function stAll() { try { return JSON.parse(localStorage.getItem(ST_K) || '{}') |
 /* the extras: roof = a finished rooftop run (ms, keeps the best), ko = knockouts (adds) */
 function stX(k, n) {
   var me = (SJ.who && SJ.who()) || 'you', a = stAll(), m = a[me] = a[me] || {}, x = m.x = m.x || {};
-  if (k === 'roof') { if (!(n > 0) || (x.roof && x.roof <= n)) return; x.roof = Math.round(n) } else if (k === 'king' || k === 'pking') { if ((x[k] || 0) >= n) return; x[k] = n } else x[k] = (x[k] || 0) + (n || 1);
+  if (k === 'roof') { if (!(n > 0) || (x.roof && x.roof <= n)) return; x.roof = Math.round(n) } else if (k === 'king' || k === 'pking' || k === 'mast') { if ((x[k] || 0) >= n) return; x[k] = n } else x[k] = (x[k] || 0) + (n || 1);
   m.u = Date.now(); try { localStorage.setItem(ST_K, JSON.stringify(a)) } catch (e) { }
   if (SJ.who && SJ.who()) { clearTimeout(stT); stT = setTimeout(stPush, 4000) }
   try { document.dispatchEvent(new CustomEvent('sj:stats', { detail: { x: k } })) } catch (e) { }
@@ -19475,7 +19559,7 @@ function stAdd(game, patch) {   /* game 'pong' | 'pool'; patch: counters to add,
 /* the KV store refuses JSON in its URL (400 on ':' and '"'), so a record goes up as plain base36 numbers joined by '-':
    1-<rating>-<8 pong counters…>. ST_F is the order; only ever add to the end. Several devices merge by the larger number. */
 var ST_F = [['', 'r'], ['p', 'g'], ['p', 'w'], ['p', 't'], ['p', 'h'], ['p', 'c'], ['p', 's'], ['p', 'b'], ['p', 'e'], ['p', 'bn'], ['p', 'sw'], ['p', 'i'], ['p', 'rr'],
-  ['q', 'g'], ['q', 'w'], ['q', 't'], ['q', 'h'], ['q', 'c'], ['q', 's'], ['q', 'b'], ['x', 'roof'], ['x', 'ko'], ['x', 'king'], ['', 'rq'], ['x', 'pking']];   /* x.roof = best rooftop run (ms, lower wins), x.ko = knockouts */
+  ['q', 'g'], ['q', 'w'], ['q', 't'], ['q', 'h'], ['q', 'c'], ['q', 's'], ['q', 'b'], ['x', 'roof'], ['x', 'ko'], ['x', 'king'], ['', 'rq'], ['x', 'pking'], ['x', 'perf'], ['x', 'mast']];   /* x.roof = best rooftop run (ms, lower wins), x.ko = knockouts */
 function stGet(m, f) { var o = f[0] ? m && m[f[0]] : m; return Math.max(0, Math.round(+(o && o[f[1]]) || 0)) }
 function stEnc(m) { return '1-' + ST_F.map(function (f) { return stGet(m, f).toString(36) }).join('-') }
 function stDec(t) {
@@ -19655,6 +19739,7 @@ window.SJGames = {
   drink: drink, water: water, tipsy: tipsy, wobble: wobble, quest: quest, give: give,
   record: { add: recAdd, get: recGet },
   level: lvl, sip: sip, ladder: ladder, ladAdd: ladAdd, repaintTags: repaintTags,
+  npc: { add: npcAdd, rows: npcRows },
   stats: { x: stX, _enc: stEnc, _dec: stDec, _merge: stMerge, add: stAdd, mine: stMine, board: stBoard, push: stPush }
 };
 
@@ -19874,7 +19959,7 @@ window.SJDom = { end: end, state: function () { return D }, open: open, start: n
    - King of the pool · 1 v 1, 6 cups: win and the next one gets in (better every time); lose and it's over.
    - Island (I): once per player per game, call a cup with no neighbour; sink it = 2 cups. Skip shot (Shift / button): off the water, then in = 2 cups,
      but they can swat it (and you can swat theirs: Space). 3 in a row = on fire: shoot until you miss.
-   - 9 cups a side (4-3-2), two balls a turn (2 v 2: one each). Both in = balls back. One re-rack per side per game, any time in your turn (R);
+   - 10 cups a side (4-3-2-1), two balls a turn (2 v 2: one each). Both in = balls back. One re-rack per side per game, any time in your turn (R);
      gents at 2 cups is automatic (front-back line, centred). Clear their cups → redemption: hit and you get the ball back,
      miss and the next one shoots; clear the rest in redemption → overtime, 3 cups each.
    - The float drifts (faster while you play). The landing ring shows where the ball comes down; a ball headed for the
@@ -20212,6 +20297,7 @@ function sunk(f) {
 }
 function next(f, hit) {
   if (!PP || PP.phase === 'over') return; var side = f.target, sh0 = f.pl, hot = false;
+  if (!sh0.me) { try { S_().npc.add('pool', sh0.p.slug, { t: 1, h: hit ? 1 : 0 }) } catch (e) { } }
   if (hit) { sh0.heat++; hot = sh0.heat >= 3 && PP.phase === 'play'; if (sh0.heat === 2) flash(sh0.me ? 'Heating up' : sh0.p.name + ' is heating up'); else if (sh0.heat === 3) flash(sh0.me ? 'On fire · shoot until you miss' : sh0.p.name + ' is on fire') } else sh0.heat = 0;
   if (PP.phase === 'redemption') {
     if (hit) { if (!left(side)) { overtime(); return } var rs = shooter(); say2((rs && rs.me ? 'You hit' : (rs ? rs.p.name : 'They') + ' hits') + '. Ball back.', 1600); paint(); acts(); queueAI(); return }
@@ -20240,10 +20326,10 @@ function over(won) {
   var us = PP.us.map(function (x) { return x.p.slug }), them = PP.them.map(function (x) { return x.p.slug }), lad = null;
   if (S) {
     (won ? PP.them : PP.us).forEach(function (d) { if (d.me) S.drink(0.6, 'pool pong loss'); else S.sip(d.p.slug, 0.06) });
-    S.stats && S.stats.add('pool', { won: !!won });
+    S.stats && S.stats.add('pool', { won: !!won }); PP.us.concat(PP.them).forEach(function (x) { if (!x.me && S.npc) S.npc.add('pool', x.p.slug, { g: 1, w: (PP.us.indexOf(x) >= 0) === !!won ? 1 : 0 }) });
     try { lad = S.ladAdd ? S.ladAdd(us, them, !!won, 'pool') : null } catch (e) { }
     S.record.add(them, won, 'pool');
-    if (won) { S.quest('pong_pool_win', 1); S.confetti(R3.r, R3.yard, SP[0], 1.0, -SP[1] - 0.8, PP.them.map(function (x) { return x.p.color }).concat(['#FFFFFF', '#F6D46B', '#1F4FA8'])) }
+    if (won) { if (left('red') >= 7 && PP.mode !== 'king') { try { window.SJMaster && SJMaster.hit('m_pool', 1) } catch (e) { } } S.quest('pong_pool_win', 1); S.confetti(R3.r, R3.yard, SP[0], 1.0, -SP[1] - 0.8, PP.them.map(function (x) { return x.p.color }).concat(['#FFFFFF', '#F6D46B', '#1F4FA8'])) }
   }
   var names = PP.them.map(function (x) { return x.p.name }).join(' and '), lt = lad && lad.d ? ' Ladder ' + (lad.d > 0 ? '+' : '') + lad.d + (lad.to !== lad.from ? ', now #' + lad.to : '') + '.' : '';
   say2((won ? 'You win. ' + PP.mine + ' throws. ' + names + ' finish' + (PP.them.length > 1 ? '' : 'es') + ' the cooler.' : names + ' win' + (PP.them.length > 1 ? '' : 's') + '. You drink what\'s left.') + lt, 3800);
@@ -20329,11 +20415,11 @@ O.tick(function (r, now) {
   if (hold && w) {
     if (!myShot()) { hold = null; O.meter.show(false); ring.visible = false; arcV && arcV.show(false) }
     else {
-      hold.p = O.tri(hold.t0, now, PER); O.meter.paint(hold.p); landAt(w, hold.p, now, LP);
+      hold.p = O.tri(hold.t0, now, window.SJMaster && SJMaster.on() ? PER * 0.7 : PER); O.meter.paint(hold.p); landAt(w, hold.p, now, LP);
       Fl().local(LP[0], LP[1], A2); var onDeck = onDeckL(A2), c = onDeck && cupNear(LP[0], LP[1], 'blue', 0.046);
       ring.visible = true; ring.position.set(LP[0], WATER + (onDeck ? Fl().TOP + (c ? 0.05 : 0.004) : 0.006), -LP[1]);
       var col = c ? RING_ON : RING_C; if (ring.material.userData.c !== col) { ring.material.userData.c = col; ring.material.color.set(col) }
-      if (arcV && PP.bnc) arcV.show(false); else if (arcV && PP.mine > 0) { from(w, L0); var D = Math.hypot(LP[0] - L0[0], LP[1] - L0[1]), tf = 0.38 + 0.12 * D, yT = WATER + Fl().TOP + 0.06, vy = (yT - L0[2] + 0.5 * GRAV * tf * tf) / tf;
+      if (arcV && (PP.bnc || (window.SJMaster && SJMaster.on()))) arcV.show(false); else if (arcV && PP.mine > 0) { from(w, L0); var D = Math.hypot(LP[0] - L0[0], LP[1] - L0[1]), tf = 0.38 + 0.12 * D, yT = WATER + Fl().TOP + 0.06, vy = (yT - L0[2] + 0.5 * GRAV * tf * tf) / tf;
         arcV.set(function (q, o) { var t = q * tf; o[0] = L0[0] + (LP[0] - L0[0]) * q; o[1] = L0[2] + vy * t - 0.5 * GRAV * t * t; o[2] = -(L0[1] + (LP[1] - L0[1]) * q) }, AP); arcV.show(true) }
       more = true;
     }
@@ -20411,7 +20497,9 @@ var IC = {
   bag: '<rect x="4" y="7" width="16" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 7V5a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="1.8" fill="none"/>',
   dot: '<circle cx="12" cy="12" r="6" fill="var(--f)"/>'
 };
-function icon(it, cls) { var d = it && DEFS[it.id]; return '<svg viewBox="0 0 24 24" class="' + (cls || 'hx-ic') + '" style="--f:' + ((d && d.color) || '#9AA0A6') + '" aria-hidden="true">' + (IC[(d && d.icon) || 'dot'] || IC.dot) + '</svg>' }
+function icon(it, cls) { var d = it && DEFS[it.id], pic = it && window.SJHand && SJHand.thumb && SJHand.thumb(it.id);
+  if (pic) return '<img class="hx-pic' + (cls ? ' ' + cls : '') + '" src="' + pic + '" alt="" draggable="false">';   /* a little render of the real model; the drawn icon is the fallback */
+  return '<svg viewBox="0 0 24 24" class="' + (cls || 'hx-ic') + '" style="--f:' + ((d && d.color) || '#9AA0A6') + '" aria-hidden="true">' + (IC[(d && d.icon) || 'dot'] || IC.dot) + '</svg>' }
 
 /* ---------- items ---------- */
 var DEFS = {};   /* id → { id, name, icon, color, kind:'drink'|'food'|'thing'|'trophy', max (stack), use(ctx) → true (consume) | false, line, desc } */
@@ -20767,7 +20855,7 @@ function openBag(focus) {
         return [{ k: 'use', label: d.verb || 'Use', pri: 1, off: !d.use }, { k: onHot ? 'tobag' : 'tohot', label: onHot ? 'Into the bag' : 'Onto the hotbar' }, { k: 'drop', label: 'Drop it' }, { k: 'give', label: 'Give…' }, { k: 'back', label: 'All items' }];
       }
       var R2 = inv(), all = R2.hot.filter(Boolean).concat(R2.bag), seen = {};
-      return all.filter(function (x) { if (seen[x.id]) return false; seen[x.id] = 1; return true }).map(function (x) { return { k: 'it:' + x.id, label: DEFS[x.id].name + (count(x.id) > 1 ? ' ×' + count(x.id) : ''), sw: DEFS[x.id].color } });
+      return all.filter(function (x) { if (seen[x.id]) return false; seen[x.id] = 1; return true }).map(function (x) { return { k: 'it:' + x.id, label: DEFS[x.id].name + (count(x.id) > 1 ? ' ×' + count(x.id) : ''), sw: DEFS[x.id].color, img: window.SJHand && SJHand.thumb ? SJHand.thumb(x.id) : '' } });
     },
     pick: function (k) {
       if (k === 'back') { if (bagMode) bagMode = ''; else bagSel = null; SJIn.panel.paint(); return }
@@ -20813,7 +20901,7 @@ function setClock(h) { h = ((h % 24) + 24) % 24; SJHouse3D.sun(h); try { SJ.LS.s
 /* ---------- public API ---------- */
 window.SJInv = {
   def: function (id, o) { DEFS[id] = Object.assign({ id: id, name: id, icon: 'dot', color: '#9AA0A6' }, DEFS[id] || {}, o); paintHot(); return DEFS[id] },
-  get: function (id) { return DEFS[id] }, defs: DEFS,
+  repaint: function () { paintHot() }, get: function (id) { return DEFS[id] }, defs: DEFS,
   add: function (id, n, who) { return add(id, n, who) }, has: function (id, who) { return count(id, who) }, count: count,
   remove: function (id, n, who) { return remove(id, n, who) }, use: use, drop: drop, give: give, on: on,
   spawn: spawn, pickups: function () { return PK }, picked: function (k) { return pickedBy(k) },
@@ -20824,6 +20912,7 @@ window.SJInv = {
   _reset: function (who) { who = who || me(); delete store[who]; delete picked[who]; delete drops[who]; LS.set('sjH3Inv', store); LS.set('sjH3Picked', picked); LS.set('sjH3Drops', drops); loadDrops(); save() }
 };
 window.SJQuest = {
+  ids: function () { return QORDER.slice() },
   define: define, progress: progress, set: setProgress, done: done, isDone: isDone, active: function () { return active().map(function (d) { return d.id }) },
   get: function (id) { return QD[id] }, state: function () { return qrec() }, toast: toast, repaint: function () { paintQuests() },   /* 97h-sys-health: a quest's when() changed (failed) */
   _reset: function (who) { delete QS[who || me()]; qsave() }
@@ -21100,6 +21189,24 @@ var MODELS = {
     g.add(mesh(r, G(r, 'straw', function (T) { return new T.CylinderGeometry(0.003, 0.003, 0.08, 6) }), M(r, 'straw', '#2BB3A8', { r: 0.5 }), 0.014, 0.16, 0, 0, 0, -0.3));
     return { g: g, h: 0.19, k: 0.85, rot: [0.15, -0.3, 0.08], anim: 'eat' };
   },
+  chiringa: function (r) {   /* a diamond kite: two colours, cross sticks, a tail with bows */
+    var g = new r.T.Group(), tri = function (k, x, c) { g.add(mesh(r, G(r, 'kt' + k, function (T) { var s = new T.Shape(); s.moveTo(0, 0.06); s.lineTo(x, 0.015); s.lineTo(0, -0.075); return new T.ShapeGeometry(s) }), M(r, 'kt' + k, c, { ds: 1, r: 0.7 }), 0, 0, 0)) };
+    tri('a', -0.05, '#E8705A'); tri('b', 0.05, '#F2C14E');
+    var st = M(r, 'kts', '#8A6A4A', { r: 0.8 }); g.add(mesh(r, G(r, 'kts1', function (T) { return new T.CylinderGeometry(0.0014, 0.0014, 0.135, 6) }), st, 0, -0.0075, 0.001)); g.add(mesh(r, G(r, 'kts2', function (T) { return new T.CylinderGeometry(0.0014, 0.0014, 0.1, 6) }), st, 0, 0.015, 0.001, 0, 0, Math.PI / 2));
+    for (var i = 0; i < 4; i++) g.add(mesh(r, G(r, 'ktb', function (T) { return new T.OctahedronGeometry(0.007) }), M(r, 'ktb' + i % 2, i % 2 ? '#2BB3A8' : '#FFFFFF', { r: 0.8 }), Math.sin(i * 1.4) * 0.008, -0.085 - i * 0.017, 0));
+    return { g: g, h: 0.07, k: 1, rot: [0.55, -0.6, 0.1], anim: 'flick' };
+  },
+  napkin: function (r) {   /* folded napkin with a number on it */
+    var g = new r.T.Group(); g.add(mesh(r, G(r, 'nk', function (T) { return new T.BoxGeometry(0.1, 0.1, 0.006) }), M(r, 'nk', '#F7F5EF', { r: 0.95 })));
+    var p = plate(r, 'nkT', 0.094, 0.094, TX(r, 'nkT', 128, 128, function (x) { x.fillStyle = '#F7F5EF'; x.fillRect(0, 0, 128, 128); x.strokeStyle = 'rgba(0,0,0,.12)'; x.strokeRect(6, 6, 116, 116); x.fillStyle = '#2A4FA0'; x.font = 'italic 700 30px ' + SERIF; x.textAlign = 'center'; x.save(); x.translate(64, 60); x.rotate(-0.12); x.fillText('787', 0, 0); x.fillText('call me', 0, 34); x.restore() })); p.position.z = 0.0035; g.add(p);
+    return { g: g, h: 0.07, k: 1, rot: [0.55, -0.6, 0.1], anim: 'flick' };
+  },
+  trafficcone: function (r) {
+    var g = new r.T.Group(), o = M(r, 'tcO', '#F26A21', { r: 0.6 }), w = M(r, 'tcW', '#F4F4F0', { r: 0.5 });
+    g.add(mesh(r, G(r, 'tcB', function (T) { return new T.BoxGeometry(0.1, 0.008, 0.1) }), o, 0, -0.056, 0)); g.add(mesh(r, G(r, 'tcC', function (T) { return new T.CylinderGeometry(0.007, 0.038, 0.11, 20) }), o));
+    g.add(mesh(r, G(r, 'tc1', function (T) { return new T.CylinderGeometry(0.0185, 0.0255, 0.024, 20) }), w, 0, 0.005, 0));
+    return { g: g, h: 0.07, k: 1, rot: [0.55, -0.6, 0.1], anim: 'flick' };
+  },
   adoquin: function (r) {   /* blue cobblestone: glazed slag, slightly rounded */
     var g = new r.T.Group(), geo = G(r, 'ado', function (T) {
       var s = new T.BoxGeometry(0.1, 0.07, 0.14, 3, 2, 3), p = s.attributes.position;
@@ -21359,7 +21466,40 @@ H.after(function (r) {
   ren.render(o.sc, o.cam); ren.autoClear = ac;
 });
 
+/* ---------- item pictures: each model rendered once, small, for the item bar and the bag ---------- */
+var PICS = {}, TH = null, PX = 176;
+function thumb(id) { return PICS[id] || '' }
+function shoot(r, id) {
+  var T = r.T, ren = r.renderer, m = build(r, id), g = m.g.clone(true); g.position.set(0, 0, 0); g.rotation.set(0, 0, 0); g.scale.set(1, 1, 1); g.visible = true;
+  if (!TH || TH.r !== r) {
+    var sc = new T.Scene(), key = new T.DirectionalLight(0xffffff, 2.4), rim = new T.DirectionalLight(0xcfe4ff, 1.1); key.position.set(-0.7, 1.2, 1.4); rim.position.set(1.2, 0.5, -0.8); sc.add(new T.HemisphereLight(0xffffff, 0x8d8578, 1.5), key, rim);
+    var tn = new T.Group(); sc.add(tn);
+    TH = { r: r, sc: sc, turn: tn, cam: new T.PerspectiveCamera(24, 1, 0.01, 20), rt: new T.WebGLRenderTarget(PX, PX, { samples: 4 }) };
+  }
+  var o = TH; o.turn.clear(); var hold = new T.Group(); hold.add(g); o.turn.add(hold);
+  hold.rotation.set(0.3, /^(pass|sticker|napkin|chiringa)$/.test(id) ? 0 : CANK[id] || id === 'water' ? 0.12 : -0.45, /^(sunscreen|torch|water|titos|medalla|surfside|trophy)$/.test(id) ? -0.22 : 0);
+  hold.updateMatrixWorld(true); var bx = new T.Box3().setFromObject(hold), c = bx.getCenter(new T.Vector3()), s = bx.getSize(new T.Vector3());
+  var d = Math.max(s.x, s.y) * 0.54 / Math.tan(12 * Math.PI / 180) + s.z / 2; o.cam.position.set(c.x, c.y, c.z + d); o.cam.near = d / 50; o.cam.far = d * 4; o.cam.lookAt(c); o.cam.updateProjectionMatrix();
+  var rt0 = ren.getRenderTarget(), al = ren.getClearAlpha(), col = ren.getClearColor(new T.Color()), sh = ren.shadowMap.autoUpdate, px = new Uint8Array(PX * PX * 4);
+  try { ren.shadowMap.autoUpdate = false; ren.setRenderTarget(o.rt); ren.setClearColor(0x000000, 0); ren.clear(true, true, true); ren.render(o.sc, o.cam); ren.readRenderTargetPixels(o.rt, 0, 0, PX, PX, px) }
+  finally { ren.setRenderTarget(rt0); ren.setClearColor(col, al); ren.shadowMap.autoUpdate = sh; o.turn.clear() }
+  var cv = document.createElement('canvas'); cv.width = cv.height = PX; var x = cv.getContext('2d'), im = x.createImageData(PX, PX), any = false;
+  for (var j = 0; j < PX; j++) for (var i = 0; i < PX; i++) {   /* the target is linear and premultiplied, bottom row first */
+    var a = ((PX - 1 - j) * PX + i) * 4, b = (j * PX + i) * 4, A = px[a + 3]; if (!A) continue; any = true;
+    for (var k = 0; k < 3; k++) { var v = Math.min(1, px[a + k] / A); im.data[b + k] = 255 * (v <= 0.0031308 ? 12.92 * v : 1.055 * Math.pow(v, 1 / 2.4) - 0.055) } im.data[b + 3] = A;
+  }
+  if (!any) return; x.putImageData(im, 0, 0); PICS[id] = cv.toDataURL('image/png');
+}
+/* one at a time while you're in the walk, so nothing hitches: what you own first, then the rest */
+var shotBad = {};
+setInterval(function () {
+  var r = H._R; if (!r || !r.walk || !r.renderer || document.hidden) return;
+  var own1 = (I.list ? I.list() : []).map(function (x) { return x.id }), id = own1.concat(Object.keys(I.defs)).filter(function (k) { return !PICS[k] && !shotBad[k] })[0]; if (!id) return;
+  try { shoot(r, id) } catch (e) { console.warn('97h-sys-hand pic', id, e) } if (!PICS[id]) shotBad[id] = 1; else I.repaint();
+}, 160);
+
 window.SJHand = {
+  thumb: thumb,
   state: function () { var o = OV; return { want: S.want, key: o && o.curKey, shown: !!(o && o.rig.visible), block: S.block, use: S.use, lvl: +S.lvl.toFixed(2), layout: { x: +S.L.x.toFixed(3), y: +S.L.y.toFixed(3), s: +S.L.s.toFixed(3), ph: !!S.L.ph } } },
   show: function (id) { S.force = id; S.want = decide(); H.req() },
   play: function (k) { play(k || (OV && OV.cur && OV.cur.anim) || 'flick') },
@@ -21870,7 +22010,7 @@ function pattyBuild(r) {
 if (window.SJIn && SJIn.ready) SJIn.ready(function (r) { setTimeout(function () { pattyBuild(r) }, 0) });
 setTimeout(function () { var r = I.rec(); if (r) pattyBuild(r) }, 3000);
 window.SJNpcPatty = function () { return pf };
-/* bug-out: while Patty is in a game lineup (pong / pool pong / dominoes) she's that figure, so the patio one steps out */
+/* bug-out: while Patty is in a game lineup (pong / pool pong / dominoes) he's that figure, so the patio one steps out */
 function inLineup(o, d) {
   if (!o || typeof o !== 'object' || d > 3 || o.isObject3D || o.nodeType) return false;
   if (o.slug === 'patty') return true;
@@ -22978,7 +23118,7 @@ function finish(now) {
   if (pb && PS.gh && PS.gh.length) { var gs = store(GSK); gs[me()] = { ms: ms, s: PS.gh.join(',') }; try { localStorage.setItem(GSK, JSON.stringify(gs)) } catch (e) { } }
   PS.run = null; PS.done = true; PS.gh = null; if (P) P.ghost.visible = false;
   var n = Object.keys(m.got).length;
-  try { window.SJQuest && SJQuest.progress('rooftops'); if (ms < FAST_MS) SJQuest.progress('rooftopsfast') } catch (e) { }
+  try { window.SJQuest && SJQuest.progress('rooftops'); if (ms < FAST_MS) SJQuest.progress('rooftopsfast'); if (ms < 135000 && window.SJMaster) SJMaster.hit('m_roof', 1) } catch (e) { }
   try { document.dispatchEvent(new CustomEvent('sj:world', { detail: { id: 'parkour', ev: 'finish', ms: ms, best: m.best, splits: R0.splits.slice() } })) } catch (e) { }
   I.snd && I.snd('ice'); SJ.buzz && SJ.buzz(12);
   var rows = R0.splits.map(function (t, i) { var ref = oldSplits[i]; return [String(i + 1), STAGES[i], fmt(t), ref != null ? fmt(ref) : '–', ref != null ? fmtD(t - ref) : '', ref != null && t < ref] });
@@ -23757,14 +23897,18 @@ function lbMini() {
   var G = window.SJGames; if (!G || !G.stats) return '';
   if (!LBR || Date.now() - lbAt > 60000) { lbAt = Date.now(); G.stats.board(function (rows) { LBR = rows; soon() }) }
   if (!LBR) return '';
-  return lbList('Beer pong leaderboard', 'p', 'r', 5) + lbList('Pool pong leaderboard', 'q', 'rq', 3);
+  return lbList('Beer pong leaderboard', 'p', 'r', 5) + lbPerf() + lbList('Pool pong leaderboard', 'q', 'rq', 3);
+}
+function lbPerf() {
+  var R = LBR.filter(function (x) { return x.s && x.s.x && x.s.x.perf }).sort(function (a, b) { return b.s.x.perf - a.s.x.perf }); if (!R.length) return '';
+  return '<div class="pl-qh">Perfect games</div><ol class="pl-lb">' + R.map(function (x, i) { return '<li class="' + (x.me ? 'me' : '') + '"><span class="pl-lr">' + (i + 1) + '</span><i style="background:' + esc(x.color || '#888') + '"></i><b>' + esc(x.me ? 'You' : x.name) + '</b><span>' + x.s.x.perf + '</span></li>' }).join('') + '</ol>';
 }
 function lbList(title, k, rk, n) {   /* table pong and pool pong are separate */
   var R = LBR.map(function (x) { var s = x.s || {}, p = s[k] || {}; return { x: x, r: s[rk] || 0, w: p.w || 0, g: p.g || 0, c: p.c || 0 } }).filter(function (y) { return y.g }).sort(function (a, b) { return b.r - a.r || b.w - a.w });
   if (!R.length) return k === 'q' ? '' : '<div class="pl-qh">' + title + '</div><p class="pl-p">Nobody has played yet. The table is out back.</p>';
   var mi = R.findIndex(function (y) { return y.x.me }), show = R.slice(0, n); if (mi >= n) show.push(R[mi]);
   return '<div class="pl-qh">' + title + '</div><ol class="pl-lb">' + show.map(function (y) { var i = R.indexOf(y);
-    return '<li class="' + (y.x.me ? 'me' : '') + '"><span class="pl-lr">' + (i + 1) + '</span><i style="background:' + esc(y.x.color || '#888') + '"></i><b>' + esc(y.x.me ? 'You' : y.x.name) + '</b><span>' + y.w + '–' + (y.g - y.w) + ' · ' + y.c + ' cups</span></li>' }).join('') + '</ol>';
+    return '<li class="' + (y.x.me ? 'me' : '') + '"><span class="pl-lr">' + (i + 1) + '</span><i style="background:' + esc(y.x.color || '#888') + '"></i><b>' + esc(y.x.me ? 'You' : y.x.name) + (y.x.s && y.x.s.x && y.x.s.x.mast ? ' <em class="lb-m">Master</em>' : '') + '</b><span>' + y.w + '–' + (y.g - y.w) + ' · ' + y.c + ' cups</span></li>' }).join('') + '</ol>';
 }
 function render() {
   var s = me(), anchor = document.getElementById('sjQuests');
@@ -24192,7 +24336,7 @@ function ko(n, W, now) {
   var du = n.u - W.u, dv = n.v - W.v, d = Math.hypot(du, dv) || 1;
   n.yaw = n.tyaw = face(-du, -dv); n.koD = H.free(n.u + du / d * 1.3, n.v + dv / d * 1.3, n.lvl) ? -1 : 1;   /* backwards, unless there's a wall there */
   n.ko = now; n.path = null; n.st = 'dwell'; n.act = 0; n.talkT = 0; n.can.visible = false; n.ax = n.av = 0; if (n.pose === 'walk') setPose(n, 'stand'); n.tEnd = now + KO_MS + 5000;
-  snd(70, 260, 'sine', 0.16, 38); SJ.buzz && SJ.buzz([30, 40, 60]); try { SJGames.stats.x('ko', 1) } catch (e) { }
+  snd(70, 260, 'sine', 0.16, 38); SJ.buzz && SJ.buzz([30, 40, 60]); try { SJGames.stats.x('ko', 1); window.SJMaster && SJMaster.hit('m_ko', 1) } catch (e) { }
   H.req();
   setTimeout(function () { if (n.ko === now) H.req(); }, KO_MS + 50);
 }
@@ -26694,11 +26838,11 @@ function indoors(w) { var b = H.M.body; return !w.beach && w.u > b.u0 && w.u < b
 var foot = { u: 0, v: 0, d: 0, air: false, n: 0 };
 function steps(w) {
   var d = Math.hypot(w.u - foot.u, w.v - foot.v); foot.u = w.u; foot.v = w.v;
-  if (foot.air && !w.air) { puff(150, 0.8, 0.16, 0.5); chirp(110, 55, 0.12, 0.12) } foot.air = !!w.air;
+  if (foot.air && !w.air) { puff(150, 0.8, 0.16, 0.24); chirp(110, 55, 0.12, 0.06) } foot.air = !!w.air;
   if (d > 1.2 || w.air || w.seat || w.glide) { foot.d = 0; return }
   foot.d += d; var run = Math.hypot(w.vu || 0, w.vv || 0) > 3.4;
   if (foot.d > (run ? 1.05 : 0.74)) {
-    foot.d = 0; var l = foot.n++ % 2 ? 1.12 : 1, loud = run ? 1.4 : 1, pl = where();
+    foot.d = 0; var l = foot.n++ % 2 ? 1.12 : 1, loud = run ? 0.6 : 0.42, pl = where();
     if (pl === 'icacos') puff(700 * l, 0.5, 0.15, 0.2 * loud); else if (indoors(w) || pl === 'roofs') { puff(1500 * l, 1.2, 0.05, 0.34 * loud); puff(190 * l, 1, 0.08, 0.8 * loud) } else { puff(900 * l, 0.7, 0.07, 0.3 * loud); puff(170 * l, 1, 0.09, 0.7 * loud) }
   }
 }
@@ -26717,7 +26861,7 @@ var GO = {
   water: { t: 'Drink some water', w: 'Kitchen counter, downstairs', at: pk('water') },
   pong: { t: 'Win a game of beer pong', w: 'The table out back', at: function () { var T = window.SJPong && SJPong.TB; return T && [T.u + T.w / 2 + 0.5, (T.v0 + T.v1) / 2, 'f1'] }, r: 3 },
   burgers: { t: 'Flip 4 burgers', w: 'The grill out back', at: function () { var s = window.SJGrill && SJGrill.SPOT; return s && [s.u, s.v, 'f1'] } },
-  capecodder: { t: 'Make Patty a Tito\'s cran', w: 'The bar, downstairs', t2: 'Bring Patty her drink', w2: 'She\'s out back', at: function () { return cran() ? [0.6, 12.9, 'f1'] : BARP }, two: cran },
+  capecodder: { t: 'Make Patty a Tito\'s cran', w: 'The bar, downstairs', t2: 'Bring Patty his drink', w2: 'He\'s out back', at: function () { return cran() ? [0.6, 12.9, 'f1'] : BARP }, two: cran },
   pool_pong: { t: 'Sink one in pool pong', w: 'Get in the pool', at: pool, r: 1.8 },
   cups: { t: 'Sink 10 cups', w: 'Pong, out back', at: function () { return GO.pong.at() }, r: 2.2 },
   dominoes: { t: 'Win a hand of dominoes', w: 'The gazebo', at: function () { return [3.6, 9.4, 'f1'] }, r: 1.8 },
@@ -26733,18 +26877,24 @@ var GO = {
   ringer: { t: 'Ring a cone on the float', w: 'The pool', at: pool, r: 1.8 }, pong_pool_win: { t: 'Win a game of pool pong', w: 'Get in the pool', at: pool, r: 1.8 },
   d0_placita: { t: 'Go to La Placita', w: 'Go out front, pick La Placita', out: 1 }, area2: { t: 'See La Placita at night', w: 'Go out front, pick La Placita', out: 1 },
   rooftops: { t: 'Run the rooftops', w: 'Go out front, pick the rooftops', out: 1 }, rooftopsfast: { w: 'Go out front, pick the rooftops', out: 1 }, k_island: { t: 'Go see 3 places on the Island', w: 'Go out front', out: 1 },
+  pong_perfect: { t: 'Throw a perfect game', w: 'Solo pong. Win without missing once', at: function () { return GO.pong.at() }, r: 2.2 }, m_king: { w: 'Pong, out back. All of them in a row', at: function () { return GO.pong.at() }, r: 2.2 },
+  m_pool: { w: 'Lose 3 cups or fewer', at: pool, r: 1.8 }, m_roof: { w: 'Go out front, pick the rooftops', out: 1 }, m_ko: { w: 'Press X next to anyone' },
+  towel: { t: 'Bring a towel to the beach', w: 'Laundry, downstairs', at: pk('towel') },
+  k_yq_atv: { out: 1 }, k_yq_swing: { out: 1 }, k_morro_kite: { out: 1 }, k_morro_garitas: { out: 1 }, k_morro_cristo: { out: 1 }, k_ic_fish: { out: 1 }, k_ic_colada: { out: 1 },
   lu_gate: { t: 'Lock the front gate', w: 'Out front', at: function () { return [-4.8, -7.6, 'f1'] } }, d5_pack: { t: 'Take a shower', w: 'Downstairs bathroom' }, d1_coffee: { t: 'Make a coffee', w: 'Upstairs kitchen' }
 };
 var ORDER = ['water', 'pong', 'burgers', 'capecodder', 'pool_pong', 'dominoes', 'beach', 'movie', 'd0_placita', 'sunscreen', 'nap', 'cups'];
 var track = LS.get('sjGxTrack', null), cur = null, tgt = null, dist = 0;
-function open(id) { var q = Q(), d = q && q.get(id); if (!d || q.isDone(id)) return null; try { if (id !== track && d.when && !d.when()) return null } catch (e) { return null } return d }
+function M() { return window.SJMaster }
+function open(id, any) { var q = Q(), d = q && q.get(id); if (!d || q.isDone(id)) return null; try { if (id !== track && d.when && !d.when() && !(any && M() && M().isCore(id))) return null } catch (e) { return null } return d }
 function next() {
   var q = Q(); if (!q) return null; if (track && open(track)) return track; track = null;
+  if (M() && M().on()) { var mq = M().quests().filter(function (x) { return open(x) })[0]; if (mq) return mq }
   for (var i = 0; i < ORDER.length; i++) if (open(ORDER[i])) return ORDER[i];
-  return q.active().filter(open)[0] || null;
+  return q.active().filter(function (x) { return open(x) && !/^m_/.test(x) && x !== 'pong_perfect' })[0] || (M() ? M().core().filter(function (x) { return open(x, 1) })[0] : null) || (open('pong_perfect') ? 'pong_perfect' : null);
 }
 function setTrack(id) { track = id; LS.set('sjGxTrack', id); refresh() }
-function listOpen() { var q = Q(), seen = {}, out = []; ORDER.concat(q ? q.active() : [], Object.keys(GO)).forEach(function (id) { if (!seen[id] && open(id)) { seen[id] = 1; out.push(id) } }); return out }
+function listOpen() { var q = Q(), seen = {}, out = []; (M() && M().on() ? M().quests() : []).concat(['pong_perfect'], ORDER, q ? q.active() : [], Object.keys(GO), M() ? M().core() : []).forEach(function (id) { if (!seen[id] && open(id, 1)) { seen[id] = 1; out.push(id) } }); return out }
 function title(id) { var g = GO[id], d = Q().get(id); return g && g.two && g.two() ? g.t2 : (g && g.t) || d.t }
 function sub(id) { var g = GO[id], d = Q().get(id); if (g && g.two && g.two()) return g.w2; if (g && g.out && where() === 'beach' && g.beach) return id === 'beach' ? 'Keep going' : 'On this walk'; return (g && g.w) || d.hint || '' }
 
@@ -26854,6 +27004,7 @@ function celebrate(id) {
   done.classList.remove('on'); void done.offsetWidth; done.classList.add('on'); doneUntil = performance.now() + 2000; if (window.SJSayImportant) SJSayImportant.at = performance.now(); clearTimeout(doneT);
   doneT = setTimeout(function () { done.classList.remove('on'); refresh() }, 2000);
 }
+function banner(t, s) { if (!build()) return; done.querySelector('b').textContent = t; done.querySelector('small').textContent = s || ''; done.classList.remove('on'); void done.offsetWidth; done.classList.add('on'); doneUntil = performance.now() + 4000; clearTimeout(doneT); doneT = setTimeout(function () { done.classList.remove('on'); refresh() }, 4000) }
 (function hookQ() { if (window.SJInv && SJInv.on) SJInv.on('quest', function (e) { if (track === e.id) { track = null; LS.set('sjGxTrack', null) } if (W()) celebrate(e.id); else refresh() }); else setTimeout(hookQ, 300) })();
 document.addEventListener('sj:quest', function () { if (performance.now() > doneUntil) setTimeout(function () { if (performance.now() > doneUntil) refresh() }, 30) });
 
@@ -26887,10 +27038,10 @@ function paintPause() {
     var pg = pongOn(), st = []; try { st.push(SJSleep.label()) } catch (e) { } try { st.push(SJDrunk.label()) } catch (e) { }
     var dn = Object.keys(Q() ? Q().state().done : {}).length;
     h = '<h3>Paused</h3><p>' + esc(st.join(' · ')) + '</p>' + row('resume', 'Resume', 'pri') + (pg ? row('quit', pg === 'pong' ? 'End the pong game' : 'Get out of pool pong') : '') + row('quests', 'Quests', '', dn ? dn + ' done' : '') +
-      row('bag', 'Bag') + row('places', 'Places', '', 'beach, La Placita, the Island') + (where() === 'beach' ? row('map', 'Map') : '') + row('sound', 'Sound', '', sndOn() ? 'On' : 'Off') + (where() === 'house' ? row('tour', 'Guided tour') : '') + row('keys', 'Controls') + row('leave', 'Leave');
+      (M() ? row('master', 'Master mode', M().on() ? 'on' : '', M().unlocked() ? (M().on() ? 'On' : 'Off') : M().pct() + '% · locked') : '') + row('bag', 'Bag') + row('places', 'Places', '', 'beach, La Placita, the Island') + (where() === 'beach' ? row('map', 'Map') : '') + row('sound', 'Sound', '', sndOn() ? 'On' : 'Off') + (where() === 'house' ? row('tour', 'Guided tour') : '') + row('keys', 'Controls') + row('leave', 'Leave');
   } else if (view === 'quests') {
     var L = listOpen(), f = document.querySelector('#sjHouse3d .ff-chip'), m = document.querySelector('#sjHouse3d .mf-chip');
-    h = '<h3>Quests</h3><p>Pick one to follow.</p><div class="gx-list">' + L.map(function (id) { var d = Q().get(id), p = Q().state().p[id] || 0; return row('q:' + id, title(id), id === cur ? 'on' : '', d.n > 1 ? p + '/' + d.n : '') }).join('') + '</div>' + (f ? row('finds', 'Things left behind', '', f.textContent.trim()) : '') + (m ? row('frogs', 'Coquís', '', m.textContent.trim()) : '') + row('main', 'Back');
+    h = '<h3>Quests</h3><p>' + (M() ? esc(M().line()) : 'Pick one to follow.') + '</p><div class="gx-list">' + L.map(function (id) { var d = Q().get(id), p = Q().state().p[id] || 0; return row('q:' + id, title(id), id === cur ? 'on' : '', d.n > 1 ? p + '/' + d.n : '') }).join('') + '</div>' + (f ? row('finds', 'Things left behind', '', f.textContent.trim()) : '') + (m ? row('frogs', 'Coquís', '', m.textContent.trim()) : '') + row('main', 'Back');
   } else h = '<h3>Controls</h3><dl>' + (TOUCH ? KEYST : KEYSL).map(function (k) { return '<dt>' + esc(k[0]) + '</dt><dd>' + esc(k[1]) + '</dd>' }).join('') + '</dl>' + row('main', 'Back');
   pause.innerHTML = '<div class="gx-box">' + h + '</div>'; var b = pause.querySelector('.gx-b.on') || pause.querySelector('.gx-b'); try { b.focus({ preventScroll: true }) } catch (e) { }
 }
@@ -26898,6 +27049,7 @@ function pick(k) {
   SJ.buzz && SJ.buzz(5);
   if (k === 'resume') resume(); else if (k === 'quests' || k === 'keys' || k === 'main') { view = k; paintPause() }
   else if (k === 'sound') toggleSound();
+  else if (k === 'master') { if (M().unlocked()) { M().set(!M().on()); paintPause(); refresh() } else { view = 'quests'; paintPause() } }
   else if (k.slice(0, 2) === 'q:') { setTrack(k.slice(2)); resume() }
   else if (k === 'places') { pause.hidden = true; stage().classList.remove('gx-on'); window.SJArea && SJArea.open() }
   else if (k === 'bag') { pause.hidden = true; stage().classList.remove('gx-on'); H.ui(false); window.SJInv && SJInv.open() }
@@ -26937,13 +27089,56 @@ setInterval(function () {
   if (on !== was) { was = on; gate(); if (!on && pause && !pause.hidden) { pause.hidden = true; var st = stage(); st && st.classList.remove('gx-on') } }
   if (!on || !build()) return; var el = wrap(), now = performance.now();
   refresh(); learn(w); gate(); paintItem(now);
-  if (wind && ac) wind.gain.setTargetAtTime(w.beach ? 0.2 : indoors(w) ? 0.03 : 0.11, ac.currentTime, 0.6);
+  if (wind && ac) wind.gain.setTargetAtTime(w.beach ? 0.08 : indoors(w) ? 0.012 : 0.045, ac.currentTime, 0.6);
   el.classList.toggle('gx-pro', LS.get('sjGxThrows', 0) >= 6);
   try { el.classList.toggle('gx-drunk', SJDrunk.get() >= 1.5) } catch (e) { } try { el.classList.toggle('gx-hurt', SJHealth.get() < 85) } catch (e) { }
   try { el.classList.toggle('gx-stuck', H.stuck()) } catch (e) { }
 }, 250);
-window.SJGame = { pause: openPause, resume: resume, track: setTrack, current: function () { return cur }, target: function () { return tgt && { u: tgt.u, v: tgt.v, l: tgt.l, d: dist, steps: way ? way.pts.length : 0 } },
+window.SJGame = { banner: banner, refresh: refresh, pause: openPause, resume: resume, track: setTrack, current: function () { return cur }, target: function () { return tgt && { u: tgt.u, v: tgt.v, l: tgt.l, d: dist, steps: way ? way.pts.length : 0 } },
   sound: function () { if (!ac) return null; var b = new Float32Array(an.fftSize), m = 0; an.getFloatTimeDomainData(b); for (var i = 0; i < b.length; i++) m = Math.max(m, Math.abs(b[i])); return { state: ac.state, peak: m, gain: master.gain.value } } };
+
+})();
+/* 97z-master.js */
+;(function(){
+/* 97z-master: Master mode + the perfect game.
+   100% = every standing quest + every coqui + everything left behind in the house. Not counted: the ones tied to a trip day or a night
+   (they expire), "don't black out" (you can fail it for good) and the perfect game (a bonus, open to everyone).
+   At 100% Master mode unlocks: people shoot far better, the meter runs faster, no arc preview, and four hard quests. Your name goes
+   gold on the leaderboards (stats x.mast: 1 = unlocked, 2 = all four done). Perfect game = win Solo 10 without missing (stats x.perf). */
+var SJ = window.SJ, Q = window.SJQuest; if (!SJ || !Q || !window.SJGame) return;
+var LS = SJ.LS, MQ = ['m_king', 'm_pool', 'm_roof', 'm_ko'], SKIP = /^(d\d_|lu_|m_|noblackout$|pong_perfect$)/;
+function me() { return (SJ.who && SJ.who()) || 'you' }
+function all() { return LS.get('sjMaster', {}) || {} }
+function rec() { return all()[me()] || {} }
+function save(p) { var a = all(); a[me()] = Object.assign(rec(), p); LS.set('sjMaster', a) }
+function synced() { try { return +(SJGames.stats.mine().x || {}).mast || 0 } catch (e) { return 0 } }
+function unlocked() { return !!rec().u || synced() > 0 }
+function on() { return unlocked() && rec().on === 1 }
+function isCore(id) { return !SKIP.test(id) }
+function core() { return Q.ids().filter(isCore) }
+function tally() {
+  var c = core(), f = window.SJFrogs, n = window.SJFinds, t = { q: c.filter(Q.isDone).length, qn: c.length, f: 0, fn: 0, i: 0, in: 0 };
+  try { t.f = f.n(); t.fn = f.total } catch (e) { } try { t.i = n.count(); t.in = n.total } catch (e) { } return t;
+}
+function pct() { var t = tally(), a = t.q + t.f + t.i, b = t.qn + t.fn + t.in; return b ? Math.floor(100 * a / b) : 0 }
+function line() { if (on()) { var d = MQ.filter(Q.isDone).length; return 'Master mode: ' + d + ' of ' + MQ.length + ' done' } var t = tally(); return pct() + '% done. ' + t.q + '/' + t.qn + ' quests, ' + t.f + '/' + t.fn + ' coqu\u00eds, ' + t.i + '/' + t.in + ' things left behind.' }
+function set(v) { if (!unlocked()) return; save({ u: 1, on: v ? 1 : 0 }); Q.repaint(); if (v) SJGame.banner('Master mode', 'Everyone\'s better. New quests.') }
+function hit(id, n, abs) { if (!on() || !n) return; if (abs) Q.set(id, n); else Q.progress(id, n) }
+function when() { return on() }
+Q.define('pong_perfect', { t: 'Throw a perfect game', hint: 'Solo pong. Win without missing once.' });
+Q.define('m_king', { t: 'Beat the whole house at pong', n: 11, hint: 'King of the table, all 11 in a row.', when: when });
+Q.define('m_pool', { t: 'Win pool pong, lose 3 cups or fewer', hint: '1 v 1 or 2 v 2.', when: when });
+Q.define('m_roof', { t: 'Run the rooftops under 2:15', hint: 'Go out front, pick the rooftops.', when: when });
+Q.define('m_ko', { t: 'Knock out 10 people', n: 10, hint: 'Press X next to anyone.', when: when });
+function check() {
+  if (document.hidden) return; var R = window.SJHouse3D && SJHouse3D._R; if (!R || !R.walk) return;
+  if (!unlocked() && pct() >= 100 && window.SJFrogs && window.SJFinds) {
+    var st = document.querySelector('#sjHouse3d .h3-stage'); if (st && st.querySelector('.gx-done.on')) return;
+    save({ u: 1, on: 1 }); try { SJGames.stats.x('mast', 1) } catch (e) { } SJGame.banner('100%. Master mode unlocked', 'It\'s on. Turn it off in the menu.'); SJ.buzz && SJ.buzz([20, 60, 20, 60, 40]);
+  } else if (unlocked() && synced() < 2 && MQ.every(Q.isDone)) { try { SJGames.stats.x('mast', 2) } catch (e) { } SJGame.banner('Master mode beat', 'You get the star on the leaderboard.') }
+}
+setInterval(check, 2500);
+window.SJMaster = { on: on, unlocked: unlocked, set: set, pct: pct, line: line, tally: tally, core: core, isCore: isCore, quests: function () { return MQ.slice() }, hit: hit, check: check };
 
 })();
 /* 98-money.js */

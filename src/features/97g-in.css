@@ -41,3 +41,6 @@
 .lb-n{opacity:.6;font-weight:700}
 @media(max-width:560px){.gi-pk{max-height:34vh}.lb-t{font-size:11.5px}.lb-t .lb-x{display:none}}
 @media(pointer:coarse){.h3-stage.gi-open .h3-jump{display:none}}
+
+.lb-m{font:700 .72em var(--sans);color:#B98210;letter-spacing:.02em;margin-left:4px}
+:is(.h3-wrap,.dark,[data-theme=dark]) .lb-m{color:#FFC440}

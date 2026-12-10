@@ -362,7 +362,7 @@ function ko(n, W, now) {
   var du = n.u - W.u, dv = n.v - W.v, d = Math.hypot(du, dv) || 1;
   n.yaw = n.tyaw = face(-du, -dv); n.koD = H.free(n.u + du / d * 1.3, n.v + dv / d * 1.3, n.lvl) ? -1 : 1;   /* backwards, unless there's a wall there */
   n.ko = now; n.path = null; n.st = 'dwell'; n.act = 0; n.talkT = 0; n.can.visible = false; n.ax = n.av = 0; if (n.pose === 'walk') setPose(n, 'stand'); n.tEnd = now + KO_MS + 5000;
-  snd(70, 260, 'sine', 0.16, 38); SJ.buzz && SJ.buzz([30, 40, 60]); try { SJGames.stats.x('ko', 1) } catch (e) { }
+  snd(70, 260, 'sine', 0.16, 38); SJ.buzz && SJ.buzz([30, 40, 60]); try { SJGames.stats.x('ko', 1); window.SJMaster && SJMaster.hit('m_ko', 1) } catch (e) { }
   H.req();
   setTimeout(function () { if (n.ko === now) H.req(); }, KO_MS + 50);
 }

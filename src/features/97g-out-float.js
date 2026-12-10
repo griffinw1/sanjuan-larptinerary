@@ -77,7 +77,7 @@ O.build(function (r, T) {
       var x = (j - (n - 1) / 2) * 0.125, z = zb - sg * (0.07 + k * rowZ);
       dm.position.set(x, top + 0.006, z); dm.rotation.set(0, 0, 0); dm.updateMatrix(); holes.setMatrixAt(hi, dm.matrix);
       dm.position.y = top + 0.012; dm.updateMatrix(); hrings.setMatrixAt(hi++, dm.matrix);
-      if (!(k === 3)) { dm.position.y = top - 0.005; dm.updateMatrix(); fcups.setMatrixAt(ci, dm.matrix); fcups.setColorAt(ci, t[2]); CUPS.push({ i: ci++, side: sg > 0 ? 'red' : 'blue', x: x, z: z, x0: x, z0: z, y: top - 0.005, on: true }) }
+      { dm.position.y = top - 0.005; dm.updateMatrix(); fcups.setMatrixAt(ci, dm.matrix); fcups.setColorAt(ci, t[2]); CUPS.push({ i: ci++, side: sg > 0 ? 'red' : 'blue', x: x, z: z, x0: x, z0: z, y: top - 0.005, on: true, apex: k === 3 }) }
     } }
     for (var q = 0; q < 6; q++) { var u = (Math.random() - 0.5) * 0.6, zz = zb - sg * (0.05 + Math.random() * 0.4); if (Math.abs(u) > 0.42 * (1 - Math.abs(zz - zb) / Math.abs(zt - zb)) - 0.03) continue;
       dm.position.set(u, top + 0.004, zz); dm.rotation.set(0, Math.random() * 6, 0); dm.scale.setScalar(0.5 + Math.random() * 0.6); dm.updateMatrix(); stars.setMatrixAt(si++, dm.matrix); dm.scale.setScalar(1) }
@@ -87,7 +87,7 @@ O.build(function (r, T) {
   });
   /* side cup holders, 3 each long side */
   [-1, 1].forEach(function (sx) { [-0.35, 0.05, 0.45].forEach(function (z) { dm.position.set(sx * (W / 2 - 0.06), top + 0.03, z); dm.rotation.set(0, 0, 0); dm.scale.setScalar(0.7); dm.updateMatrix(); holes.setMatrixAt(hi, dm.matrix); hrings.setMatrixAt(hi++, dm.matrix); dm.scale.setScalar(1) }) });
-  holes.count = hrings.count = hi; fcups.count = ci; stars.count = si; FC = { m: fcups, dm: dm, top: top, zero: new T.Matrix4().makeScale(0, 0, 0) };
+  holes.count = hrings.count = hi; fcups.count = ci; stars.count = si; FC = { m: fcups, dm: dm, top: top, zero: new T.Matrix4().makeScale(0, 0, 0) }; CUPS.forEach(function (c) { if (c.apex) cupOn(c, false) });
   [holes, hrings, fcups, stars].forEach(function (m) { g.add(m) });
   /* balls in the corner pockets */
   var balls = new T.InstancedMesh(new T.SphereGeometry(0.02, 10, 6), O.mat(r, 'fBall', '#F28C28', { r: 0.4 }), 6), b = 0;
@@ -216,7 +216,8 @@ function reset() { CUPS.forEach(function (c) { c.x = c.x0; c.z = c.z0; cupOn(c, 
 function cupWorld(c, out) { out.set(c.x, c.y + 0.05, c.z); G.updateWorldMatrix(true, false); out.applyMatrix4(G.matrixWorld); G.parent.worldToLocal(out); return out }   /* in the yard frame (x = u, z = -v) */
 function local(u, v, out) { var y = G.rotation.y, du = u - F.u, dz = -v - (-F.v); out[0] = du * Math.cos(y) - dz * Math.sin(y); out[1] = du * Math.sin(y) + dz * Math.cos(y); return out }   /* yard → float deck (x across, z along) */
 function toWorld(lx, lz, out) { var y = G.rotation.y; out[0] = F.u + lx * Math.cos(y) + lz * Math.sin(y); out[1] = F.v - (-lx * Math.sin(y) + lz * Math.cos(y)); return out }   /* float deck → yard (u, v) */
-function showCones(on) { cones.forEach(function (c) { c.m.visible = !!on }); rings.forEach(function (m) { m.visible = !!on }); COOLER.forEach(function (m) { m.visible = !!on });   /* the cans + bottles in the cooler hid the far front cup too */
+function showCones(on) { CUPS.forEach(function (c) { if (c.apex) cupOn(c, !on) });   /* the front holder: a ring-toss cone normally, the tenth cup during pool pong */
+  cones.forEach(function (c) { c.m.visible = !!on }); rings.forEach(function (m) { m.visible = !!on }); COOLER.forEach(function (m) { m.visible = !!on });   /* the cans + bottles in the cooler hid the far front cup too */
   if (window.SJHouse3D) SJHouse3D.req() }   /* pool pong hides the ring-toss cones: they block the cups at water level */
 window.SJFloat = { cones: showCones, cups: function () { return CUPS }, cupOn: cupOn, rack: rack, rackPts: rackPts, reset: reset, cupWorld: cupWorld, local: local, toWorld: toWorld, get group() { return G }, BASE: BASE, TOP: 0.15, poolD: function (w) { return poolD(w) },
   toss: function (p) { var w = O.W(); if (w) throwRing(w, p == null ? 0.5 : p) }, aimAt: function () { return 0.5 }, F: F, stat: stat };
