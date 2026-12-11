@@ -354,7 +354,7 @@ function checkGold(fresh) {
 }
 /* coquís are found by the core: re-check after any coquí tap */
 document.addEventListener('click', function (e) { if (e.target.closest('.coqui,.svgcoqui')) setTimeout(function () { paint(); checkGold(true) }, 80) }, true);
-document.addEventListener('sj:who', function () { checkGold(false); paint() });
+['sj:who', 'sj:eggsync'].forEach(function (ev) { document.addEventListener(ev, function () { checkGold(false); paint() }) });
 checkGold(false); paint();
 
 window.SJEggs2 = {

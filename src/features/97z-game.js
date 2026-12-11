@@ -96,7 +96,7 @@ var GO = {
   water: { t: 'Drink some water', w: 'Kitchen counter, downstairs', at: pk('water') },
   pong: { t: 'Win a game of beer pong', w: 'The table out back', at: function () { var T = window.SJPong && SJPong.TB; return T && [T.u + T.w / 2 + 0.5, (T.v0 + T.v1) / 2, 'f1'] }, r: 3 },
   burgers: { t: 'Flip 4 burgers', w: 'The grill out back', at: function () { var s = window.SJGrill && SJGrill.SPOT; return s && [s.u, s.v, 'f1'] } },
-  capecodder: { t: 'Make Patty a Tito\'s cran', w: 'The bar, downstairs', t2: 'Bring Patty his drink', w2: 'He\'s out back', at: function () { return cran() ? [0.6, 12.9, 'f1'] : BARP }, two: cran },
+  capecodder: { get t() { return window.SJ && SJ.who && SJ.who() === 'patty' ? 'Make yourself a Tito\'s cran' : 'Make Patty a Tito\'s cran' }, w: 'The bar, downstairs', t2: 'Bring Patty his drink', w2: 'He\'s out back', at: function () { return cran() ? [0.6, 12.9, 'f1'] : BARP }, two: cran },
   pool_pong: { t: 'Sink one in pool pong', w: 'Get in the pool', at: pool, r: 1.8 },
   cups: { t: 'Sink 10 cups', w: 'Pong, out back', at: function () { return GO.pong.at() }, r: 2.2 },
   dominoes: { t: 'Win a hand of dominoes', w: 'The gazebo', at: function () { return [3.6, 9.4, 'f1'] }, r: 1.8 },

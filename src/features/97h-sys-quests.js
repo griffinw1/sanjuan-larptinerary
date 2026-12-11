@@ -118,12 +118,13 @@ function inLineup(o, d) {
   return false;
 }
 setInterval(function () {
-  if (!pf) return; var busy = false;
-  try { busy = (window.SJPong && SJPong.game && inLineup(SJPong.game(), 0)) || (window.SJPoolPong && SJPoolPong.state && inLineup(SJPoolPong.state(), 0)) || (window.SJDom && SJDom.state && inLineup(SJDom.state(), 0)) } catch (e) { }
+  if (me() === 'patty' && !Q.isDone('capecodder') && window.SJBar && SJBar.held && SJBar.held.kind && /tito's cran(?! soda)/i.test(SJBar.held.name || '')) Q.done('capecodder');   /* you are Patty: making it is enough */
+  if (!pf) return; var busy = me() === 'patty';
+  try { busy = busy || (window.SJPong && SJPong.game && inLineup(SJPong.game(), 0)) || (window.SJPoolPong && SJPoolPong.state && inLineup(SJPoolPong.state(), 0)) || (window.SJDom && SJDom.state && inLineup(SJDom.state(), 0)) } catch (e) { }
   if (pf.g.visible === !!busy) { pf.g.visible = !busy; SJHouse3D.req() }
 }, 500);
 SJHouse3D.act(function (r, W) {
-  if (W.lvl !== 'f1' || !pf || !pf.g.visible) return null;
+  if (me() === 'patty' || W.lvl !== 'f1' || !pf || !pf.g.visible) return null;
   var d = Math.hypot(W.u - PATTY.u, W.v - PATTY.v); if (d > 2.2 || SJHouse3D.facing(W, PATTY.u, PATTY.v) > 50) return null;
   var h = window.SJBar && SJBar.held;
   if (!h || !h.kind || !window.SJIn || !SJIn.hand.kind) return { id: 'pattytalk', label: 'Talk to Patty', d: d - 0.6, run: function () {

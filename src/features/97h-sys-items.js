@@ -37,7 +37,7 @@ function setWorn(k, v) { var m = wear[I.me()] = wear[I.me()] || {}; m[k] = v ? 1
 function stage() { var w = document.getElementById('sjHouse3d'); return w && w.querySelector('.h3-stage') }
 function paintWear() {
   var st = stage(); if (!st) return; var t = st.querySelector('.hx-tint');
-  if (!t) { t = document.createElement('div'); t.className = 'hx-tint'; t.setAttribute('aria-hidden', 'true'); var cv = st.querySelector('canvas'); if (cv && cv.nextSibling) st.insertBefore(t, cv.nextSibling); else st.appendChild(t) }
+  if (!t) { t = document.createElement('div'); t.className = 'hx-tint'; t.setAttribute('aria-hidden', 'true'); var cv = st.querySelector(':scope > canvas'); if (cv && cv.nextSibling) st.insertBefore(t, cv.nextSibling); else st.appendChild(t) }
   var r = I.rec(), on = worn('shades') && I.count('shades') && r && I.inWalk(r); t.classList.toggle('shades', !!on);
 }
 var spot = null;

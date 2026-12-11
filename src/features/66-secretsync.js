@@ -43,17 +43,17 @@ function applyRemote(m) {
   if (ch) { A[me] = mine; LS.set('sjEggs', eg); LS.set('sjSecrets', A) }
   return ch;
 }
-/* never yank someone out of the 3D walk: wait until they've left it (and no game sheet is open) before reloading */
-function busyNow() { var H = window.SJHouse3D; return !!((H && H._R && H._R.walk) || document.querySelector('.h3-wrap.walking,.gi-open')) }
-function reloadOnce(tag) { if (ss().getItem('sjSecretsReload') === tag) return; if (busyNow()) { setTimeout(function () { reloadOnce(tag) }, 2000); return } ss().setItem('sjSecretsReload', tag); location.reload() }
+/* what's on the page re-reads the saved finds. Never reload: that threw people back to the Welcome screen a few seconds after picking a name, mid game load */
+function refresh() { document.dispatchEvent(new CustomEvent('sj:eggsync')); paint() }
 var busy = false;
 function push() {
   var me = SJ.who(); if (!me || busy) return Promise.resolve();
-  if (resetIfNeeded()) { reloadOnce('reset-' + me); return Promise.resolve() }
+  if (resetIfNeeded()) refresh();
   busy = true;
   return get(me).catch(function () { return -1 }).then(function (srv) {
     if (srv < 0) throw 0;
-    if (applyRemote(srv)) { busy = false; reloadOnce('apply-' + me + '-' + srv); return }
+    if (SJ.who() !== me) return;   /* switched people while it loaded */
+    if (applyRemote(srv)) refresh();
     var loc = localMask(); if (!loc && !srv) { all[me] = 0; return }
     var m = (srv | loc | (all[me] || 0)) >>> 0, v = m.toString(36);
     all[me] = m; LS.set('sjSecretsAll', all);

@@ -1390,6 +1390,7 @@ var actx=null;function chirp(){if(!LS.get('sjCoquiSound',false))return;/* respec
 function paintEggs(){$$('.coqui').forEach(function(el){if(!el.innerHTML)el.innerHTML=COQ;el.classList.toggle('found',!!found[el.dataset.egg]);el.setAttribute('role','button');el.setAttribute('tabindex','0')});
   var n=EGG_IDS.filter(function(i){return found[i]}).length;$('#eggDots').innerHTML=EGG_IDS.map(function(i){return '<i class="'+(found[i]?'on':'')+'"></i>'}).join('');
   $('#eggTxt').innerHTML=n>=5?'🏆 <b>Golden Coquí unlocked.</b> You found every frog. Tap the sun on the welcome screen next time… or just tell the chat "co-quí".':(n?'<b>'+n+' of 5</b> found. Keep looking: the welcome screen, the map, a weekday, the footer…':'None found yet. One is in this heading.')}
+document.addEventListener('sj:eggsync',function(){found=LS.get('sjEggs',{})||{};paintEggs()});
 function findEgg(id,x,y){chirp();buzz([6,30,6]);if(found[id]){toast('Co-quí! (already found)');return}found[id]=Date.now();LS.set('sjEggs',found);paintEggs();var n=EGG_IDS.filter(function(i){return found[i]}).length;
   toast(n>=5?'🏆 All five coquís! ¡Wepa!':'Co-quí! 🐸 '+n+' of 5',3000);confetti(n>=5?80:18,x,y);if(n>=5)setTimeout(function(){confetti(80,innerWidth*.25,innerHeight*.3);confetti(80,innerWidth*.75,innerHeight*.3)},400)}
 document.addEventListener('click',function(e){var c=e.target.closest('.coqui,.svgcoqui');if(!c)return;e.stopPropagation();findEgg(c.dataset.egg||c.getAttribute('data-egg'),e.clientX,e.clientY)},true);
@@ -7324,7 +7325,7 @@ function checkGold(fresh) {
 }
 /* coquís are found by the core: re-check after any coquí tap */
 document.addEventListener('click', function (e) { if (e.target.closest('.coqui,.svgcoqui')) setTimeout(function () { paint(); checkGold(true) }, 80) }, true);
-document.addEventListener('sj:who', function () { checkGold(false); paint() });
+['sj:who', 'sj:eggsync'].forEach(function (ev) { document.addEventListener(ev, function () { checkGold(false); paint() }) });
 checkGold(false); paint();
 
 window.SJEggs2 = {
@@ -7546,17 +7547,17 @@ function applyRemote(m) {
   if (ch) { A[me] = mine; LS.set('sjEggs', eg); LS.set('sjSecrets', A) }
   return ch;
 }
-/* never yank someone out of the 3D walk: wait until they've left it (and no game sheet is open) before reloading */
-function busyNow() { var H = window.SJHouse3D; return !!((H && H._R && H._R.walk) || document.querySelector('.h3-wrap.walking,.gi-open')) }
-function reloadOnce(tag) { if (ss().getItem('sjSecretsReload') === tag) return; if (busyNow()) { setTimeout(function () { reloadOnce(tag) }, 2000); return } ss().setItem('sjSecretsReload', tag); location.reload() }
+/* what's on the page re-reads the saved finds. Never reload: that threw people back to the Welcome screen a few seconds after picking a name, mid game load */
+function refresh() { document.dispatchEvent(new CustomEvent('sj:eggsync')); paint() }
 var busy = false;
 function push() {
   var me = SJ.who(); if (!me || busy) return Promise.resolve();
-  if (resetIfNeeded()) { reloadOnce('reset-' + me); return Promise.resolve() }
+  if (resetIfNeeded()) refresh();
   busy = true;
   return get(me).catch(function () { return -1 }).then(function (srv) {
     if (srv < 0) throw 0;
-    if (applyRemote(srv)) { busy = false; reloadOnce('apply-' + me + '-' + srv); return }
+    if (SJ.who() !== me) return;   /* switched people while it loaded */
+    if (applyRemote(srv)) refresh();
     var loc = localMask(); if (!loc && !srv) { all[me] = 0; return }
     var m = (srv | loc | (all[me] || 0)) >>> 0, v = m.toString(36);
     all[me] = m; LS.set('sjSecretsAll', all);
@@ -21807,7 +21808,7 @@ function setWorn(k, v) { var m = wear[I.me()] = wear[I.me()] || {}; m[k] = v ? 1
 function stage() { var w = document.getElementById('sjHouse3d'); return w && w.querySelector('.h3-stage') }
 function paintWear() {
   var st = stage(); if (!st) return; var t = st.querySelector('.hx-tint');
-  if (!t) { t = document.createElement('div'); t.className = 'hx-tint'; t.setAttribute('aria-hidden', 'true'); var cv = st.querySelector('canvas'); if (cv && cv.nextSibling) st.insertBefore(t, cv.nextSibling); else st.appendChild(t) }
+  if (!t) { t = document.createElement('div'); t.className = 'hx-tint'; t.setAttribute('aria-hidden', 'true'); var cv = st.querySelector(':scope > canvas'); if (cv && cv.nextSibling) st.insertBefore(t, cv.nextSibling); else st.appendChild(t) }
   var r = I.rec(), on = worn('shades') && I.count('shades') && r && I.inWalk(r); t.classList.toggle('shades', !!on);
 }
 var spot = null;
@@ -22019,12 +22020,13 @@ function inLineup(o, d) {
   return false;
 }
 setInterval(function () {
-  if (!pf) return; var busy = false;
-  try { busy = (window.SJPong && SJPong.game && inLineup(SJPong.game(), 0)) || (window.SJPoolPong && SJPoolPong.state && inLineup(SJPoolPong.state(), 0)) || (window.SJDom && SJDom.state && inLineup(SJDom.state(), 0)) } catch (e) { }
+  if (me() === 'patty' && !Q.isDone('capecodder') && window.SJBar && SJBar.held && SJBar.held.kind && /tito's cran(?! soda)/i.test(SJBar.held.name || '')) Q.done('capecodder');   /* you are Patty: making it is enough */
+  if (!pf) return; var busy = me() === 'patty';
+  try { busy = busy || (window.SJPong && SJPong.game && inLineup(SJPong.game(), 0)) || (window.SJPoolPong && SJPoolPong.state && inLineup(SJPoolPong.state(), 0)) || (window.SJDom && SJDom.state && inLineup(SJDom.state(), 0)) } catch (e) { }
   if (pf.g.visible === !!busy) { pf.g.visible = !busy; SJHouse3D.req() }
 }, 500);
 SJHouse3D.act(function (r, W) {
-  if (W.lvl !== 'f1' || !pf || !pf.g.visible) return null;
+  if (me() === 'patty' || W.lvl !== 'f1' || !pf || !pf.g.visible) return null;
   var d = Math.hypot(W.u - PATTY.u, W.v - PATTY.v); if (d > 2.2 || SJHouse3D.facing(W, PATTY.u, PATTY.v) > 50) return null;
   var h = window.SJBar && SJBar.held;
   if (!h || !h.kind || !window.SJIn || !SJIn.hand.kind) return { id: 'pattytalk', label: 'Talk to Patty', d: d - 0.6, run: function () {
@@ -23996,8 +23998,8 @@ var COARSE = (window.matchMedia && matchMedia('(pointer: coarse)').matches) || w
 var WP = {
   fridge: { u: -0.94, v: 1.45, fu: -0.94, fv: 2.4, grab: 1, in: 1 },
   cooler: { u: -2.95, v: 12.35, fu: -3.7, fv: 12.35, grab: 1 },
-  patio: { u: 0.2, v: 9.45, fu: -1.8, fv: 11.6 },
-  gazebo: { u: 0.62, v: 10.75, fu: -1.8, fv: 11.6 },
+  patio: { u: 2.1, v: 9.0, fu: -1.8, fv: 11.6 },
+  gazebo: { u: 1.7, v: 11.3, fu: -1.8, fv: 11.6 },
   pooldeck: { u: 2.25, v: 16.9, fu: 0, fv: 19.2 },
   front: { u: 1.0, v: -9.4, fu: 2.0, fv: -10.3 },
   living: { u: -2.0, v: -1.95, fu: -4.2, fv: -3.35, in: 1 },
@@ -24184,6 +24186,8 @@ function legsStand(n, th) {   /* legs swing from the hip (0.81 m), shoes follow 
   }
 }
 function groundY(u, v, lvl) { var g = N.r.groups; if (lvl === 'f2') return g.f2.position.y; return inHouse(u, v) ? g.f1.position.y : 0.08 }
+/* one person per spot */
+function taken(n, k) { var w = WP[k]; return N.list.some(function (o) { return o !== n && o.wp === w && o.role && o.role.route }) }
 function place(n) {
   var ro = n.role; n.ko = 0; n.koK = 0; n.path = null; n.st = 'dwell'; n.ax = n.av = 0; n.can.visible = !!ro.can; n.sp.visible = ro.act === 'flip';
   n.ri = Math.floor(Math.random() * (ro.route ? ro.route.length : 1));
@@ -24192,6 +24196,7 @@ function place(n) {
     n.lvl = b.lvl; n.u = b.u + b.hu * 0.1; n.v = b.v + b.hv * 0.1; n.y = groundY(n.u, n.v, b.lvl) + b.top + (b.lvl === 'f1' ? 0.025 : 0.025);
     n.yaw = n.tyaw = Math.atan2(-b.hu, b.hv); setPose(n, 'lie'); n.bed = b;
   } else if (ro.pose === 'walk') {
+    n.wp = null; for (var z = 0; z < ro.route.length && taken(n, ro.route[n.ri]); z++) n.ri = (n.ri + 1) % ro.route.length;
     var w = WP[ro.route[n.ri]]; n.wp = w; n.lvl = 'f1'; n.u = w.u; n.v = w.v; n.yaw = n.tyaw = face(w.fu - w.u, w.fv - w.v);
     setPose(n, 'stand'); n.can.visible = Math.random() < 0.6; n.tEnd = performance.now() + rnd(8000, 20000) + n.seed * 60;
   } else {
@@ -24210,6 +24215,8 @@ function nextLeg(n, now) {
   var ro = n.role; if (!ro.route || REDUCE) { n.tEnd = now + 1e9; return }
   if (!N.G) N.G = buildGrid();
   var k = ro.act === 'beer' ? (n.ri + 1) % ro.route.length : (function () { var j; do { j = Math.floor(Math.random() * ro.route.length) } while (j === n.ri && ro.route.length > 1); return j })();
+  for (var z = 0; z < ro.route.length && (taken(n, ro.route[k]) || k === n.ri); z++) k = (k + 1) % ro.route.length;
+  if (k === n.ri) { n.tEnd = now + 8000; return }
   var w = WP[ro.route[k]], p = route(N.G, n.u, n.v, w.u, w.v);
   if (!p) { n.tEnd = now + 15000; return }
   n.ri = k; n.wp = w; n.path = p; n.pi = 2; n.st = 'walk'; setPose(n, 'walk');
@@ -26861,7 +26868,7 @@ var GO = {
   water: { t: 'Drink some water', w: 'Kitchen counter, downstairs', at: pk('water') },
   pong: { t: 'Win a game of beer pong', w: 'The table out back', at: function () { var T = window.SJPong && SJPong.TB; return T && [T.u + T.w / 2 + 0.5, (T.v0 + T.v1) / 2, 'f1'] }, r: 3 },
   burgers: { t: 'Flip 4 burgers', w: 'The grill out back', at: function () { var s = window.SJGrill && SJGrill.SPOT; return s && [s.u, s.v, 'f1'] } },
-  capecodder: { t: 'Make Patty a Tito\'s cran', w: 'The bar, downstairs', t2: 'Bring Patty his drink', w2: 'He\'s out back', at: function () { return cran() ? [0.6, 12.9, 'f1'] : BARP }, two: cran },
+  capecodder: { get t() { return window.SJ && SJ.who && SJ.who() === 'patty' ? 'Make yourself a Tito\'s cran' : 'Make Patty a Tito\'s cran' }, w: 'The bar, downstairs', t2: 'Bring Patty his drink', w2: 'He\'s out back', at: function () { return cran() ? [0.6, 12.9, 'f1'] : BARP }, two: cran },
   pool_pong: { t: 'Sink one in pool pong', w: 'Get in the pool', at: pool, r: 1.8 },
   cups: { t: 'Sink 10 cups', w: 'Pong, out back', at: function () { return GO.pong.at() }, r: 2.2 },
   dominoes: { t: 'Win a hand of dominoes', w: 'The gazebo', at: function () { return [3.6, 9.4, 'f1'] }, r: 1.8 },

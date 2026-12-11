@@ -1390,6 +1390,7 @@ var actx=null;function chirp(){if(!LS.get('sjCoquiSound',false))return;/* respec
 function paintEggs(){$$('.coqui').forEach(function(el){if(!el.innerHTML)el.innerHTML=COQ;el.classList.toggle('found',!!found[el.dataset.egg]);el.setAttribute('role','button');el.setAttribute('tabindex','0')});
   var n=EGG_IDS.filter(function(i){return found[i]}).length;$('#eggDots').innerHTML=EGG_IDS.map(function(i){return '<i class="'+(found[i]?'on':'')+'"></i>'}).join('');
   $('#eggTxt').innerHTML=n>=5?'🏆 <b>Golden Coquí unlocked.</b> You found every frog. Tap the sun on the welcome screen next time… or just tell the chat "co-quí".':(n?'<b>'+n+' of 5</b> found. Keep looking: the welcome screen, the map, a weekday, the footer…':'None found yet. One is in this heading.')}
+document.addEventListener('sj:eggsync',function(){found=LS.get('sjEggs',{})||{};paintEggs()});
 function findEgg(id,x,y){chirp();buzz([6,30,6]);if(found[id]){toast('Co-quí! (already found)');return}found[id]=Date.now();LS.set('sjEggs',found);paintEggs();var n=EGG_IDS.filter(function(i){return found[i]}).length;
   toast(n>=5?'🏆 All five coquís! ¡Wepa!':'Co-quí! 🐸 '+n+' of 5',3000);confetti(n>=5?80:18,x,y);if(n>=5)setTimeout(function(){confetti(80,innerWidth*.25,innerHeight*.3);confetti(80,innerWidth*.75,innerHeight*.3)},400)}
 document.addEventListener('click',function(e){var c=e.target.closest('.coqui,.svgcoqui');if(!c)return;e.stopPropagation();findEgg(c.dataset.egg||c.getAttribute('data-egg'),e.clientX,e.clientY)},true);

@@ -22,8 +22,8 @@ var COARSE = (window.matchMedia && matchMedia('(pointer: coarse)').matches) || w
 var WP = {
   fridge: { u: -0.94, v: 1.45, fu: -0.94, fv: 2.4, grab: 1, in: 1 },
   cooler: { u: -2.95, v: 12.35, fu: -3.7, fv: 12.35, grab: 1 },
-  patio: { u: 0.2, v: 9.45, fu: -1.8, fv: 11.6 },
-  gazebo: { u: 0.62, v: 10.75, fu: -1.8, fv: 11.6 },
+  patio: { u: 2.1, v: 9.0, fu: -1.8, fv: 11.6 },
+  gazebo: { u: 1.7, v: 11.3, fu: -1.8, fv: 11.6 },
   pooldeck: { u: 2.25, v: 16.9, fu: 0, fv: 19.2 },
   front: { u: 1.0, v: -9.4, fu: 2.0, fv: -10.3 },
   living: { u: -2.0, v: -1.95, fu: -4.2, fv: -3.35, in: 1 },
@@ -210,6 +210,8 @@ function legsStand(n, th) {   /* legs swing from the hip (0.81 m), shoes follow 
   }
 }
 function groundY(u, v, lvl) { var g = N.r.groups; if (lvl === 'f2') return g.f2.position.y; return inHouse(u, v) ? g.f1.position.y : 0.08 }
+/* one person per spot */
+function taken(n, k) { var w = WP[k]; return N.list.some(function (o) { return o !== n && o.wp === w && o.role && o.role.route }) }
 function place(n) {
   var ro = n.role; n.ko = 0; n.koK = 0; n.path = null; n.st = 'dwell'; n.ax = n.av = 0; n.can.visible = !!ro.can; n.sp.visible = ro.act === 'flip';
   n.ri = Math.floor(Math.random() * (ro.route ? ro.route.length : 1));
@@ -218,6 +220,7 @@ function place(n) {
     n.lvl = b.lvl; n.u = b.u + b.hu * 0.1; n.v = b.v + b.hv * 0.1; n.y = groundY(n.u, n.v, b.lvl) + b.top + (b.lvl === 'f1' ? 0.025 : 0.025);
     n.yaw = n.tyaw = Math.atan2(-b.hu, b.hv); setPose(n, 'lie'); n.bed = b;
   } else if (ro.pose === 'walk') {
+    n.wp = null; for (var z = 0; z < ro.route.length && taken(n, ro.route[n.ri]); z++) n.ri = (n.ri + 1) % ro.route.length;
     var w = WP[ro.route[n.ri]]; n.wp = w; n.lvl = 'f1'; n.u = w.u; n.v = w.v; n.yaw = n.tyaw = face(w.fu - w.u, w.fv - w.v);
     setPose(n, 'stand'); n.can.visible = Math.random() < 0.6; n.tEnd = performance.now() + rnd(8000, 20000) + n.seed * 60;
   } else {
@@ -236,6 +239,8 @@ function nextLeg(n, now) {
   var ro = n.role; if (!ro.route || REDUCE) { n.tEnd = now + 1e9; return }
   if (!N.G) N.G = buildGrid();
   var k = ro.act === 'beer' ? (n.ri + 1) % ro.route.length : (function () { var j; do { j = Math.floor(Math.random() * ro.route.length) } while (j === n.ri && ro.route.length > 1); return j })();
+  for (var z = 0; z < ro.route.length && (taken(n, ro.route[k]) || k === n.ri); z++) k = (k + 1) % ro.route.length;
+  if (k === n.ri) { n.tEnd = now + 8000; return }
   var w = WP[ro.route[k]], p = route(N.G, n.u, n.v, w.u, w.v);
   if (!p) { n.tEnd = now + 15000; return }
   n.ri = k; n.wp = w; n.path = p; n.pi = 2; n.st = 'walk'; setPose(n, 'walk');
