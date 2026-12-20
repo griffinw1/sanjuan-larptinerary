@@ -361,6 +361,12 @@ function build(r) {
   var ghost = new T.Group(), ghM = new T.MeshBasicMaterial({ color: '#F2B544', transparent: true, opacity: 0.42, depthWrite: false }); mats.push(ghM);
   var ghB = new T.CylinderGeometry(0.22, 0.26, 1.15, 10); ghB.translate(0, 0.6, 0); var ghH = new T.SphereGeometry(0.2, 10, 8); ghH.translate(0, 1.45, 0); geos.push(ghB, ghH);
   ghost.add(new T.Mesh(ghB, ghM)); ghost.add(new T.Mesh(ghH, ghM)); ghost.visible = false; G.add(ghost);
+  /* a friend's best run: their colour, their name over it */
+  var fghost = new T.Group(), fgM = new T.MeshBasicMaterial({ color: '#E8705A', transparent: true, opacity: 0.55, depthWrite: false }); mats.push(fgM);
+  fghost.add(new T.Mesh(ghB, fgM)); fghost.add(new T.Mesh(ghH, fgM));
+  var fgC = document.createElement('canvas'); fgC.width = 256; fgC.height = 64; var fgT = new T.CanvasTexture(fgC); fgT.colorSpace = T.SRGBColorSpace;
+  var fgS = new T.Sprite(new T.SpriteMaterial({ map: fgT, transparent: true, depthWrite: false, fog: false })); fgS.scale.set(1.2, 0.3, 1); fgS.position.y = 2.05; fgS.renderOrder = 4; fghost.add(fgS); mats.push(fgS.material);
+  fghost.visible = false; G.add(fghost);
 
   /* sky dome + sun disc; colours set per palette */
   var sky = new T.Mesh(new T.SphereGeometry(1500, 24, 12), new T.MeshBasicMaterial({ vertexColors: true, side: T.BackSide, fog: false, depthWrite: false })); geos.push(sky.geometry); mats.push(sky.material);
@@ -402,7 +408,7 @@ function build(r) {
     },
     night: function () { },
     dispose: function () { geos.forEach(function (g) { g.dispose() }); mats.forEach(function (m) { if (m.map) m.map.dispose(); m.dispose() }); r.root.remove(G) },
-    fog: fog, bg: bg, palette: palette, flags: flags, penOn: penOn, penOff: penOff, gems: gems, ghost: ghost, local: L
+    fog: fog, bg: bg, palette: palette, flags: flags, penOn: penOn, penOff: penOff, gems: gems, ghost: ghost, fghost: fghost, fgM: fgM, fgC: fgC, fgT: fgT, local: L
   };
   return B;
 }
@@ -464,7 +470,7 @@ function flagsTo(n) { P && P.flags.forEach(function (f, i) { if (i) f.material =
 function resetRun() { PS.run = null; PS.done = false; PS.cp = 0; PS.prac = 0; PS.tim = 0; PS.gh = null; flagsTo(0); paintHud(true) }
 function startRun(mode, k, now) {
   PS.run = { mode: mode, stage: k, t0: now, seg: now, splits: [] }; PS.done = false;
-  if (mode === 'full') { PS.gh = []; PS.ghT = 0; var g = store(GSK)[me()]; PS.ghost = g && g.s ? g.s.split(',').map(Number) : null } else { PS.gh = null; PS.ghost = null }
+  if (mode === 'full') { PS.gh = []; PS.ghT = 0; var g = store(GSK)[me()]; PS.ghost = g && g.s ? g.s.split(',').map(Number) : null; PS.fghost = FG ? FG.s : null; if (FG) I.say('Racing ' + FG.name + '\'s ghost · ' + fmt(FG.ms), 1800) } else { PS.gh = null; PS.ghost = null; PS.fghost = null }
   paintHud(true);
 }
 function split(i, now) {
@@ -485,14 +491,49 @@ function hitFlag(i, now) {
   paintHud(true);
 }
 /* the best rooftop run of anyone else (synced): what you're chasing */
-var OTH = null;
-function roofLoad() { try { var G = window.SJGames; G && G.stats && G.stats.board(function (rs) { OTH = rs.filter(function (x) { return !x.me && x.s && x.s.x && x.s.x.roof }).sort(function (a, b) { return a.s.x.roof - b.s.x.roof })[0] || null }) } catch (e) { } }
+var OTH = null, FG = null;   /* FG: the friend ghost you race, {slug, name, color, ms, s: [x,y,z… at 10 Hz, 0.1 m]} */
+/* ghosts in the shared store (97n-notes SJShare, chunked): "2|ms|step|x0,y0,z0|" then one char per axis per sample, each the
+   change since the last sample (0.1 m units, −32…31), sampled every `step` × 100 ms. */
+var GA = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+function ghostEnc(ms, a) {
+  for (var step = 2; step <= 8; step *= 2) {
+    var n = Math.floor(a.length / 3), cur = [a[0], a[1], a[2]], out = '';
+    for (var i = step; i < n; i += step) for (var k = 0; k < 3; k++) { var d = Math.max(-32, Math.min(31, a[i * 3 + k] - cur[k])); cur[k] += d; out += GA[d + 32] }
+    var s = '2|' + ms + '|' + step + '|' + a[0] + ',' + a[1] + ',' + a[2] + '|' + out;
+    if (s.length <= 190 * 14) return s;
+  }
+  return null;
+}
+function ghostDec(s) {
+  var m = /^2\|(\d+)\|(\d+)\|(-?\d+),(-?\d+),(-?\d+)\|([A-Za-z0-9_-]*)$/.exec(s || ''); if (!m) return null;
+  var step = +m[2], cur = [+m[3], +m[4], +m[5]], pts = [cur.slice()], d = m[6];
+  for (var i = 0; i + 2 < d.length; i += 3) { for (var k = 0; k < 3; k++) cur[k] += GA.indexOf(d[i + k]) - 32; pts.push(cur.slice()) }
+  var out = []; for (var j = 0; j < pts.length - 1; j++) for (var t = 0; t < step; t++) for (var q = 0; q < 3; q++) out.push(Math.round(pts[j][q] + (pts[j + 1][q] - pts[j][q]) * t / step));
+  out.push.apply(out, pts[pts.length - 1]); return { ms: +m[1], s: out };
+}
+function ghostUp() {   /* your best run → the shared store, once per PB */
+  var who = SJ.who && SJ.who(), g = store(GSK)[me()], X = window.SJShare; if (!who || !g || !g.s || !X) return;
+  if ((store('sjParkourGhostUp')[who] || 0) === g.ms) return;
+  var e = ghostEnc(g.ms, g.s.split(',').map(Number)); if (!e) return;
+  X.putBig('lpk_' + who, e).then(function (ok) { if (!ok) return; var u = store('sjParkourGhostUp'); u[who] = g.ms; try { localStorage.setItem('sjParkourGhostUp', JSON.stringify(u)) } catch (x) { } });
+}
+function ghostDown(list) {   /* the fastest friend who has a ghost saved */
+  var X = window.SJShare; if (!X || !list.length) return; var x = list[0];
+  X.getBig('lpk_' + x.slug).then(function (s) { var d = s && ghostDec(s); if (!d) return ghostDown(list.slice(1)); setFG({ slug: x.slug, name: x.name, color: x.color || '#E8705A', ms: d.ms, s: d.s }) }).catch(function () { ghostDown(list.slice(1)) });
+}
+function setFG(f) {
+  FG = f; if (!P) return; P.fgM.color.set(f.color);
+  var x = P.fgC.getContext('2d'); x.clearRect(0, 0, 256, 64); x.font = '700 30px "Outfit", system-ui, sans-serif'; var lab = f.name + ' · ' + fmt(f.ms), w = Math.min(250, x.measureText(lab).width + 30);
+  x.fillStyle = 'rgba(18,22,26,.75)'; x.beginPath(); x.roundRect ? x.roundRect(128 - w / 2, 8, w, 48, 24) : x.rect(128 - w / 2, 8, w, 48); x.fill();
+  x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(lab, 128, 33, 236); P.fgT.needsUpdate = true;
+}
+function roofLoad() { ghostUp(); try { var G = window.SJGames, asked = 0; G && G.stats && G.stats.board(function (rs) { var L = rs.filter(function (x) { return !x.me && x.s && x.s.x && x.s.x.roof }).sort(function (a, b) { return a.s.x.roof - b.s.x.roof }); OTH = L[0] || null; if (L.length && !asked && !(FG && FG.slug === L[0].slug)) { asked = 1; ghostDown(L) } }) } catch (e) { } }
 function roofRec(ms) { if (!OTH) return ''; var t = OTH.s.x.roof; return ms < t ? ' Fastest in the house.' : ' ' + OTH.name + ' has the record: ' + fmt(t) + '.' }
 function finish(now) {
   var R0 = PS.run, s = split(7, now), m = mine(), ms = Math.round(now - R0.t0), old = m.best, oldSplits = (m.bsplits || []).slice(), pb = old == null || ms < old;
   m.runs = (m.runs || 0) + 1; if (pb) { m.best = ms; m.bsplits = R0.splits.slice() } saveMine(m);
-  if (pb && PS.gh && PS.gh.length) { var gs = store(GSK); gs[me()] = { ms: ms, s: PS.gh.join(',') }; try { localStorage.setItem(GSK, JSON.stringify(gs)) } catch (e) { } }
-  PS.run = null; PS.done = true; PS.gh = null; if (P) P.ghost.visible = false;
+  if (pb && PS.gh && PS.gh.length) { var gs = store(GSK); gs[me()] = { ms: ms, s: PS.gh.join(',') }; try { localStorage.setItem(GSK, JSON.stringify(gs)) } catch (e) { } ghostUp() }
+  PS.run = null; PS.done = true; PS.gh = null; if (P) { P.ghost.visible = false; P.fghost.visible = false }
   var n = Object.keys(m.got).length;
   try { window.SJQuest && SJQuest.progress('rooftops'); if (ms < FAST_MS) SJQuest.progress('rooftopsfast'); if (ms < 135000 && window.SJMaster) SJMaster.hit('m_roof', 1) } catch (e) { }
   try { document.dispatchEvent(new CustomEvent('sj:world', { detail: { id: 'parkour', ev: 'finish', ms: ms, best: m.best, splits: R0.splits.slice() } })) } catch (e) { }
@@ -549,9 +590,9 @@ function grab(g) {
   paintHud(true);
 }
 function paintGems() { if (!P) return; var m = mine(); P.gems.forEach(function (g) { var got = !!m.got[g.g.id]; g.m.visible = !got; g.h.visible = !got }) }
-function ghostPose(now) {
-  var g = P && P.ghost; if (!g) return;
-  var s = PS.ghost, R0 = PS.run; if (!s || !R0 || R0.mode !== 'full') { g.visible = false; return }
+function ghostPose(now) { if (!P) return; pose1(P.ghost, PS.ghost, now); pose1(P.fghost, PS.fghost, now) }
+function pose1(g, s, now) {
+  var R0 = PS.run; if (!g) return; if (!s || !R0 || R0.mode !== 'full') { g.visible = false; return }
   var f = (now - R0.t0) / 100, i = Math.floor(f), n = s.length / 3; if (i >= n - 1) { g.visible = false; return }
   var a = f - i, x = (s[i * 3] + (s[i * 3 + 3] - s[i * 3]) * a) / 10, y = (s[i * 3 + 1] + (s[i * 3 + 4] - s[i * 3 + 1]) * a) / 10, z = (s[i * 3 + 2] + (s[i * 3 + 5] - s[i * 3 + 2]) * a) / 10;
   g.position.set(x, z, -y); g.visible = true;

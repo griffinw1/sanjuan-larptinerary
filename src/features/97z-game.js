@@ -100,6 +100,7 @@ var GO = {
   pool_pong: { t: 'Sink one in pool pong', w: 'Get in the pool', at: pool, r: 1.8 },
   cups: { t: 'Sink 10 cups', w: 'Pong, out back', at: function () { return GO.pong.at() }, r: 2.2 },
   dominoes: { t: 'Win a hand of dominoes', w: 'The gazebo', at: function () { return [3.6, 9.4, 'f1'] }, r: 1.8 },
+  note: { t: 'Leave a note on the fridge', w: 'The fridge by the bar, downstairs', at: function () { return [-0.94, 1.45, 'f1'] }, r: 1.6 },
   movie: { t: 'Put a movie on', w: 'The TV, downstairs', at: function () { return [-2.6, -2.2, 'f1'] }, r: 1.8 },
   burger: { t: 'Build a burger with everything', w: 'The bar, downstairs', at: function () { return [-2.55, 0.6, 'f1'] } },
   sunscreen: { t: 'Find your sunscreen', w: 'Upstairs bathroom', at: pk('sunscreen') },
@@ -118,7 +119,7 @@ var GO = {
   k_yq_atv: { out: 1 }, k_yq_swing: { out: 1 }, k_morro_kite: { out: 1 }, k_morro_garitas: { out: 1 }, k_morro_cristo: { out: 1 }, k_ic_fish: { out: 1 }, k_ic_colada: { out: 1 },
   lu_gate: { t: 'Lock the front gate', w: 'Out front', at: function () { return [-4.8, -7.6, 'f1'] } }, d5_pack: { t: 'Take a shower', w: 'Downstairs bathroom' }, d1_coffee: { t: 'Make a coffee', w: 'Upstairs kitchen' }
 };
-var ORDER = ['water', 'pong', 'burgers', 'capecodder', 'pool_pong', 'dominoes', 'beach', 'movie', 'd0_placita', 'sunscreen', 'nap', 'cups'];
+var ORDER = ['water', 'note', 'pong', 'burgers', 'capecodder', 'pool_pong', 'dominoes', 'beach', 'movie', 'd0_placita', 'sunscreen', 'nap', 'cups'];
 var track = LS.get('sjGxTrack', null), cur = null, tgt = null, dist = 0;
 function M() { return window.SJMaster }
 function open(id, any) { var q = Q(), d = q && q.get(id); if (!d || q.isDone(id)) return null; try { if (id !== track && d.when && !d.when() && !(any && M() && M().isCore(id))) return null } catch (e) { return null } return d }

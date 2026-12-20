@@ -17,6 +17,7 @@ Q.define('capecodder', { t: 'Make Patty a Cape Codder', reward: 'sticker', hint:
 Q.define('beach', { t: 'Walk to the beach', reward: 'flops', hint: '"Walk to the beach" on the 3D view. 440 m, past the bakery.' });
 Q.define('pong', { t: 'Win a game of pong', reward: 'trophy', hint: 'The table on the patio. Step up at either end.' });
 Q.define('nap', { t: 'Nap in your own bed', reward: 'coffee', hint: '"My bed" in the walk bar takes you there. Then Sleep.' });
+Q.define('note', { t: 'Leave a note on the fridge', reward: 'water', hint: 'Downstairs fridge by the bar: open it, then Notes on the door. Everyone sees it.' });
 Q.define('movie', { t: 'Put a movie on', hint: 'The TV in the downstairs living room.' });
 Q.define('pass', { t: 'Find your boarding pass', reward: 'water', hint: 'In your room. Frontier, Fri Mar 12, 6:54 AM.' });
 Q.define('burger', { t: 'Build a burger with everything on it', reward: 'chips', hint: 'The board at the west end of the bar.' });

@@ -93,7 +93,7 @@ function npcRows(game) {   /* Elo order */
   var m = npcMe(game); if (!Object.keys(m).length) npcSim(game, 60); m = npcMe(game);
   return ladder(game).filter(function (x) { return !x.me }).map(function (x) { var s = m[x.slug] || {}; return { slug: x.slug, name: x.name, color: x.color, r: x.r, p: { g: s.g || 0, w: s.w || 0, t: s.t || 0, h: s.h || 0 } } });
 }
-setInterval(function () { var r = window.SJHouse3D && SJHouse3D._R; if (r && r.walk && !document.hidden) { npcRows('pong'); npcRows('pool'); npcSim(Math.random() < 0.5 ? 'pool' : 'pong', 1) } }, 45000);
+/* (no simulated NPC games: friends' records only come from what they really played) */
 
 /* ---------- your stats (pong table + pool pong), synced so the leaderboard shows everyone's real numbers.
    localStorage sjH3Stats {slug: S}; KV lpg_<slug> = the same numbers packed (stEnc; debounced; only your own key, only once you've picked who you are).
@@ -170,11 +170,11 @@ function stBoard(cb) {   /* everyone's stats: yours from this device, the rest f
     if (p.slug === me) { if (++n === P.length) done(); return }
     stFetch(p.slug).then(function (v) { if (v) got[p.slug] = v }).catch(function () { if (stCache && stCache[p.slug]) got[p.slug] = stCache[p.slug] }).then(function () { if (++n === P.length) done() });
   });
-  function done() { stCache = got; stAt = Date.now(); cb(rows(got)) }
+  function done() { stCache = got; stAt = Date.now(); REAL = {}; rows(got).forEach(function (x) { var p = x.s && x.s.p; if (!x.me && p && p.g) REAL[x.slug] = (p.w || 0) + '–' + (p.g - (p.w || 0)) }); TAGS.forEach(function (f) { f.lq = -1 }); repaintTags(); cb(rows(got)) }
 }
 
 /* ---------- figures ---------- */
-var TAGS = [];
+var TAGS = [], REAL = {};   /* slug → their real pong W–L (synced), shown on their name tag */
 function repaintTags(slug) { TAGS.forEach(function (f) { if (f.p && (!slug || f.p.slug === slug)) f.paintTag() }) }
 setInterval(function () { repaintTags() }, 20000);
 function figGeo(r) {
@@ -202,12 +202,12 @@ function figure(r) {
   var tag = new T.Sprite(new T.SpriteMaterial({ map: tt, transparent: true, depthWrite: false })); tag.scale.set(0.56, 0.2, 1); tag.position.y = 1.97; tag.renderOrder = 4; g.add(tag);
   var f = { g: g, shirt: shirt, head: head, hair: hair, legs: legs, armL: armL, armR: armR, tag: tag, tc: tc, tt: tt, p: null, tT: 0, cT: 0, base: 0 };
   f.paintTag = function () {
-    var p = f.p; if (!p) return; var lv = lvl(p.slug), q = Math.round(lv * 20); if (f.lq === q && f.ln === p.slug) return; f.lq = q; f.ln = p.slug;
+    var p = f.p; if (!p) return; var lv = lvl(p.slug), q = Math.round(lv * 20); if (f.lq === q && f.ln === p.slug) return; f.lq = q; f.ln = p.slug; var rec = REAL[p.slug], lab = p.name + (rec ? '  ' + rec : '');
     var x = tc.getContext('2d'); x.clearRect(0, 0, 256, 92);
-    x.font = '700 30px "Outfit", system-ui, sans-serif'; var tw = Math.min(244, Math.max(132, x.measureText(p.name).width + 40));
+    x.font = '700 30px "Outfit", system-ui, sans-serif'; var tw = Math.min(250, Math.max(132, x.measureText(lab).width + 40));
     x.fillStyle = 'rgba(18,22,26,.8)'; x.beginPath(); x.roundRect ? x.roundRect(128 - tw / 2, 6, tw, 48, 24) : x.rect(128 - tw / 2, 6, tw, 48); x.fill();
     x.fillStyle = p.color; x.beginPath(); x.arc(128 - tw / 2 + 22, 30, 7, 0, Math.PI * 2); x.fill();
-    x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(p.name, 128 + 8, 31);
+    x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(lab, 128 + 8, 31, tw - 44);
     /* drunk bar: green → amber → red, under the name */
     var bw = 112, bx = 128 - bw / 2, by = 64;
     x.fillStyle = 'rgba(18,22,26,.8)'; x.beginPath(); x.roundRect ? x.roundRect(bx - 4, by - 4, bw + 8, 20, 10) : x.rect(bx - 4, by - 4, bw + 8, 20); x.fill();

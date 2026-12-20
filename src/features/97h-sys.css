@@ -128,3 +128,15 @@ body:has(.h3-stage.fs) .tg-fab{display:none}
 .hx-pic.sm{width:22px;height:22px;display:inline-block;vertical-align:-6px;margin-right:4px}
 .gi-pic{width:28px;height:28px;object-fit:contain;margin:-4px 2px -4px -4px}
 .hx-slot .hx-n{text-shadow:0 1px 3px rgba(0,0,0,.7)}
+
+/* notes on the fridge (97n-notes) */
+.nt-list{display:flex;flex-direction:column;gap:6px;max-height:min(40vh,300px);overflow:auto;margin:2px 0 8px}
+.nt-row{display:grid;grid-template-columns:10px auto 1fr auto;gap:8px;align-items:baseline;font-size:14px;line-height:1.35}
+.nt-row i{width:10px;height:10px;border-radius:50%;align-self:center}
+.nt-row b{font-weight:700;white-space:nowrap}
+.nt-row em{font-style:normal;opacity:.55;font-size:12px;white-space:nowrap}
+.nt-none{opacity:.6;margin:0}
+.nt-w{display:flex;align-items:center;gap:8px;margin:2px 0 4px}
+.nt-in{flex:1;min-width:0;min-height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:inherit;font:inherit;font-size:16px;padding:0 12px}
+.nt-in:focus{outline:2px solid #F2C14E;outline-offset:1px}
+.nt-n{opacity:.55;font-size:12px;min-width:2ch;text-align:right}

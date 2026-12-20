@@ -4,7 +4,7 @@
 var SJ = window.SJ, O = window.SJOut; if (!SJ || !O) return;
 var WALLU = -4.25, BV = 11.6, BY = 1.55, BW = 1.6, BH = 1.2, CW = 1024, CH = 768;
 var B = null, rows = null, at = 0, npc = false;   /* the board turns over every 12 s: people, then NPCs */
-setInterval(function () { var R = window.SJHouse3D && SJHouse3D._R; if (!B || !R || !R.walk || document.hidden || R.walk.beach || !window.SJGames || !SJGames.npc) return; npc = !npc; paint() }, 12000);
+/* (the NPC side is gone: every number on this board is a real person's) */
 
 O.build(function (r, T) {
   var yard = r.groups.yard, g = new T.Group(); g.name = 'gout-lboard'; yard.add(g);

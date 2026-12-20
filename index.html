@@ -4411,6 +4411,18 @@ body:has(.h3-stage.fs) .tg-fab{display:none}
 .gi-pic{width:28px;height:28px;object-fit:contain;margin:-4px 2px -4px -4px}
 .hx-slot .hx-n{text-shadow:0 1px 3px rgba(0,0,0,.7)}
 
+/* notes on the fridge (97n-notes) */
+.nt-list{display:flex;flex-direction:column;gap:6px;max-height:min(40vh,300px);overflow:auto;margin:2px 0 8px}
+.nt-row{display:grid;grid-template-columns:10px auto 1fr auto;gap:8px;align-items:baseline;font-size:14px;line-height:1.35}
+.nt-row i{width:10px;height:10px;border-radius:50%;align-self:center}
+.nt-row b{font-weight:700;white-space:nowrap}
+.nt-row em{font-style:normal;opacity:.55;font-size:12px;white-space:nowrap}
+.nt-none{opacity:.6;margin:0}
+.nt-w{display:flex;align-items:center;gap:8px;margin:2px 0 4px}
+.nt-in{flex:1;min-width:0;min-height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:inherit;font:inherit;font-size:16px;padding:0 12px}
+.nt-in:focus{outline:2px solid #F2C14E;outline-offset:1px}
+.nt-n{opacity:.55;font-size:12px;min-width:2ch;text-align:right}
+
 /* 97h-world-parkour.css */
 /* 97h-world-parkour (r3-world): the rooftops HUD. Timer chip + ↺ (back to the last flag) + a big Jump button, right side,
    above the hotbar / action pill. Only exists while you're on the rooftops (.h3-wrap.wpk). */
@@ -17164,12 +17176,13 @@ function openFridge() {
     line: function () { return 'Medalla Light ×' + stock.beer + ' · Surfside ×' + stock.surf + ' · Tito\'s, cranberry, OJ, Sprite, ginger ale, club soda, limes.' },
     chips: function () {
       return [{ k: 'beer', label: stock.beer ? 'Grab a Medalla' : 'Medalla · gone', off: !stock.beer, sw: '#1D4E9E' }, { k: 'surf', label: stock.surf ? 'Grab a Surfside' : 'Surfside · gone', off: !stock.surf, sw: '#F6E7A8' },
-        { k: 'mix', label: 'Mix a drink', pri: 1, off: cupsLeft <= 0 }, { k: 'shut', label: 'Close it' }];
+        { k: 'mix', label: 'Mix a drink', pri: 1, off: cupsLeft <= 0 }, { k: 'notes', label: 'Notes on the door' }, { k: 'shut', label: 'Close it' }];
     },
     near: function (r, W) { return atFridge(W) && SJHouse3D.facing(W, FR.u, FRONT) < 110 },   /* turned your back on it = walked off */
     pick: function (k) {
       if (k === 'shut') { I.panel.close(); return }
       if (k === 'mix') { I.panel.close(); openMix(); return }
+      if (k === 'notes') { if (window.SJNotes) SJNotes.open(); return }
       grabCan(k);
     },
     close: function () { door(false) }
@@ -18242,7 +18255,7 @@ window.SJGrill = { items: function () { return items }, flipAll: function () { i
 var SJ = window.SJ, O = window.SJOut; if (!SJ || !O) return;
 var WALLU = -4.25, BV = 11.6, BY = 1.55, BW = 1.6, BH = 1.2, CW = 1024, CH = 768;
 var B = null, rows = null, at = 0, npc = false;   /* the board turns over every 12 s: people, then NPCs */
-setInterval(function () { var R = window.SJHouse3D && SJHouse3D._R; if (!B || !R || !R.walk || document.hidden || R.walk.beach || !window.SJGames || !SJGames.npc) return; npc = !npc; paint() }, 12000);
+/* (the NPC side is gone: every number on this board is a real person's) */
 
 O.build(function (r, T) {
   var yard = r.groups.yard, g = new T.Group(); g.name = 'gout-lboard'; yard.add(g);
@@ -18514,7 +18527,6 @@ function openPicker(e) {
     html: function () { return picker.lad ? lbHtml() : '' },
     chips: function () {
       var c = [{ k: 'team', label: 'Team 21 · 3 v 3', pri: 1 }, { k: 'duo', label: '2 v 2 · 10 cups', pri: 1 }, { k: 'solo', label: 'Solo 10 · 1 v 1', pri: 1 }, { k: 'king', label: 'King of the table', pri: 1 }, { k: 'faces', label: 'New faces' }, { k: 'pool', label: 'Pool pong →' }, { k: 'lad', label: picker.lad ? 'Lineup' : 'Leaderboard' }, { k: 'rules', label: picker.rules ? 'Lineup' : 'House rules', on: !!picker.rules }];
-      if (picker.lad) c.unshift({ k: 'lb1', label: 'People', on: picker.lad === 1 }, { k: 'lb2', label: 'NPCs', on: picker.lad === 2 });
       var up = above(); if (picker.lad === 1 && up) c.splice(2, 0, { k: 'chal', label: 'Challenge ' + up.name + ' · 1 v 1', pri: 1 });
       if (GM && GM.phase !== 'over') c.unshift({ k: 'keep', label: 'Keep playing' }), c.push({ k: 'quit', label: 'Quit game' });
       return c;
@@ -19526,7 +19538,7 @@ function npcRows(game) {   /* Elo order */
   var m = npcMe(game); if (!Object.keys(m).length) npcSim(game, 60); m = npcMe(game);
   return ladder(game).filter(function (x) { return !x.me }).map(function (x) { var s = m[x.slug] || {}; return { slug: x.slug, name: x.name, color: x.color, r: x.r, p: { g: s.g || 0, w: s.w || 0, t: s.t || 0, h: s.h || 0 } } });
 }
-setInterval(function () { var r = window.SJHouse3D && SJHouse3D._R; if (r && r.walk && !document.hidden) { npcRows('pong'); npcRows('pool'); npcSim(Math.random() < 0.5 ? 'pool' : 'pong', 1) } }, 45000);
+/* (no simulated NPC games: friends' records only come from what they really played) */
 
 /* ---------- your stats (pong table + pool pong), synced so the leaderboard shows everyone's real numbers.
    localStorage sjH3Stats {slug: S}; KV lpg_<slug> = the same numbers packed (stEnc; debounced; only your own key, only once you've picked who you are).
@@ -19603,11 +19615,11 @@ function stBoard(cb) {   /* everyone's stats: yours from this device, the rest f
     if (p.slug === me) { if (++n === P.length) done(); return }
     stFetch(p.slug).then(function (v) { if (v) got[p.slug] = v }).catch(function () { if (stCache && stCache[p.slug]) got[p.slug] = stCache[p.slug] }).then(function () { if (++n === P.length) done() });
   });
-  function done() { stCache = got; stAt = Date.now(); cb(rows(got)) }
+  function done() { stCache = got; stAt = Date.now(); REAL = {}; rows(got).forEach(function (x) { var p = x.s && x.s.p; if (!x.me && p && p.g) REAL[x.slug] = (p.w || 0) + '–' + (p.g - (p.w || 0)) }); TAGS.forEach(function (f) { f.lq = -1 }); repaintTags(); cb(rows(got)) }
 }
 
 /* ---------- figures ---------- */
-var TAGS = [];
+var TAGS = [], REAL = {};   /* slug → their real pong W–L (synced), shown on their name tag */
 function repaintTags(slug) { TAGS.forEach(function (f) { if (f.p && (!slug || f.p.slug === slug)) f.paintTag() }) }
 setInterval(function () { repaintTags() }, 20000);
 function figGeo(r) {
@@ -19635,12 +19647,12 @@ function figure(r) {
   var tag = new T.Sprite(new T.SpriteMaterial({ map: tt, transparent: true, depthWrite: false })); tag.scale.set(0.56, 0.2, 1); tag.position.y = 1.97; tag.renderOrder = 4; g.add(tag);
   var f = { g: g, shirt: shirt, head: head, hair: hair, legs: legs, armL: armL, armR: armR, tag: tag, tc: tc, tt: tt, p: null, tT: 0, cT: 0, base: 0 };
   f.paintTag = function () {
-    var p = f.p; if (!p) return; var lv = lvl(p.slug), q = Math.round(lv * 20); if (f.lq === q && f.ln === p.slug) return; f.lq = q; f.ln = p.slug;
+    var p = f.p; if (!p) return; var lv = lvl(p.slug), q = Math.round(lv * 20); if (f.lq === q && f.ln === p.slug) return; f.lq = q; f.ln = p.slug; var rec = REAL[p.slug], lab = p.name + (rec ? '  ' + rec : '');
     var x = tc.getContext('2d'); x.clearRect(0, 0, 256, 92);
-    x.font = '700 30px "Outfit", system-ui, sans-serif'; var tw = Math.min(244, Math.max(132, x.measureText(p.name).width + 40));
+    x.font = '700 30px "Outfit", system-ui, sans-serif'; var tw = Math.min(250, Math.max(132, x.measureText(lab).width + 40));
     x.fillStyle = 'rgba(18,22,26,.8)'; x.beginPath(); x.roundRect ? x.roundRect(128 - tw / 2, 6, tw, 48, 24) : x.rect(128 - tw / 2, 6, tw, 48); x.fill();
     x.fillStyle = p.color; x.beginPath(); x.arc(128 - tw / 2 + 22, 30, 7, 0, Math.PI * 2); x.fill();
-    x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(p.name, 128 + 8, 31);
+    x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(lab, 128 + 8, 31, tw - 44);
     /* drunk bar: green → amber → red, under the name */
     var bw = 112, bx = 128 - bw / 2, by = 64;
     x.fillStyle = 'rgba(18,22,26,.8)'; x.beginPath(); x.roundRect ? x.roundRect(bx - 4, by - 4, bw + 8, 20, 10) : x.rect(bx - 4, by - 4, bw + 8, 20); x.fill();
@@ -21919,6 +21931,7 @@ Q.define('capecodder', { t: 'Make Patty a Cape Codder', reward: 'sticker', hint:
 Q.define('beach', { t: 'Walk to the beach', reward: 'flops', hint: '"Walk to the beach" on the 3D view. 440 m, past the bakery.' });
 Q.define('pong', { t: 'Win a game of pong', reward: 'trophy', hint: 'The table on the patio. Step up at either end.' });
 Q.define('nap', { t: 'Nap in your own bed', reward: 'coffee', hint: '"My bed" in the walk bar takes you there. Then Sleep.' });
+Q.define('note', { t: 'Leave a note on the fridge', reward: 'water', hint: 'Downstairs fridge by the bar: open it, then Notes on the door. Everyone sees it.' });
 Q.define('movie', { t: 'Put a movie on', hint: 'The TV in the downstairs living room.' });
 Q.define('pass', { t: 'Find your boarding pass', reward: 'water', hint: 'In your room. Frontier, Fri Mar 12, 6:54 AM.' });
 Q.define('burger', { t: 'Build a burger with everything on it', reward: 'chips', hint: 'The board at the west end of the bar.' });
@@ -22987,6 +23000,12 @@ function build(r) {
   var ghost = new T.Group(), ghM = new T.MeshBasicMaterial({ color: '#F2B544', transparent: true, opacity: 0.42, depthWrite: false }); mats.push(ghM);
   var ghB = new T.CylinderGeometry(0.22, 0.26, 1.15, 10); ghB.translate(0, 0.6, 0); var ghH = new T.SphereGeometry(0.2, 10, 8); ghH.translate(0, 1.45, 0); geos.push(ghB, ghH);
   ghost.add(new T.Mesh(ghB, ghM)); ghost.add(new T.Mesh(ghH, ghM)); ghost.visible = false; G.add(ghost);
+  /* a friend's best run: their colour, their name over it */
+  var fghost = new T.Group(), fgM = new T.MeshBasicMaterial({ color: '#E8705A', transparent: true, opacity: 0.55, depthWrite: false }); mats.push(fgM);
+  fghost.add(new T.Mesh(ghB, fgM)); fghost.add(new T.Mesh(ghH, fgM));
+  var fgC = document.createElement('canvas'); fgC.width = 256; fgC.height = 64; var fgT = new T.CanvasTexture(fgC); fgT.colorSpace = T.SRGBColorSpace;
+  var fgS = new T.Sprite(new T.SpriteMaterial({ map: fgT, transparent: true, depthWrite: false, fog: false })); fgS.scale.set(1.2, 0.3, 1); fgS.position.y = 2.05; fgS.renderOrder = 4; fghost.add(fgS); mats.push(fgS.material);
+  fghost.visible = false; G.add(fghost);
 
   /* sky dome + sun disc; colours set per palette */
   var sky = new T.Mesh(new T.SphereGeometry(1500, 24, 12), new T.MeshBasicMaterial({ vertexColors: true, side: T.BackSide, fog: false, depthWrite: false })); geos.push(sky.geometry); mats.push(sky.material);
@@ -23028,7 +23047,7 @@ function build(r) {
     },
     night: function () { },
     dispose: function () { geos.forEach(function (g) { g.dispose() }); mats.forEach(function (m) { if (m.map) m.map.dispose(); m.dispose() }); r.root.remove(G) },
-    fog: fog, bg: bg, palette: palette, flags: flags, penOn: penOn, penOff: penOff, gems: gems, ghost: ghost, local: L
+    fog: fog, bg: bg, palette: palette, flags: flags, penOn: penOn, penOff: penOff, gems: gems, ghost: ghost, fghost: fghost, fgM: fgM, fgC: fgC, fgT: fgT, local: L
   };
   return B;
 }
@@ -23090,7 +23109,7 @@ function flagsTo(n) { P && P.flags.forEach(function (f, i) { if (i) f.material =
 function resetRun() { PS.run = null; PS.done = false; PS.cp = 0; PS.prac = 0; PS.tim = 0; PS.gh = null; flagsTo(0); paintHud(true) }
 function startRun(mode, k, now) {
   PS.run = { mode: mode, stage: k, t0: now, seg: now, splits: [] }; PS.done = false;
-  if (mode === 'full') { PS.gh = []; PS.ghT = 0; var g = store(GSK)[me()]; PS.ghost = g && g.s ? g.s.split(',').map(Number) : null } else { PS.gh = null; PS.ghost = null }
+  if (mode === 'full') { PS.gh = []; PS.ghT = 0; var g = store(GSK)[me()]; PS.ghost = g && g.s ? g.s.split(',').map(Number) : null; PS.fghost = FG ? FG.s : null; if (FG) I.say('Racing ' + FG.name + '\'s ghost · ' + fmt(FG.ms), 1800) } else { PS.gh = null; PS.ghost = null; PS.fghost = null }
   paintHud(true);
 }
 function split(i, now) {
@@ -23111,14 +23130,49 @@ function hitFlag(i, now) {
   paintHud(true);
 }
 /* the best rooftop run of anyone else (synced): what you're chasing */
-var OTH = null;
-function roofLoad() { try { var G = window.SJGames; G && G.stats && G.stats.board(function (rs) { OTH = rs.filter(function (x) { return !x.me && x.s && x.s.x && x.s.x.roof }).sort(function (a, b) { return a.s.x.roof - b.s.x.roof })[0] || null }) } catch (e) { } }
+var OTH = null, FG = null;   /* FG: the friend ghost you race, {slug, name, color, ms, s: [x,y,z… at 10 Hz, 0.1 m]} */
+/* ghosts in the shared store (97n-notes SJShare, chunked): "2|ms|step|x0,y0,z0|" then one char per axis per sample, each the
+   change since the last sample (0.1 m units, −32…31), sampled every `step` × 100 ms. */
+var GA = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+function ghostEnc(ms, a) {
+  for (var step = 2; step <= 8; step *= 2) {
+    var n = Math.floor(a.length / 3), cur = [a[0], a[1], a[2]], out = '';
+    for (var i = step; i < n; i += step) for (var k = 0; k < 3; k++) { var d = Math.max(-32, Math.min(31, a[i * 3 + k] - cur[k])); cur[k] += d; out += GA[d + 32] }
+    var s = '2|' + ms + '|' + step + '|' + a[0] + ',' + a[1] + ',' + a[2] + '|' + out;
+    if (s.length <= 190 * 14) return s;
+  }
+  return null;
+}
+function ghostDec(s) {
+  var m = /^2\|(\d+)\|(\d+)\|(-?\d+),(-?\d+),(-?\d+)\|([A-Za-z0-9_-]*)$/.exec(s || ''); if (!m) return null;
+  var step = +m[2], cur = [+m[3], +m[4], +m[5]], pts = [cur.slice()], d = m[6];
+  for (var i = 0; i + 2 < d.length; i += 3) { for (var k = 0; k < 3; k++) cur[k] += GA.indexOf(d[i + k]) - 32; pts.push(cur.slice()) }
+  var out = []; for (var j = 0; j < pts.length - 1; j++) for (var t = 0; t < step; t++) for (var q = 0; q < 3; q++) out.push(Math.round(pts[j][q] + (pts[j + 1][q] - pts[j][q]) * t / step));
+  out.push.apply(out, pts[pts.length - 1]); return { ms: +m[1], s: out };
+}
+function ghostUp() {   /* your best run → the shared store, once per PB */
+  var who = SJ.who && SJ.who(), g = store(GSK)[me()], X = window.SJShare; if (!who || !g || !g.s || !X) return;
+  if ((store('sjParkourGhostUp')[who] || 0) === g.ms) return;
+  var e = ghostEnc(g.ms, g.s.split(',').map(Number)); if (!e) return;
+  X.putBig('lpk_' + who, e).then(function (ok) { if (!ok) return; var u = store('sjParkourGhostUp'); u[who] = g.ms; try { localStorage.setItem('sjParkourGhostUp', JSON.stringify(u)) } catch (x) { } });
+}
+function ghostDown(list) {   /* the fastest friend who has a ghost saved */
+  var X = window.SJShare; if (!X || !list.length) return; var x = list[0];
+  X.getBig('lpk_' + x.slug).then(function (s) { var d = s && ghostDec(s); if (!d) return ghostDown(list.slice(1)); setFG({ slug: x.slug, name: x.name, color: x.color || '#E8705A', ms: d.ms, s: d.s }) }).catch(function () { ghostDown(list.slice(1)) });
+}
+function setFG(f) {
+  FG = f; if (!P) return; P.fgM.color.set(f.color);
+  var x = P.fgC.getContext('2d'); x.clearRect(0, 0, 256, 64); x.font = '700 30px "Outfit", system-ui, sans-serif'; var lab = f.name + ' · ' + fmt(f.ms), w = Math.min(250, x.measureText(lab).width + 30);
+  x.fillStyle = 'rgba(18,22,26,.75)'; x.beginPath(); x.roundRect ? x.roundRect(128 - w / 2, 8, w, 48, 24) : x.rect(128 - w / 2, 8, w, 48); x.fill();
+  x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(lab, 128, 33, 236); P.fgT.needsUpdate = true;
+}
+function roofLoad() { ghostUp(); try { var G = window.SJGames, asked = 0; G && G.stats && G.stats.board(function (rs) { var L = rs.filter(function (x) { return !x.me && x.s && x.s.x && x.s.x.roof }).sort(function (a, b) { return a.s.x.roof - b.s.x.roof }); OTH = L[0] || null; if (L.length && !asked && !(FG && FG.slug === L[0].slug)) { asked = 1; ghostDown(L) } }) } catch (e) { } }
 function roofRec(ms) { if (!OTH) return ''; var t = OTH.s.x.roof; return ms < t ? ' Fastest in the house.' : ' ' + OTH.name + ' has the record: ' + fmt(t) + '.' }
 function finish(now) {
   var R0 = PS.run, s = split(7, now), m = mine(), ms = Math.round(now - R0.t0), old = m.best, oldSplits = (m.bsplits || []).slice(), pb = old == null || ms < old;
   m.runs = (m.runs || 0) + 1; if (pb) { m.best = ms; m.bsplits = R0.splits.slice() } saveMine(m);
-  if (pb && PS.gh && PS.gh.length) { var gs = store(GSK); gs[me()] = { ms: ms, s: PS.gh.join(',') }; try { localStorage.setItem(GSK, JSON.stringify(gs)) } catch (e) { } }
-  PS.run = null; PS.done = true; PS.gh = null; if (P) P.ghost.visible = false;
+  if (pb && PS.gh && PS.gh.length) { var gs = store(GSK); gs[me()] = { ms: ms, s: PS.gh.join(',') }; try { localStorage.setItem(GSK, JSON.stringify(gs)) } catch (e) { } ghostUp() }
+  PS.run = null; PS.done = true; PS.gh = null; if (P) { P.ghost.visible = false; P.fghost.visible = false }
   var n = Object.keys(m.got).length;
   try { window.SJQuest && SJQuest.progress('rooftops'); if (ms < FAST_MS) SJQuest.progress('rooftopsfast'); if (ms < 135000 && window.SJMaster) SJMaster.hit('m_roof', 1) } catch (e) { }
   try { document.dispatchEvent(new CustomEvent('sj:world', { detail: { id: 'parkour', ev: 'finish', ms: ms, best: m.best, splits: R0.splits.slice() } })) } catch (e) { }
@@ -23175,9 +23229,9 @@ function grab(g) {
   paintHud(true);
 }
 function paintGems() { if (!P) return; var m = mine(); P.gems.forEach(function (g) { var got = !!m.got[g.g.id]; g.m.visible = !got; g.h.visible = !got }) }
-function ghostPose(now) {
-  var g = P && P.ghost; if (!g) return;
-  var s = PS.ghost, R0 = PS.run; if (!s || !R0 || R0.mode !== 'full') { g.visible = false; return }
+function ghostPose(now) { if (!P) return; pose1(P.ghost, PS.ghost, now); pose1(P.fghost, PS.fghost, now) }
+function pose1(g, s, now) {
+  var R0 = PS.run; if (!g) return; if (!s || !R0 || R0.mode !== 'full') { g.visible = false; return }
   var f = (now - R0.t0) / 100, i = Math.floor(f), n = s.length / 3; if (i >= n - 1) { g.visible = false; return }
   var a = f - i, x = (s[i * 3] + (s[i * 3 + 3] - s[i * 3]) * a) / 10, y = (s[i * 3 + 1] + (s[i * 3 + 4] - s[i * 3 + 1]) * a) / 10, z = (s[i * 3 + 2] + (s[i * 3 + 5] - s[i * 3 + 2]) * a) / 10;
   g.position.set(x, z, -y); g.visible = true;
@@ -26172,6 +26226,147 @@ window.SJFrogs = {
 };
 
 })();
+/* 97n-notes.js */
+;(function(){
+/* 97n-notes: real friends in the house, part 1 — notes on the downstairs fridge, plus the shared-store helpers the
+   rooftop ghosts (97h-world-parkour) use.
+   - Everyone gets one note (≤ 80 characters), stuck on the fridge door in their colour. The newest six show on the door;
+     "Notes on the door" in the fridge sheet lists all of them and lets you write or take down yours.
+   - Store: the same free KV store as the votes. lpn_<slug> = base64url({t, at}). Big values (ghosts) are chunked like the
+     inbox: <key> = "<chunks>-<fnv32>", <key>_<i> = ≤190 chars each, chunks first, header last.
+   - Reads are cached 2 min and only happen in the walk. Guests can read, not write.
+   API window.SJShare {get, put, getBig, putBig, b64e, b64d}, window.SJNotes {open, all, load}. */
+var SJ = window.SJ, H = window.SJHouse3D; if (!SJ || !H || !SJ.T || !SJ.T.votes_store) return;
+var KV = SJ.T.votes_store, esc = SJ.esc, MAXT = 80, CH = 190, MAXCH = 14;
+
+/* ---------- shared store ---------- */
+function kvf(u, o) { return (SJ.kvFetch || fetch)(u, o) }
+function wait(ms) { return new Promise(function (r) { setTimeout(r, ms) }) }
+function b64e(s) { return btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '') }
+function b64d(s) { try { s = String(s || '').replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return decodeURIComponent(escape(atob(s))) } catch (e) { return null } }
+function fnv(s) { var h = 0x811c9dc5; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0 } return h.toString(36) }
+function get(key, tries) {
+  tries = tries || 3;
+  return kvf(KV.base + '/GetValue/' + KV.app + '/' + encodeURIComponent(key), { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json() })
+    .then(function (v) { return typeof v === 'string' ? v : '' })
+    .catch(function (e) { if (tries > 1) return wait(450 * (4 - tries)).then(function () { return get(key, tries - 1) }); throw e });
+}
+function put(key, val) { return fetch(KV.base + '/UpdateValue/' + KV.app + '/' + encodeURIComponent(key) + '/' + val, { method: 'POST', mode: 'no-cors' }).catch(function () { }) }
+/* a long URL-safe string → chunks (null if it's too big) */
+function putBig(key, s) {
+  var n = Math.ceil(s.length / CH); if (!n || n > MAXCH) return Promise.resolve(false);
+  var ps = []; for (var i = 0; i < n; i++) ps.push(put(key + '_' + i, s.slice(i * CH, (i + 1) * CH)));
+  return Promise.all(ps).then(function () { return wait(500) }).then(function () { return put(key, n + '-' + fnv(s)) }).then(function () { return true });
+}
+function getBig(key) {
+  return get(key).then(function (h) {
+    var m = /^(\d{1,2})-([0-9a-z]{1,8})$/.exec(h || ''); if (!m) return null;
+    var n = +m[1], ps = []; for (var i = 0; i < n; i++) ps.push(get(key + '_' + i));
+    return Promise.all(ps).then(function (a) { var s = a.join(''); return fnv(s) === m[2] ? s : null });
+  });
+}
+window.SJShare = { get: get, put: put, getBig: getBig, putBig: putBig, b64e: b64e, b64d: b64d };
+
+/* ---------- notes ---------- */
+function me() { return SJ.who && SJ.who() }
+function people() { return (SJ.T.people || []).map(function (p) { return { slug: p.slug, name: p.name, color: (SJ.PBY && SJ.PBY[p.slug] && SJ.PBY[p.slug].color) || p.color || '#888' } }) }
+var NOTES = SJ.LS.get('sjNotesCache', {}) || {}, at = 0, loading = null;
+function load(force) {
+  if (loading) return loading; if (!force && Date.now() - at < 120000) return Promise.resolve(NOTES);
+  at = Date.now(); var got = {};
+  loading = Promise.all(people().map(function (p) {
+    return get('lpn_' + p.slug).then(function (v) { var j = null; try { j = JSON.parse(b64d(v) || 'null') } catch (e) { } if (j && typeof j.t === 'string' && j.t.trim()) got[p.slug] = { t: j.t.slice(0, MAXT), at: +j.at || 0 } })
+      .catch(function () { if (NOTES[p.slug]) got[p.slug] = NOTES[p.slug] });
+  })).then(function () {
+    var mine = me(); if (mine && NOTES[mine] && NOTES[mine].pend) got[mine] = NOTES[mine];   /* yours, just written: the store can lag a few seconds */
+    NOTES = got; SJ.LS.set('sjNotesCache', NOTES); loading = null; paintDoor(); if (P()) SJIn.panel.paint(); return NOTES;
+  });
+  return loading;
+}
+function list() { var P0 = people(); return P0.filter(function (p) { return NOTES[p.slug] }).map(function (p) { return { p: p, t: NOTES[p.slug].t, at: NOTES[p.slug].at } }).sort(function (a, b) { return b.at - a.at }) }
+function save(text) {
+  var s = me(); if (!s) return false; text = String(text || '').replace(/\s+/g, ' ').trim().slice(0, MAXT);
+  var v = text ? b64e(JSON.stringify({ t: text, at: Date.now() })) : '';
+  if (v.length > 200) { text = text.slice(0, 40); v = b64e(JSON.stringify({ t: text, at: Date.now() })) }   /* lots of emoji: shorter */
+  if (text) NOTES[s] = { t: text, at: Date.now(), pend: 1 }; else delete NOTES[s];
+  SJ.LS.set('sjNotesCache', NOTES); put('lpn_' + s, v || '-'); paintDoor();
+  setTimeout(function () { if (NOTES[s]) delete NOTES[s].pend }, 15000);
+  return true;
+}
+
+/* ---------- the fridge door ---------- */
+var D = null;   /* { r, c, t, m } */
+function lighten(hex, k) { var n = parseInt(String(hex).slice(1), 16) || 0x888888, r = n >> 16, g = (n >> 8) & 255, b = n & 255; return 'rgb(' + [r, g, b].map(function (x) { return Math.round(x + (255 - x) * k) }).join(',') + ')' }
+function wrap(x, s, w, max) { var words = s.split(' '), L = [], cur = ''; words.forEach(function (wd) { var t = cur ? cur + ' ' + wd : wd; if (x.measureText(t).width > w && cur) { L.push(cur); cur = wd } else cur = t }); if (cur) L.push(cur); if (L.length > max) { L = L.slice(0, max); L[max - 1] = L[max - 1].replace(/.{0,2}$/, '…') } return L }
+function paintDoor() {
+  if (!D) return; var c = D.c, x = c.getContext('2d'), W = c.width, N = list().slice(0, 6), SANS = '"Outfit", system-ui, sans-serif';
+  x.clearRect(0, 0, W, W);
+  var slots = N.length ? N : [{ p: { name: 'You', color: '#F2C14E' }, t: 'Leave a note. Everyone sees it.', blank: 1 }];
+  slots.forEach(function (n, i) {
+    var col = i % 2, row = (i / 2) | 0, sw = 232, sx = 12 + col * 256, sy = 10 + row * 166, rot = ((i * 37) % 7 - 3) * 0.012;
+    x.save(); x.translate(sx + sw / 2, sy + 76); x.rotate(rot); x.translate(-sw / 2, -76);
+    x.fillStyle = 'rgba(0,0,0,.18)'; x.fillRect(4, 6, sw, 150);
+    x.fillStyle = n.blank ? '#FFE27A' : lighten(n.p.color, 0.62); x.fillRect(0, 0, sw, 150);
+    x.fillStyle = 'rgba(0,0,0,.07)'; x.fillRect(0, 0, sw, 14);
+    x.fillStyle = '#1E232B'; x.textBaseline = 'top'; x.font = '800 24px ' + SANS; x.fillText(n.blank ? 'Notes' : n.p.name, 14, 20, sw - 28);
+    x.font = '600 21px ' + SANS; wrap(x, n.t, sw - 28, 4).forEach(function (l, k) { x.fillText(l, 14, 52 + k * 24) });
+    x.restore();
+  });
+  D.t.needsUpdate = true; H.req();
+}
+function attach(r) {
+  if (D && D.r === r) return; var fr = null;
+  /* the bar fridge's own door (97g-in-bar swaps FURN's box for a working fridge); the notes swing open with it */
+  var gf = r.root.getObjectByName('giFridge'); if (gf) gf.traverse(function (o) { var q = o.geometry && o.geometry.parameters; if (!fr && o.isMesh && q && q.depth === 0.05 && Math.abs(q.height - 0.99) < 0.01) fr = o });
+  if (!fr) return; var T = r.T, c = document.createElement('canvas'); c.width = c.height = 512;
+  var t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4;
+  var m = new T.Mesh(new T.PlaneGeometry(0.46, 0.46), new T.MeshBasicMaterial({ map: t, transparent: true, toneMapped: false }));
+  m.position.set(0.1, 0.2, 0.0262); fr.add(m);   /* upper door, above the "Pay Noah" sticky (97f-screens) */
+  D = { r: r, c: c, t: t, m: m }; paintDoor();
+}
+H.hook(function (r) { if (r.walk && !r.walk.beach && (!D || D.r !== r)) { attach(r); load(false) } return false });
+setInterval(function () { var r = H._R; if (r && r.walk && !r.walk.beach && !document.hidden) load(false) }, 120000);
+document.addEventListener('sj:who', function () { paintDoor() });
+
+/* ---------- the sheet ---------- */
+function P() { return window.SJIn && SJIn.panel && SJIn.panel.id === 'notes' }
+function ago(ms) { var m = Math.round((Date.now() - ms) / 60000); return m < 2 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : Math.round(m / 1440) + ' d ago' }
+function open() {
+  if (!window.SJIn || !SJIn.panel) return; load(true);
+  SJIn.panel.open('notes', {
+    title: 'Notes on the fridge',
+    line: function () { var n = list().length; return me() ? (n ? n + ' up. One each, 80 characters. Everyone sees them.' : 'Nothing up yet. One each, 80 characters. Everyone sees them.') : 'Pick your name to leave one.' },
+    html: function () {
+      var mine = me(), L = list(), h = '<div class="nt-list">' + (L.length ? L.map(function (n) { return '<div class="nt-row"><i style="background:' + esc(n.p.color) + '"></i><b>' + esc(n.p.slug === mine ? 'You' : n.p.name) + '</b><span>' + esc(n.t) + '</span><em>' + (n.at ? ago(n.at) : '') + '</em></div>' }).join('') : '<p class="nt-none">Empty fridge door.</p>') + '</div>';
+      if (mine) h += '<label class="nt-w"><input class="nt-in" type="text" maxlength="' + MAXT + '" placeholder="Your note" autocomplete="off" enterkeyhint="done"><small class="nt-n">' + MAXT + '</small></label>';
+      return h;
+    },
+    chips: function () { var s = me(); return s ? [{ k: 'save', label: NOTES[s] ? 'Replace mine' : 'Stick it up', pri: 1 }].concat(NOTES[s] ? [{ k: 'del', label: 'Take mine down' }] : []).concat([{ k: 'back', label: 'Close' }]) : [{ k: 'back', label: 'Close' }] },
+    near: function (r, W) { return W && W.lvl === 'f1' && Math.hypot(W.u + 0.94, W.v - 1.6) < 2.6 },
+    pick: function (k) {
+      var inp = document.querySelector('.gi-panel .nt-in');
+      if (k === 'back') { SJIn.panel.close(); return }
+      if (k === 'del') { save(''); SJIn.panel.paint(); SJIn.say && SJIn.say('Taken down.', 1400); return }
+      if (k === 'save') { var v = inp && inp.value.trim(); if (!v) { if (inp) inp.focus(); return } save(v); if (inp) inp.value = ''; SJIn.panel.paint(); SJIn.say && SJIn.say('On the fridge.', 1400); try { window.SJQuest && SJQuest.done('note') } catch (e) { } }
+    }
+  });
+  setTimeout(function () { var inp = document.querySelector('.gi-panel .nt-in'); if (inp && NOTES[me()]) inp.value = NOTES[me()].t; upd() }, 30);
+}
+function upd() { var inp = document.querySelector('.gi-panel .nt-in'), n = document.querySelector('.gi-panel .nt-n'); if (inp && n) n.textContent = String(MAXT - inp.value.length) }
+/* typing in the note box: keys go to the box, not to walking; Enter saves */
+['keydown', 'keyup', 'keypress'].forEach(function (t) {
+  document.addEventListener(t, function (e) {
+    if (!e.target || !e.target.classList || !e.target.classList.contains('nt-in')) return;
+    if (t === 'keydown' && e.key === 'Enter') { e.preventDefault(); var b = document.querySelector('.gi-panel .gi-chip[data-k="save"]'); if (b) b.click() }
+    if (e.key !== 'Escape') e.stopPropagation();
+  }, true);
+});
+document.addEventListener('input', function (e) { if (e.target && e.target.classList && e.target.classList.contains('nt-in')) upd() }, true);
+
+window.SJNotes = { open: open, all: function () { return list() }, load: load, save: save };
+
+})();
 /* 97p-booked.js */
 ;(function(){
 /* 97p-booked: Griffin's "booked" ticks are shared (systems 2.1). No redeploy to show Booked for all 12.
@@ -26872,6 +27067,7 @@ var GO = {
   pool_pong: { t: 'Sink one in pool pong', w: 'Get in the pool', at: pool, r: 1.8 },
   cups: { t: 'Sink 10 cups', w: 'Pong, out back', at: function () { return GO.pong.at() }, r: 2.2 },
   dominoes: { t: 'Win a hand of dominoes', w: 'The gazebo', at: function () { return [3.6, 9.4, 'f1'] }, r: 1.8 },
+  note: { t: 'Leave a note on the fridge', w: 'The fridge by the bar, downstairs', at: function () { return [-0.94, 1.45, 'f1'] }, r: 1.6 },
   movie: { t: 'Put a movie on', w: 'The TV, downstairs', at: function () { return [-2.6, -2.2, 'f1'] }, r: 1.8 },
   burger: { t: 'Build a burger with everything', w: 'The bar, downstairs', at: function () { return [-2.55, 0.6, 'f1'] } },
   sunscreen: { t: 'Find your sunscreen', w: 'Upstairs bathroom', at: pk('sunscreen') },
@@ -26890,7 +27086,7 @@ var GO = {
   k_yq_atv: { out: 1 }, k_yq_swing: { out: 1 }, k_morro_kite: { out: 1 }, k_morro_garitas: { out: 1 }, k_morro_cristo: { out: 1 }, k_ic_fish: { out: 1 }, k_ic_colada: { out: 1 },
   lu_gate: { t: 'Lock the front gate', w: 'Out front', at: function () { return [-4.8, -7.6, 'f1'] } }, d5_pack: { t: 'Take a shower', w: 'Downstairs bathroom' }, d1_coffee: { t: 'Make a coffee', w: 'Upstairs kitchen' }
 };
-var ORDER = ['water', 'pong', 'burgers', 'capecodder', 'pool_pong', 'dominoes', 'beach', 'movie', 'd0_placita', 'sunscreen', 'nap', 'cups'];
+var ORDER = ['water', 'note', 'pong', 'burgers', 'capecodder', 'pool_pong', 'dominoes', 'beach', 'movie', 'd0_placita', 'sunscreen', 'nap', 'cups'];
 var track = LS.get('sjGxTrack', null), cur = null, tgt = null, dist = 0;
 function M() { return window.SJMaster }
 function open(id, any) { var q = Q(), d = q && q.get(id); if (!d || q.isDone(id)) return null; try { if (id !== track && d.when && !d.when() && !(any && M() && M().isCore(id))) return null } catch (e) { return null } return d }

@@ -171,12 +171,13 @@ function openFridge() {
     line: function () { return 'Medalla Light ×' + stock.beer + ' · Surfside ×' + stock.surf + ' · Tito\'s, cranberry, OJ, Sprite, ginger ale, club soda, limes.' },
     chips: function () {
       return [{ k: 'beer', label: stock.beer ? 'Grab a Medalla' : 'Medalla · gone', off: !stock.beer, sw: '#1D4E9E' }, { k: 'surf', label: stock.surf ? 'Grab a Surfside' : 'Surfside · gone', off: !stock.surf, sw: '#F6E7A8' },
-        { k: 'mix', label: 'Mix a drink', pri: 1, off: cupsLeft <= 0 }, { k: 'shut', label: 'Close it' }];
+        { k: 'mix', label: 'Mix a drink', pri: 1, off: cupsLeft <= 0 }, { k: 'notes', label: 'Notes on the door' }, { k: 'shut', label: 'Close it' }];
     },
     near: function (r, W) { return atFridge(W) && SJHouse3D.facing(W, FR.u, FRONT) < 110 },   /* turned your back on it = walked off */
     pick: function (k) {
       if (k === 'shut') { I.panel.close(); return }
       if (k === 'mix') { I.panel.close(); openMix(); return }
+      if (k === 'notes') { if (window.SJNotes) SJNotes.open(); return }
       grabCan(k);
     },
     close: function () { door(false) }

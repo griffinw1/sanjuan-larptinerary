@@ -204,7 +204,6 @@ function openPicker(e) {
     html: function () { return picker.lad ? lbHtml() : '' },
     chips: function () {
       var c = [{ k: 'team', label: 'Team 21 · 3 v 3', pri: 1 }, { k: 'duo', label: '2 v 2 · 10 cups', pri: 1 }, { k: 'solo', label: 'Solo 10 · 1 v 1', pri: 1 }, { k: 'king', label: 'King of the table', pri: 1 }, { k: 'faces', label: 'New faces' }, { k: 'pool', label: 'Pool pong →' }, { k: 'lad', label: picker.lad ? 'Lineup' : 'Leaderboard' }, { k: 'rules', label: picker.rules ? 'Lineup' : 'House rules', on: !!picker.rules }];
-      if (picker.lad) c.unshift({ k: 'lb1', label: 'People', on: picker.lad === 1 }, { k: 'lb2', label: 'NPCs', on: picker.lad === 2 });
       var up = above(); if (picker.lad === 1 && up) c.splice(2, 0, { k: 'chal', label: 'Challenge ' + up.name + ' · 1 v 1', pri: 1 });
       if (GM && GM.phase !== 'over') c.unshift({ k: 'keep', label: 'Keep playing' }), c.push({ k: 'quit', label: 'Quit game' });
       return c;
