@@ -14702,7 +14702,7 @@ mark();
    from the trip plan; the answer comes back here. Relay: ntfy.sh (CORS-open, caches 12 h), topics below. The Mac side
    is ~/code/sanjuan-ask/ask_daemon.py (private, not in this repo).
      sjask-<k>-q  we post {id, who, q, t}        sjask-<k>-a  the Mac posts {id, who, a} or {id, err}
-     sjask-<k>-hb the Mac posts every 2 min, so we can say whether it's awake
+     sjask-<k>-hb the Mac posts every 15 min (ntfy.sh allows 250 posts/day per IP), so we can say whether it's awake
    History is per device (localStorage sjAsk). Mic = the browser's speech recognition where it exists. */
 var SJ = window.SJ; if (!SJ) return;
 var esc = SJ.esc, LS = SJ.LS;
@@ -14752,7 +14752,7 @@ function paint() {
 /* ---------- relay ---------- */
 var online = null, es = null;
 function checkUp() {
-  return fetch(NT + THB + '/json?poll=1&since=6m', { cache: 'no-store' }).then(function (r) { return r.text() })
+  return fetch(NT + THB + '/json?poll=1&since=35m', { cache: 'no-store' }).then(function (r) { return r.text() })
     .then(function (t) { online = /"event":"message"/.test(t) }).catch(function () { online = null })
     .then(function () {
       up.textContent = online ? 'Griffin\'s laptop is on · usually 15–40 s' : online === false ? 'Griffin\'s laptop is asleep · it answers when it wakes (within 12 h)' : 'Can\'t check right now';
